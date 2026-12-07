@@ -3042,9 +3042,24 @@
 
     // ===== 多人連線傳輸層：優先使用 Playroom（跨裝置），失敗時退回同裝置分頁（BroadcastChannel）=====
     const MP_GAME_ID = "";            // ← 之後填入 Playroom 開發者後台的遊戲編號（可留空先測試）
+    let mpRole = null, mpHostId = null, mpSnapMap = {}, mpSnapMeta = null;
     let mpPR = null, mpNetState = "local";   // local | loading | ready | failed
     function mpHandleMessage(msg) {
       if (!msg || msg.id === mpClientId) return;
+      if (msg.type === "pos") {
+        if (mpRole === "host" && running) {
+          const a = actors.find((x) => x.peerId === msg.id);
+          if (a) a.netT = { x: msg.x, z: msg.z, rot: msg.r, mv: msg.mv, run: msg.run, cr: msg.cr, ts: performance.now() };
+        }
+        return;
+      }
+      if (msg.type === "snap") {
+        if (mpRole === "client" && running && msg.id === mpHostId) {
+          mpSnapMeta = msg;
+          for (const e of msg.a) mpSnapMap[e.i] = e;
+        }
+        return;
+      }
       if (msg.type === "presence") {
         mpPeers[msg.id] = { ...msg, ts: Date.now() };
         renderHeroRoster();
@@ -3054,7 +3069,7 @@
         if (msg.code === myCode) {
           document.getElementById("selectDifficulty").value = msg.diff || "nightmare";
           if (msg.killerChoice) document.getElementById("selectCustomKiller").value = msg.killerChoice;
-          launchSurvivalBattle(true, msg.seed, msg.mapId || null);
+          launchSurvivalBattle(true, msg.seed, msg.mapId || null, msg.info || null);
         }
       }
     }
@@ -3113,6 +3128,87 @@
       } catch (e) {}
       initPlayroomTransport();
     }
+
+    // 開局資訊：名單、房主、殺人魔人選（由發起者決定後同步給所有人）
+    function mpBuildLaunchInfo(list) {
+      const roster = list.map((p) => ({ id: p.id, name: p.name, heroId: p.heroId })).sort((a, b) => (a.id < b.id ? -1 : 1));
+      const heroSide = (id) => (HEROES.find((h) => h.id === id) || { side: "survivor" }).side;
+      const killerHuman = roster.find((r) => heroSide(r.heroId) === "killer");
+      const hostId = killerHuman ? killerHuman.id : roster[0].id;
+      const diff = document.getElementById("selectDifficulty").value;
+      const killerChoice = document.getElementById("selectCustomKiller").value;
+      const allK = HEROES.filter((h) => h.side === "killer");
+      let killerIds = [];
+      if (!killerHuman) {
+        const first = killerChoice === "random" ? allK[Math.floor(Math.random() * allK.length)] : (allK.find((k) => k.id === killerChoice) || allK[0]);
+        killerIds.push(first.id);
+        if (diff === "hell") {
+          const rest = allK.filter((k) => k.id !== first.id);
+          killerIds.push((rest[Math.floor(Math.random() * rest.length)] || allK[1]).id);
+        }
+      }
+      return { roster, hostId, killerIds, diff };
+    }
+    // 房主端：把遠端玩家的位置套到對應角色
+    function mpHostStepRemote(a, dt) {
+      const t = a.netT;
+      if (!t) return;
+      if (performance.now() - t.ts > 6000) { a.remote = false; a.aiStateLabel = "玩家斷線，由 AI 接手"; return; }
+      const dx = t.x - a.x, dz = t.z - a.z, d = Math.hypot(dx, dz);
+      if (d > 8) { a.x = t.x; a.z = t.z; } else { const k = Math.min(1, dt * 14); a.x += dx * k; a.z += dz * k; }
+      let da = t.rot - a.rotY; da = Math.atan2(Math.sin(da), Math.cos(da)); a.rotY += da * Math.min(1, dt * 14);
+      a.isMoving = !!t.mv; a.isRunning = !!t.run;
+      if (a.side === "survivor") a.isCrouching = !!t.cr;
+      a.netSpd = Math.hypot(a.x - a.prevFrameX, a.z - a.prevFrameZ) / Math.max(0.001, dt);
+    }
+    // 客戶端：套用房主傳來的狀態
+    function mpApplyStates(a, e) {
+      if (a.side !== "survivor") return;
+      a.injuredCount = e.inj; a.stunTimer = e.st; a.shield = e.sh; a.rescueCount = e.rc; a.trappedTimer = e.tr;
+      if (e.gh && !a.isGhost) { convertSurvivorToGhost(a); }
+      else if (e.cg && !a.caught && !a.isGhost) {
+        a.caught = true; a.downedTimer = e.dn;
+        spawnGlowRingPulse(a.x, a.z, 0xef4444, 3.2, 0.65);
+        sound.playSurvivorRoleScream(a.hero.id, a.x, a.z, player ? player.x : a.x, player ? player.z : a.z, false);
+      } else if (!e.cg && !e.gh && a.caught && !a.isGhost) { a.caught = false; a.downedTimer = 0; }
+      if (a.caught && !a.isGhost) a.downedTimer = e.dn;
+    }
+    function mpClientStepActor(a, dt) {
+      const e = mpSnapMap[a.netId];
+      if (!e) return;
+      const dx = e.x - a.x, dz = e.z - a.z, d = Math.hypot(dx, dz);
+      if (d > 7) { a.x = e.x; a.z = e.z; } else { const k = Math.min(1, dt * 12); a.x += dx * k; a.z += dz * k; }
+      let da = e.r - a.rotY; da = Math.atan2(Math.sin(da), Math.cos(da)); a.rotY += da * Math.min(1, dt * 12);
+      a.isMoving = !!e.mv; a.isRunning = !!e.run; a.isCrouching = !!e.cr;
+      const sp = Math.hypot(a.x - a.prevFrameX, a.z - a.prevFrameZ) / Math.max(0.001, dt);
+      a.currentSpeed = (a.currentSpeed || 0) * 0.7 + sp * 0.3;
+      mpApplyStates(a, e);
+    }
+    function mpClientSyncGlobal() {
+      if (mpRole !== "client" || !mpSnapMeta) return;
+      if (mpSnapMeta.ph === "active_hunt") timeLeft = mpSnapMeta.tl;
+      if (player) {
+        const e = mpSnapMap[player.netId];
+        if (e) {
+          mpApplyStates(player, e);
+          if (Math.hypot(e.x - player.x, e.z - player.z) > 6) { player.x = e.x; player.z = e.z; }
+        }
+      }
+    }
+    setInterval(() => {
+      if (!running || !mpRole) return;
+      if (mpRole === "client" && player && !player.isGhost) {
+        mpSend({ type: "pos", id: mpClientId, x: +player.x.toFixed(2), z: +player.z.toFixed(2), r: +player.rotY.toFixed(2), mv: player.isMoving ? 1 : 0, run: player.isRunning ? 1 : 0, cr: player.isCrouching ? 1 : 0 });
+      } else if (mpRole === "host") {
+        const arr = actors.filter((a) => a.netId !== undefined).map((a) => ({
+          i: a.netId, x: +a.x.toFixed(2), z: +a.z.toFixed(2), r: +a.rotY.toFixed(2),
+          mv: a.isMoving ? 1 : 0, run: a.isRunning ? 1 : 0, cr: a.isCrouching ? 1 : 0,
+          cg: a.caught ? 1 : 0, gh: a.isGhost ? 1 : 0, dn: +(a.downedTimer || 0).toFixed(1),
+          inj: a.injuredCount || 0, st: +(a.stunTimer || 0).toFixed(1), sh: a.shield || 0, rc: a.rescueCount || 0, tr: +(a.trappedTimer || 0).toFixed(1)
+        }));
+        mpSend({ type: "snap", id: mpClientId, tl: timeLeft, ph: gamePhase, a: arr });
+      }
+    }, 100);
 
     function broadcastPresence() {
       if (gameMode !== "multi") return;
@@ -3181,7 +3277,7 @@
         const sortedIds = activeList.map((p) => p.id).sort();
         if (sortedIds[0] === mpClientId) {
           const seed = Math.floor(Math.random() * 100000);
-          launchSurvivalBattle(false, seed);
+          launchSurvivalBattle(false, seed, null, mpBuildLaunchInfo(activeList));
         }
       }
     }
@@ -10110,8 +10206,12 @@
       }, 4500);
     }
 
-    function launchSurvivalBattle(fromPeer = false, customSeed = null, peerMapId = null) {
+    function launchSurvivalBattle(fromPeer = false, customSeed = null, peerMapId = null, launchInfo = null) {
       try {
+        const mpActive = !!(launchInfo && launchInfo.roster && launchInfo.roster.length >= 2);
+        mpRole = mpActive ? (launchInfo.hostId === mpClientId ? "host" : "client") : null;
+        mpHostId = mpActive ? launchInfo.hostId : null;
+        mpSnapMap = {}; mpSnapMeta = null;
         if (document.activeElement) document.activeElement.blur();
         sound.init();
         initThreeEngine();
@@ -10126,7 +10226,7 @@
         const seed = customSeed !== null ? customSeed : Math.floor(Math.random() * 100000);
 
         if (gameMode === "multi" && !fromPeer) {
-          mpSend({ type: "start_match", id: mpClientId, code, diff, killerChoice, seed, mapId: selectedMapId });
+          mpSend({ type: "start_match", id: mpClientId, code, diff, killerChoice, seed, mapId: selectedMapId, info: launchInfo });
         }
 
         setActiveMap(peerMapId || selectedMapId);
@@ -10209,7 +10309,43 @@
 
         const crashSpots = MAP.crashSpots;
 
-        if (chosenHero.side === "killer") {
+        if (mpActive) {
+          const humans = launchInfo.roster.map((r) => ({ ...r, hero: HEROES.find((h) => h.id === r.heroId) || HEROES[5] }));
+          const humanKillers = humans.filter((h) => h.hero.side === "killer");
+          const humanSurv = humans.filter((h) => h.hero.side === "survivor");
+          player = null;
+          let idx = 0;
+          for (const h of humanSurv) {
+            const isMe = h.id === mpClientId;
+            const sp = crashSpots[idx % crashSpots.length];
+            const act = spawnSurvivor(isMe ? playerName : h.name, h.hero, isMe, sp.x, sp.z, idx);
+            if (!isMe) { act.remote = true; act.peerId = h.id; }
+            act.netId = idx;
+            actors.push(act);
+            if (isMe) player = act;
+            idx++;
+          }
+          for (const h of humanKillers) {
+            pendingKillerDefs.push({ name: h.id === mpClientId ? playerName : h.name, hero: h.hero, isPlayer: h.id === mpClientId, remote: h.id !== mpClientId, peerId: h.id, diffBonus });
+          }
+          if (!humanKillers.length) {
+            for (const kid of (launchInfo.killerIds || [])) {
+              const kh = allKillers.find((k) => k.id === kid) || allKillers[0];
+              pendingKillerDefs.push({ name: tHero(kh).name, hero: kh, isPlayer: false, diffBonus });
+            }
+          }
+          const usedIds = new Set(humanSurv.map((h) => h.hero.id));
+          const poolMp = HEROES.filter((h) => h.side === "survivor" && !usedIds.has(h.id));
+          const totalSurv = humanKillers.length ? 6 : 7;
+          for (let i = 0; actors.length < totalSurv; i++) {
+            const h = poolMp[i % poolMp.length];
+            const sp = crashSpots[idx % crashSpots.length];
+            const act = spawnSurvivor(tHero(h).name, h, false, sp.x, sp.z, idx);
+            act.netId = idx;
+            actors.push(act);
+            idx++;
+          }
+        } else if (chosenHero.side === "killer") {
           player = null;
           pendingKillerDefs.push({ name: playerName, hero: chosenHero, isPlayer: true, diffBonus });
           const survPool = HEROES.filter((h) => h.side === "survivor");
@@ -10331,6 +10467,7 @@
 
         const kActor = {
           name: kd.name, hero: kd.hero, side: "killer", isPlayer: kd.isPlayer, rig,
+          remote: !!kd.remote, peerId: kd.peerId, netId: 100 + idx,
           x: spot.x, z: spot.z, prevFrameX: spot.x, prevFrameZ: spot.z, vxEst: 0, vzEst: 0,
           rotY: 0, r: 0.72,
           walkSpeed: baseWalk,
@@ -11367,6 +11504,7 @@
     }
 
     function updateBattle(dt, nowMs) {
+      mpClientSyncGlobal();
       const aiCfg = getAiDifficultyConfig(activeDifficulty);
       const activeKillersForAudio = actors.filter((a) => a.side === "killer" && !a.caught);
       let closestKiller = null;
@@ -11546,11 +11684,11 @@
 
           if (!airdropTriggered7 && timeLeft <= 420) {
             airdropTriggered7 = true;
-            triggerAirdropSupplyCrate();
+            if (mpRole !== "client") triggerAirdropSupplyCrate();
           }
           if (!airdropTriggered3 && timeLeft <= 210) {
             airdropTriggered3 = true;
-            triggerAirdropSupplyCrate();
+            if (mpRole !== "client") triggerAirdropSupplyCrate();
           }
           if (!bloodMoonActive && timeLeft <= 120 && timeLeft > 0) {
             bloodMoonActive = true;
@@ -11790,6 +11928,8 @@
         a.isMoving = false;
         a.isRunning = false;
         if (a.side === "killer") a.isCrouching = false;
+        if (mpRole === "client" && !a.isPlayer) { mpClientStepActor(a, dt); continue; }
+        if (a.remote) mpHostStepRemote(a, dt);
 
         if (a.caught && !a.isGhost && (a.downedTimer || 0) > 0) {
           a.downedTimer = Math.max(0, a.downedTimer - dt);
@@ -11904,6 +12044,8 @@
                 a.isRunning = !isDownedCrawling && Boolean(pointerRunFlag || a.dashTimer > 0 || a.sodaTimer > 0 || (a.skateTimer || 0) > 0 || (a.barbieWardTimer || 0) > 0);
               } else pointerTarget = null;
             }
+          } else if (a.remote) {
+            // 遠端玩家：位置由對方手機傳來，不由 AI 控制
           } else if (isDownedCrawling) {
             if (killers.length > 0) {
               const nk = killers.reduce((b, k) => Math.hypot(k.x - a.x, k.z - a.z) < Math.hypot(b.x - a.x, b.z - a.z) ? k : b, killers[0]);
@@ -12085,7 +12227,8 @@
             }
           }
         } else {
-          a.currentSpeed = (a.currentSpeed || 0) * Math.max(0, 1 - dt * 10);
+          if (a.remote) a.currentSpeed = a.netSpd || 0;
+          else a.currentSpeed = (a.currentSpeed || 0) * Math.max(0, 1 - dt * 10);
         }
 
         if (!a.isGhost && a.side === "survivor" && !a.caught && a.trappedTimer <= 0 && a.flyTimer <= 0 && (a.barbieWardTimer || 0) <= 0) {
