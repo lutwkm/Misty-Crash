@@ -3040,29 +3040,78 @@
       }
     }
 
+    // ===== 多人連線傳輸層：優先使用 Playroom（跨裝置），失敗時退回同裝置分頁（BroadcastChannel）=====
+    const MP_GAME_ID = "";            // ← 之後填入 Playroom 開發者後台的遊戲編號（可留空先測試）
+    let mpPR = null, mpNetState = "local";   // local | loading | ready | failed
+    function mpHandleMessage(msg) {
+      if (!msg || msg.id === mpClientId) return;
+      if (msg.type === "presence") {
+        mpPeers[msg.id] = { ...msg, ts: Date.now() };
+        renderHeroRoster();
+        updateMultiplayerLobbyUI();
+      } else if (msg.type === "start_match" && !running) {
+        const myCode = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
+        if (msg.code === myCode) {
+          document.getElementById("selectDifficulty").value = msg.diff || "nightmare";
+          if (msg.killerChoice) document.getElementById("selectCustomKiller").value = msg.killerChoice;
+          launchSurvivalBattle(true, msg.seed, msg.mapId || null);
+        }
+      }
+    }
+    function mpSend(msg) {
+      if (mpChannel) { try { mpChannel.postMessage(msg); } catch (e) {} }
+      if (mpPR && mpNetState === "ready") {
+        try { mpPR.RPC.call("mc", msg, mpPR.RPC.Mode.OTHERS); } catch (e) {}
+      }
+    }
+    function mpLoadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (window.Playroom) return resolve();
+        const el = document.createElement("script");
+        el.src = src; el.crossOrigin = "anonymous";
+        el.onload = () => resolve();
+        el.onerror = () => reject(new Error("load"));
+        document.body.appendChild(el);
+      });
+    }
+    async function initPlayroomTransport() {
+      if (mpNetState === "loading" || mpNetState === "ready") return;
+      mpNetState = "loading";
+      updateMultiplayerLobbyUI();
+      try {
+        await Promise.race([
+          mpLoadScript("https://unpkg.com/playroomkit/multiplayer.full.umd.js"),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000))
+        ]);
+        const PR = window.Playroom;
+        if (!PR) throw new Error("no Playroom");
+        const code = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
+        const room = "MC" + code.replace(/[^A-Z0-9]/g, "").slice(0, 8);
+        try { history.replaceState(null, "", location.pathname + location.search + "#r=" + room); } catch (e) {}
+        const opts = { skipLobby: true, roomCode: room, maxPlayersPerRoom: 8 };
+        if (MP_GAME_ID) opts.gameId = MP_GAME_ID;
+        await Promise.race([
+          PR.insertCoin(opts),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 15000))
+        ]);
+        PR.RPC.register("mc", async (data) => { mpHandleMessage(data); });
+        mpPR = PR;
+        mpNetState = "ready";
+        broadcastPresence();
+      } catch (e) {
+        mpNetState = "failed";
+      }
+      updateMultiplayerLobbyUI();
+    }
     function initMultiplayerChannel() {
       try {
         if (mpChannel) mpChannel.close();
         if ("BroadcastChannel" in window) {
           mpChannel = new BroadcastChannel("misty_crash_v2_sync");
-          mpChannel.onmessage = (ev) => {
-            const msg = ev.data;
-            if (!msg || msg.id === mpClientId) return;
-            if (msg.type === "presence") {
-              mpPeers[msg.id] = { ...msg, ts: Date.now() };
-              renderHeroRoster();
-              updateMultiplayerLobbyUI();
-            } else if (msg.type === "start_match" && !running) {
-              const myCode = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
-              if (msg.code === myCode) {
-                document.getElementById("selectDifficulty").value = msg.diff || "nightmare";
-                if (msg.killerChoice) document.getElementById("selectCustomKiller").value = msg.killerChoice;
-                launchSurvivalBattle(true, msg.seed, msg.mapId || null);
-              }
-            }
-          };
+          mpChannel.onmessage = (ev) => mpHandleMessage(ev.data);
         }
       } catch (e) {}
+      initPlayroomTransport();
     }
 
     function broadcastPresence() {
@@ -3074,9 +3123,7 @@
         side: selectedSide, heroId: selectedHeroId, ready: myReadyState, ts: Date.now()
       };
       mpPeers[mpClientId] = payload;
-      if (mpChannel) {
-        try { mpChannel.postMessage(payload); } catch (e) {}
-      }
+      mpSend(payload);
       updateMultiplayerLobbyUI();
     }
 
@@ -3109,6 +3156,21 @@
         `;
         listEl.appendChild(row);
       });
+      let netEl = document.getElementById("mpNetStatus");
+      if (!netEl) {
+        netEl = document.createElement("div");
+        netEl.id = "mpNetStatus";
+        netEl.style.cssText = "font-size:11px; font-weight:800; margin:2px 0 6px;";
+        document.getElementById("mpLobbyBox").insertBefore(netEl, document.getElementById("mpLobbyBox").firstChild);
+      }
+      const NET = {
+        local:   [isEn ? "Local tabs only" : "僅同裝置分頁", "#fbbf24"],
+        loading: [isEn ? "Connecting to Playroom…" : "正在連線到 Playroom…", "#93c5fd"],
+        ready:   [isEn ? "Online · friends can join with the same room code" : "已連線 · 朋友輸入相同房間號碼即可加入", "#22c55e"],
+        failed:  [isEn ? "Online connection failed · local tabs only" : "連線失敗 · 目前僅同裝置分頁", "#f87171"]
+      }[mpNetState];
+      netEl.textContent = "🌐 " + NET[0];
+      netEl.style.color = NET[1];
       document.getElementById("mpAgreeCount").textContent = `${readyCount}/${activeList.length} ${isEn ? "Ready" : "已同意"}`;
       document.getElementById("roomSyncInfo").textContent =
         readyCount === activeList.length && activeList.length > 0
@@ -10063,8 +10125,8 @@
         const killerChoice = document.getElementById("selectCustomKiller").value;
         const seed = customSeed !== null ? customSeed : Math.floor(Math.random() * 100000);
 
-        if (gameMode === "multi" && mpChannel && !fromPeer) {
-          try { mpChannel.postMessage({ type: "start_match", id: mpClientId, code, diff, killerChoice, seed, mapId: selectedMapId }); } catch (e) {}
+        if (gameMode === "multi" && !fromPeer) {
+          mpSend({ type: "start_match", id: mpClientId, code, diff, killerChoice, seed, mapId: selectedMapId });
         }
 
         setActiveMap(peerMapId || selectedMapId);
