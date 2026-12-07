@@ -3191,13 +3191,13 @@
         const e = mpSnapMap[player.netId];
         if (e) {
           mpApplyStates(player, e);
-          if (Math.hypot(e.x - player.x, e.z - player.z) > 6) { player.x = e.x; player.z = e.z; }
+          if (!player.isGhost && Math.hypot(e.x - player.x, e.z - player.z) > 6) { player.x = e.x; player.z = e.z; }
         }
       }
     }
     setInterval(() => {
       if (!running || !mpRole) return;
-      if (mpRole === "client" && player && !player.isGhost) {
+      if (mpRole === "client" && player) {
         mpSend({ type: "pos", id: mpClientId, x: +player.x.toFixed(2), z: +player.z.toFixed(2), r: +player.rotY.toFixed(2), mv: player.isMoving ? 1 : 0, run: player.isRunning ? 1 : 0, cr: player.isCrouching ? 1 : 0 });
       } else if (mpRole === "host") {
         const arr = actors.filter((a) => a.netId !== undefined).map((a) => ({
