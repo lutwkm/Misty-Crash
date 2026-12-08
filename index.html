@@ -288,10 +288,11 @@
 
     .map-pick-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
       margin-bottom: 10px;
     }
+    @media (max-width: 640px) { .map-pick-row { grid-template-columns: 1fr; } }
     .map-card {
       display: flex;
       align-items: center;
@@ -313,6 +314,7 @@
     }
     .map-card .map-thumb.forest { background: linear-gradient(160deg, #2f5a33 0%, #1d3a2a 55%, #0e4356 56%, #0e4356 66%, #1d3a2a 67%); }
     .map-card .map-thumb.arch { background: radial-gradient(circle at 28% 42%, #d9c690 0 26%, transparent 27%), radial-gradient(circle at 70% 60%, #d9c690 0 22%, transparent 23%), linear-gradient(160deg, #1a9aa8, #0f6f80); }
+    .map-card .map-thumb.colony { background: linear-gradient(180deg, #232842 0 40%, #6b5a46 41% 100%), radial-gradient(circle at 70% 55%, #9a8f7a 0 22%, transparent 23%); background-blend-mode: normal; }
     .map-card b { display: block; font-size: 13px; color: #e5e7eb; }
     .map-card small { display: block; font-size: 11px; line-height: 1.35; margin-top: 2px; }
     .map-card.on { border-color: #d97706; background: rgba(217, 119, 6, 0.16); }
@@ -449,6 +451,11 @@
       gap: 6px;
     }
 
+    .mp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mp-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .mp-col-h { font-size: 12px; font-weight: 900; padding: 3px 2px; border-bottom: 1px solid #2d3733; display: flex; justify-content: space-between; }
+    .mp-col .mp-peer-row { flex-wrap: wrap; gap: 2px 6px; font-size: 11.5px; }
+    .mp-ai-note { font-size: 11px; color: #9ca3af; padding: 3px 2px; }
     .mp-peer-row {
       display: flex;
       justify-content: space-between;
@@ -726,6 +733,8 @@
     /* 電腦版常駐鍵位列（觸控裝置隱藏，改用搖桿／按鈕） */
     #keyHintBar { position: fixed; left: 50%; bottom: 3px; transform: translateX(-50%); z-index: 39; pointer-events: none; display: none; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 92vw; padding: 4px 8px; border-radius: 8px; background: rgba(0,0,0,0.38); font-size: 11px; color: #d1d5db; white-space: nowrap; }
     #keyHintBar kbd { display: inline-block; min-width: 16px; padding: 0 5px; margin-right: 3px; border: 1px solid #6b7280; border-bottom-width: 2px; border-radius: 4px; background: rgba(31,41,55,0.9); color: #fbbf24; font: 700 10.5px/16px ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+    #keyHintBar { transition: opacity 4s ease; }
+    #keyHintBar.fade { opacity: 0; }
     @media (hover: hover) and (pointer: fine) and (min-width: 921px) { #keyHintBar.on { display: flex; } }
     #uiGuideList li { text-wrap: pretty; line-break: strict; margin-bottom: 2px; }
     #staminaBar.show { opacity: 1; }
@@ -911,6 +920,18 @@
       color: #ffffff;
     }
 
+    /* 封面右上角設定（語言＋畫質收進齒輪） */
+    #settingsWrap { position: relative; }
+    #btnSettingsGear { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(209,213,219,0.35); background: rgba(10,14,13,0.45); color: rgba(229,231,235,0.85); font-size: 21px; line-height: 1; cursor: pointer; backdrop-filter: blur(2px); transition: background 0.15s, transform 0.25s; }
+    #btnSettingsGear:hover, #settingsWrap.open #btnSettingsGear { background: rgba(10,14,13,0.8); color: #fbbf24; transform: rotate(60deg); }
+    #settingsPanel { display: none; position: absolute; top: 48px; right: 0; width: 250px; padding: 12px; border-radius: 10px; background: rgba(10,14,13,0.96); border: 1px solid #4b5563; box-shadow: 0 8px 28px rgba(0,0,0,0.6); z-index: 60; text-align: left; }
+    #settingsWrap.open #settingsPanel { display: block; }
+    .set-sec + .set-sec { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(75,85,99,0.5); }
+    .set-label { font-size: 12px; color: #9ca3af; margin-bottom: 6px; letter-spacing: 1px; }
+    .set-seg { display: flex; border: 1px solid #4b5563; border-radius: 8px; overflow: hidden; }
+    .set-seg > button { flex: 1; }
+    #settingsPanel .quality-desc { margin-top: 6px; }
+    #uiMainTitle.en-title { white-space: nowrap; font-size: min(40px, 4.8vw); letter-spacing: 0.02em; }
     .quality-box { display: flex; flex-direction: column; gap: 3px; max-width: 270px; }
     .quality-row { display: flex; align-items: center; background: rgba(10,14,13,0.92); border: 1px solid #4b5563; border-radius: 8px; overflow: hidden; color: #d1d5db; font-size: 13px; }
     .quality-row > span { padding: 0 8px; color: #9ca3af; }
@@ -1262,19 +1283,25 @@
           <span class="rec-dot"></span>
           <span id="uiFlightBadge">FLIGHT 404 // SURVIVAL HORROR</span>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div style="display:flex; align-items:center; background:rgba(10,14,13,0.92); border:1px solid #4b5563; border-radius:8px; overflow:hidden;">
-            <button type="button" id="btnLangZh" class="btn-tactical-ghost" style="border:none; border-radius:0; background:rgba(217,119,6,0.28); color:#fbbf24;">中文</button>
-            <button type="button" id="btnLangEn" class="btn-tactical-ghost" style="border:none; border-radius:0;">English</button>
-          </div>
-          <div class="quality-box">
-            <div class="quality-row">
-              <span id="uiQualityLabel">畫質</span>
-              <button type="button" class="q-btn" data-q="high">高</button>
-              <button type="button" class="q-btn" data-q="mid">中</button>
-              <button type="button" class="q-btn" data-q="low">低</button>
+        <div id="settingsWrap">
+          <button type="button" id="btnSettingsGear" aria-label="Settings" aria-expanded="false">⚙</button>
+          <div id="settingsPanel">
+            <div class="set-sec">
+              <div class="set-label" id="uiSetLangLabel">語言</div>
+              <div class="set-seg">
+                <button type="button" id="btnLangZh" class="btn-tactical-ghost" style="border:none; border-radius:0; background:rgba(217,119,6,0.28); color:#fbbf24;">中文</button>
+                <button type="button" id="btnLangEn" class="btn-tactical-ghost" style="border:none; border-radius:0;">English</button>
+              </div>
             </div>
-            <div id="uiQualityDesc" class="quality-desc"></div>
+            <div class="set-sec">
+              <div class="set-label" id="uiQualityLabel">畫質</div>
+              <div class="set-seg">
+                <button type="button" class="q-btn" data-q="high">高</button>
+                <button type="button" class="q-btn" data-q="mid">中</button>
+                <button type="button" class="q-btn" data-q="low">低</button>
+              </div>
+              <div id="uiQualityDesc" class="quality-desc"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1315,7 +1342,7 @@
             </div>
             <h3 id="uiSingleCardTitle" style="font-size:20px; font-weight:900; margin:14px 0 6px;">單人求生（Single Player）</h3>
             <p id="uiSingleCardDesc" style="font-size:13px; color:#d1d5db; line-height:1.55;">
-              自由選擇扮演 10 名幸存者或 6 名逃犯，可選迷霧森林或荒野群島兩張地圖，在墳墓棺木、跨河木橋與大型客機殘骸間展開生存對決。
+              自由選擇扮演 10 名幸存者或 8 名逃犯，可選迷霧森林、荒野群島或殖民廢城三張地圖，在墳墓、遺跡與大型客機殘骸間展開生存對決。
             </p>
           </div>
           <button type="button" id="uiSingleCardBtn" class="btn-danger-cta" style="padding:12px; font-size:15px;">選擇單人求生 ➔</button>
@@ -1329,7 +1356,7 @@
             </div>
             <h3 id="uiMultiCardTitle" style="font-size:20px; font-weight:900; margin:14px 0 6px;">多人連線（Multiplayer）</h3>
             <p id="uiMultiCardDesc" style="font-size:13px; color:#d1d5db; line-height:1.55;">
-              輸入相同房號並複製邀請連結，顯示參與者所選陣營與角色（禁止重複選角），全員點擊同意後立即進入對局。
+              輸入相同房號並複製邀請連結，大廳分幸存者／逃犯兩欄顯示（禁止重複選角）；房主可開關「AI 補位」，全員點擊同意後立即開局。
             </p>
           </div>
           <button type="button" id="uiMultiCardBtn" class="btn-danger-cta" style="padding:12px; font-size:15px;">進入多人連線房間 ➔</button>
@@ -1353,6 +1380,10 @@
             <span class="map-thumb forest"></span>
             <span><b id="mapForestName">🌲 迷霧森林</b><small id="mapForestDesc">茂密森林、墓園與三座跨河木橋</small></span>
           </button>
+          <button type="button" id="btnMapColony" class="map-card" data-map="colony">
+            <span class="map-thumb colony"></span>
+            <span><b id="mapColonyName">🏛️ 殖民廢城</b><small id="mapColonyDesc">中美洲殖民古城遺跡、教堂鐘塔、馬雅石雕</small></span>
+          </button>
           <button type="button" id="btnMapArch" class="map-card" data-map="archipelago">
             <span class="map-thumb arch"></span>
             <span><b id="mapArchName">🏝️ 荒野群島</b><small id="mapArchDesc">夏威夷式分散島嶼、火山、叢林與橋/石徑</small></span>
@@ -1360,7 +1391,7 @@
         </div>
         <div class="side-switch">
           <button type="button" id="btnTabSurv" class="side-btn surv-on">幸存者陣營 (10)</button>
-          <button type="button" id="btnTabKill" class="side-btn">逃犯陣營 (6)</button>
+          <button type="button" id="btnTabKill" class="side-btn">逃犯陣營 (8)</button>
         </div>
 
         <div id="heroListGrid" class="hero-list-grid"></div>
@@ -1401,7 +1432,7 @@
             <span id="uiMpLobbyHeader" style="font-size:12px; font-weight:900; color:#93c5fd;">房間參與者（角色不可重複 · 全員同意自動開局）</span>
             <span id="mpAgreeCount" style="font-size:11px; color:#86efac; font-weight:800;">0/1 已同意</span>
           </div>
-          <div id="mpPeerList" style="display:flex; flex-direction:column; gap:5px; max-height:110px; overflow-y:auto;"></div>
+          <div id="mpPeerList" class="mp-cols" style="max-height:170px; overflow-y:auto;"></div>
         </div>
 
         <div class="room-config-bar">
@@ -1420,6 +1451,8 @@
               <option value="web_stalker">灌漿王</option>
               <option value="yandere">恐怖情人</option>
               <option value="mamas_boy">媽寶男</option>
+              <option value="auntie">賴皮大媽</option>
+              <option value="cult_leader">邪教教主</option>
             </select>
           </div>
 
@@ -1427,6 +1460,12 @@
             <span id="uiLabelRoomCode" style="color:#93c5fd; font-weight:700;">房號:</span>
             <input id="inputRoomCode" type="text" value="FLT-404" maxlength="10" style="width:74px;" />
             <button type="button" id="btnCopyRoom" class="btn-tactical-ghost" style="padding:4px 8px; font-size:11px;">複製連結</button>
+          </div>
+
+          <div id="aiFillWrap" style="display:none; align-items:center; gap:6px;">
+            <label id="uiLabelAiFill" style="color:#86efac; font-weight:800; display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input id="chkAiFill" type="checkbox" checked /> <span id="uiTextAiFill">AI 補位</span>
+            </label>
           </div>
 
           <div style="display:flex; align-items:center; gap:6px;">
@@ -1570,10 +1609,11 @@
           <li><strong>計分</strong>：滿分 100。幸存者看存活時間、救人、電塔、探索範圍，以及道具與逃脫；整場縮在一處的人分數偏低。逃犯看淘汰、擊倒、追擊、探索與識破躲藏，只顯示成績、不排名。</li>
           <li><strong>倒地與救援</strong>：被擊中會先倒地，20 秒內隊友按 <strong>[F]</strong> 可扶起（每人限一次）。成功扶起能讓救援倒數縮短 10 秒。</li>
           <li><strong>無線電塔</strong>：啟動後救援倒數一次縮短 45 秒，啟動者還會加速 10%（6 秒），但信號會吸引逃犯。</li>
-          <li><strong>操作（電腦）</strong>：<strong>WASD</strong> 移動、<strong>[Shift]</strong> 衝刺（耗體力）、<strong>[C]</strong> 蹲下、<strong>[E]</strong> 專屬技能、<strong>[F]</strong> 互動、<strong>[1]</strong> 用道具、<strong>[G]</strong> 丟棄、<strong>[Tab]</strong> 切換觀戰。畫面下方有按鍵提示。</li>
+          <li><strong>操作（電腦）</strong>：<strong>WASD</strong> 移動、<strong>[Shift]</strong> 衝刺（耗體力）、<strong>[C]</strong> 蹲下、<strong>[E]</strong> 專屬技能、<strong>[F]</strong> 互動、<strong>[1]</strong> 用道具、<strong>[G]</strong> 丟棄、<strong>[Tab]</strong> 切換觀戰。開局時畫面下方會短暫提示移動、衝刺、蹲下的按鍵，技能旁邊則常駐標示。</li>
           <li><strong>操作（逃犯）</strong>：<strong>[E]</strong> 專屬技能、<strong>[R]</strong> 或 <strong>[Space]</strong> 副技能、<strong>[Q]</strong> 雷達（冷卻 90 秒）。移動與衝刺同上。</li>
           <li><strong>操作（手機／平板）</strong>：請橫放。左側搖桿移動，推出圈外即衝刺；右側按鈕施放技能、蹲下。</li>
-          <li><strong>躲藏</strong>：在草叢中蹲下，或在墳墓旁按 <strong>[F]</strong> 躺進棺木，逃犯就看不見你。但逃犯的雷達會標出在原地停留滿 20 秒的人，別躲太久；衝刺也會驚動烏鴉而暴露位置。</li>
+          <li><strong>躲藏</strong>：在草叢中蹲下，或在墳墓、遺跡藏身物（石棺、懺悔室、古井、大木桶等）旁按 <strong>[F]</strong> 躲進去，逃犯就看不見你。但逃犯的雷達會標出在原地停留滿 20 秒的人，別躲太久；衝刺也會驚動烏鴉而暴露位置。</li>
+          <li><strong>教堂鐘（殖民廢城）</strong>：任何人都能在鐘塔下按 <strong>[F]</strong> 敲鐘（每局最多 3 次、冷卻 90 秒）。每敲一次救援倒數縮短 15 秒，但逃犯會加速 10%（30 秒），全場都聽得到。</li>
           <li><strong>空投補給</strong>：空投箱定時降落，每箱 3 件道具，有八卦鏡、隱形斗篷、飛行帽、急救包、增速藥水。</li>
           <li><strong>逃犯與難度</strong>：難度越高，AI 越聰明，還可能出現雙逃犯；逃犯移速不變。各角色技能可在選角畫面查看。</li>
         </ul>
@@ -1752,6 +1792,14 @@
         name: "Mama's Boy", title: "Short-Range Blink", skillName: "Clingy Tantrum", rSkillName: "Crying Tantrum",
         skillUsage: "[Controls & Effect] [E] Clingy Tantrum (13.0s CD): Short-range blink within 9.5m line-of-sight to 3.2m near a survivor; [R] Crying Tantrum (17s CD): Sonic tantrum in a 5.2m radius slowing nearby survivors by 24% for 2.2s."
       },
+      auntie: {
+        name: "Lazy Auntie", title: "Stomp & Slipper", skillName: "Brazen Stomp", rSkillName: "Deadly Slipper",
+        skillUsage: "[Controls & Effect] [E] Brazen Stomp (20s CD): Leaps ~8m forward; on landing, survivors within 4m are stunned for 0.5s; [R] Deadly Slipper (25s CD): Hurls a homing slipper at the nearest survivor within 12m (blocked by walls); a hit slows them 40% for 3s."
+      },
+      cult_leader: {
+        name: "Cult Leader", title: "Zealot Control", skillName: "Brainwashing Sermon", rSkillName: "Fanatic",
+        skillUsage: "[Controls & Effect] [E] Brainwashing Sermon (28s CD): Chants in place for 4s (cannot move); survivors within 10m are slowed 30% and slowly pulled closer; [R] Fanatic (30s CD): Summons a follower that rushes the nearest survivor within 15m for 6s; touching slows 40% for 3s (no down)."
+      },
       little_fu: {
         name: "Little Fu", title: "Doll Sanctuary", skillName: "Doll Ward",
         skillUsage: "[Controls & Effect] A nimble 5-year-old girl! Press [E] to activate Doll Ward for 3.0s: becomes completely invulnerable to attacks, immune to all negative status effects, and gains +25% movement speed (12.0s CD)."
@@ -1816,6 +1864,8 @@
       web_stalker: ["工地泥作工頭，因工地命案被通緝。逃出機艙時，順手帶走了一組水泥灌漿設備。", "A site foreman wanted over a construction-site death. He grabbed a cement grouting rig on his way out of the wreck."],
       yandere: ["跟蹤並糾纏前任多年的慣犯，不接受任何人離開他。鎖鏈是他唯一願意放手的東西。", "A repeat stalker who never lets anyone leave him. Chains are the only thing he lets go of."],
       mamas_boy: ["富家子弟，肇事逃逸被押送。從小被寵壞，遇到麻煩就想找個地方躲。", "A spoiled rich kid held for a hit-and-run. Whenever trouble comes, he just wants to vanish."],
+      auntie: ["長期霸占他人房屋、拒不付租，還威脅房東。又胖又慢，但臉皮比誰都厚，拖鞋永遠不離手。", "She squatted in other people's homes, never paid rent and threatened the landlord. Heavy and slow, but nobody has a thicker skin, and her slippers never leave her hand."],
+      cult_leader: ["創立邪教、誘騙信徒交出全部財產，並造成多人死亡。被押送途中遇上墜機。", "He founded a cult, tricked followers into handing over everything they owned, and caused several deaths. He was being transported when the plane went down."],
       little_fu: ["五歲的小女孩，跟著媽媽搭機。懷裡的洋娃娃是她最重要的朋友。", "A five-year-old traveling with her mother. Her doll is her best friend."],
       tai_handsome: ["過氣偶像歌手，要飛去海外開演唱會。自信滿滿，習慣有人幫他擋事。", "A faded idol flying out to a concert. Overconfident, and used to others taking the hit."],
       mystic_master: ["自稱通曉風水命理的老師父，受邀出國做法事。是不是真有本事，現在要見真章。", "A feng shui master flying abroad for a ritual. Now is the time to prove his craft is real."],
@@ -1847,6 +1897,7 @@
     function tGraveLabel(gv) {
       if (!gv) return "";
       if (currentLang === "en") {
+        if (gv.labelEn) return gv.labelEn;
         const idx = parseInt(String(gv.id || "").replace("grave_", ""), 10);
         if (!Number.isNaN(idx) && EN_GRAVE_LABELS[idx]) return EN_GRAVE_LABELS[idx];
       }
@@ -1862,10 +1913,11 @@
 <li><strong>Scoring</strong>: Out of 100. Survivors earn points for survival time, rescues, towers, map explored, items and escapes, so staying in one spot scores low. Fugitives earn points for eliminations, downs, chases, exploring and spotting hidden players; their score is shown but not ranked.</li>
 <li><strong>Downed &amp; rescue</strong>: A hit puts you down. A teammate has 20 seconds to press <strong>[F]</strong> and revive you (once per player). A successful revive cuts 10 seconds off the rescue countdown.</li>
 <li><strong>Radio towers</strong>: Activating one cuts 45 seconds off the rescue countdown and gives you +10% speed for 6 seconds, but its signal attracts the fugitive.</li>
-<li><strong>Controls (PC)</strong>: <strong>WASD</strong> move, <strong>[Shift]</strong> sprint (uses stamina), <strong>[C]</strong> crouch, <strong>[E]</strong> hero skill, <strong>[F]</strong> interact, <strong>[1]</strong> use item, <strong>[G]</strong> drop, <strong>[Tab]</strong> switch spectate target. A key hint bar sits at the bottom of the screen.</li>
+<li><strong>Controls (PC)</strong>: <strong>WASD</strong> move, <strong>[Shift]</strong> sprint (uses stamina), <strong>[C]</strong> crouch, <strong>[E]</strong> hero skill, <strong>[F]</strong> interact, <strong>[1]</strong> use item, <strong>[G]</strong> drop, <strong>[Tab]</strong> switch spectate target. A short key hint appears at the start of a match, and skill keys are always shown beside the buttons.</li>
 <li><strong>Controls (Fugitive)</strong>: <strong>[E]</strong> hero skill, <strong>[R]</strong> or <strong>[Space]</strong> secondary skill, <strong>[Q]</strong> radar (90s cooldown). Move and sprint as above.</li>
 <li><strong>Controls (Phone / Tablet)</strong>: Use landscape. The left joystick moves (push past the ring to sprint); the right buttons cast skills and crouch.</li>
-<li><strong>Hiding</strong>: Crouch in bushes, or press <strong>[F]</strong> beside a grave to lie in a coffin, and the fugitive cannot see you. But the fugitive's radar marks anyone who stays in one spot for 20 seconds, so don't hide too long; sprinting also startles crows and reveals your position.</li>
+<li><strong>Hiding</strong>: Crouch in bushes, or press <strong>[F]</strong> beside a grave or a ruin hiding spot (sarcophagus, confessional, well, barrel…) to hide, and the fugitive cannot see you. But the fugitive's radar marks anyone who stays in one spot for 20 seconds, so don't hide too long; sprinting also startles crows and reveals your position.</li>
+<li><strong>Church bell (Colonial Ruins)</strong>: Anyone can press <strong>[F]</strong> at the bell tower to ring it (max 3 times, 90s cooldown). Each ring cuts 15 seconds off the rescue countdown, but fugitives get +10% speed for 30 seconds, and everyone hears it.</li>
 <li><strong>Airdrops</strong>: Crates drop on a timer, each with 3 items: Bagua Mirror, Invisibility Cloak, Flying Cap, Medkit, Speed Potion.</li>
 <li><strong>Fugitive &amp; difficulty</strong>: Higher difficulty means a smarter AI and possibly two fugitives; fugitive speed is unchanged. Check each hero's skill on the select screen.</li>`;
           gl.innerHTML = isEn ? window.__guideEn : gl.dataset.zh;
@@ -1904,9 +1956,10 @@
         : "📱 建議將手機橫放以獲得全螢幕橫向大畫面";
 
       document.getElementById("uiFlightBadge").textContent = "FLIGHT 404 // SURVIVAL HORROR";
-      document.getElementById("uiMainTitle").textContent = isEn ? "Misty Crash: Perilous Survival" : "迷霧墜機：險境求生";
+      { const t = document.getElementById("uiMainTitle"); t.textContent = isEn ? "Misty Crash: Perilous Survival" : "迷霧墜機：險境求生"; t.classList.toggle("en-title", isEn); }
+      { const l = document.getElementById("uiSetLangLabel"); if (l) l.textContent = isEn ? "Language" : "語言"; const g = document.getElementById("btnSettingsGear"); if (g) g.title = isEn ? "Settings" : "設定"; }
       document.getElementById("uiMainSubtitle").textContent = isEn
-        ? "Our plane crashed in bad weather. The prisoners on board have escaped—watch out! Survive ten minutes and rescue will come."
+        ? "The plane went down. The convicts are loose. Survive ten minutes until rescue."
         : "班機遇惡劣氣候墜毀，機上押送的逃犯也逃了出來，小心！撐過十分鐘，救援就會到。";
       document.getElementById("btnStartFlow").textContent = isEn ? "Enter Survival" : "進入求生";
       document.getElementById("btnShowGuide").textContent = isEn ? "Survival Guide" : "生存指南";
@@ -1921,8 +1974,8 @@
         : "即刻開局 10 秒準備 + 10:00 生存挑戰 · 可自訂登場逃犯";
       document.getElementById("uiSingleCardTitle").textContent = isEn ? "Single Player Survival" : "單人求生（Single Player）";
       document.getElementById("uiSingleCardDesc").textContent = isEn
-        ? "Choose from 10 Survivors or 6 Fugitives and battle across two maps (Misty Forest or Wild Archipelago) with graveyards, river bridges, and aircraft wreckage."
-        : "自由選擇扮演 10 名幸存者或 6 名逃犯，可選迷霧森林或荒野群島兩張地圖，在墳墓棺木、跨河木橋與大型客機殘骸間展開生存對決。";
+        ? "Choose from 10 Survivors or 8 Fugitives and battle across three maps (Misty Forest, Wild Archipelago or Colonial Ruins) with graveyards, ruins and aircraft wreckage."
+        : "自由選擇扮演 10 名幸存者或 8 名逃犯，可選迷霧森林、荒野群島或殖民廢城三張地圖，在墳墓、遺跡與大型客機殘骸間展開生存對決。";
       document.getElementById("uiSingleCardBtn").textContent = isEn ? "Select Single Player ➔" : "選擇單人求生 ➔";
 
       document.getElementById("uiMultiBannerSub").textContent = isEn
@@ -1930,8 +1983,8 @@
         : "參與者列表 · 角色不重複鎖定 · 全員同意後開局";
       document.getElementById("uiMultiCardTitle").textContent = isEn ? "Multiplayer Lobby" : "多人連線（Multiplayer）";
       document.getElementById("uiMultiCardDesc").textContent = isEn
-        ? "Share a room code to sync factions and unique characters. Match begins automatically once everyone readies up."
-        : "輸入相同房號並複製邀請連結，顯示參與者所選陣營與角色（禁止重複選角），全員點擊同意後立即進入對局。";
+        ? "Share a room code; the lobby lists Survivors and Fugitives in two columns (no duplicate heroes). The host can toggle AI fill. The match starts once everyone readies up."
+        : "輸入相同房號並複製邀請連結，大廳分幸存者／逃犯兩欄顯示（禁止重複選角）；房主可開關「AI 補位」，全員點擊同意後立即開局。";
       document.getElementById("uiMultiCardBtn").textContent = isEn ? "Enter Multiplayer Room ➔" : "進入多人連線房間 ➔";
 
       document.getElementById("uiHeroHallSub").textContent = isEn
@@ -1939,9 +1992,10 @@
         : "進入遊戲即刻開始 10 秒搜刮與撤離準備";
       document.getElementById("btnBackMode").textContent = isEn ? "← Switch Mode" : "← 切換模式";
       document.getElementById("btnTabSurv").textContent = isEn ? "Survivors (10)" : "幸存者陣營 (10)";
-      document.getElementById("btnTabKill").textContent = isEn ? "Fugitives (6)" : "逃犯陣營 (6)";
+      document.getElementById("btnTabKill").textContent = isEn ? "Fugitives (8)" : "逃犯陣營 (8)";
       document.getElementById("uiStatSpeedLabel").textContent = isEn ? "Speed" : "移速";
       document.getElementById("uiStatVisionLabel").textContent = isEn ? "Stamina" : "體力";
+      document.getElementById("uiTextAiFill").textContent = isEn ? "AI fill (host)" : "AI 補位（房主）";
       document.getElementById("uiMpLobbyHeader").textContent = isEn
         ? "Room Participants (Unique Heroes · Auto-Start When All Ready)"
         : "房間參與者（角色不可重複 · 全員同意自動開局）";
@@ -1965,6 +2019,8 @@
         killerSel.options[4].textContent = isEn ? EN_HERO_DATA.web_stalker.name : "灌漿王";
         killerSel.options[5].textContent = isEn ? EN_HERO_DATA.yandere.name : "恐怖情人";
         killerSel.options[6].textContent = isEn ? EN_HERO_DATA.mamas_boy.name : "媽寶男";
+        killerSel.options[7].textContent = isEn ? EN_HERO_DATA.auntie.name : "賴皮大媽";
+        killerSel.options[8].textContent = isEn ? EN_HERO_DATA.cult_leader.name : "邪教教主";
       }
 
       const diffSel = document.getElementById("selectDifficulty");
@@ -2004,6 +2060,10 @@
       beartrap: `<svg viewBox="0 0 36 36" fill="none"><ellipse cx="18" cy="21" rx="11" ry="6" stroke="#ef4444" stroke-width="2.4"/><path d="M10 19L13 14L16 19L19 14L22 19L25 14L27 19" stroke="#fca5a5" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="21" r="3" fill="#dc2626"/></svg>`,
       chains_heart: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 29C18 29 7 22 7 14C7 10.5 9.8 8 13 8C15.2 8 17 9.2 18 11C19 9.2 20.8 8 23 8C26.2 8 29 10.5 29 14C29 22 18 29 18 29Z" fill="#be123c" stroke="#fda4af" stroke-width="2"/><path d="M18 10L16 16L20 19L17 26" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="16" width="6" height="4" rx="2" stroke="#d1d5db" stroke-width="1.8"/><rect x="25" y="16" width="6" height="4" rx="2" stroke="#d1d5db" stroke-width="1.8"/></svg>`,
       pacifier: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="17" r="7.5" fill="#38bdf8" stroke="#bae6fd" stroke-width="2"/><circle cx="18" cy="26.5" r="4" stroke="#facc15" stroke-width="2.2"/><path d="M10.5 17H25.5" stroke="#0284c7" stroke-width="2"/></svg>`,
+      stomp: `<svg viewBox="0 0 36 36" fill="none"><ellipse cx="18" cy="26" rx="12" ry="4" stroke="#f472b6" stroke-width="2.2"/><ellipse cx="18" cy="26" rx="6" ry="2" stroke="#fbcfe8" stroke-width="1.8"/><path d="M18 5L18 20M12 15L18 21L24 15" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20L9 23M30 20L27 23M9 12L11 15M27 12L25 15" stroke="#fbcfe8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      slipper: `<svg viewBox="0 0 36 36" fill="none"><path d="M6 24C6 18 12 14 20 14C26 14 31 17 31 21C31 25 26 27 18 27H9C7 27 6 26 6 24Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2"/><path d="M14 15C16 19 22 19 25 15" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/><path d="M3 9L10 12M2 15L8 16M5 4L11 8" stroke="#fbcfe8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      preach: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="5" fill="#9ca3af" stroke="#e5e7eb" stroke-width="2"/><path d="M8 31C8 22 12 18 18 18C24 18 28 22 28 31Z" fill="#6b7280" stroke="#d1d5db" stroke-width="2" stroke-linejoin="round"/><path d="M4 12C6 9 8 8 10 8M32 12C30 9 28 8 26 8M2 18C5 15 7 14 9 14M34 18C31 15 29 14 27 14" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      follower: `<svg viewBox="0 0 36 36" fill="none"><circle cx="13" cy="11" r="4" fill="#9ca3af" stroke="#e5e7eb" stroke-width="1.8"/><path d="M6 28C6 21 9 18 13 18C17 18 20 21 20 28Z" fill="#6b7280" stroke="#d1d5db" stroke-width="1.8"/><circle cx="26" cy="14" r="3" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="2 2"/><path d="M21 28C21 23 23 21 26 21C29 21 31 23 31 28" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="2 2" stroke-linecap="round"/></svg>`,
       barbie: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="10" r="4.5" fill="#fde68a" stroke="#f472b6" stroke-width="1.8"/><path d="M18 14.5L11 29H25L18 14.5Z" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
       autograph: `<svg viewBox="0 0 36 36" fill="none"><rect x="8" y="6" width="20" height="24" rx="2.5" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/><circle cx="18" cy="14" r="3.5" fill="#fde68a"/><path d="M11 24C14 21 17 26 21 22C23 20 25 23 26 23" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>`,
       yin_yang: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="11" stroke="#fbbf24" stroke-width="2.2" fill="#111827"/><path d="M18 7A5.5 5.5 0 0 1 18 18A5.5 5.5 0 0 0 18 29A11 11 0 0 0 18 7Z" fill="#facc15"/><circle cx="18" cy="12.5" r="1.8" fill="#111827"/><circle cx="18" cy="23.5" r="1.8" fill="#facc15"/></svg>`,
@@ -2059,7 +2119,9 @@
       hunter:     { f0: 88,  fs: 0.95, age: 52, scream: 300, fry: 22, breath: 0.3,  laughN: 3, laughDur: 0.24, laughGap: 0.2,  laughHi: 1.3,  laughLo: 0.85, laughStrain: 1.0 },
       web_stalker:{ f0: 82,  fs: 0.94, age: 42, scream: 300, fry: 24, breath: 0.3, laughN: 3, laughDur: 0.22, laughGap: 0.19, laughHi: 1.25, laughLo: 0.88, laughStrain: 1.1 },
       yandere:    { f0: 236, fs: 1.18, age: 22, scream: 900, fry: 0,  breath: 0.3,  laughN: 4, laughDur: 0.1, laughGap: 0.09, laughHi: 1.5,  laughLo: 1.05, laughVib: 0.02 },
-      mamas_boy:  { f0: 158, fs: 1.03, age: 28, scream: 600, fry: 0,  breath: 0.25, laughN: 3, laughDur: 0.12, laughGap: 0.11, laughHi: 1.6,  laughLo: 1.1 }
+      mamas_boy:  { f0: 158, fs: 1.03, age: 28, scream: 600, fry: 0,  breath: 0.25, laughN: 3, laughDur: 0.12, laughGap: 0.11, laughHi: 1.6,  laughLo: 1.1 },
+      auntie:     { f0: 196, fs: 1.06, age: 52, scream: 760, fry: 6,  breath: 0.3,  laughN: 4, laughDur: 0.14, laughGap: 0.12, laughHi: 1.5,  laughLo: 1.0 },
+      cult_leader:{ f0: 92,  fs: 0.94, age: 48, scream: 320, fry: 18, breath: 0.3,  laughN: 3, laughDur: 0.26, laughGap: 0.22, laughHi: 1.25, laughLo: 0.85, laughStrain: 1.0 }
     };
     class SoundEngine {
       constructor() {
@@ -2535,6 +2597,26 @@
               tone("sine", 240, 860, 0, 0.22, 0.56, true);
               tone("triangle", 640, 320, 0.14, 0.18, 0.45, true);
             }
+          } else if (heroId === "auntie") {
+            if (slotType === "R") {
+              noiseBurst("bandpass", 1400, 1.5, 0, 0.32, 0.5);
+              tone("triangle", 300, 900, 0, 0.3, 0.45, true);
+              tone("square", 1200, 500, 0.3, 0.08, 0.5);
+            } else {
+              tone("sine", 90, 38, 0, 0.3, 0.8);
+              noiseBurst("lowpass", 700, 1.2, 0.02, 0.36, 0.7);
+              noiseBurst("highpass", 2600, 2.0, 0.08, 0.2, 0.4);
+            }
+          } else if (heroId === "cult_leader") {
+            if (slotType === "R") {
+              tone("sawtooth", 150, 120, 0, 0.5, 0.36);
+              tone("square", 420, 300, 0.12, 0.2, 0.34);
+              noiseBurst("bandpass", 900, 2.0, 0.1, 0.4, 0.34);
+            } else {
+              tone("sawtooth", 110, 104, 0, 0.9, 0.42);
+              tone("sine", 220, 208, 0.1, 0.9, 0.32);
+              tone("triangle", 330, 312, 0.25, 0.8, 0.22, true);
+            }
           } else if (heroId === "little_fu") {
             tone("sine", 783.99, 783.99, 0, 0.16, 0.52, true);
             tone("sine", 987.77, 987.77, 0.11, 0.16, 0.52, true);
@@ -2644,7 +2726,9 @@
             hunter:      { wave: "sawtooth", base: 142, step: 7,   cadence: 0.21, syllables: 5, formant: 580,  gain: 0.48 },
             web_stalker: { wave: "triangle", base: 310, step: 22,  cadence: 0.13, syllables: 7, formant: 1280, gain: 0.50 },
             yandere:     { wave: "sine",     base: 440, step: -28, cadence: 0.19, syllables: 6, formant: 1520, gain: 0.54 },
-            mamas_boy:   { wave: "triangle", base: 260, step: -18, cadence: 0.24, syllables: 5, formant: 920,  gain: 0.52 }
+            mamas_boy:   { wave: "triangle", base: 260, step: -18, cadence: 0.24, syllables: 5, formant: 920,  gain: 0.52 },
+            auntie:      { wave: "sawtooth", base: 230, step: -16, cadence: 0.2,  syllables: 6, formant: 1000, gain: 0.5 },
+            cult_leader: { wave: "sawtooth", base: 98,  step: 5,   cadence: 0.3,  syllables: 4, formant: 360,  gain: 0.5 }
           };
           const p = profiles[killerId] || profiles.butcher;
 
@@ -2923,6 +3007,28 @@
           });
         } catch (e) {}
       }
+      playBell(sourceX, sourceZ, listenerX, listenerZ) {
+        try {
+          if (!this.started || this.muted || !this.ctx || !this.sfxGain) return;
+          const dx = sourceX - listenerX, dz = sourceZ - listenerZ, dist = Math.hypot(dx, dz);
+          const atten = Math.max(0.35, Math.pow(Math.max(0, 1 - dist / 150), 1.1));
+          const t = this.ctx.currentTime;
+          const panner = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+          if (panner) { panner.pan.value = Math.max(-0.8, Math.min(0.8, dx / 60)); panner.connect(this.sfxGain); }
+          const dest = panner || this.sfxGain;
+          [[196, 1.0, 3.2], [392, 0.55, 2.6], [524, 0.4, 2.0], [783, 0.28, 1.5], [1046, 0.16, 1.0]].forEach((pt, i) => {
+            [0, 0.9, 1.8].forEach((off, k) => {
+              const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+              o.type = "sine"; o.frequency.setValueAtTime(pt[0] * (k === 1 ? 1.003 : 1), t + off);
+              g.gain.setValueAtTime(0.001, t + off);
+              g.gain.linearRampToValueAtTime(0.5 * atten * pt[1] * (1 - k * 0.22), t + off + 0.012);
+              g.gain.exponentialRampToValueAtTime(0.001, t + off + pt[2]);
+              o.connect(g); g.connect(dest); if (this.reverbNode) g.connect(this.reverbNode);
+              o.start(t + off); o.stop(t + off + pt[2] + 0.05);
+            });
+          });
+        } catch (e) {}
+      }
       fx(f1, f2, dur = 0.2, type = "triangle", vol = 0.42) {
         try {
           if (!this.started || this.muted || !this.ctx || !this.sfxGain) return;
@@ -2953,14 +3059,23 @@
       hasteSec: 3.2, hasteMult: 1.24, injuredMult: 0.8,
       sprintSec: 5.0, sprintRegenSec: 7.0, sprintRegenDelay: 0.8, sprintResume: 0.3,
       killerMinSpawnDist: 88, detectScale: 0.72,
-      aiCd: { butcher: 1.1, gunman: 2.0, hunter: 1.0, web_stalker: 1.2, yandere: 2.2, mamas_boy: 2.0 },
+      aiCd: { butcher: 1.1, gunman: 2.0, hunter: 1.0, web_stalker: 1.2, yandere: 2.2, mamas_boy: 2.0, auntie: 1.0, cult_leader: 1.0 },
       wolfBoost: 1.06, falconBoost: 1.06, frenzyBoost: 1.10, bloodMoonBoost: 1.05,
       radarCd: 90, radarSec: 5.0, radarStaySec: 20, radarStayRadius: 15, radarFuzz: 8,
-      towerBoostSec: 6, towerBoostMult: 1.10
+      towerBoostSec: 6, towerBoostMult: 1.10,
+      bell: { cutSec: 15, boost: 1.10, boostSec: 30, cd: 90, max: 3, range: 3.0 },
+      aunt: { leapDist: 8, leapSec: 0.5, stunR: 4, stunSec: 0.5, slipR: 12, slipSpeed: 17, slowK: 0.6, slowSec: 3 },
+      cult: { chantSec: 4, chantR: 10, chantSlowK: 0.7, chantPull: 1.4, folR: 15, folSpeed: 7.5, folLife: 6, folSlowK: 0.6, folSlowSec: 3 }
     };
+    const isLocalSim = (a) => a === player || (mpRole !== "client" && !a.remote);
+    function skillTargetOk(s) { return s.side === "survivor" && !s.caught && !s.isGhost && !s.hidingInGrave && (s.cloakTimer || 0) <= 0; }
+    function applySlow(s, k, sec) {
+      s.slowK = Math.min(k, (s.slowT || 0) > 0 ? (s.slowK || 1) : 1); s.slowT = Math.max(s.slowT || 0, sec);
+    }
+    function fxMsg(hid, slot, x, z, r) { if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "fx", h: hid, sl: slot, x: +x.toFixed(1), z: +z.toFixed(1), r: +(r || 0).toFixed(2) }); }
     // 體力：決定一次衝刺能撐多久（3.5～6.5 秒），真人與 AI 同一套
     const HERO_STAMINA = {
-      butcher: 70, gunman: 45, hunter: 85, web_stalker: 55, yandere: 75, mamas_boy: 90,
+      butcher: 70, gunman: 45, hunter: 85, web_stalker: 55, yandere: 75, mamas_boy: 90, auntie: 50, cult_leader: 60,
       little_fu: 35, tai_handsome: 55, mystic_master: 40, counselor: 60, veterinarian: 65,
       betrayer: 70, gardener: 50, skater: 80, engineer: 75, camper: 85
     };
@@ -3013,6 +3128,22 @@
         outfit: { roleStyle: "mamas_boy", skin: "#f0cbb8", torso: "#38bdf8", apron: "#fef08a", pants: "#1e3a8a", hair: "#292524", prop: "pacifier" },
         stats: { speed: 64, vision: 84, control: 93 },
         skillUsage: "【操作與效果】[E] 糾纏不清（冷卻 13.0s）：短距瞬移至 9.5 公尺內可見幸存者身旁 3.2 公尺（留下反應空間）；[R] 哭鬧打滾（冷卻 17s）：原地大聲哭鬧釋放半徑 5.2 公尺的音波震懾，使周遭幸存者失衡減速 24% 持續 2.2 秒。"
+      },
+      {
+        id: "auntie", name: "賴皮大媽", title: "賴皮纏鬥型", iconKey: "stomp", skillName: "賴皮重踏",
+        rSkillName: "奪命拖鞋", rIconKey: "slipper", rCd: 25.0,
+        side: "killer", walkSpeed: 102, runSpeed: 168, vision: 16, cd: 20.0,
+        outfit: { roleStyle: "auntie", skin: "#e6b79e", torso: "#c0527a", apron: null, pants: "#6b7280", hair: "#2b1a14", prop: "slipper" },
+        stats: { speed: 26, vision: 70, control: 90 },
+        skillUsage: "【操作與效果】[E] 賴皮重踏（冷卻 20s）：向前跳躍約 8 公尺，落地震地，4 公尺內的幸存者停頓 0.5 秒；[R] 奪命拖鞋（冷卻 25s）：甩出會追蹤的拖鞋，自動鎖定 12 公尺內最近的幸存者（被牆擋住會打不到），命中後減速 40% 持續 3 秒。"
+      },
+      {
+        id: "cult_leader", name: "邪教教主", title: "蠱惑控場型", iconKey: "preach", skillName: "洗腦布道",
+        rSkillName: "狂信徒", rIconKey: "follower", rCd: 30.0,
+        side: "killer", walkSpeed: 106, runSpeed: 176, vision: 17, cd: 28.0,
+        outfit: { roleStyle: "cult_leader", skin: "#d2a78d", torso: "#6b7280", apron: null, pants: "#4b5563", hair: "#2a211c", prop: "staff" },
+        stats: { speed: 47, vision: 80, control: 92 },
+        skillUsage: "【操作與效果】[E] 洗腦布道（冷卻 28s）：原地低聲誦經 4 秒（期間無法移動），10 公尺內的幸存者減速 30% 並被慢慢拉近；[R] 狂信徒（冷卻 30s）：召喚信徒衝向 15 公尺內最近的幸存者，存在 6 秒，碰到減速 40% 持續 3 秒（不會倒地）。"
       },
       {
         id: "little_fu", name: "符小妹", title: "童真護體型", iconKey: "barbie", skillName: "洋娃娃護體",
@@ -3254,7 +3385,7 @@
     let selectedSide = "survivor";
     let selectedHeroId = "tai_handsome";
     let selectedMapId = "forest";
-    try { const sm = localStorage.getItem("mistyCrashMap"); if (sm === "forest" || sm === "archipelago") selectedMapId = sm; } catch (e) {}
+    try { const sm = localStorage.getItem("mistyCrashMap"); if (sm === "forest" || sm === "archipelago" || sm === "colony") selectedMapId = sm; } catch (e) {}
     let myReadyState = false;
     let mpChannel = null;
     const mpClientId = "P_" + Math.random().toString(36).slice(2, 8);
@@ -3443,6 +3574,8 @@
         if (mpRole === "client" && running && msg.id === mpHostId) {
           if (msg.k === "air") mpSeededRandom(msg.sd, () => triggerAirdropSupplyCrate());
           else if (msg.k === "wx") setRandomWeather(msg.w, true);
+          else if (msg.k === "fx") mpPlayHeroFx(msg);
+          else if (msg.k === "bell") { bellState.rings = msg.n; bellState.cd = BAL.bell.cd; bellState.boostT = BAL.bell.boostSec; bellEffects(msg.n); }
         }
         return;
       }
@@ -3525,8 +3658,9 @@
       const diff = document.getElementById("selectDifficulty").value;
       const killerChoice = document.getElementById("selectCustomKiller").value;
       const allK = HEROES.filter((h) => h.side === "killer");
-      const maxK = diff === "hell" ? 2 : 1;
-      const aiCount = Math.max(0, maxK - humanKs.length);
+      const aiFill = document.getElementById("chkAiFill").checked;
+      const plan = mpPlanFor(list, aiFill, diff);
+      const aiCount = plan.aiK;
       const usedK = new Set(humanKs.map((r) => r.heroId));
       let poolK = allK.filter((k) => !usedK.has(k.id));
       const killerIds = [];
@@ -3537,7 +3671,7 @@
         killerIds.push(pick.id);
         poolK = poolK.filter((k) => k.id !== pick.id);
       }
-      return { roster, hostId, killerIds, diff };
+      return { roster, hostId, killerIds, diff, totalSurv: plan.totalS };
     }
     // 房主代替遠端玩家執行互動（撿道具、救人、啟動電塔、躲墳墓、技能、使用道具）
     function mpRunAs(actor, fn) {
@@ -3563,6 +3697,13 @@
         refreshInventoryHud();
       }
     }
+    function mpPlayHeroFx(m) {
+      const lx = player ? player.x : m.x, lz = player ? player.z : m.z;
+      try {
+        sound.playHeroSkillSound(m.h, m.sl, m.x, m.z, lx, lz);
+        spawnGlowRingPulse(m.x, m.z, m.h === "auntie" ? 0xf472b6 : 0xfbbf24, m.h === "auntie" ? 5 : 8, 0.7);
+      } catch (e) {}
+    }
     function mpHostHandleAct(msg) {
       if (mpRole !== "host" || !running) return;
       const a = actors.find((x) => x.peerId === msg.id);
@@ -3570,6 +3711,7 @@
       if (a.side === "killer") {
         if (msg.k === "R") mpRunAs(a, () => activateKillerSecondarySkill(a));
         else if (msg.k === "Q") mpRunAs(a, () => activateKillerRadarSkill(a));
+        else if (msg.k === "F") mpRunAs(a, () => tryPickupNearbyItem());
         else if (msg.k === "E") {
           if (!killerReleased || a.caught || a.skillCd > 0 || (a.skillSilenceTimer || 0) > 0) return;
           mpRunAs(a, () => { a.skillCd = a.hero.cd; a.skillTimer = 3.0; spawnPhysicalSkillEffect(a); });
@@ -3644,6 +3786,7 @@
         else if (e.hg < 0 && cur >= 0) exitGraveHiding(a, a === player);
       }
       if (a === player && e.inv && e.inv.join() !== a.inventory.join()) { a.inventory = e.inv.slice(); refreshInventoryHud(); }
+      a.slowT = e.sl || 0; a.slowK = e.slk || 1; if (e.pl) { a.pullX = e.pl[0]; a.pullZ = e.pl[1]; a.pullT = e.pl[2]; } else a.pullT = 0;
       a.injuredCount = e.inj; a.stunTimer = e.st; a.shield = e.sh; a.rescueCount = e.rc; a.trappedTimer = e.tr;
       if (e.gh && !a.isGhost) { convertSurvivorToGhost(a); }
       else if (e.cg && !a.caught && !a.isGhost) {
@@ -3672,6 +3815,7 @@
       if (mpSnapMeta.ph === "active_hunt") timeLeft = mpSnapMeta.tl;
       if (!mpSnapMeta._done) {
         mpSnapMeta._done = true;
+        if (mpSnapMeta.bl && MAP.colony) { bellState.rings = mpSnapMeta.bl[0]; bellState.cd = mpSnapMeta.bl[1]; bellState.boostT = mpSnapMeta.bl[2]; }
         if (mpSnapMeta.bc) {
           mpSnapMeta.bc.forEach((b, i) => {
             const bc = radioBeacons[i];
@@ -3717,6 +3861,7 @@
           mv: a.isMoving ? 1 : 0, run: a.isRunning ? 1 : 0, cr: a.isCrouching ? 1 : 0,
           cg: a.caught ? 1 : 0, gh: a.isGhost ? 1 : 0, dn: +(a.downedTimer || 0).toFixed(1),
           inj: a.injuredCount || 0, st: +(a.stunTimer || 0).toFixed(1), sh: a.shield || 0, rc: a.rescueCount || 0, tr: +(a.trappedTimer || 0).toFixed(1),
+          ...((a.slowT || 0) > 0 ? { sl: +a.slowT.toFixed(1), slk: a.slowK } : {}), ...((a.pullT || 0) > 0 ? { pl: [+a.pullX.toFixed(1), +a.pullZ.toFixed(1), +a.pullT.toFixed(1)] } : {}),
           ...(slowTick ? {
             cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1),
             bw: +(a.barbieWardTimer || 0).toFixed(1), tb: +(a.towerBoostTimer || 0).toFixed(1), tm: +(a.treeMimicTimer || 0).toFixed(1), am: +(a.animalMimicTimer || 0).toFixed(1), ak: a.mimicAnimalKind || null,
@@ -3724,6 +3869,7 @@
           } : {})
         }));
         const snap = { type: "snap", id: mpClientId, tl: timeLeft, ph: gamePhase, a: arr };
+        if (MAP.colony) snap.bl = [bellState.rings, +bellState.cd.toFixed(1), +bellState.boostT.toFixed(1)];
         snap.bc = radioBeacons.map((b) => [+b.progress.toFixed(2), b.completed ? 1 : 0, (b.signalT || 0) > 0 ? 1 : 0]);
         if (mpSnapN % 20 === 0) snap.gi = groundItems.filter((g) => !g.collected).map((g) => [g.id, +g.x.toFixed(2), +g.z.toFixed(2)]);
         mpSend(snap);
@@ -3750,7 +3896,8 @@
       const payload = {
         type: "presence", id: mpClientId, code, name,
         side: selectedSide, heroId: selectedHeroId, ready: myReadyState, ts: Date.now(),
-        t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value
+        t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value,
+        af: document.getElementById("chkAiFill").checked ? 1 : 0
       };
       mpPeers[mpClientId] = payload;
       mpSend(payload);
@@ -3769,7 +3916,27 @@
       if (!list || !list.length) return null;
       return list.slice().sort((a, b) => ((a.t0 || 0) - (b.t0 || 0)) || (a.id < b.id ? -1 : 1))[0];
     }
-    function mpKillerCap() { return document.getElementById("selectDifficulty").value === "hell" ? 2 : 1; }
+    function mpActiveList() {
+      const code = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
+      const now = Date.now();
+      return Object.values(mpPeers).filter((p) => p.code === code && now - (p.ts || 0) < 12000);
+    }
+    // 房間規則：幸存者 1–6 配 1 位逃犯、7–8 配 2 位；絕境雙逃犯固定 2 位。AI 補位開啟時補到 6 位幸存者與應有的逃犯數
+    function mpPlanFor(list, aiFill, diff) {
+      const hs = (id) => (HEROES.find((h) => h.id === id) || { side: "survivor" }).side;
+      const humanS = list.filter((p) => hs(p.heroId) !== "killer").length;
+      const humanK = list.length - humanS;
+      const totalS = aiFill ? Math.max(humanS, 6) : humanS;
+      const needK = diff === "hell" ? 2 : (totalS >= 7 ? 2 : 1);
+      const totalK = aiFill ? Math.max(needK, humanK) : humanK;
+      return { humanS, humanK, totalS, needK, totalK, aiS: totalS - humanS, aiK: Math.max(0, totalK - humanK) };
+    }
+    function mpKillerCap() {
+      const list = mpActiveList();
+      const hs = (id) => (HEROES.find((h) => h.id === id) || { side: "survivor" }).side;
+      const humanS = list.filter((p) => hs(p.heroId) !== "killer").length;
+      return (document.getElementById("selectDifficulty").value === "hell" || humanS >= 7) ? 2 : 1;
+    }
     function mpOtherKillerCount() {
       const code = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
       const now = Date.now();
@@ -3779,6 +3946,7 @@
     function updateMultiplayerLobbyUI() {
       const isEn = currentLang === "en";
       if (gameMode !== "multi") {
+        document.getElementById("aiFillWrap").style.display = "none";
         document.getElementById("selectDifficulty").disabled = false;
         document.getElementById("selectCustomKiller").disabled = false;
         document.getElementById("roomSyncInfo").textContent = isEn
@@ -3791,7 +3959,8 @@
       if (!mpJoinT || mpJoinCode !== code) { mpJoinT = Date.now(); mpJoinCode = code; }
       mpPeers[mpClientId] = {
         id: mpClientId, code, name, side: selectedSide, heroId: selectedHeroId, ready: myReadyState, ts: Date.now(),
-        t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value
+        t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value,
+        af: document.getElementById("chkAiFill").checked ? 1 : 0
       };
       const now = Date.now();
       const activeList = Object.values(mpPeers).filter((p) => p.code === code && now - (p.ts || 0) < 12000);
@@ -3807,17 +3976,34 @@
       const listEl = document.getElementById("mpPeerList");
       listEl.innerHTML = "";
       let readyCount = 0;
+      const afBox = document.getElementById("chkAiFill");
+      if (!iAmOwner && ownerP && ownerP.af !== undefined) afBox.checked = !!ownerP.af;
+      afBox.disabled = !iAmOwner;
+      document.getElementById("aiFillWrap").style.display = "flex";
+      const plan = mpPlanFor(activeList, afBox.checked, dSel.value);
+      const mkCol = (title, color, cnt, cap) => {
+        const c = document.createElement("div"); c.className = "mp-col";
+        const h = document.createElement("div"); h.className = "mp-col-h"; h.style.color = color;
+        h.innerHTML = `<span>${title}</span><span>${cnt}/${cap}</span>`;
+        c.appendChild(h); return c;
+      };
+      const colS = mkCol(isEn ? "Survivors" : "幸存者", "#86efac", plan.humanS, 8);
+      const colK = mkCol(isEn ? "Fugitives" : "逃犯", "#fca5a5", plan.humanK, (dSel.value === "hell" || plan.humanS >= 7) ? 2 : 1);
       activeList.forEach((p) => {
         if (p.ready) readyCount++;
         const hObj = tHero(HEROES.find((h) => h.id === p.heroId) || HEROES[5]);
+        const isK = (HEROES.find((h) => h.id === p.heroId) || { side: "survivor" }).side === "killer";
         const row = document.createElement("div");
         row.className = "mp-peer-row";
         row.innerHTML = `
-          <span><strong>${p.name}</strong> · <span style="color:${p.side === "killer" ? "#fca5a5" : "#86efac"};">${p.side === "killer" ? (isEn ? "Fugitive" : "逃犯") : (isEn ? "Survivor" : "幸存者")}</span>（${hObj.name}）</span>
+          <span style="min-width:0;"><strong>${sideAwareName(p.name, isK ? "killer" : "survivor")}</strong> <span style="color:#9ca3af;">（${hObj.name}）</span></span>
           <span style="color:${p.ready ? "#22c55e" : "#fbbf24"}; font-weight:800;">${p.ready ? (isEn ? "✓ Ready" : "✓ 已同意") : (isEn ? "Picking" : "選擇中")}</span>
         `;
-        listEl.appendChild(row);
+        (isK ? colK : colS).appendChild(row);
       });
+      const aiNote = (n) => { const d = document.createElement("div"); d.className = "mp-ai-note"; d.textContent = n > 0 ? (isEn ? `+ ${n} AI filling in` : `＋ AI 補位 ${n} 位`) : (isEn ? "No AI fill" : "不補 AI"); return d; };
+      colS.appendChild(aiNote(plan.aiS)); colK.appendChild(aiNote(plan.aiK));
+      listEl.appendChild(colS); listEl.appendChild(colK);
       let netEl = document.getElementById("mpNetStatus");
       if (!netEl) {
         netEl = document.createElement("div");
@@ -3848,12 +4034,18 @@
       }
       const dName = { easy: isEn ? "Low" : "低強度", standard: isEn ? "Medium" : "中強度", nightmare: isEn ? "High" : "高強度", hell: isEn ? "Dual Fugitives" : "絕境雙逃犯" }[dSel.value] || dSel.value;
       ownEl.textContent = (isEn ? "👑 Room owner: " : "👑 房主：") + (ownerP ? ownerP.name : name) + (iAmOwner ? (isEn ? " (you)" : "（你）") : "") + " · " + (isEn ? "Difficulty: " : "強度：") + dName + (iAmOwner ? "" : (isEn ? " (set by owner)" : "（由房主決定）"));
-      const killerHumans = activeList.filter((p) => p.side === "killer").length;
-      const killerCap = dSel.value === "hell" ? 2 : 1;
+      const killerHumans = plan.humanK;
+      const killerCap = (dSel.value === "hell" || plan.humanS >= 7) ? 2 : 1;
       if (killerHumans > killerCap) {
         document.getElementById("roomSyncInfo").textContent = isEn
           ? `Too many Fugitive players (${killerHumans}/${killerCap}). Only Dual Fugitives mode allows 2 — please switch to Survivor.`
           : `逃犯玩家太多（${killerHumans}/${killerCap}）。只有房主選「絕境雙逃犯」才能有 2 位逃犯，請有人改選幸存者。`;
+        return;
+      }
+      if (!afBox.checked && activeList.length > 0 && (plan.humanS < 1 || plan.humanK < 1)) {
+        document.getElementById("roomSyncInfo").textContent = isEn
+          ? "AI fill is off: at least 1 Survivor and 1 Fugitive player are needed to start."
+          : "已關閉 AI 補位：至少要有 1 位幸存者和 1 位逃犯玩家才能開局。";
         return;
       }
       if (activeList.length > 0 && readyCount === activeList.length && !running) {
@@ -4176,6 +4368,18 @@
         hair: "none", shoe: ["shoe", "#f8fafc"], sleeve: "short", glove: null,
         gait: { cad: 1.0, stride: 0.8, arm: 1.0, bounce: 1.1, sway: 0.16, twist: 0.06, lean: 0.0, breath: 1.2, idleYaw: 0.06, idlePitch: 0.1, idleRoll: 0.0, headTilt: 0.0, idleSway: 0.08, fidget: 0.6, armOut: 0.22, blink: 2.2, idleArmL: [-0.3, -0.9], idleArmR: [-0.3, -0.9] }
       },
+      auntie: {
+        body: { sw: 1.0, cd: 1.0, arm: 1.15, leg: 1.1, hip: 1.35, headK: 1.0, neck: 0.5 },
+        face: { eye: 0.9, squint: 0.4, irisK: 0.8, browA: 0.35, browY: -0.004, mouth: "snarl", nose: 1.1, ear: 1.0, headShape: [1.12, 1.0, 1.05], blush: true },
+        hair: "perm", shoe: ["shoe", "#f472b6"], sleeve: "wide", glove: null,
+        gait: { cad: 0.82, stride: 0.75, arm: 0.9, bounce: 1.2, sway: 0.2, twist: 0.08, lean: 0.0, breath: 1.3, idleYaw: 0.06, idlePitch: 0.04, idleRoll: 0.0, headTilt: 0.0, idleSway: 0.1, fidget: 0.6, armOut: 0.3, blink: 4, idleArmL: [-0.2, -0.6], idleArmR: [-0.2, -0.6] }
+      },
+      cult_leader: {
+        body: { sw: 1.0, cd: 0.95, arm: 0.95, leg: 1.0, hip: 1.0, headK: 1.0, neck: 1.0 },
+        face: { eye: 1.1, squint: 0.0, irisK: 0.6, browA: 0.2, browY: 0.0, mouth: "none", nose: 1.0, ear: 1.0, headShape: [0.98, 1.06, 0.98] },
+        hair: "wild", shoe: ["shoe", "#44403c"], sleeve: "wide", glove: null,
+        gait: { cad: 0.9, stride: 0.95, arm: 0.5, bounce: 0.5, sway: 0.1, twist: 0.05, lean: 0.06, breath: 0.9, idleYaw: 0.1, idlePitch: 0.02, idleRoll: 0.05, headTilt: 0.1, idleSway: 0.06, fidget: 0.4, armOut: 0.15, blink: 8, idleArmL: [-0.3, -0.8], idleArmR: [-0.3, -0.8] }
+      },
       // ===== 幸存者 =====
       little_fu: {
         body: { sw: 0.95, cd: 0.95, arm: 0.88, leg: 0.9, hip: 1.0, headK: 1.24, neck: 0.6 },
@@ -4248,7 +4452,7 @@
       const LK = CG_LOOK[style] || CG_LOOK.hiker;
       const B = LK.body, F = LK.face;
       const gait = Object.assign({}, CG_DEFAULT_GAIT, LK.gait || {});
-      const isPlump = style === "mamas_boy";
+      const isPlump = style === "mamas_boy" || style === "auntie";
       const O = heroObj.outfit;
 
       // ---------- 材質 ----------
@@ -4554,6 +4758,23 @@
           });
           break;
         }
+        case "perm": {
+          hairCrown(0.2, 0.4); hairBack(0.2, 0.3, 0.7, 0.85);
+          for (let i = 0; i < 16; i++) {
+            const a = i / 16 * Math.PI * 2, rr = 0.17 + (i % 3) * 0.02;
+            const tf = ell(0.05, 1, 1, 1, matHair, Math.sin(a) * rr, 0.2 + (i % 2) * 0.03, Math.cos(a) * rr * 0.95 - 0.02, hairG, true);
+          }
+          [[0, 0.3, 0.0], [0.08, 0.28, -0.05], [-0.08, 0.28, -0.05], [0, 0.27, 0.1]].forEach((q) => ell(0.07, 1, 1, 1, matHair, q[0], q[1], q[2], hairG, true));
+          break;
+        }
+        case "wild": {
+          hairCrown(0.196, 0.36); hairBack(0.2, 0.3, 0.75, 0.8);
+          [[-0.14, 0.18, 0.05, -1.0], [0.14, 0.18, 0.05, 1.0], [-0.17, 0.05, -0.02, -1.3], [0.17, 0.05, -0.02, 1.3], [0, 0.26, 0.0, 0.1], [-0.07, 0.24, 0.1, -0.5], [0.08, 0.24, 0.1, 0.55], [0, 0.0, -0.2, 0.0]].forEach((p) => {
+            const tf = tuft(p[0], p[1], p[2], 0.05, 0.085, 0.05, p[3]); tf.castShadow = false;
+          });
+          const back = capsule(0.1, 0.06, 0.28, matHair, 0, -0.14, -0.12, hairG); back.scale.set(1.2, 1, 0.6);
+          break;
+        }
         case "long": {
           hairCrown(0.194, 0.36); hairBack(0.196, 0.3, 0.8, 0.8);
           const back = capsule(0.12, 0.07, 0.34, matHair, 0, -0.2, -0.12, hairG);
@@ -4572,6 +4793,12 @@
         ell(0.085, 1.45, 1.05, 0.95, beardMat, 0, -0.095, 0.1, faceG);
         ell(0.06, 1.2, 0.9, 0.8, beardMat, 0, -0.13, 0.12, faceG);
         [-1, 1].forEach((sd) => { const m = ell(0.03, 1.9, 0.45, 0.6, beardMat, sd * 0.03, -0.052, 0.171, faceG); m.rotation.z = sd * -0.3; });
+      }
+      if (style === "cult_leader") {
+        const beardMat = std(0x3b312b, { roughness: 0.95 });
+        ell(0.1, 1.5, 1.2, 1.0, beardMat, 0, -0.1, 0.1, faceG);
+        ell(0.075, 1.3, 1.6, 0.9, beardMat, 0, -0.19, 0.1, faceG);
+        [-1, 1].forEach((sd) => { const m = ell(0.04, 1.8, 0.5, 0.6, beardMat, sd * 0.034, -0.05, 0.171, faceG); m.rotation.z = sd * -0.3; });
       }
       if (style === "mystic_master") {
         const whiteHair = std(0xe5e7eb, { roughness: 0.9 });
@@ -4829,6 +5056,30 @@
         // 肚子上的小背帶褲
         const strapM = std(0x1e3a8a);
         [-1, 1].forEach((sd) => { const s2 = cyl(0.018, 0.018, 0.5, strapM, sd * 0.18, 0.28, 0.27, torso, 6); s2.rotation.x = -0.28; });
+      } else if (style === "auntie") {
+        const muu = fab("#c0527a", { roughness: 0.8, side: THREE.DoubleSide });
+        addSkirt(hip, muu, 0.26, 0.42, 0.02, -0.5, 1.15, 1.1, "auntieSk");
+        const fl = std(0xfde68a);
+        for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; ell(0.03, 1, 1, 0.4, fl, Math.sin(a) * 0.4, -0.3 - (i % 3) * 0.06, Math.cos(a) * 0.4 * 1.1, hip); }
+        // 拖鞋（手上）
+        const slp = new THREE.Group(); slp.position.set(0, -0.08, 0.04);
+        ell(0.09, 1.0, 0.35, 1.8, std(0xf472b6), 0, 0, 0, slp, true);
+        ell(0.06, 1.0, 0.4, 0.8, std(0xfde68a), 0, 0.02, 0.03, slp);
+        rightArm.hand.add(slp);
+        // 手臂肉感袖
+      } else if (style === "cult_leader") {
+        const robe = fab("#6b7280", { roughness: 0.85, side: THREE.DoubleSide });
+        addSkirt(hip, robe, 0.2, 0.36, 0.0, -0.8, 1.1, 1.0, "cultSk");
+        const lap = new THREE.Mesh(cgLatheGeo("cultLap", CG_SHELL, 14, -0.7, 1.4), fab("#4b5563", { side: THREE.DoubleSide }));
+        lap.scale.set(chestSX * 1.04, 1, chestSZ * 1.08); torso.add(lap);
+        const rope = torus(0.185, 0.02, Math.PI * 2, std(0x78350f), 0, 0.05, 0, torso); rope.rotation.x = Math.PI / 2; rope.scale.set(chestSX, chestSZ, 1);
+        // 胸前倒三角吊墜 + 木杖
+        const tri = cone(0.04, 0.07, metal(0xfacc15), 0, 0.3, 0.2 * chestSZ + 0.02, torso, 3); tri.rotation.x = Math.PI;
+        const staff = new THREE.Group(); staff.position.set(0, -0.05, 0.05);
+        cyl(0.014, 0.014, 0.9, std(0x78350f), 0, 0.1, 0, staff, 6);
+        const eye = torus(0.04, 0.01, Math.PI * 2, metal(0xfacc15), 0, 0.58, 0, staff);
+        ell(0.014, 1, 1, 1, std(0xdc2626, { emissive: 0x7f1d1d }), 0, 0.58, 0, staff);
+        rightArm.hand.add(staff);
       } else if (style === "little_fu") {
         const dress = fab("#f472b6", { roughness: 0.7, side: THREE.DoubleSide });
         addSkirt(hip, dress, 0.19, 0.34, 0.02, -0.34, 1.0, 1.0, "fuSk");
@@ -5905,6 +6156,29 @@
         // 森林天空色 → 群島天空色（暖青藍的海島夜空）
         sky: { 0x0c171d: 0x03070f, 0x0f1d24: 0x060f19, 0x1b2621: 0x0c1722, 0x1f2c26: 0x0f1b27, 0x132019: 0x050b16, 0x15221b: 0x08141f }
       }
+    };
+    MAP_DEFS.colony = {
+      id: "colony",
+      colony: true,
+      river: { a1: 0, f1: 0.05, a2: 0, f2: 0.05, hw: 0, hwA: 0, hwF: 0.05, hwP: 0 },
+      bridges: [],
+      wreck: { x: 80, z: 8, rotY: 0.5 },
+      graves: [],
+      crashSpots: [
+        { x: 73, z: 2 }, { x: 72, z: 8 }, { x: 74, z: 14 }, { x: 70, z: 5 }, { x: 84, z: 2 }, { x: 86, z: 12 }, { x: 78, z: 16 }
+      ],
+      homeSectors: [
+        { x: -50, z: -30 }, { x: -48, z: 18 }, { x: 44, z: -30 }, { x: 46, z: 34 }, { x: 0, z: 40 }, { x: 4, z: -10 }
+      ],
+      beaconZones: [
+        { xMin: -62, xMax: -34, zMin: -46, zMax: -20, fallbackX: -46, fallbackZ: -32, label: "西北街區無線電塔", labelEn: "NW Quarter Radio Beacon" },
+        { xMin: -62, xMax: -30, zMin: 8, zMax: 28, fallbackX: -42, fallbackZ: 16, label: "西南街區無線電塔", labelEn: "SW Quarter Radio Beacon" },
+        { xMin: 26, xMax: 60, zMin: -46, zMax: -26, fallbackX: 40, fallbackZ: -30, label: "東北街區無線電塔", labelEn: "NE Quarter Radio Beacon" },
+        { xMin: 28, xMax: 62, zMin: 6, zMax: 46, fallbackX: 46, fallbackZ: 26, label: "市集區無線電塔", labelEn: "Market Radio Beacon" },
+        { xMin: -18, xMax: 18, zMin: 24, zMax: 50, fallbackX: 0, fallbackZ: 32, label: "南城區無線電塔", labelEn: "South Quarter Radio Beacon" }
+      ],
+      killerFallback: { x: -30, z: 4 },
+      sky: { 0x0c171d: 0x0a1020, 0x0f1d24: 0x0d1424, 0x1b2621: 0x141a2c, 0x1f2c26: 0x181f33, 0x132019: 0x0a1020, 0x15221b: 0x121a2c }
     };
     let currentMapId = "forest";
     let MAP = MAP_DEFS.forest;
@@ -8111,7 +8385,11 @@
       crab:     { walk: 0.32, flee: 2.1, turn: 3.0, scare: 3.8, restMin: 1.5, restMax: 5, goMin: 0.5, goMax: 1.4, side: true,  legRate: 14 },
       turtle:   { walk: 0.22, flee: 0.85, turn: 1.1, scare: 2.4, restMin: 4, restMax: 10, goMin: 3, goMax: 7, side: false, legRate: 3.5 },
       pig:      { walk: 0.75, flee: 3.9, turn: 2.0, scare: 5.8, restMin: 3, restMax: 7, goMin: 2.5, goMax: 5.5, side: false, legRate: 3.0 },
-      mongoose: { walk: 0.9,  flee: 4.6, turn: 3.2, scare: 6.2, restMin: 1.5, restMax: 4, goMin: 1.2, goMax: 3.2, side: false, legRate: 3.4 }
+      mongoose: { walk: 0.9,  flee: 4.6, turn: 3.2, scare: 6.2, restMin: 1.5, restMax: 4, goMin: 1.2, goMax: 3.2, side: false, legRate: 3.4 },
+      fox:      { walk: 1.0,  flee: 6.2, turn: 3.2, scare: 7.5, restMin: 2, restMax: 6, goMin: 2, goMax: 5, side: false, legRate: 3.6 },
+      deer:     { walk: 0.85, flee: 7.0, turn: 2.4, scare: 9.0, restMin: 3, restMax: 8, goMin: 2.5, goMax: 6, side: false, legRate: 3.0 },
+      rabbit:   { walk: 0.55, flee: 5.6, turn: 3.4, scare: 6.5, restMin: 2, restMax: 6, goMin: 0.8, goMax: 2.2, side: false, legRate: 4.0 },
+      squirrel: { walk: 0.7,  flee: 5.8, turn: 3.6, scare: 6.5, restMin: 1.5, restMax: 5, goMin: 0.8, goMax: 2.4, side: false, legRate: 4.2 }
     };
     function angDiff(a, b) { return Math.atan2(Math.sin(a - b), Math.cos(a - b)); }
     function stepIslandAnimal(w, dt) {
@@ -8140,7 +8418,7 @@
         heading = w.rotY + (P.side ? (w.sideDir || 1) * Math.PI * 0.5 : 0);
         const nx = w.x + Math.sin(heading) * w.curSpd * dt, nz = w.z + Math.cos(heading) * w.curSpd * dt;
         const homeOk = w.homeIsland === undefined || archIslandIndexAt(nx, nz) === w.homeIsland;
-        if (isNearImpassableRiver(nx, nz, 0.5) || !homeOk) {
+        if (isNearImpassableRiver(nx, nz, 0.5) || !homeOk || (MAP.colony && isWorldPointBlocked(nx, nz, 0.55))) {
           // 海岸／島緣：原地停住，挑一個「前方確實有路」的方向，再平滑轉過去（過去每幀隨機轉 100°+，造成高速旋轉）
           w.curSpd *= 0.3;
           if ((w.turnCd || 0) <= 0) {
@@ -8152,7 +8430,7 @@
               const h = (k / 16) * Math.PI * 2;
               const ax = w.x + Math.sin(h) * 1.6, az = w.z + Math.cos(h) * 1.6;
               const bx = w.x + Math.sin(h) * 0.8, bz = w.z + Math.cos(h) * 0.8;
-              const okP = (qx, qz) => !isNearImpassableRiver(qx, qz, 0.5) && (w.homeIsland === undefined || archIslandIndexAt(qx, qz) === w.homeIsland);
+              const okP = (qx, qz) => !isNearImpassableRiver(qx, qz, 0.5) && (w.homeIsland === undefined || archIslandIndexAt(qx, qz) === w.homeIsland) && !(MAP.colony && isWorldPointBlocked(qx, qz, 0.55));
               if (!okP(ax, az) || !okP(bx, bz)) continue;
               const score = Math.abs(angDiff(h, toHome)) + Math.random() * 0.5;
               if (score < bestScore) { bestScore = score; best = h; }
@@ -8299,6 +8577,500 @@
       });
     }
 
+    // =========================================================================
+    // 殖民廢城：中美洲殖民古城遺跡（夜晚）。教堂鐘塔、市集、馬雅石雕、遺跡藏身物；沒有河、沒有海、沒有灌木
+    // =========================================================================
+    const COLONY = {
+      tower: { x: -11.5, z: -27, half: 3.0 },
+      bell: { x: -11.5, z: -22.2 },
+      church: { x0: -8.5, x1: 8.5, z0: -49, z1: -24 },
+      plaza: { x: 2, z: 4, hx: 21, hz: 15 },
+      maya: { x: -50, z: 31 }
+    };
+    let colonyMats = null;
+    let colonyBellObj = null;
+    let colonyAnim = { bats: [], owls: [], flames: [] };
+    const COLONY_HIDE_LABELS = {
+      sarcophagus: ["石棺", "Stone Sarcophagus"], confessional: ["懺悔室", "Confessional"], well: ["古井地窖", "Well Cellar"],
+      barrels: ["大木桶", "Giant Barrel"], arch: ["拱門石龕", "Arch Niche"], vine: ["藤蔓牆", "Vine Wall"]
+    };
+
+    function colonyGlyphTexture() {
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 256;
+      const g = c.getContext("2d");
+      g.fillStyle = "#8a8472"; g.fillRect(0, 0, 128, 256);
+      for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${40 + Math.random() * 60},${40 + Math.random() * 50},${30 + Math.random() * 40},0.10)`; g.fillRect(Math.random() * 128, Math.random() * 256, 2 + Math.random() * 6, 2 + Math.random() * 6); }
+      g.strokeStyle = "rgba(40,36,28,0.85)"; g.lineWidth = 3;
+      // 中央人像（簡化的馬雅統治者浮雕）＋周圍字符方塊
+      g.strokeRect(34, 18, 60, 60);
+      g.beginPath(); g.arc(64, 50, 14, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.moveTo(54, 46); g.lineTo(60, 46); g.moveTo(68, 46); g.lineTo(74, 46); g.moveTo(58, 58); g.lineTo(70, 58); g.stroke();
+      g.strokeRect(24, 92, 80, 20); g.strokeRect(24, 122, 36, 30); g.strokeRect(68, 122, 36, 30);
+      for (let i = 0; i < 5; i++) { g.strokeRect(22 + (i % 2) * 52, 160 + Math.floor(i / 2) * 30, 46, 22); g.beginPath(); g.arc(45 + (i % 2) * 52, 171 + Math.floor(i / 2) * 30, 5, 0, Math.PI * 2); g.stroke(); }
+      const t = new THREE.CanvasTexture(c);
+      return t;
+    }
+
+    function buildColonyWorld(env) {
+      const { worldGroup, obstacles, stoneTex } = env;
+      const R = Math.random;
+      const rr = (a, b) => a + R() * (b - a);
+      colonyAnim = { bats: [], owls: [], flames: [] };
+      colonyBellObj = null;
+      const M = {
+        stone: new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x9a8f7a, roughness: 0.95 }),
+        stoneD: new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x6a6256, roughness: 0.96 }),
+        plaster: new THREE.MeshStandardMaterial({ color: 0xb5a384, roughness: 0.97 }),
+        rose: new THREE.MeshStandardMaterial({ color: 0x9a6a58, roughness: 0.97 }),
+        teal: new THREE.MeshStandardMaterial({ color: 0x6f8a86, roughness: 0.97 }),
+        ochre: new THREE.MeshStandardMaterial({ color: 0xb89a5a, roughness: 0.97 }),
+        brick: new THREE.MeshStandardMaterial({ color: 0x7a4a36, roughness: 0.95 }),
+        wood: new THREE.MeshStandardMaterial({ color: 0x4a3523, roughness: 0.9 }),
+        woodD: new THREE.MeshStandardMaterial({ color: 0x2e2118, roughness: 0.92 }),
+        tile: new THREE.MeshStandardMaterial({ color: 0x9b4b2e, roughness: 0.9 }),
+        dark: new THREE.MeshStandardMaterial({ color: 0x0b0a0a, roughness: 1 }),
+        vine: new THREE.MeshStandardMaterial({ color: 0x2f6a34, roughness: 0.9, side: THREE.DoubleSide }),
+        moss: new THREE.MeshStandardMaterial({ color: 0x3d6b3a, roughness: 0.98 }),
+        bronze: new THREE.MeshStandardMaterial({ color: 0xb08d57, metalness: 0.7, roughness: 0.4 }),
+        glow: new THREE.MeshBasicMaterial({ color: 0xfb923c }),
+        cloths: [0x6e2a2a, 0x7a5228, 0x2c446e, 0x2c5238, 0x4f3466, 0x7a6530].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, side: THREE.DoubleSide })),
+        walls: null
+      };
+      M.walls = [M.plaster, M.rose, M.teal, M.ochre];
+      colonyMats = M;
+      const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+      const rubbleGeo = new THREE.DodecahedronGeometry(0.5, 0);
+      const cylGeo = new THREE.CylinderGeometry(1, 1, 1, 12);
+      const B = (mat, sx, sy, sz, x, y, z, ry, parent, shadow) => {
+        const m = new THREE.Mesh(boxGeo, mat);
+        m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.rotation.y = ry || 0;
+        m.castShadow = shadow !== false; m.receiveShadow = true;
+        (parent || worldGroup).add(m);
+        return m;
+      };
+      const rubble = (x, z, n, spread, mat) => {
+        for (let i = 0; i < n; i++) {
+          const m = new THREE.Mesh(rubbleGeo, mat || M.stoneD);
+          const s = rr(0.25, 0.8);
+          m.scale.set(s * rr(1, 1.8), s * rr(0.5, 1), s * rr(1, 1.6));
+          m.position.set(x + rr(-spread, spread), s * 0.25, z + rr(-spread, spread));
+          m.rotation.set(R() * 3, R() * 3, R() * 3);
+          m.receiveShadow = true;
+          worldGroup.add(m);
+        }
+      };
+      const col = (x, z, hx, hz, ry, kind) => obstacles.push({ shape: "box", x, z, hx, hz, rotY: ry || 0, kind: kind || "ruin" });
+      const circ = (x, z, r, kind) => obstacles.push({ shape: "circle", x, z, r, kind: kind || "ruin" });
+      let vineBudget = 70;
+      const hangVine = (x, y, z, h, ry) => {
+        if (vineBudget <= 0) return;
+        vineBudget--;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(rr(0.5, 1.0), h), M.vine);
+        m.position.set(x, y - h / 2, z); m.rotation.y = ry; worldGroup.add(m);
+      };
+
+      // ---------- 地面：塵土、石板廣場、街道 ----------
+      const cobTex = stoneTex.clone(); cobTex.wrapS = cobTex.wrapT = THREE.RepeatWrapping; cobTex.repeat.set(14, 10); cobTex.needsUpdate = true;
+      const plaza = new THREE.Mesh(new THREE.PlaneGeometry(COLONY.plaza.hx * 2, COLONY.plaza.hz * 2), new THREE.MeshStandardMaterial({ map: cobTex, color: 0x7d7566, roughness: 0.95 }));
+      plaza.rotation.x = -Math.PI / 2; plaza.position.set(COLONY.plaza.x, 0.03, COLONY.plaza.z); plaza.receiveShadow = true; worldGroup.add(plaza);
+      const streetMat = new THREE.MeshStandardMaterial({ color: 0x5f5242, roughness: 1 });
+      [[0, -18, 124, 3.6, 0], [0, 24, 124, 3.6, 0], [-30, 0, 3.6, 100, 0], [30, -4, 3.6, 96, 0], [2, -44, 3.6, 16, 0]].forEach((s) => {
+        const st = new THREE.Mesh(new THREE.PlaneGeometry(s[2], s[3]), streetMat);
+        st.rotation.x = -Math.PI / 2; st.position.set(s[0], 0.015, s[1]); st.receiveShadow = true; worldGroup.add(st);
+      });
+
+      // ---------- 牆體產生器：高低不一的殘牆、破口、拱門 ----------
+      const wallRun = (ax, az, len, alongX, hMax, th, mat, gaps, vines) => {
+        const n = Math.max(1, Math.round(len / 1.8)), sw = len / n;
+        let runS = -1;
+        const flush = (endIdx) => {
+          if (runS < 0) return;
+          const a = ax + (alongX ? runS * sw : 0), b = ax + (alongX ? endIdx * sw : 0);
+          const c1 = az + (alongX ? 0 : runS * sw), d1 = az + (alongX ? 0 : endIdx * sw);
+          if (alongX) col((a + b) / 2, az, (b - a) / 2, th / 2 + 0.05); else col(ax, (c1 + d1) / 2, th / 2 + 0.05, (d1 - c1) / 2);
+          runS = -1;
+        };
+        for (let i = 0; i < n; i++) {
+          const cpos = i * sw + sw / 2;
+          if (gaps && gaps.some((g) => cpos > g[0] - sw * 0.5 && cpos < g[1] + sw * 0.5)) { flush(i); continue; }
+          let h = hMax * (0.5 + R() * 0.5);
+          if (R() < 0.12) h = hMax * 0.28;
+          const x = alongX ? ax + cpos : ax, z = alongX ? az : az + cpos;
+          B(mat, alongX ? sw + 0.02 : th, h, alongX ? th : sw + 0.02, x, h / 2, z, 0);
+          if (h > 1.4) { if (runS < 0) runS = i; } else flush(i);
+          if (h < hMax * 0.8 && R() < 0.6) { const q = B(M.stoneD, 0.5, 0.25, 0.4, x + rr(-0.5, 0.5), h + 0.1, z + rr(-0.4, 0.4), R() * 3); q.rotation.z = rr(-0.5, 0.5); }
+          if (vines && R() < 0.22) hangVine(x + (alongX ? 0 : th / 2 + 0.05), h, z + (alongX ? th / 2 + 0.05 : 0), Math.min(h, 3.2), alongX ? 0 : Math.PI / 2);
+        }
+        flush(n);
+        if (gaps && hMax >= 3.4) {
+          gaps.forEach((g) => {
+            const r = (g[1] - g[0]) / 2, cx = alongX ? ax + (g[0] + g[1]) / 2 : ax, cz = alongX ? az : az + (g[0] + g[1]) / 2;
+            const arch = new THREE.Mesh(new THREE.TorusGeometry(r, 0.26, 6, 14, Math.PI), M.stone);
+            arch.position.set(cx, Math.min(hMax * 0.6, 2.5), cz); arch.rotation.y = alongX ? 0 : Math.PI / 2; arch.castShadow = true; worldGroup.add(arch);
+          });
+        }
+      };
+
+      const houseRects = [];
+      const house = (cx, cz, w, d, hMax, door) => {
+        const x0 = cx - w / 2, z0 = cz - d / 2, mat = M.walls[Math.floor(R() * M.walls.length)];
+        const doorGap = (len) => [[len / 2 - 1.1, len / 2 + 1.1]];
+        const side = (name, len) => (door === name ? doorGap(len) : (R() < 0.45 ? [[len * rr(0.2, 0.7) - 1.0, 0]].map((g) => [g[0], g[0] + 2.2]) : null));
+        wallRun(x0, z0, w, true, hMax, 0.55, mat, side("N", w), true);
+        wallRun(x0, z0 + d, w, true, hMax, 0.55, mat, side("S", w), true);
+        wallRun(x0, z0, d, false, hMax, 0.55, mat, side("W", d), true);
+        wallRun(x0 + w, z0, d, false, hMax, 0.55, mat, side("E", d), true);
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.6, d - 0.6), new THREE.MeshStandardMaterial({ color: 0x5b4a3a, roughness: 1 }));
+        fl.rotation.x = -Math.PI / 2; fl.position.set(cx, 0.02, cz); fl.receiveShadow = true; worldGroup.add(fl);
+        for (let i = 0; i < 2; i++) { const t = B(M.tile, rr(1.2, 2.2), 0.08, rr(0.9, 1.5), cx + rr(-w * 0.3, w * 0.3), rr(0.4, 1.3), cz + rr(-d * 0.3, d * 0.3), R() * 3); t.rotation.z = rr(-0.5, 0.5); }
+        B(M.woodD, 0.22, 0.22, rr(2.4, 3.8), cx + rr(-1.5, 1.5), 0.4, cz + rr(-1.5, 1.5), R() * 3);
+        rubble(cx, cz, 5, Math.min(w, d) * 0.3);
+        houseRects.push({ x0: cx - w / 2 - 2, x1: cx + w / 2 + 2, z0: cz - d / 2 - 2, z1: cz + d / 2 + 2 });
+      };
+      [
+        [-54, -36, 10, 9, "E"], [-40, -41, 9, 8, "S"], [-27, -37, 8, 8, "E"], [-56, -18, 9, 10, "E"], [-42, -13, 10, 9, "N"], [-29, -10, 8, 9, "E"],
+        [-56, 6, 10, 9, "E"], [-41, 7, 9, 9, "S"], [-29, 18, 8, 8, "N"], [-18, 36, 10, 8, "N"], [-2, 40, 9, 8, "N"], [14, 38, 10, 9, "N"],
+        [26, -38, 10, 9, "W"], [40, -41, 9, 9, "S"], [53, -35, 10, 10, "W"], [34, -20, 8, 9, "W"], [47, -17, 9, 9, "S"], [58, -22, 8, 8, "W"],
+        [-30, 40, 8, 8, "E"], [42, 46, 9, 7, "N"]
+      ].forEach((h) => house(h[0] + rr(-1.2, 1.2), h[1] + rr(-1.2, 1.2), h[2], h[3], rr(3.4, 4.8), h[4]));
+
+      // ---------- 教堂：半毀的巴洛克立面、中殿、祭壇、長椅 ----------
+      const ch = COLONY.church;
+      const facade = (x0, x1) => { B(M.plaster, x1 - x0, 10.5, 1.2, (x0 + x1) / 2, 5.25, ch.z1, 0); };
+      facade(ch.x0, -2.4); facade(2.4, ch.x1);
+      col((ch.x0 - 2.4) / 2, ch.z1, (-2.4 - ch.x0) / 2, 0.65); col((2.4 + ch.x1) / 2, ch.z1, (ch.x1 - 2.4) / 2, 0.65);
+      const lintel = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.34, 8, 18, Math.PI), M.stone);
+      lintel.position.set(0, 4.3, ch.z1); lintel.castShadow = true; worldGroup.add(lintel);
+      B(M.plaster, 4.8, 3.2, 1.2, 0, 8.9, ch.z1, 0);
+      const rose = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.16, 8, 20), M.stone); rose.position.set(0, 8.7, ch.z1 + 0.65); worldGroup.add(rose);
+      const roseHole = new THREE.Mesh(new THREE.CircleGeometry(1.0, 20), M.dark); roseHole.position.set(0, 8.7, ch.z1 + 0.62); worldGroup.add(roseHole);
+      B(M.plaster, 6.4, 1.4, 1.0, 0, 11.4, ch.z1, 0); B(M.plaster, 3.4, 1.2, 0.9, 0, 12.6, ch.z1, 0);
+      [-5.2, 5.2].forEach((nx) => { B(M.dark, 1.3, 2.2, 0.3, nx, 5.8, ch.z1 + 0.62, 0); B(M.stone, 0.6, 1.2, 0.5, nx, 5.5, ch.z1 + 0.75, 0); });
+      wallRun(ch.x0, ch.z0, ch.z1 - ch.z0, false, 9.0, 0.9, M.plaster, [[5, 7.4], [12, 14.4], [18.6, 21]], true);
+      wallRun(ch.x1, ch.z0, ch.z1 - ch.z0, false, 9.0, 0.9, M.plaster, [[5, 7.4], [12, 14.4], [18.6, 21]], true);
+      wallRun(ch.x0, ch.z0, ch.x1 - ch.x0, true, 9.5, 0.9, M.plaster, [[6.2, 10.8]], true);
+      for (let i = 0; i < 3; i++) {
+        const z = ch.z0 + 7 + i * 6.5;
+        const rib = new THREE.Mesh(new THREE.TorusGeometry(8.2, 0.34, 6, 18, Math.PI * (i === 1 ? 0.55 : 1)), M.stone);
+        rib.position.set(0, 8.2, z); rib.castShadow = true; worldGroup.add(rib);
+      }
+      B(M.stone, 4.2, 1.1, 1.8, 0, 0.55, ch.z0 + 2.2, 0); col(0, ch.z0 + 2.2, 2.1, 0.9);
+      B(M.bronze, 0.22, 2.0, 0.22, 0, 2.1, ch.z0 + 2.2, 0); B(M.bronze, 1.0, 0.2, 0.2, 0, 2.7, ch.z0 + 2.2, 0);
+      for (let r = 0; r < 6; r++) {
+        [-3.6, 3.6].forEach((px) => {
+          if (R() < 0.3) { B(M.woodD, 2.6, 0.18, 0.7, px + rr(-0.4, 0.4), 0.3, ch.z0 + 8 + r * 2.5 + rr(-0.3, 0.3), rr(-0.8, 0.8)); return; }
+          B(M.wood, 3.4, 0.7, 0.7, px, 0.4, ch.z0 + 8 + r * 2.5, 0); col(px, ch.z0 + 8 + r * 2.5, 1.7, 0.35);
+        });
+      }
+      rubble(0, ch.z0 + 12, 12, 6.5); rubble(0, ch.z0 + 20, 6, 5);
+      // 鐘塔
+      const T = COLONY.tower;
+      B(M.plaster, T.half * 2, 11.5, T.half * 2, T.x, 5.75, T.z, 0); col(T.x, T.z, T.half, T.half, 0, "bell_tower");
+      B(M.stone, T.half * 2 + 0.5, 0.5, T.half * 2 + 0.5, T.x, 11.7, T.z, 0);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((s) => B(M.plaster, 0.9, 6.2, 0.9, T.x + s[0] * (T.half - 0.6), 15.0, T.z + s[1] * (T.half - 0.6), 0));
+      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach((s) => {
+        const a = new THREE.Mesh(new THREE.TorusGeometry(T.half - 0.7, 0.22, 6, 14, Math.PI), M.stone);
+        a.position.set(T.x + s[0] * (T.half - 0.45), 15.0, T.z + s[1] * (T.half - 0.45)); a.rotation.y = s[0] === 0 ? 0 : Math.PI / 2; worldGroup.add(a);
+      });
+      B(M.stone, T.half * 2 + 0.4, 0.6, T.half * 2 + 0.4, T.x, 18.3, T.z, 0);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(T.half * 1.25, 3.2, 4), M.tile); roof.position.set(T.x + 0.4, 20.4, T.z); roof.rotation.y = Math.PI / 4; roof.rotation.z = 0.08; roof.castShadow = true; worldGroup.add(roof);
+      const bellPivot = new THREE.Group(); bellPivot.position.set(T.x, 17.2, T.z); worldGroup.add(bellPivot);
+      const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 1.0, 1.5, 14), M.bronze); bell.position.y = -0.85; bell.castShadow = true; bellPivot.add(bell);
+      const bellTop = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.09, 6, 14), M.bronze); bellTop.rotation.x = Math.PI / 2; bellTop.position.y = -0.1; bellPivot.add(bellTop);
+      const clap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), M.woodD); clap.position.y = -1.7; bellPivot.add(clap);
+      B(M.woodD, 0.3, 0.3, T.half * 2 - 0.8, T.x, 17.4, T.z, 0);
+      colonyBellObj = { pivot: bellPivot, swing: 0, t: 0 };
+      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 10.2, 5), new THREE.MeshStandardMaterial({ color: 0xcbb98a, roughness: 1 }));
+      rope.position.set(T.x, 6.5, T.z + T.half + 0.25); worldGroup.add(rope);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), M.woodD); knob.position.set(T.x, 1.3, T.z + T.half + 0.25); worldGroup.add(knob);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), M.glow); lamp.position.set(T.x + 0.9, 2.6, T.z + T.half + 0.3); worldGroup.add(lamp);
+      B(M.woodD, 0.1, 2.6, 0.1, T.x + 0.9, 1.3, T.z + T.half + 0.3, 0);
+      colonyAnim.flames.push(lamp);
+      rubble(T.x, T.z + T.half + 2, 6, 2.5);
+
+      // ---------- 廣場：乾涸噴泉、拱廊、石燈 ----------
+      const P = COLONY.plaza;
+      const fc = new THREE.Mesh(cylGeo, M.stone); fc.scale.set(3.2, 0.9, 3.2); fc.position.set(P.x, 0.45, P.z); fc.castShadow = true; worldGroup.add(fc);
+      const fi = new THREE.Mesh(cylGeo, M.dark); fi.scale.set(2.7, 0.05, 2.7); fi.position.set(P.x, 0.88, P.z); worldGroup.add(fi);
+      const fp = new THREE.Mesh(cylGeo, M.stone); fp.scale.set(0.6, 2.6, 0.6); fp.position.set(P.x, 1.5, P.z); fp.castShadow = true; worldGroup.add(fp);
+      const fh = new THREE.Mesh(new THREE.SphereGeometry(0.7, 10, 8), M.stoneD); fh.position.set(P.x, 3.1, P.z); fh.scale.set(1, 1.15, 0.9); worldGroup.add(fh);
+      circ(P.x, P.z, 3.3, "fountain");
+      for (let z = -8; z <= 16; z += 4) {
+        const px = P.x + P.hx + 1.2;
+        const pier = new THREE.Mesh(cylGeo, M.plaster); pier.scale.set(0.6, 4.2, 0.6); pier.position.set(px, 2.1, z); pier.castShadow = true; worldGroup.add(pier);
+        circ(px, z, 0.7, "arcade");
+        if (z < 16) {
+          const a = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.22, 6, 14, Math.PI), M.plaster);
+          a.position.set(px, 3.5, z + 2); a.rotation.y = Math.PI / 2; worldGroup.add(a);
+          if (R() < 0.75) B(M.plaster, 0.7, 0.8, 4.0, px, 5.2, z + 2, 0);
+        }
+      }
+      [[-17, -9], [21, -9], [-17, 17], [21, 17]].forEach((p) => {
+        B(M.woodD, 0.14, 2.4, 0.14, P.x + p[0] - 2, 1.2, P.z + p[1] - 4, 0);
+        const lm = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), M.glow); lm.position.set(P.x + p[0] - 2, 2.5, P.z + p[1] - 4); worldGroup.add(lm); colonyAnim.flames.push(lm);
+      });
+
+      // ---------- 市集：木架攤位、破布簷、木箱、板車 ----------
+      const stall = (x, z) => {
+        const ry = R() < 0.5 ? 0 : Math.PI / 2, g = new THREE.Group();
+        g.position.set(x, 0, z); g.rotation.y = ry; worldGroup.add(g);
+        [[-1.3, -1], [1.3, -1], [-1.3, 1], [1.3, 1]].forEach((p) => B(M.wood, 0.14, 2.3, 0.14, p[0], 1.15, p[1], 0, g));
+        const aw = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.5), M.cloths[Math.floor(R() * M.cloths.length)]);
+        aw.rotation.x = -Math.PI / 2 + rr(-0.18, 0.18); aw.rotation.z = rr(-0.1, 0.1); aw.position.set(0, rr(2.0, 2.4), 0); g.add(aw);
+        B(M.wood, 2.4, 0.8, 0.8, 0, 0.4, 0, 0, g);
+        for (let i = 0; i < 3; i++) B(M.woodD, 0.5, 0.4, 0.5, rr(-1.0, 1.0), 0.2, rr(-1.4, -0.9) + (i > 1 ? 2.2 : 0), R() * 3, g);
+        const cw = Math.abs(Math.cos(ry)) > 0.5 ? [1.4, 1.1] : [1.1, 1.4];
+        col(x, z, cw[0], cw[1], 0, "stall");
+      };
+      for (let ix = 0; ix < 5; ix++) for (let iz = 0; iz < 6; iz++) {
+        if (R() < 0.28) continue;
+        const sx = 34 + ix * 6.2 + rr(-0.8, 0.8), sz = 0 + iz * 7.2 + rr(-0.8, 0.8);
+        if (sz > 36 || Math.abs(sx - 30) < 3) continue;
+        stall(sx, sz);
+      }
+      for (let i = 0; i < 6; i++) { const cx = rr(32, 62), cz = rr(-2, 40); B(M.wood, 0.9, 0.9, 0.9, cx, 0.45, cz, R() * 3); col(cx, cz, 0.5, 0.5, 0, "crate"); }
+
+      // ---------- 馬雅石雕遺跡（被殖民者佔用、被叢林吞回） ----------
+      const glyph = colonyGlyphTexture();
+      const stelaMat = new THREE.MeshStandardMaterial({ map: glyph, color: 0xb0a98f, roughness: 0.95 });
+      const stela = (x, z, ry, h) => {
+        const m = new THREE.Mesh(boxGeo, stelaMat); m.scale.set(1.6, h, 0.55); m.position.set(x, h / 2, z); m.rotation.y = ry; m.rotation.z = rr(-0.05, 0.05); m.castShadow = true; worldGroup.add(m);
+        col(x, z, 0.85, 0.45, ry, "maya_stela");
+        B(M.stone, 2.3, 0.5, 1.1, x, 0.25, z, ry);
+      };
+      const mx = COLONY.maya.x, mz = COLONY.maya.z;
+      [[14, 1.2], [10, 2.4], [6, 3.6]].forEach((t, i) => { B(M.stone, t[0], 1.2, t[0], mx, t[1] - 0.6 + (i === 0 ? 0 : 0.0), mz, 0); });
+      col(mx, mz, 7.2, 7.2, 0, "maya_platform");
+      B(M.stone, 2.4, 0.4, 7.0, mx, 1.0, mz + 7.6, 0);
+      for (let s = 0; s < 4; s++) B(M.stone, 6.0, 0.5, 1.2, mx, 0.3 + s * 0.55, mz + 7.5 + 1.0 - s * 0.35, 0);
+      B(M.stone, 3.2, 1.6, 3.2, mx, 4.4, mz, 0); B(M.stoneD, 2.2, 0.8, 2.2, mx, 5.6, mz, 0);
+      stela(mx - 11, mz - 5, 0.3, 4.6); stela(mx + 11, mz - 3, -0.25, 4.0); stela(mx - 9, mz + 11, 0.9, 3.6); stela(mx + 12, mz + 10, 2.4, 4.2); stela(-18, -3, 0.6, 3.4);
+      [[-6, 14], [-14, 8]].forEach((hp) => {
+        const hx = mx + hp[0], hz = mz + hp[1];
+        const head = new THREE.Mesh(new THREE.SphereGeometry(1.35, 14, 10), M.stone); head.scale.set(1, 1.1, 0.95); head.position.set(hx, 1.45, hz); head.castShadow = true; worldGroup.add(head);
+        B(M.stoneD, 1.6, 0.35, 0.5, hx, 1.9, hz + 1.1, 0); B(M.stoneD, 0.35, 0.9, 0.5, hx, 1.4, hz + 1.25, 0); B(M.dark, 0.7, 0.18, 0.2, hx, 0.95, hz + 1.2, 0);
+        [-0.5, 0.5].forEach((ex) => B(M.dark, 0.3, 0.2, 0.2, hx + ex, 1.75, hz + 1.2, 0));
+        B(M.stone, 2.2, 0.6, 2.2, hx, 0.3, hz, 0);
+        circ(hx, hz, 1.6, "maya_head");
+        hangVine(hx - 0.6, 2.6, hz + 0.6, 1.8, 0.3);
+      });
+      B(M.stone, 9, 2.6, 0.7, mx - 4, 1.3, mz - 13, 0); col(mx - 4, mz - 13, 4.5, 0.4, 0, "maya_panel");
+      B(stelaMat, 8.6, 2.2, 0.2, mx - 4, 1.3, mz - 12.6, 0);
+      for (let i = 0; i < 14; i++) hangVine(mx + rr(-10, 10), rr(3.5, 5.2), mz + rr(-8, 8), rr(1.5, 3.2), R() * 3);
+      rubble(mx, mz, 14, 12);
+
+      // ---------- 零星殘垣、石堆（把街道與空地連成廢城） ----------
+      for (let i = 0; i < 26; i++) {
+        const x = rr(-62, 62), z = rr(-50, 52);
+        if (Math.abs(x - P.x) < P.hx + 2 && Math.abs(z - P.z) < P.hz + 2) continue;
+        if (x > ch.x0 - 3 && x < ch.x1 + 3 && z < ch.z1 + 4 && z > ch.z0 - 3) continue;
+        if (Math.hypot(x - COLONY.tower.x, z - COLONY.tower.z) < 9) continue;
+        if (Math.hypot(x - mx, z - mz) < 18) continue;
+        if (houseRects.some((h) => x > h.x0 - 2 && x < h.x1 + 2 && z > h.z0 - 2 && z < h.z1 + 2)) continue;
+        rubble(x, z, 3 + Math.floor(R() * 4), 1.4);
+        if (R() < 0.5) { const w = rr(2.4, 4.2); B(M.stone, w, rr(0.8, 1.6), 0.6, x, 0.6, z, R() * 3); col(x, z, w * 0.5, 0.35, 0, "wall_bit"); }
+      }
+
+      // ---------- 藏身物：每局隨機抽 6 處，位置也隨機（跟聯機同種子）----------
+      const regions = {
+        confessional: { x0: -6.5, x1: 6.5, z0: -42, z1: -30 },
+        sarcophagus: { x0: -6, x1: 6, z0: -44, z1: -31 },
+        well: { x0: -24, x1: 24, z0: -4, z1: 24 },
+        barrels: { x0: 30, x1: 62, z0: -4, z1: 40 },
+        arch: { x0: -60, x1: 14, z0: 22, z1: 46 },
+        vine: { x0: -62, x1: -24, z0: -46, z1: 24 }
+      };
+      const kinds = ["confessional", "sarcophagus", "well", "barrels", "arch", "vine"];
+      const picks = kinds.slice();
+      if (R() < 0.5) picks.push("barrels"); else picks.push("vine");
+      picks.sort(() => R() - 0.5);
+      const chosenKinds = picks.slice(0, 6);
+      const sites = [];
+      chosenKinds.forEach((kind) => {
+        const rg = regions[kind];
+        for (let tries = 0; tries < 260; tries++) {
+          const wide = tries > 140;
+          const x = wide ? rr(-58, 58) : rr(rg.x0, rg.x1), z = wide ? rr(-46, 48) : rr(rg.z0, rg.z1);
+          if (isWorldPointBlocked(x, z, 3.2)) continue;
+          if (wide && (Math.abs(x - P.x) < P.hx + 3 && Math.abs(z - P.z) < P.hz + 3)) continue;
+          if (sites.some((s) => Math.hypot(s.x - x, s.z - z) < 9)) continue;
+          if (Math.hypot(x - MAP.wreck.x, z - MAP.wreck.z) < 14) continue;
+          if (kind === "well" && Math.hypot(x - P.x, z - P.z) < 6) continue;
+          const lb = COLONY_HIDE_LABELS[kind];
+          sites.push({ x, z, rotY: Math.round(R() * 4) * Math.PI / 2 + rr(-0.15, 0.15), capacity: 2, label: lb[0], labelEn: lb[1], style: kind });
+          break;
+        }
+      });
+      GRAVES.length = 0;
+      sites.forEach((s) => GRAVES.push(s));
+    }
+
+    // 藏身物外觀：在 gv 的區域座標內建立（前方為 +z；兩個藏身位在 x=±1.15, z=0.15）
+    function buildColonyHideModel(gv, grp, addCollider) {
+      const M = colonyMats;
+      const bx = new THREE.BoxGeometry(1, 1, 1);
+      const B = (mat, sx, sy, sz, x, y, z, ry) => { const m = new THREE.Mesh(bx, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.rotation.y = ry || 0; m.castShadow = true; m.receiveShadow = true; grp.add(m); return m; };
+      const vineP = (x, y, z, h, w) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w || 0.7, h), M.vine); m.position.set(x, y, z); m.rotation.y = rrSeed() * 0.5 - 0.25; grp.add(m); };
+      const rrSeed = () => Math.random();
+      const st = gv.style;
+      if (st === "sarcophagus") {
+        [-1.15, 1.15].forEach((sx, i) => {
+          B(M.stone, 1.15, 0.8, 2.0, sx, 0.4, 0.15, 0);
+          const lid = B(M.stoneD, 1.25, 0.28, 2.1, sx + (i ? 0.28 : -0.28), 0.95, 0.15, i ? -0.22 : 0.22);
+          lid.rotation.z = i ? -0.08 : 0.08;
+          B(M.stoneD, 0.12, 0.05, 1.5, sx, 0.82, 0.15, 0);
+          addCollider(sx, 0.15, 0.62, 1.05);
+        });
+        B(M.stone, 5.2, 0.12, 4.4, 0, 0.06, 0, 0);
+        B(M.stoneD, 0.5, 1.6, 0.5, 0, 0.8, -1.7, 0);
+      } else if (st === "confessional") {
+        [-1.15, 1.15].forEach((sx) => {
+          B(M.wood, 1.2, 2.7, 1.3, sx, 1.35, -0.25, 0);
+          B(M.woodD, 1.34, 0.22, 1.5, sx, 2.78, -0.25, 0);
+          B(M.dark, 0.95, 1.9, 0.06, sx, 1.1, 0.42, 0);
+          const cur = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.7), M.cloths[0]); cur.position.set(sx + (sx < 0 ? -0.34 : 0.34), 1.15, 0.5); cur.rotation.y = sx < 0 ? 0.5 : -0.5; grp.add(cur);
+          addCollider(sx, -0.25, 0.65, 0.65);
+        });
+        B(M.woodD, 0.14, 2.2, 1.0, 0, 1.2, -0.25, 0);
+      } else if (st === "well") {
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 1.0, 14), M.stone); ring.position.set(0, 0.5, -0.9); ring.castShadow = true; grp.add(ring);
+        const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.04, 14), M.dark); hole.position.set(0, 1.01, -0.9); grp.add(hole);
+        B(M.woodD, 0.14, 2.4, 0.14, -1.2, 1.2, -0.9, 0); B(M.woodD, 0.14, 2.4, 0.14, 1.2, 1.2, -0.9, 0); B(M.woodD, 2.8, 0.14, 0.14, 0, 2.4, -0.9, 0);
+        addCollider(0, -0.9, 1.25, 1.25);
+        [-1.15, 1.15].forEach((sx, i) => { const h = B(M.wood, 1.2, 0.08, 1.4, sx, 0.35, 0.55, 0); h.rotation.x = -0.45; h.position.z = 0.35; B(M.dark, 1.3, 0.04, 1.5, sx, 0.02, 0.2, 0); });
+      } else if (st === "barrels") {
+        [-1.15, 1.15].forEach((sx) => {
+          const b = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.9, 14), M.wood); b.rotation.x = Math.PI / 2; b.position.set(sx, 0.64, 0.15); b.castShadow = true; grp.add(b);
+          [-0.6, 0, 0.6].forEach((hz) => { const hp = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.035, 6, 16), M.bronze); hp.position.set(sx, 0.64, 0.15 + hz); grp.add(hp); });
+          const mouth = new THREE.Mesh(new THREE.CircleGeometry(0.5, 14), M.dark); mouth.position.set(sx, 0.64, 1.1); grp.add(mouth);
+          addCollider(sx, 0.15, 0.66, 0.98);
+        });
+        B(M.woodD, 0.8, 0.8, 0.8, 0, 0.4, -1.4, 0); B(M.woodD, 0.7, 0.7, 0.7, 1.0, 0.35, -1.6, 0.5);
+      } else if (st === "arch") {
+        B(M.stone, 5.4, 3.4, 0.9, 0, 1.7, -0.7, 0); addCollider(0, -0.7, 2.7, 0.5);
+        [-2.4, 0, 2.4].forEach((px) => { B(M.stone, 0.55, 3.0, 1.5, px, 1.5, 0.05, 0); addCollider(px, 0.05, 0.3, 0.75); });
+        [-1.2, 1.2].forEach((px) => { B(M.stoneD, 2.1, 0.5, 1.7, px, 3.1, 0.05, 0); B(M.dark, 1.5, 2.2, 0.06, px, 1.2, -0.22, 0); });
+        for (let i = 0; i < 4; i++) vineP(rrSeed() * 4.4 - 2.2, 3.2, -0.2, 1.6 + rrSeed(), 0.6);
+      } else if (st === "vine") {
+        B(M.stone, 5.4, 3.0, 0.8, 0, 1.5, -0.8, 0); addCollider(0, -0.8, 2.7, 0.45);
+        for (let i = 0; i < 12; i++) vineP(-2.4 + i * 0.44, 1.6, 0.1 + rrSeed() * 0.15, 3.0, 0.5);
+        B(M.moss, 5.4, 0.4, 0.9, 0, 3.0, -0.8, 0);
+      }
+    }
+
+    // 外圍叢林＋鎮內被樹根吞掉的角落（中美洲：棕櫚、木棉、闊葉樹）
+    function buildColonyJungle(env) {
+      const { worldGroup, obstacles, barkTex, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList } = env;
+      let placed = 0, tries = 0, nOuter = 0, nInner = 0;
+      const wantOuter = 170, wantInner = 26;
+      const inTown = (x, z) => Math.abs(x) < 64 && Math.abs(z) < 53;
+      while ((nOuter < wantOuter || nInner < wantInner) && tries < 4200) {
+        tries++;
+        const tx = -WORLD_HALF_W + 4.5 + Math.random() * (WORLD_HALF_W * 2 - 9);
+        const tz = -WORLD_HALF_H + 4.5 + Math.random() * (WORLD_HALF_H * 2 - 9);
+        const town = inTown(tx, tz);
+        if (town && nInner >= wantInner) continue;
+        if (!town && nOuter >= wantOuter) continue;
+        if (isNonSoilZone(tx, tz, 2.4)) continue;
+        if (isWorldPointBlocked(tx, tz, 2.6)) continue;
+        if (obstacles.some((o) => o.kind === "tree" && Math.hypot(o.x - tx, o.z - tz) < 3.4)) continue;
+        placed++;
+        if (town) nInner++; else nOuter++;
+        const sc = 0.9 + Math.random() * 0.6;
+        if (placed % 3 !== 0) {
+          const pal = createPalmTreeGroup(placed, sc, barkTex);
+          pal.tree.position.set(tx, 0, tz); worldGroup.add(pal.tree);
+          forestFoliageSwayList.push({ mesh: pal.swayGroup, x: tx, z: tz, phase: Math.random() * Math.PI * 2, freq: 1.2 + Math.random() * 0.8, amp: 0.03 + Math.random() * 0.025 });
+          obstacles.push({ shape: "circle", x: tx, z: tz, r: 0.5 * sc, kind: "tree" });
+        } else {
+          const { tree, swayGroup } = createEcoZonedTreeGroup(Math.random() < 0.5 ? "ancient" : "broadleaf", placed, sc * 1.15, sharedMats, sharedGeos, foliageAssets);
+          tree.position.set(tx, 0, tz); worldGroup.add(tree);
+          forestFoliageSwayList.push({ mesh: swayGroup, x: tx, z: tz, phase: Math.random() * Math.PI * 2, freq: 1.1 + Math.random() * 0.8, amp: 0.022 + Math.random() * 0.02 });
+          obstacles.push({ shape: "circle", x: tx, z: tz, r: 0.62 * sc, kind: "tree" });
+        }
+      }
+      // 地面蕨叢、枯葉、散落石塊（遠景填充）
+      const fernMat = new THREE.MeshStandardMaterial({ color: 0x24512a, roughness: 1, side: THREE.DoubleSide });
+      const fernGeo = new THREE.ConeGeometry(0.32, 0.5, 6, 1, true);
+      const ferns = new THREE.InstancedMesh(fernGeo, fernMat, 260);
+      const dm = new THREE.Object3D();
+      let fc = 0;
+      for (let i = 0; i < 700 && fc < 260; i++) {
+        const x = -WORLD_HALF_W + 3 + Math.random() * (WORLD_HALF_W * 2 - 6), z = -WORLD_HALF_H + 3 + Math.random() * (WORLD_HALF_H * 2 - 6);
+        if (inTown(x, z) && Math.random() < 0.6) continue;
+        if (isWorldPointBlocked(x, z, 0.8)) continue;
+        dm.position.set(x, 0.4, z); dm.rotation.set(0, Math.random() * 6, 0); const s = 0.7 + Math.random() * 0.9; dm.scale.set(s, s * 0.8, s); dm.updateMatrix();
+        ferns.setMatrixAt(fc++, dm.matrix);
+      }
+      ferns.count = fc; ferns.instanceMatrix.needsUpdate = true; worldGroup.add(ferns);
+    }
+
+    // 夜行動物：蝙蝠繞圈飛、貓頭鷹棲在鐘塔與殘牆上轉頭、其餘走地面小動物由「在地動物」流程處理
+    function buildColonyNightLife(env) {
+      const { worldGroup } = env;
+      const wingMat = new THREE.MeshStandardMaterial({ color: 0x1a1517, roughness: 1, side: THREE.DoubleSide });
+      const mkBat = () => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), wingMat); body.scale.set(1, 0.9, 1.5); g.add(body);
+        const wGeo = new THREE.PlaneGeometry(0.5, 0.22);
+        const wl = new THREE.Mesh(wGeo, wingMat); wl.position.set(-0.28, 0, 0); wl.rotation.x = -Math.PI / 2; g.add(wl);
+        const wr = new THREE.Mesh(wGeo, wingMat); wr.position.set(0.28, 0, 0); wr.rotation.x = -Math.PI / 2; g.add(wr);
+        g.userData = { wl, wr };
+        return g;
+      };
+      for (let i = 0; i < 9; i++) {
+        const g = mkBat();
+        const hub = [{ x: COLONY.tower.x, z: COLONY.tower.z }, { x: 0, z: -36 }, { x: 2, z: 4 }, { x: -48, z: 30 }][i % 4];
+        const b = { g, hx: hub.x + (Math.random() - 0.5) * 6, hz: hub.z + (Math.random() - 0.5) * 6, r: 5 + Math.random() * 9, h: 5 + Math.random() * 5, ph: Math.random() * 6.28, sp: 0.5 + Math.random() * 0.5 };
+        worldGroup.add(g); colonyAnim.bats.push(b);
+      }
+      const mkOwl = () => {
+        const g = new THREE.Group();
+        const feather = new THREE.MeshStandardMaterial({ color: 0x8a7a62, roughness: 1 });
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), feather); body.scale.set(0.9, 1.25, 0.9); body.position.y = 0.38; g.add(body);
+        const head = new THREE.Group(); head.position.y = 0.82; g.add(head);
+        const hs = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), feather); head.add(hs);
+        const eyeM = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        [-0.09, 0.09].forEach((ex) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), eyeM); e.position.set(ex, 0.03, 0.17); head.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 5), new THREE.MeshBasicMaterial({ color: 0x050505 })); p.position.set(ex, 0.03, 0.22); head.add(p); });
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 5), new THREE.MeshStandardMaterial({ color: 0x4a3a20 })); beak.rotation.x = Math.PI / 2; beak.position.set(0, -0.02, 0.24); head.add(beak);
+        g.userData = { head };
+        return g;
+      };
+      const perches = [[COLONY.tower.x + 1.1, 18.8, COLONY.tower.z + 1.1], [COLONY.tower.x - 1.2, 18.8, COLONY.tower.z - 1.0], [0, 9.6, COLONY.church.z1], [-8.5, 9.2, -40], [8.5, 9.2, -33], [COLONY.maya.x, 6.4, COLONY.maya.z]];
+      perches.forEach((p, i) => {
+        if (i > 3 && Math.random() < 0.4) return;
+        const g = mkOwl(); g.position.set(p[0], p[1], p[2]); g.rotation.y = Math.random() * 6.28; g.scale.setScalar(1.15);
+        worldGroup.add(g); colonyAnim.owls.push({ g, t: Math.random() * 6, look: 0, tgt: 0 });
+      });
+    }
+
+    function updateColonyLife(dt, nowSec) {
+      for (const b of colonyAnim.bats) {
+        b.ph += dt * b.sp;
+        const a = b.ph;
+        b.g.position.set(b.hx + Math.cos(a) * b.r, b.h + Math.sin(a * 2.3) * 0.9, b.hz + Math.sin(a) * b.r * 0.8);
+        b.g.rotation.y = -a + Math.PI;
+        const f = Math.sin(nowSec * 22 + b.ph * 5) * 0.8;
+        b.g.userData.wl.rotation.z = f; b.g.userData.wr.rotation.z = -f;
+      }
+      for (const o of colonyAnim.owls) {
+        o.t -= dt;
+        if (o.t <= 0) { o.t = 2 + Math.random() * 5; o.tgt = (Math.random() - 0.5) * 2.4; }
+        o.look += (o.tgt - o.look) * Math.min(1, dt * 5);
+        o.g.userData.head.rotation.y = o.look;
+      }
+      for (let i = 0; i < colonyAnim.flames.length; i++) {
+        const f = colonyAnim.flames[i];
+        const s = 1 + Math.sin(nowSec * 12 + i * 2.1) * 0.18 + Math.sin(nowSec * 31 + i) * 0.1;
+        f.scale.set(s, s * 1.3, s);
+      }
+      if (colonyBellObj) {
+        const bo = colonyBellObj;
+        if (bo.swing > 0.001) { bo.t += dt; bo.swing = Math.max(0, bo.swing - dt * 0.22); bo.pivot.rotation.z = Math.sin(bo.t * 5.2) * bo.swing; } else bo.pivot.rotation.z = 0;
+      }
+    }
+
     function buildSurvivalForest3D() {
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
       obstacles = [];
@@ -8310,6 +9082,7 @@
 
       const foliageAssets = getUnifiedOrganicFoliageAssets();
       const isArch = currentMapId === "archipelago";
+      const isColony = currentMapId === "colony";
       const { turfTex, turfBumpTex, barkTex, stoneTex } = createTerrainAndBarkTextures(isArch);
 
       const floorGeo = new THREE.PlaneGeometry(WORLD_HALF_W * 2 + 24, WORLD_HALF_H * 2 + 24);
@@ -8318,7 +9091,7 @@
         map: turfTex,
         bumpMap: turfBumpTex,
         bumpScale: 0.16,
-        color: isArch ? 0xd6cfa8 : 0x8ea388,
+        color: isArch ? 0xd6cfa8 : (isColony ? 0x8c8068 : 0x8ea388),
         roughness: 0.92
       });
       const floorMesh = new THREE.Mesh(floorGeo, floorMat);
@@ -8372,7 +9145,7 @@
       bankGeo.computeVertexNormals();
       const bankMesh = new THREE.Mesh(bankGeo, new THREE.MeshStandardMaterial({ color: isArch ? 0xd8c690 : 0x3b2c1d, roughness: 0.95, side: THREE.DoubleSide }));
       bankMesh.receiveShadow = true;
-      if (!isArch) worldGroup.add(bankMesh);
+      if (!isArch && !isColony) worldGroup.add(bankMesh);
 
       const wCan = document.createElement("canvas");
       wCan.width = 128; wCan.height = 128;
@@ -8403,7 +9176,7 @@
       });
       const riverMesh = new THREE.Mesh(waterGeo, riverWaterMat);
       riverMesh.receiveShadow = true;
-      if (!isArch) worldGroup.add(riverMesh);
+      if (!isArch && !isColony) worldGroup.add(riverMesh);
       if (isArch && archSeaMat) riverWaterMat = archSeaMat;
 
       const landCausewayMat = new THREE.MeshStandardMaterial({
@@ -8482,6 +9255,7 @@
         worldGroup.add(landBridgeGrp);
       }
 
+      if (isColony) buildColonyWorld({ worldGroup, obstacles, stoneTex });
       graveSites = [];
       const graveStoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x4b5563, roughness: 0.94 });
       const graveDarkStoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x27272a, roughness: 0.96 });
@@ -8493,6 +9267,15 @@
         const graveGrp = new THREE.Group();
         graveGrp.position.set(gv.x, 0, gv.z);
         graveGrp.rotation.y = gv.rotY;
+        if (gv.style) {
+          const cR = Math.cos(gv.rotY), sR = Math.sin(gv.rotY);
+          buildColonyHideModel(gv, graveGrp, (lx, lz, hx, hz) => obstacles.push({ shape: "box", x: gv.x + lx * cR + lz * sR, z: gv.z - lx * sR + lz * cR, hx, hz, rotY: gv.rotY, kind: "hide_obj" }));
+          const slotsC = [];
+          [-1.15, 1.15].forEach((sxLocal, sIdx) => slotsC.push({ slotIndex: sIdx, x: gv.x + sxLocal * cR + 0.15 * sR, z: gv.z - sxLocal * sR + 0.15 * cR, rotY: gv.rotY, occupant: null }));
+          worldGroup.add(graveGrp);
+          graveSites.push({ id: `grave_${idx}`, label: gv.label, labelEn: gv.labelEn, x: gv.x, z: gv.z, rotY: gv.rotY, radius: 3.4, slots: slotsC });
+          return;
+        }
 
         const mound = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 4.8), graveSoilMat);
         mound.position.y = 0.07;
@@ -9127,7 +9910,7 @@
       };
 
       let placedTrees = 0, attempts = 0;
-      const treeTarget = isArch ? 0 : 265;
+      const treeTarget = (isArch || isColony) ? 0 : 265;
       while (placedTrees < treeTarget && attempts < 1900) {
         attempts++;
         const tx = -WORLD_HALF_W + 4.5 + Math.random() * (WORLD_HALF_W * 2 - 9);
@@ -9181,7 +9964,8 @@
         obstacles.push({ shape: "circle", x: tx, z: tz, r: 0.58 * sc, kind: "tree" });
       }
 
-      const grassCount = 3200;
+      if (isColony) { buildColonyJungle({ worldGroup, obstacles, barkTex, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); buildColonyNightLife({ worldGroup }); }
+      const grassCount = isColony ? 1600 : 3200;
       const grassInst = new THREE.InstancedMesh(foliageAssets.crossedGrassGeo, foliageAssets.crossedGrassMat, grassCount);
       grassInst.receiveShadow = true;
       registerDecorInst(grassInst);
@@ -9211,7 +9995,7 @@
       if (!isArch) worldGroup.add(grassInst);
 
       let placedBushes = 0, bTries = 0;
-      while (placedBushes < (isArch ? 0 : 95) && bTries < 1300) {
+      while (placedBushes < ((isArch || isColony) ? 0 : 95) && bTries < 1300) {
         bTries++;
         const bx = -WORLD_HALF_W + 4.5 + Math.random() * (WORLD_HALF_W * 2 - 9);
         const bz = -WORLD_HALF_H + 4.5 + Math.random() * (WORLD_HALF_H * 2 - 9);
@@ -9239,7 +10023,7 @@
         placedBushes++;
       }
 
-      const animalSpecs = isArch ? [] : ["rabbit", "bird", "squirrel", "deer", "fox", "rabbit", "bird", "deer", "bird", "rabbit", "fox", "squirrel"];
+      const animalSpecs = (isArch || isColony) ? [] : ["rabbit", "bird", "squirrel", "deer", "fox", "rabbit", "bird", "deer", "bird", "rabbit", "fox", "squirrel"];
       animalSpecs.forEach((kind, idx) => {
         let ax = -74 + ((idx * 29) % 148);
         let az = -52 + ((idx * 31) % 104);
@@ -9254,6 +10038,20 @@
         });
       });
 
+      if (isColony) {
+        const colAnimals = ["pig", "pig", "pig", "fox", "fox", "deer", "deer", "rabbit", "rabbit", "rabbit", "squirrel", "squirrel"];
+        colAnimals.forEach((kind) => {
+          let ax = 0, az = 0, ok = false;
+          for (let t = 0; t < 60 && !ok; t++) {
+            ax = -80 + Math.random() * 160; az = -58 + Math.random() * 116;
+            ok = !isWorldPointBlocked(ax, az, 1.6) && !isNonSoilZone(ax, az, 1.5);
+          }
+          const aGrp = createWildlifeMesh3D(kind);
+          aGrp.position.set(ax, 0, az);
+          worldGroup.add(aGrp);
+          wildlifeEntities.push({ kind, grp: aGrp, x: ax, z: az, y: 0, rotY: Math.random() * Math.PI * 2, stateTimer: 1 + Math.random() * 3, fleeTimer: 0, flyHeight: 0, animPhase: Math.random() * Math.PI * 2 });
+        });
+      }
       if (isArch) buildArchSky(); else disposeArchSky();
       resetArchCollapse();
       archFishSchools = [];
@@ -9495,7 +10293,7 @@
       const isEn = currentLang === "en";
       document.getElementById("battleTipBanner").textContent = isEn
         ? `🪂 AIRDROP INBOUND! A supply crate carrying 3 items is landing near (${Math.round(spot.x)}, ${Math.round(spot.z)})!`
-        : `🪂 空投緊急補給箱已空降！內含 3 件稀有物資的補給箱正降落在${MAP.islands ? "島上" : "森林中"}！`;
+        : `🪂 空投緊急補給箱已空降！內含 3 件稀有物資的補給箱正降落在${MAP.colony ? "老城中" : (MAP.islands ? "島上" : "森林中")}！`;
     }
 
     function activateKillerRadarSkill(killerActor) {
@@ -9925,6 +10723,58 @@
       return before - timeLeft;
     }
 
+    // ===== 殖民廢城：教堂鐘 =====
+    let bellState = { rings: 0, cd: 0, boostT: 0 };
+    function bellReset() { bellState = { rings: 0, cd: 0, boostT: 0 }; const h = document.getElementById("bellBoostHud"); if (h) h.style.display = "none"; }
+    function nearBell(a) {
+      return !!(MAP.colony && a && !a.caught && !a.isGhost && !a.hidingInGrave && Math.hypot(a.x - COLONY.bell.x, a.z - COLONY.bell.z) < BAL.bell.range);
+    }
+    function bellAlert(rings) {
+      const isEn = currentLang === "en";
+      let el = document.getElementById("bellAlert");
+      if (!el) {
+        el = document.createElement("div"); el.id = "bellAlert";
+        el.style.cssText = "position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:12px;background:rgba(120,80,10,0.88);border:1.5px solid #fbbf24;color:#fef3c7;font-weight:900;font-size:15px;pointer-events:none;text-align:center;transition:opacity .5s;max-width:86vw;";
+        document.body.appendChild(el);
+      }
+      el.textContent = isEn ? `🔔 The church bell tolls (${rings}/${BAL.bell.max})! Rescue -${BAL.bell.cutSec}s · Fugitives +10% speed for ${BAL.bell.boostSec}s` : `🔔 教堂鐘聲響起（${rings}/${BAL.bell.max}）！救援倒數 -${BAL.bell.cutSec} 秒 · 逃犯加速 10%（${BAL.bell.boostSec} 秒）`;
+      el.style.opacity = "1";
+      clearTimeout(el._t); el._t = setTimeout(() => { el.style.opacity = "0"; }, 3200);
+    }
+    function bellEffects(rings) {
+      if (colonyBellObj) { colonyBellObj.swing = 0.5; colonyBellObj.t = 0; }
+      spawnGlowRingPulse(COLONY.bell.x, COLONY.bell.z, 0xfbbf24, 12, 1.2);
+      sound.playBell(COLONY.tower.x, COLONY.tower.z, player ? player.x : COLONY.tower.x, player ? player.z : COLONY.tower.z);
+      bellAlert(rings);
+    }
+    // 只在單機／房主執行；客戶端靠房主廣播
+    function ringBell(by) {
+      if (!MAP.colony || mpRole === "client") return false;
+      if (bellState.cd > 0 || bellState.rings >= BAL.bell.max) return false;
+      bellState.rings++; bellState.cd = BAL.bell.cd; bellState.boostT = BAL.bell.boostSec;
+      const cut = Math.max(0, Math.min(BAL.bell.cutSec, timeLeft - 15));
+      timeLeft -= cut;
+      if (by && by.side === "survivor") scOf(by).tw++;
+      bellEffects(bellState.rings);
+      if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bell", n: bellState.rings });
+      return true;
+    }
+    function updateBellHud(dt) {
+      if (!MAP.colony) return;
+      if (bellState.cd > 0) bellState.cd = Math.max(0, bellState.cd - dt);
+      if (bellState.boostT > 0) bellState.boostT = Math.max(0, bellState.boostT - dt);
+      let h = document.getElementById("bellBoostHud");
+      if (!h) {
+        h = document.createElement("div"); h.id = "bellBoostHud";
+        h.style.cssText = "position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:55;padding:5px 12px;border-radius:999px;background:rgba(120,80,10,0.82);border:1px solid #fbbf24;color:#fde68a;font-weight:900;font-size:13px;pointer-events:none;display:none;";
+        document.body.appendChild(h);
+      }
+      if (player && player.side === "killer" && bellState.boostT > 0) {
+        h.style.display = "block";
+        h.textContent = (currentLang === "en" ? "🔔 Bell boost +10% " : "🔔 鐘聲加速 +10% ") + Math.ceil(bellState.boostT) + "s";
+      } else h.style.display = "none";
+    }
+
     // ===== 結算積分統計 =====
     function scOf(a) {
       return a.sc || (a.sc = { surv: 0, tw: 0, it: 0, ch: 0, es: 0, rs: 0, dn: 0, el: 0, left: 0, chState: 0, chGap: 0, ex: 0, kc: 0, sp: 0 });
@@ -10098,6 +10948,7 @@
 
     function tryPickupNearbyItem() {
       if (mpRole === "client" && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "F" }); return; }
+      if (player && !player.hidingInGrave && nearBell(player) && bellState.cd <= 0 && bellState.rings < BAL.bell.max) { ringBell(player); return; }
       if (!player || player.caught || player.isGhost || player.side === "killer") return;
       if (player.hidingInGrave) {
         exitGraveHiding(player, true);
@@ -10404,7 +11255,7 @@
 
     // ===== 通用技能爆發特效：光柱＋雙層衝擊環＋噴發光點（依角色配色），所有角色技能施放時都會有明顯反饋 =====
     const HERO_FX_COLOR = {
-      butcher: 0xef4444, gunman: 0xfbbf24, web_stalker: 0xe5e7eb, yandere: 0xf43f5e, mamas_boy: 0x60a5fa, hunter: 0x84cc16,
+      butcher: 0xef4444, gunman: 0xfbbf24, web_stalker: 0xe5e7eb, yandere: 0xf43f5e, mamas_boy: 0x60a5fa, hunter: 0x84cc16, auntie: 0xf472b6, cult_leader: 0xfbbf24,
       little_fu: 0xf472b6, tai_handsome: 0xfacc15, mystic_master: 0x818cf8, counselor: 0x34d399, veterinarian: 0x4ade80,
       betrayer: 0xa855f7, gardener: 0x86efac, skater: 0x22d3ee, engineer: 0xfb923c, camper: 0xfde047
     };
@@ -10468,6 +11319,22 @@
         bulletMesh.position.set(actor.x + dirX * 1.1, 1.32, actor.z + dirZ * 1.1);
         propFxGroup.add(bulletMesh);
         activeEffects.push({ kind: "gun_bullet", mesh: bulletMesh, shooter: actor, vx: dirX * 26.0, vz: dirZ * 26.0, life: 1.05, maxLife: 1.05 });
+      } else if (id === "auntie") {
+        const A = BAL.aunt;
+        let dist = A.leapDist;
+        while (dist > 1 && isWorldPointBlocked(actor.x + dirX * dist, actor.z + dirZ * dist, 0.7)) dist -= 1;
+        actor.rig.actionType = "slash_lunge"; actor.rig.actionTimer = A.leapSec;
+        actor.leapT = A.leapSec;
+        fxMsg("auntie", "E", actor.x, actor.z, actor.rotY);
+        activeEffects.push({ kind: "auntie_leap", actor, sx: actor.x, sz: actor.z, dx: dirX, dz: dirZ, dist, life: A.leapSec, maxLife: A.leapSec });
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🩴 Brazen Stomp! Leap and shake the ground!" : "🩴 發動「賴皮重踏」！跳過去震翻他們！";
+      } else if (id === "cult_leader") {
+        const C = BAL.cult;
+        actor.chantT = C.chantSec; actor.isRunning = false;
+        actor.rig.actionType = "stagger"; actor.rig.actionTimer = 0.5;
+        fxMsg("cult_leader", "E", actor.x, actor.z, 0);
+        activeEffects.push({ kind: "cult_chant", actor, life: C.chantSec, maxLife: C.chantSec, ringT: 0 });
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🙏 Brainwashing Sermon! Chanting — you can't move for 4s." : "🙏 發動「洗腦布道」！誦經 4 秒，期間無法移動。";
       } else if (id === "web_stalker") {
         actor.rig.actionType = "slash_lunge";
         actor.rig.actionTimer = 0.45;
@@ -11015,6 +11882,48 @@
             ? "💗 Obsessive Frenzy activated! +15% movement speed for 2.4s!"
             : "💗 發動「病嬌狂熱」！移動速度提升 +15%（持續 2.4 秒）！";
         }
+      } else if (id === "auntie") {
+        const A = BAL.aunt;
+        let tgt = null, bestD = A.slipR;
+        for (const s of actors) {
+          if (!skillTargetOk(s)) continue;
+          const d = Math.hypot(s.x - killerActor.x, s.z - killerActor.z);
+          if (d <= bestD && hasLineOfSight(killerActor.x, killerActor.z, s.x, s.z, 0.3)) { bestD = d; tgt = s; }
+        }
+        killerActor.rig.actionType = "slash_lunge"; killerActor.rig.actionTimer = 0.45;
+        fxMsg("auntie", "R", killerActor.x, killerActor.z, killerActor.rotY);
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 6), new THREE.MeshBasicMaterial({ color: 0xf472b6 }));
+        m.scale.set(1.5, 0.35, 0.8);
+        m.position.set(killerActor.x + Math.sin(killerActor.rotY) * 0.8, 1.2, killerActor.z + Math.cos(killerActor.rotY) * 0.8);
+        propFxGroup.add(m);
+        activeEffects.push({ kind: "slipper", mesh: m, owner: killerActor, target: tgt, ang: killerActor.rotY, life: tgt ? 2.2 : 0.8, maxLife: 2.2, trail: 0 });
+        if (!tgt) killerActor.skillCdR = 0;
+        if (killerActor.isPlayer) document.getElementById("battleTipBanner").textContent = tgt
+          ? (isEn ? "🩴 Deadly Slipper away!" : "🩴「奪命拖鞋」飛出去了！")
+          : (isEn ? "🩴 Slipper thrown — nobody within 12m, it flies straight." : "🩴 拖鞋甩出，12 公尺內沒有目標，只能直直飛出。");
+      } else if (id === "cult_leader") {
+        const C = BAL.cult;
+        let tgt = null, bestD = C.folR;
+        for (const s of actors) {
+          if (!skillTargetOk(s)) continue;
+          const d = Math.hypot(s.x - killerActor.x, s.z - killerActor.z);
+          if (d <= bestD && hasLineOfSight(killerActor.x, killerActor.z, s.x, s.z, 0.3)) { bestD = d; tgt = s; }
+        }
+        killerActor.rig.actionType = "stagger"; killerActor.rig.actionTimer = 0.45;
+        fxMsg("cult_leader", "R", killerActor.x, killerActor.z, killerActor.rotY);
+        const g = new THREE.Group();
+        const bodyM = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.5, 10), new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.9 }));
+        bodyM.position.y = 0.75; g.add(bodyM);
+        const headM = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshStandardMaterial({ color: 0xd2a78d }));
+        headM.position.y = 1.65; g.add(headM);
+        const aura = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 16), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+        aura.rotation.x = Math.PI / 2; aura.position.y = 0.05; g.add(aura);
+        g.position.set(killerActor.x + Math.sin(killerActor.rotY) * 1.2, 0, killerActor.z + Math.cos(killerActor.rotY) * 1.2);
+        propFxGroup.add(g);
+        activeEffects.push({ kind: "follower", mesh: g, owner: killerActor, target: tgt, life: C.folLife, maxLife: C.folLife, step: 0 });
+        if (killerActor.isPlayer) document.getElementById("battleTipBanner").textContent = tgt
+          ? (isEn ? "🕯 A Fanatic rushes at the nearest survivor!" : "🕯「狂信徒」衝向最近的幸存者！")
+          : (isEn ? "🕯 Fanatic summoned — no survivor within 15m." : "🕯 召喚了狂信徒，但 15 公尺內沒有目標。");
       } else if (id === "mamas_boy") {
         killerActor.rig.actionType = "stagger";
         killerActor.rig.actionTimer = 0.5;
@@ -11219,20 +12128,24 @@
     function applyMapTheme() {
       if (!scene) return;
       const arch = currentMapId === "archipelago";
+      const colo = currentMapId === "colony";
       scene.background.setHex(mapSky(0x132019));
       scene.fog.color.setHex(mapSky(0x15221b));
       if (hemiLightRef) {
-        hemiLightRef.color.setHex(arch ? 0x5f86b8 : 0x98c2a6);
-        hemiLightRef.groundColor.setHex(arch ? 0x1c2128 : 0x263829);
-        hemiLightRef.intensity = arch ? 0.62 : 1.02;
+        hemiLightRef.color.setHex(colo ? 0x7580b0 : (arch ? 0x5f86b8 : 0x98c2a6));
+        hemiLightRef.groundColor.setHex(colo ? 0x2a2630 : (arch ? 0x1c2128 : 0x263829));
+        hemiLightRef.intensity = colo ? 0.78 : (arch ? 0.62 : 1.02);
       }
-      if (dirLight) { dirLight.color.setHex(arch ? 0x9fbcff : 0xfffbeb); dirLight.intensity = arch ? 0.62 : 1.28; }
+      if (dirLight) { dirLight.color.setHex(colo ? 0xaebcff : (arch ? 0x9fbcff : 0xfffbeb)); dirLight.intensity = colo ? 0.78 : (arch ? 0.62 : 1.28); }
     }
 
     function refreshMapPickerUI() {
       const isEn = currentLang === "en";
-      const f = document.getElementById("btnMapForest"), a = document.getElementById("btnMapArch");
-      if (!f || !a) return;
+      const f = document.getElementById("btnMapForest"), a = document.getElementById("btnMapArch"), co = document.getElementById("btnMapColony");
+      if (!f || !a || !co) return;
+      co.classList.toggle("on", selectedMapId === "colony");
+      document.getElementById("mapColonyName").textContent = isEn ? "🏛️ Colonial Ruins" : "🏛️ 殖民廢城";
+      document.getElementById("mapColonyDesc").textContent = isEn ? "Night in a Central American colonial ruin town · church bell tower · Maya stone carvings" : "中美洲殖民古城遺跡 · 教堂鐘塔 · 馬雅石雕";
       f.classList.toggle("on", selectedMapId === "forest");
       a.classList.toggle("on", selectedMapId === "archipelago");
       document.getElementById("mapForestName").textContent = isEn ? "🌲 Misty Forest" : "🌲 迷霧森林";
@@ -11241,7 +12154,7 @@
       document.getElementById("mapArchDesc").textContent = isEn ? "Hawaii-style scattered isles, volcanoes, jungle, bridges & stone paths" : "夏威夷式分散島嶼、火山、叢林與橋/石徑";
     }
     (function setupMapPicker() {
-      ["btnMapForest", "btnMapArch"].forEach((id) => {
+      ["btnMapForest", "btnMapArch", "btnMapColony"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("click", () => {
@@ -11273,16 +12186,18 @@
           scene.background.setHex(mapSky(0x0c171d));
           scene.fog.color.setHex(mapSky(0x0f1d24));
         }
-        if (dirLight) dirLight.intensity = 0.92 * (MAP.islands ? 0.45 : 1);
+        if (dirLight) dirLight.intensity = 0.92 * ((MAP.islands || MAP.colony) ? 0.45 : 1);
         if (badge) {
-          badge.textContent = MAP.islands ? (isEn ? "🌧️ Tropical Downpour" : "🌧️ 熱帶暴雨") : (isEn ? "🌧️ Forest Rainstorm" : "🌧️ 森林暴雨");
+          badge.textContent = MAP.colony ? (isEn ? "🌧️ Ruin Rainstorm" : "🌧️ 古城暴雨") : MAP.islands ? (isEn ? "🌧️ Tropical Downpour" : "🌧️ 熱帶暴雨") : (isEn ? "🌧️ Forest Rainstorm" : "🌧️ 森林暴雨");
           badge.style.background = "rgba(14, 116, 144, 0.35)";
           badge.style.color = "#67e8f9";
           badge.style.borderColor = "rgba(34, 211, 238, 0.65)";
         }
         sound.fx(240, 140, 0.45, "sine", 0.32);
         if (announce && tipBanner) {
-          tipBanner.textContent = MAP.islands
+          tipBanner.textContent = MAP.colony
+            ? (isEn ? "🌧️ Weather Shift: Rain hammers the old town's ruins, drowning out footsteps!" : "🌧️ 天氣變化：暴雨打在古城殘垣上，雨聲干擾腳步聲與視線！")
+            : MAP.islands
             ? (isEn ? "🌧️ Weather Shift: A tropical downpour sweeps the islands, drowning out vision and footsteps!" : "🌧️ 天氣變化：熱帶暴雨席捲群島，雨聲與浪聲干擾視線與腳步聲！")
             : (isEn
             ? "🌧️ Weather Shift: A heavy rainstorm hits the forest, obscuring vision and footsteps!"
@@ -11294,16 +12209,18 @@
           scene.background.setHex(mapSky(0x1b2621));
           scene.fog.color.setHex(mapSky(0x1f2c26));
         }
-        if (dirLight) dirLight.intensity = 0.82 * (MAP.islands ? 0.45 : 1);
+        if (dirLight) dirLight.intensity = 0.82 * ((MAP.islands || MAP.colony) ? 0.45 : 1);
         if (badge) {
-          badge.textContent = MAP.islands ? (isEn ? "🌫️ Dense Sea Fog" : "🌫️ 海霧瀰漫") : (isEn ? "🌫️ Heavy Fog" : "🌫️ 濃霧瀰漫");
+          badge.textContent = MAP.colony ? (isEn ? "🌫️ Jungle Mist" : "🌫️ 叢林濃霧") : MAP.islands ? (isEn ? "🌫️ Dense Sea Fog" : "🌫️ 海霧瀰漫") : (isEn ? "🌫️ Heavy Fog" : "🌫️ 濃霧瀰漫");
           badge.style.background = "rgba(75, 85, 99, 0.45)";
           badge.style.color = "#e5e7eb";
           badge.style.borderColor = "rgba(156, 163, 175, 0.7)";
         }
         sound.fx(180, 120, 0.4, "sine", 0.28);
         if (announce && tipBanner) {
-          tipBanner.textContent = MAP.islands
+          tipBanner.textContent = MAP.colony
+            ? (isEn ? "🌫️ Weather Shift: Jungle mist creeps through the ruined streets!" : "🌫️ 天氣變化：叢林濃霧漫進廢棄街道，能見度大幅降低！")
+            : MAP.islands
             ? (isEn ? "🌫️ Weather Shift: Sea fog rolls over the islands! Watch for shapes in the dark!" : "🌫️ 天氣變化：海面升起濃霧！能見度大幅降低，小心暗處逼近的身影！")
             : (isEn
             ? "🌫️ Weather Shift: Dense fog blankets the forest! Watch closely for lurking fugitives!"
@@ -11317,7 +12234,7 @@
         }
         if (dirLight) dirLight.intensity = 1.28 * (MAP.islands ? 0.48 : 1);
         if (badge) {
-          badge.textContent = MAP.islands ? (isEn ? "🌙 Night Sea Breeze" : "🌙 夜間海風") : (isEn ? "☁️ Misty Breeze" : "☁️ 陰霧微風");
+          badge.textContent = MAP.colony ? (isEn ? "🌙 Warm Night Wind" : "🌙 溫熱夜風") : MAP.islands ? (isEn ? "🌙 Night Sea Breeze" : "🌙 夜間海風") : (isEn ? "☁️ Misty Breeze" : "☁️ 陰霧微風");
           badge.style.background = "rgba(30, 58, 138, 0.32)";
           badge.style.color = "#93c5fd";
           badge.style.borderColor = "rgba(59, 130, 246, 0.65)";
@@ -11383,7 +12300,9 @@
       }, 4500);
     }
 
+    let keyHintT0 = 0;
     function launchSurvivalBattle(fromPeer = false, customSeed = null, peerMapId = null, launchInfo = null) {
+      keyHintT0 = 0;
       try {
         const mpActive = !!(launchInfo && launchInfo.roster && launchInfo.roster.length >= 2);
         mpRole = mpActive ? (launchInfo.hostId === mpClientId ? "host" : "client") : null;
@@ -11425,6 +12344,7 @@
           applyQuality();
         });
 
+        bellReset();
         gamePhase = "prep_countdown";
         phaseTimer = 10.0;
         timeLeft = 600;
@@ -11518,7 +12438,7 @@
           }
           const usedIds = new Set(humanSurv.map((h) => h.hero.id));
           const poolMp = HEROES.filter((h) => h.side === "survivor" && !usedIds.has(h.id));
-          const totalSurv = humanKillers.length ? 6 : 7;
+          const totalSurv = launchInfo.totalSurv || (humanKillers.length ? 6 : 7);
           for (let i = 0; actors.length < totalSurv; i++) {
             const h = poolMp[i % poolMp.length];
             const sp = crashSpots[idx % crashSpots.length];
@@ -11764,6 +12684,7 @@
     }
 
     function buildCrossRiverWaypoints(sx, sz, tx, tz) {
+      if (MAP.colony) return null;
       if (MAP.islands) {
         const mids = archRouteMids(sx, sz, tx, tz);
         if (!mids) return null;
@@ -12134,6 +13055,12 @@
         } else if (k.hero.id === "yandere") {
           if (dist <= 8.8 && los && (t.chainedTimer || 0) <= 0) utility = 95;
           else rejectReason = !los ? "執念鎖鏈視線受阻" : "目標超出 8.8 公尺鎖鏈範圍";
+        } else if (k.hero.id === "auntie") {
+          if (dist >= 3.0 && dist <= 7.5 && los) utility = 92;
+          else rejectReason = dist < 3.0 ? "已貼近目標" : (!los ? "跳躍路徑受阻" : "超出重踏距離");
+        } else if (k.hero.id === "cult_leader") {
+          if (dist <= 8.5) utility = 90;
+          else rejectReason = "目標超出布道範圍";
         } else if (k.hero.id === "mamas_boy") {
           if (dist >= 3.6 && dist <= 9.5 && los) utility = 94;
           else rejectReason = dist < 3.6 ? "已貼近目標無需瞬移" : (!los ? "視線被障礙物阻擋" : "超出 9.5 公尺糾纏瞬移距離");
@@ -12167,6 +13094,12 @@
         } else if (k.hero.id === "yandere" && k.chaseTarget) {
           const d = Math.hypot(k.chaseTarget.x - k.x, k.chaseTarget.z - k.z);
           if (d >= 5.0 && d <= (isHighSkill ? 16.5 : 13.0)) activateKillerSecondarySkill(k);
+        } else if (k.hero.id === "auntie" && k.chaseTarget) {
+          const d = Math.hypot(k.chaseTarget.x - k.x, k.chaseTarget.z - k.z);
+          if (d >= 3.0 && d <= 11.0) activateKillerSecondarySkill(k);
+        } else if (k.hero.id === "cult_leader" && k.chaseTarget) {
+          const d = Math.hypot(k.chaseTarget.x - k.x, k.chaseTarget.z - k.z);
+          if (d >= 4.0 && d <= 14.0) activateKillerSecondarySkill(k);
         } else if (k.hero.id === "mamas_boy" && k.chaseTarget && Math.hypot(k.chaseTarget.x - k.x, k.chaseTarget.z - k.z) < 4.8) {
           activateKillerSecondarySkill(k);
         }
@@ -12857,7 +13790,7 @@
 
       updateArchFish(dt);
       for (const w of wildlifeEntities) {
-        const islandWalker = MAP.islands && w.kind !== "bird";
+        const islandWalker = (MAP.islands || MAP.colony) && w.kind !== "bird";
         if (!islandWalker) w.animPhase = (w.animPhase || 0) + dt * (w.fleeTimer > 0 ? 22 : 6);
         let threatD = 999, threatAng = 0;
         for (const a of actors) {
@@ -13189,8 +14122,15 @@
       if (player && player.hidingInGrave) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn
-          ? `⚰️ [F] / Tap: Hidden inside [${tGraveLabel(player.hidingInGrave)}] · Exit coffin`
-          : `⚰️ 按 [F] 或點擊：離開【${tGraveLabel(player.hidingInGrave)}】棺木`;
+          ? `⚰️ [F] / Tap: Hidden inside [${tGraveLabel(player.hidingInGrave)}] · Come out`
+          : `⚰️ 按 [F] 或點擊：離開【${tGraveLabel(player.hidingInGrave)}】`;
+      } else if (player && nearBell(player) && !nearestTrappedMate) {
+        promptEl.style.display = "block";
+        promptEl.textContent = bellState.rings >= BAL.bell.max
+          ? (isEn ? "🔔 The bell is cracked — no more rings" : "🔔 鐘已經震裂，無法再敲")
+          : (bellState.cd > 0
+            ? (isEn ? `🔔 Bell cooling down (${Math.ceil(bellState.cd)}s)` : `🔔 鐘還在餘震中（${Math.ceil(bellState.cd)} 秒）`)
+            : (isEn ? `🔔 [F] / Tap: Ring the church bell (${bellState.rings}/${BAL.bell.max}) · Rescue -${BAL.bell.cutSec}s but Fugitives speed up` : `🔔 按 [F] 或點擊：敲響教堂鐘（${bellState.rings}/${BAL.bell.max}）· 救援 -${BAL.bell.cutSec} 秒，但逃犯會加速`));
       } else if (nearestTrappedMate) {
         const isDowned = nearestTrappedMate.caught && (nearestTrappedMate.downedTimer || 0) > 0;
         promptEl.style.display = "block";
@@ -13219,6 +14159,9 @@
         promptEl.style.display = "none";
       }
 
+      updateBellHud(dt);
+      if (MAP.colony && mpRole !== "client" && bellState.cd <= 0 && bellState.rings < BAL.bell.max) { for (const a of actors) { if (a.side === "survivor" && !a.isPlayer && !a.remote && nearBell(a) && Math.random() < dt * 0.12) { ringBell(a); break; } } }
+      if (MAP.colony) updateColonyLife(dt, nowMs * 0.001);
       const fugitives = actors.filter((a) => a.side === "killer");
 
       for (const a of actors) {
@@ -13281,6 +14224,18 @@
           if ((a.wolfTrailBoostTimer || 0) > 0) a.wolfTrailBoostTimer = Math.max(0, a.wolfTrailBoostTimer - dt);
           if ((a.falconBoostTimer || 0) > 0) a.falconBoostTimer = Math.max(0, a.falconBoostTimer - dt);
           if ((a.frenzyTimer || 0) > 0) a.frenzyTimer = Math.max(0, a.frenzyTimer - dt);
+          if ((a.slowT || 0) > 0) a.slowT = Math.max(0, a.slowT - dt);
+          if ((a.chantT || 0) > 0) a.chantT = Math.max(0, a.chantT - dt);
+          if ((a.pullT || 0) > 0) {
+            a.pullT = Math.max(0, a.pullT - dt);
+            if (isLocalSim(a) && !a.caught && !a.isGhost) {
+              const pdx = a.pullX - a.x, pdz = a.pullZ - a.z, pd = Math.hypot(pdx, pdz);
+              if (pd > 1.6) {
+                const nx = a.x + pdx / pd * BAL.cult.chantPull * dt, nz = a.z + pdz / pd * BAL.cult.chantPull * dt;
+                if (!isWorldPointBlocked(nx, nz, 0.5)) { a.x = nx; a.z = nz; }
+              }
+            }
+          }
 
           if (a.side === "killer" && killerReleased && a.stunTimer <= 0 && (a.laughCd || 0) <= 0) {
             let minSurvDist = 999;
@@ -13317,7 +14272,7 @@
         }
 
         const isDownedCrawling = a.caught && !a.isGhost && (a.downedTimer || 0) > 0;
-        const canAct = (a.isGhost || isDownedCrawling || (!a.caught && a.stunTimer <= 0 && a.trappedTimer <= 0 && (a.webbedTimer || 0) <= 0 && (a.chainedTimer || 0) <= 0 && !(a.side === "killer" && !killerReleased)));
+        const canAct = (a.isGhost || isDownedCrawling || (!a.caught && a.stunTimer <= 0 && a.trappedTimer <= 0 && (a.webbedTimer || 0) <= 0 && (a.chainedTimer || 0) <= 0 && (a.chantT || 0) <= 0 && (a.leapT || 0) <= 0 && !(a.side === "killer" && !killerReleased)));
         let vx = 0, vz = 0;
 
         if (canAct) {
@@ -13544,8 +14499,10 @@
             const falconMult = (a.side === "killer" && a.hero.id === "hunter" && (a.falconBoostTimer || 0) > 0) ? BAL.falconBoost : 1.0;
             const frenzyMult = (a.side === "killer" && (a.frenzyTimer || 0) > 0) ? BAL.frenzyBoost : 1.0;
             const bloodMoonMult = (a.side === "killer" && bloodMoonActive) ? BAL.bloodMoonBoost : 1.0;
+            const bellMult = (a.side === "killer" && MAP.colony && bellState.boostT > 0) ? BAL.bell.boost : 1.0;
             const towerMult = (a.side === "survivor" && (a.towerBoostTimer || 0) > 0) ? BAL.towerBoostMult : 1.0;
-            targetSpd = baseSpd * (1 + (a.dashSurge || 0) * maxBonus) * barbieWardMult * wolfTrailMult * falconMult * frenzyMult * bloodMoonMult * towerMult;
+            const debuffMult = (a.side === "survivor" && (a.slowT || 0) > 0) ? (a.slowK || 0.7) : 1.0;
+            targetSpd = baseSpd * (1 + (a.dashSurge || 0) * maxBonus) * barbieWardMult * wolfTrailMult * falconMult * frenzyMult * bloodMoonMult * bellMult * towerMult * debuffMult;
           }
 
           a.currentSpeed = (a.currentSpeed || 0) + (targetSpd - (a.currentSpeed || 0)) * Math.min(1, dt * 5.0);
@@ -13899,6 +14856,83 @@
               break;
             }
           }
+        } else if (ef.kind === "auntie_leap") {
+          const A = BAL.aunt, u = Math.min(1, 1 - ef.life / ef.maxLife), a0 = ef.actor;
+          if (isLocalSim(a0) || mpRole !== "client") {
+            a0.x = ef.sx + ef.dx * ef.dist * u; a0.z = ef.sz + ef.dz * ef.dist * u;
+          }
+          if (ef.life <= 0) {
+            a0.leapT = 0;
+            spawnGlowRingPulse(a0.x, a0.z, 0xf472b6, A.stunR + 1, 0.6);
+            spawnGlowRingPulse(a0.x, a0.z, 0xfde68a, A.stunR * 0.6, 0.4);
+            sound.playHeroSkillSound("auntie", "E", a0.x, a0.z, player ? player.x : a0.x, player ? player.z : a0.z);
+            for (let q = 0; q < 10; q++) spawnGlowRingPulse(a0.x + (Math.random() - 0.5) * 5, a0.z + (Math.random() - 0.5) * 5, 0x9ca3af, 0.9 + Math.random() * 0.8, 0.35 + Math.random() * 0.3);
+            for (const s of actors) {
+              if (!skillTargetOk(s)) continue;
+              if (Math.hypot(s.x - a0.x, s.z - a0.z) <= A.stunR) {
+                s.stunTimer = Math.max(s.stunTimer || 0, A.stunSec); s.isCrouching = false;
+                if (s.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🩴 Shaken by the Brazen Stomp! Stunned 0.5s" : "🩴 被「賴皮重踏」震得動彈不得 0.5 秒！";
+              }
+            }
+          }
+        } else if (ef.kind === "cult_chant") {
+          const C = BAL.cult, o = ef.actor;
+          ef.ringT -= dt;
+          if (ef.ringT <= 0) { ef.ringT = 0.7; spawnGlowRingPulse(o.x, o.z, 0xfbbf24, C.chantR, 0.8); spawnGlowRingPulse(o.x, o.z, 0x6b7280, C.chantR * 0.55, 0.8); }
+          for (const s of actors) {
+            if (!skillTargetOk(s)) continue;
+            if (Math.hypot(s.x - o.x, s.z - o.z) <= C.chantR) {
+              if ((s.slowT || 0) <= 0.1 && s.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🙏 The sermon drags at your mind — slowed and pulled in!" : "🙏 被洗腦布道牽制：減速並被慢慢拉近！";
+              applySlow(s, C.chantSlowK, 0.35);
+              s.pullT = 0.35; s.pullX = o.x; s.pullZ = o.z;
+              if (isLocalSim(s)) { /* pull is applied in the actor update */ }
+            }
+          }
+          if (ef.life <= 0) o.chantT = 0;
+        } else if (ef.kind === "slipper") {
+          const A = BAL.aunt, tg = ef.target;
+          let tx, tz;
+          if (tg && !tg.caught && !tg.isGhost) { tx = tg.x; tz = tg.z; } else { tx = ef.mesh.position.x + Math.sin(ef.ang) * 5; tz = ef.mesh.position.z + Math.cos(ef.ang) * 5; }
+          const px = ef.mesh.position.x, pz = ef.mesh.position.z, dd = Math.hypot(tx - px, tz - pz) || 1;
+          const nx = px + (tx - px) / dd * A.slipSpeed * dt, nz = pz + (tz - pz) / dd * A.slipSpeed * dt;
+          ef.mesh.rotation.y += dt * 22;
+          ef.mesh.position.set(nx, 1.2 + Math.sin(ef.maxLife - ef.life) * 0.2, nz);
+          ef.trail -= dt;
+          if (ef.trail <= 0) { ef.trail = 0.05; spawnGlowRingPulse(nx, nz, 0xfbcfe8, 0.7, 0.3); }
+          if (isWorldPointBlocked(nx, nz, 0.2)) { ef.life = 0; spawnGlowRingPulse(nx, nz, 0xf472b6, 1.4, 0.35); }
+          else if (tg && Math.hypot(tg.x - nx, tg.z - nz) < 0.9) {
+            ef.life = 0;
+            applySlow(tg, A.slowK, A.slowSec);
+            spawnGlowRingPulse(tg.x, tg.z, 0xfde047, 2.6, 0.5);
+            for (let q = 0; q < 5; q++) spawnGlowRingPulse(tg.x + (Math.random() - 0.5) * 1.6, tg.z + (Math.random() - 0.5) * 1.6, 0xfacc15, 0.6, 0.45);
+            sound.playHeroSkillSound("auntie", "R", tg.x, tg.z, player ? player.x : tg.x, player ? player.z : tg.z);
+            if (tg.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🩴 SMACK! Hit by a slipper — slowed 40% for 3s!" : "🩴 啪！被拖鞋砸中頭，減速 40% 持續 3 秒！";
+          }
+        } else if (ef.kind === "follower") {
+          const C = BAL.cult, g = ef.mesh;
+          let tg = ef.target;
+          if (!tg || tg.caught || tg.isGhost) {
+            tg = null; let bd = C.folR;
+            for (const s of actors) { if (!skillTargetOk(s)) continue; const d = Math.hypot(s.x - g.position.x, s.z - g.position.z); if (d < bd) { bd = d; tg = s; } }
+            ef.target = tg;
+          }
+          if (tg) {
+            const dx = tg.x - g.position.x, dz = tg.z - g.position.z, d = Math.hypot(dx, dz) || 1;
+            const stx = dx / d * C.folSpeed * dt, stz = dz / d * C.folSpeed * dt;
+            if (!isWorldPointBlocked(g.position.x + stx, g.position.z + stz, 0.4)) { g.position.x += stx; g.position.z += stz; }
+            else if (!isWorldPointBlocked(g.position.x + stx, g.position.z, 0.4)) g.position.x += stx;
+            else if (!isWorldPointBlocked(g.position.x, g.position.z + stz, 0.4)) g.position.z += stz;
+            g.rotation.y = Math.atan2(dx, dz);
+            ef.step -= dt; g.position.y = Math.abs(Math.sin((ef.maxLife - ef.life) * 14)) * 0.18;
+            if (ef.step <= 0) { ef.step = 0.22; sound.playHeroSkillSound("cult_leader", "R", g.position.x, g.position.z, player ? player.x : g.position.x, player ? player.z : g.position.z); }
+            if (d < 1.1) {
+              ef.life = 0;
+              applySlow(tg, C.folSlowK, C.folSlowSec);
+              spawnGlowRingPulse(tg.x, tg.z, 0xfbbf24, 2.4, 0.5);
+              if (tg.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🕯 A Fanatic clings to you — slowed 40% for 3s!" : "🕯 被狂信徒抱住，減速 40% 持續 3 秒！";
+            }
+          }
+          if (ef.life <= 0.4) g.scale.setScalar(Math.max(0.05, ef.life / 0.4));
         } else if (ef.kind === "gun_bullet") {
           ef.mesh.position.x += ef.vx * dt;
           ef.mesh.position.z += ef.vz * dt;
@@ -14135,7 +15169,7 @@
         running = false;
         const isEn = currentLang === "en";
         const rescueCame = timeLeft <= 0;
-        const place = MAP.islands ? (isEn ? "the islands" : "群島") : (isEn ? "the forest" : "森林");
+        const place = MAP.colony ? (isEn ? "the old town" : "古城") : MAP.islands ? (isEn ? "the islands" : "群島") : (isEn ? "the forest" : "森林");
         document.getElementById("resultHeading").textContent = aliveCount > 0
           ? (isEn ? "Rescue Arrived!" : "救援抵達！")
           : (rescueCame ? (isEn ? "Rescue Arrived · No Survivors" : "救援抵達 · 已無人生還") : (isEn ? "Hunt Complete · No Survivors" : "獵殺完成 · 無人生還"));
@@ -14203,8 +15237,8 @@
 
       const alive = actors.filter((a) => a.side === "survivor" && !a.caught && !a.isGhost).length;
       document.getElementById("battleStatusText").textContent = isEn
-        ? `Survivors Alive: ${alive} · ${currentMapId === "archipelago" ? "Wild Archipelago" : "Misty Forest"}`
-        : `存活幸存者 ${alive} 人 · ${currentMapId === "archipelago" ? "荒野群島" : "生態森林"}`;
+        ? `Survivors Alive: ${alive} · ${currentMapId === "archipelago" ? "Wild Archipelago" : (currentMapId === "colony" ? "Colonial Ruins" : "Misty Forest")}`
+        : `存活幸存者 ${alive} 人 · ${currentMapId === "archipelago" ? "荒野群島" : (currentMapId === "colony" ? "殖民廢城" : "生態森林")}`;
 
       if (!player) return;
       const cov = getCoverStatus(player);
@@ -14267,10 +15301,14 @@
           const K = (k, zh, en) => `<span><kbd>${k}</kbd>${isEn ? en : zh}</span>`;
           let html;
           if (player.isGhost) html = K("WASD","飛行","Fly") + K("Tab","切換觀戰","Spectate");
-          else if (player.side === "killer") html = K("WASD","移動","Move") + K("Shift","衝刺","Sprint") + K("E","專屬技能","Skill") + K("R / Space","副技能","R-Skill") + K("Q","雷達","Radar") + K("F","互動","Use") + K("1","道具","Item") + K("G","丟棄","Drop");
-          else html = K("WASD","移動","Move") + K("Shift","衝刺","Sprint") + K("C","蹲下／躲草叢","Crouch") + K("E","專屬技能","Skill") + K("F","互動／救援","Use") + K("1","道具","Item") + K("G","丟棄","Drop");
+          else if (player.side === "killer") html = K("WASD","移動","Move") + K("Shift","衝刺","Sprint");
+          else html = K("WASD","移動","Move") + K("Shift","衝刺","Sprint") + K("C","蹲下","Crouch");
           if (kb.dataset.k !== html) { kb.dataset.k = html; kb.innerHTML = html; }
-          kb.classList.add("on");
+          // 只在開局前幾秒顯示一次，之後淡出（技能旁的鍵位仍常駐）
+          if (!keyHintT0) keyHintT0 = performance.now();
+          const kAge = (performance.now() - keyHintT0) / 1000;
+          kb.classList.toggle("on", kAge < 22);
+          kb.classList.toggle("fade", kAge >= 18);
         }
       }
       { const hidNow = !!(isHiddenInBush || isHiddenInGrave); document.getElementById("dockHeroName").classList.toggle("hid-on", hidNow); document.getElementById("hideVignette").classList.toggle("on", hidNow); }
@@ -14553,6 +15591,13 @@
       applyQuality();
     }));
     applyQuality();
+    { // 設定齒輪：開關面板；點外面或按 Esc 收起
+      const wrap = document.getElementById("settingsWrap"), gear = document.getElementById("btnSettingsGear");
+      const setOpen = (o) => { wrap.classList.toggle("open", o); gear.setAttribute("aria-expanded", o ? "true" : "false"); };
+      gear.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!wrap.classList.contains("open")); });
+      document.addEventListener("pointerdown", (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+    }
     renderGuide();
     document.getElementById("btnLangZh").addEventListener("click", () => applyLanguageUI("zh"));
     document.getElementById("btnLangEn").addEventListener("click", () => applyLanguageUI("en"));
@@ -14607,6 +15652,7 @@
       broadcastPresence();
     });
 
+    document.getElementById("chkAiFill").addEventListener("change", () => { myReadyState = false; broadcastPresence(); loadSelectedHeroShowcase(); });
     document.getElementById("btnCopyRoom").addEventListener("click", () => {
       const code = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
       const url = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(code)}`;
