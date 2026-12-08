@@ -1613,7 +1613,7 @@
           <li><strong>操作（逃犯）</strong>：<strong>[E]</strong> 專屬技能、<strong>[R]</strong> 或 <strong>[Space]</strong> 副技能、<strong>[Q]</strong> 雷達（冷卻 90 秒）。移動與衝刺同上。</li>
           <li><strong>操作（手機／平板）</strong>：請橫放。左側搖桿移動，推出圈外即衝刺；右側按鈕施放技能、蹲下。</li>
           <li><strong>躲藏</strong>：在草叢中蹲下，或在墳墓、遺跡藏身物（石棺、懺悔室、古井、大木桶等）旁按 <strong>[F]</strong> 躲進去，逃犯就看不見你。但逃犯的雷達會標出在原地停留滿 20 秒的人，別躲太久；衝刺也會驚動烏鴉而暴露位置。</li>
-          <li><strong>教堂鐘（殖民廢城）</strong>：任何人都能在鐘塔下按 <strong>[F]</strong> 敲鐘（每局最多 3 次、冷卻 90 秒）。每敲一次救援倒數縮短 15 秒，但逃犯會加速 10%（30 秒），全場都聽得到。</li>
+          <li><strong>教堂鐘（殖民廢城）</strong>：只有幸存者能在鐘塔下按 <strong>[F]</strong> 敲鐘（每局最多 3 次、冷卻 90 秒）。每敲一次救援倒數縮短 15 秒，但逃犯會加速 10%（30 秒），全場都聽得到。</li>
           <li><strong>空投補給</strong>：空投箱定時降落，每箱 3 件道具，有八卦鏡、隱形斗篷、飛行帽、急救包、增速藥水。</li>
           <li><strong>逃犯與難度</strong>：難度越高，AI 越聰明，還可能出現雙逃犯；逃犯移速不變。各角色技能可在選角畫面查看。</li>
         </ul>
@@ -1794,11 +1794,11 @@
       },
       auntie: {
         name: "Lazy Auntie", title: "Stomp & Slipper", skillName: "Brazen Stomp", rSkillName: "Deadly Slipper",
-        skillUsage: "[Controls & Effect] [E] Brazen Stomp (20s CD): Leaps ~8m forward; on landing, survivors within 4m are stunned for 0.5s; [R] Deadly Slipper (25s CD): Hurls a homing slipper at the nearest survivor within 12m (blocked by walls); a hit slows them 40% for 3s."
+        skillUsage: "[Controls & Effect] [E] Brazen Stomp (12s CD): Leaps ~8m forward; on landing, survivors within 4m are stunned for 0.5s; [R] Deadly Slipper (17s CD): Hurls a homing slipper at the nearest survivor within 12m (blocked by walls); a hit slows them 40% for 3s."
       },
       cult_leader: {
         name: "Cult Leader", title: "Zealot Control", skillName: "Brainwashing Sermon", rSkillName: "Fanatic",
-        skillUsage: "[Controls & Effect] [E] Brainwashing Sermon (28s CD): Chants in place for 4s (cannot move); survivors within 10m are slowed 30% and slowly pulled closer; [R] Fanatic (30s CD): Summons a follower that rushes the nearest survivor within 15m for 6s; touching slows 40% for 3s (no down)."
+        skillUsage: "[Controls & Effect] [E] Brainwashing Sermon (24s CD): Chants for 5s (you can keep moving); survivors within 28m (no line of sight needed) are slowed 35% and strongly pulled toward you (tap [F] twice to break free); you gain +15% speed for 3s afterwards; [R] Fanatic (20s CD): Summons a follower that rushes the nearest survivor within 22m for 6s; touching slows 40% for 3s (no down)."
       },
       little_fu: {
         name: "Little Fu", title: "Doll Sanctuary", skillName: "Doll Ward",
@@ -1917,7 +1917,7 @@
 <li><strong>Controls (Fugitive)</strong>: <strong>[E]</strong> hero skill, <strong>[R]</strong> or <strong>[Space]</strong> secondary skill, <strong>[Q]</strong> radar (90s cooldown). Move and sprint as above.</li>
 <li><strong>Controls (Phone / Tablet)</strong>: Use landscape. The left joystick moves (push past the ring to sprint); the right buttons cast skills and crouch.</li>
 <li><strong>Hiding</strong>: Crouch in bushes, or press <strong>[F]</strong> beside a grave or a ruin hiding spot (sarcophagus, confessional, well, barrel…) to hide, and the fugitive cannot see you. But the fugitive's radar marks anyone who stays in one spot for 20 seconds, so don't hide too long; sprinting also startles crows and reveals your position.</li>
-<li><strong>Church bell (Colonial Ruins)</strong>: Anyone can press <strong>[F]</strong> at the bell tower to ring it (max 3 times, 90s cooldown). Each ring cuts 15 seconds off the rescue countdown, but fugitives get +10% speed for 30 seconds, and everyone hears it.</li>
+<li><strong>Church bell (Colonial Ruins)</strong>: Only survivors can press <strong>[F]</strong> at the bell tower to ring it (max 3 times, 90s cooldown). Each ring cuts 15 seconds off the rescue countdown, but fugitives get +10% speed for 30 seconds, and everyone hears it.</li>
 <li><strong>Airdrops</strong>: Crates drop on a timer, each with 3 items: Bagua Mirror, Invisibility Cloak, Flying Cap, Medkit, Speed Potion.</li>
 <li><strong>Fugitive &amp; difficulty</strong>: Higher difficulty means a smarter AI and possibly two fugitives; fugitive speed is unchanged. Check each hero's skill on the select screen.</li>`;
           gl.innerHTML = isEn ? window.__guideEn : gl.dataset.zh;
@@ -3065,7 +3065,7 @@
       towerBoostSec: 6, towerBoostMult: 1.10,
       bell: { cutSec: 15, boost: 1.10, boostSec: 30, cd: 90, max: 3, range: 3.0 },
       aunt: { leapDist: 8, leapSec: 0.5, stunR: 4, stunSec: 0.5, slipR: 12, slipSpeed: 17, slowK: 0.6, slowSec: 3 },
-      cult: { chantSec: 4, chantR: 10, chantSlowK: 0.7, chantPull: 1.4, folR: 15, folSpeed: 7.5, folLife: 6, folSlowK: 0.6, folSlowSec: 3 }
+      cult: { chantSec: 5, chantR: 28, chantSlowK: 0.65, chantPull: 6.0, chantBoostK: 1.15, chantBoostSec: 3, folR: 22, folSpeed: 7.5, folLife: 6, folSlowK: 0.6, folSlowSec: 3 }
     };
     const isLocalSim = (a) => a === player || (mpRole !== "client" && !a.remote);
     function skillTargetOk(s) { return s.side === "survivor" && !s.caught && !s.isGhost && !s.hidingInGrave && (s.cloakTimer || 0) <= 0; }
@@ -3131,19 +3131,19 @@
       },
       {
         id: "auntie", name: "賴皮大媽", title: "賴皮纏鬥型", iconKey: "stomp", skillName: "賴皮重踏",
-        rSkillName: "奪命拖鞋", rIconKey: "slipper", rCd: 25.0,
-        side: "killer", walkSpeed: 102, runSpeed: 168, vision: 16, cd: 20.0,
+        rSkillName: "奪命拖鞋", rIconKey: "slipper", rCd: 17.0,
+        side: "killer", walkSpeed: 102, runSpeed: 168, vision: 16, cd: 12.0,
         outfit: { roleStyle: "auntie", skin: "#e6b79e", torso: "#c0527a", apron: null, pants: "#6b7280", hair: "#2b1a14", prop: "slipper" },
         stats: { speed: 26, vision: 70, control: 90 },
-        skillUsage: "【操作與效果】[E] 賴皮重踏（冷卻 20s）：向前跳躍約 8 公尺，落地震地，4 公尺內的幸存者停頓 0.5 秒；[R] 奪命拖鞋（冷卻 25s）：甩出會追蹤的拖鞋，自動鎖定 12 公尺內最近的幸存者（被牆擋住會打不到），命中後減速 40% 持續 3 秒。"
+        skillUsage: "【操作與效果】[E] 賴皮重踏（冷卻 12s）：向前跳躍約 8 公尺，落地震地，4 公尺內的幸存者停頓 0.5 秒；[R] 奪命拖鞋（冷卻 17s）：甩出會追蹤的拖鞋，自動鎖定 12 公尺內最近的幸存者（被牆擋住會打不到），命中後減速 40% 持續 3 秒。"
       },
       {
         id: "cult_leader", name: "邪教教主", title: "蠱惑控場型", iconKey: "preach", skillName: "洗腦布道",
-        rSkillName: "狂信徒", rIconKey: "follower", rCd: 30.0,
-        side: "killer", walkSpeed: 106, runSpeed: 176, vision: 17, cd: 28.0,
+        rSkillName: "狂信徒", rIconKey: "follower", rCd: 20.0,
+        side: "killer", walkSpeed: 108, runSpeed: 184, vision: 17, cd: 24.0,
         outfit: { roleStyle: "cult_leader", skin: "#d2a78d", torso: "#6b7280", apron: null, pants: "#4b5563", hair: "#2a211c", prop: "staff" },
         stats: { speed: 47, vision: 80, control: 92 },
-        skillUsage: "【操作與效果】[E] 洗腦布道（冷卻 28s）：原地低聲誦經 4 秒（期間無法移動），10 公尺內的幸存者減速 30% 並被慢慢拉近；[R] 狂信徒（冷卻 30s）：召喚信徒衝向 15 公尺內最近的幸存者，存在 6 秒，碰到減速 40% 持續 3 秒（不會倒地）。"
+        skillUsage: "【操作與效果】[E] 洗腦布道（冷卻 24s）：誦經 5 秒（可照常移動），28 公尺內不需視線的幸存者減速 35% 並被強力拉向他（連按兩次 [F] 可掙脫），結束後教主加速 15% 持續 3 秒；[R] 狂信徒（冷卻 20s）：召喚信徒衝向 22 公尺內最近的幸存者，存在 6 秒，碰到減速 40% 持續 3 秒（不會倒地）。"
       },
       {
         id: "little_fu", name: "符小妹", title: "童真護體型", iconKey: "barbie", skillName: "洋娃娃護體",
@@ -6284,6 +6284,7 @@
     }
     function isNearImpassableRiver(x, z, margin = 0.45) {
       if (MAP.islands) return archIsWater(x, z, margin);
+      if (MAP.colony) return false;
       if (getBridgeWalkInfo(x, z, 3.5, 1.2) !== null) return false;
       return Math.abs(x - getRiverCenterX(z)) < getRiverHalfWidth(z) + margin;
     }
@@ -6498,11 +6499,18 @@
         [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]
       ];
       let iter = 0;
-      while (open.length > 0 && iter++ < (MAP.islands ? 9000 : 4200)) {
-        let bestI = 0;
-        for (let i = 1; i < open.length; i++) if (open[i].f < open[bestI].f) bestI = i;
-        const cur = open[bestI].idx;
-        open.splice(bestI, 1);
+      const useHeap = !!MAP.colony;
+      const hPush = (n) => { let i = open.length; open.push(n); while (i > 0) { const pi = (i - 1) >> 1; if (open[pi].f <= n.f) break; open[i] = open[pi]; i = pi; } open[i] = n; };
+      const hPop = () => { const top = open[0], last = open.pop(); if (open.length) { let i = 0; const L = open.length; for (;;) { let c = 2 * i + 1; if (c >= L) break; if (c + 1 < L && open[c + 1].f < open[c].f) c++; if (open[c].f >= last.f) break; open[i] = open[c]; i = c; } open[i] = last; } return top; };
+      while (open.length > 0 && iter++ < (useHeap ? 20000 : (MAP.islands ? 9000 : 4200))) {
+        let cur;
+        if (useHeap) { cur = hPop().idx; if (closed[cur]) continue; }
+        else {
+          let bestI = 0;
+          for (let i = 1; i < open.length; i++) if (open[i].f < open[bestI].f) bestI = i;
+          cur = open[bestI].idx;
+          open.splice(bestI, 1);
+        }
         if (cur === goalIdx) {
           const pts = [];
           let curr = cur;
@@ -6528,7 +6536,7 @@
           if (ng < gScore[nIdx]) {
             gScore[nIdx] = ng;
             cameFrom[nIdx] = cur;
-            open.push({ idx: nIdx, f: ng + Math.hypot(goal.c - nc, goal.r - nr) });
+            if (useHeap) hPush({ idx: nIdx, f: ng + Math.hypot(goal.c - nc, goal.r - nr) }); else open.push({ idx: nIdx, f: ng + Math.hypot(goal.c - nc, goal.r - nr) });
           }
         }
       }
@@ -10727,7 +10735,7 @@
     let bellState = { rings: 0, cd: 0, boostT: 0 };
     function bellReset() { bellState = { rings: 0, cd: 0, boostT: 0 }; const h = document.getElementById("bellBoostHud"); if (h) h.style.display = "none"; }
     function nearBell(a) {
-      return !!(MAP.colony && a && !a.caught && !a.isGhost && !a.hidingInGrave && Math.hypot(a.x - COLONY.bell.x, a.z - COLONY.bell.z) < BAL.bell.range);
+      return !!(MAP.colony && a && a.side === "survivor" && !a.caught && !a.isGhost && !a.hidingInGrave && Math.hypot(a.x - COLONY.bell.x, a.z - COLONY.bell.z) < BAL.bell.range);
     }
     function bellAlert(rings) {
       const isEn = currentLang === "en";
@@ -10750,6 +10758,7 @@
     // 只在單機／房主執行；客戶端靠房主廣播
     function ringBell(by) {
       if (!MAP.colony || mpRole === "client") return false;
+      if (by && by.side !== "survivor") return false;
       if (bellState.cd > 0 || bellState.rings >= BAL.bell.max) return false;
       bellState.rings++; bellState.cd = BAL.bell.cd; bellState.boostT = BAL.bell.boostSec;
       const cut = Math.max(0, Math.min(BAL.bell.cutSec, timeLeft - 15));
@@ -10948,6 +10957,15 @@
 
     function tryPickupNearbyItem() {
       if (mpRole === "client" && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "F" }); return; }
+      if (player && (player.pullT || 0) > 0 && !player.caught && !player.isGhost) {
+        player.struggle = (player.struggle || 0) + 1; player.struggleT = 1.5;
+        if (player.struggle >= 2) {
+          player.pullT = 0; player.slowT = 0; player.struggle = 0; player.cultImmuneT = 2.5;
+          document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "✊ You broke free of the sermon!" : "✊ 你掙脫了洗腦！";
+          spawnGlowRingPulse(player.x, player.z, 0xffffff, 2.2, 0.4);
+        } else document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "✊ Tap [F] once more to break free!" : "✊ 再按一次 [F] 掙脫洗腦！";
+        return;
+      }
       if (player && !player.hidingInGrave && nearBell(player) && bellState.cd <= 0 && bellState.rings < BAL.bell.max) { ringBell(player); return; }
       if (!player || player.caught || player.isGhost || player.side === "killer") return;
       if (player.hidingInGrave) {
@@ -11330,11 +11348,11 @@
         if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🩴 Brazen Stomp! Leap and shake the ground!" : "🩴 發動「賴皮重踏」！跳過去震翻他們！";
       } else if (id === "cult_leader") {
         const C = BAL.cult;
-        actor.chantT = C.chantSec; actor.isRunning = false;
+        actor.chantT = 0;
         actor.rig.actionType = "stagger"; actor.rig.actionTimer = 0.5;
         fxMsg("cult_leader", "E", actor.x, actor.z, 0);
         activeEffects.push({ kind: "cult_chant", actor, life: C.chantSec, maxLife: C.chantSec, ringT: 0 });
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🙏 Brainwashing Sermon! Chanting — you can't move for 4s." : "🙏 發動「洗腦布道」！誦經 4 秒，期間無法移動。";
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🙏 Brainwashing Sermon! Everyone within 28m is dragged toward you for 5s." : "🙏 發動「洗腦布道」！28 公尺內的幸存者 5 秒內被拉向你，你可以照常移動。";
       } else if (id === "web_stalker") {
         actor.rig.actionType = "slash_lunge";
         actor.rig.actionTimer = 0.45;
@@ -11912,10 +11930,19 @@
         killerActor.rig.actionType = "stagger"; killerActor.rig.actionTimer = 0.45;
         fxMsg("cult_leader", "R", killerActor.x, killerActor.z, killerActor.rotY);
         const g = new THREE.Group();
-        const bodyM = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.5, 10), new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.9 }));
-        bodyM.position.y = 0.75; g.add(bodyM);
-        const headM = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshStandardMaterial({ color: 0xd2a78d }));
-        headM.position.y = 1.65; g.add(headM);
+        const robeMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.95 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd2a78d, roughness: 0.8 });
+        const hoodMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.95 });
+        const mkLimb = (r, len, mat, x, y, z) => { const piv = new THREE.Group(); piv.position.set(x, y, z); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.85, len, 8), mat); m.position.y = -len / 2; piv.add(m); g.add(piv); return piv; };
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 0.7, 10), robeMat); torso.position.y = 1.05; g.add(torso);
+        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 0.45, 10), robeMat); skirt.position.y = 0.55; g.add(skirt);
+        const headM = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), skinMat); headM.position.y = 1.6; g.add(headM);
+        const hood = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), hoodMat); hood.position.y = 1.62; hood.rotation.x = -0.25; g.add(hood);
+        const armL = mkLimb(0.06, 0.62, robeMat, -0.28, 1.35, 0), armR = mkLimb(0.06, 0.62, robeMat, 0.28, 1.35, 0);
+        const legL = mkLimb(0.075, 0.42, skinMat, -0.11, 0.42, 0), legR = mkLimb(0.075, 0.42, skinMat, 0.11, 0.42, 0);
+        g.userData.limbs = { armL, armR, legL, legR };
+        const eyeM = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+        for (const ex of [-0.06, 0.06]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), eyeM); e.position.set(ex, 1.62, 0.15); g.add(e); }
         const aura = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 16), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
         aura.rotation.x = Math.PI / 2; aura.position.y = 0.05; g.add(aura);
         g.position.set(killerActor.x + Math.sin(killerActor.rotY) * 1.2, 0, killerActor.z + Math.cos(killerActor.rotY) * 1.2);
@@ -11923,7 +11950,7 @@
         activeEffects.push({ kind: "follower", mesh: g, owner: killerActor, target: tgt, life: C.folLife, maxLife: C.folLife, step: 0 });
         if (killerActor.isPlayer) document.getElementById("battleTipBanner").textContent = tgt
           ? (isEn ? "🕯 A Fanatic rushes at the nearest survivor!" : "🕯「狂信徒」衝向最近的幸存者！")
-          : (isEn ? "🕯 Fanatic summoned — no survivor within 15m." : "🕯 召喚了狂信徒，但 15 公尺內沒有目標。");
+          : (isEn ? "🕯 Fanatic summoned — no survivor within 22m." : "🕯 召喚了狂信徒，但 22 公尺內沒有目標。");
       } else if (id === "mamas_boy") {
         killerActor.rig.actionType = "stagger";
         killerActor.rig.actionTimer = 0.5;
@@ -13059,7 +13086,7 @@
           if (dist >= 3.0 && dist <= 7.5 && los) utility = 92;
           else rejectReason = dist < 3.0 ? "已貼近目標" : (!los ? "跳躍路徑受阻" : "超出重踏距離");
         } else if (k.hero.id === "cult_leader") {
-          if (dist <= 8.5) utility = 90;
+          if (dist <= 26) utility = 90;
           else rejectReason = "目標超出布道範圍";
         } else if (k.hero.id === "mamas_boy") {
           if (dist >= 3.6 && dist <= 9.5 && los) utility = 94;
@@ -13099,7 +13126,7 @@
           if (d >= 3.0 && d <= 11.0) activateKillerSecondarySkill(k);
         } else if (k.hero.id === "cult_leader" && k.chaseTarget) {
           const d = Math.hypot(k.chaseTarget.x - k.x, k.chaseTarget.z - k.z);
-          if (d >= 4.0 && d <= 14.0) activateKillerSecondarySkill(k);
+          if (d >= 4.0 && d <= 20.0) activateKillerSecondarySkill(k);
         } else if (k.hero.id === "mamas_boy" && k.chaseTarget && Math.hypot(k.chaseTarget.x - k.x, k.chaseTarget.z - k.z) < 4.8) {
           activateKillerSecondarySkill(k);
         }
@@ -14119,7 +14146,12 @@
 
       const promptEl = document.getElementById("pickupPrompt");
       const isEn = currentLang === "en";
-      if (player && player.hidingInGrave) {
+      if (player && (player.pullT || 0) > 0 && !player.caught && !player.isGhost && player.side === "survivor") {
+        promptEl.style.display = "block";
+        promptEl.textContent = (player.struggle || 0) >= 1
+          ? (isEn ? "✊ Tap once more to break free!" : "✊ 再點一次，掙脫洗腦！")
+          : (isEn ? "✊ Being dragged by the sermon! [F] / Tap twice to break free" : "✊ 被洗腦拉住！按 [F] 或連點 2 次掙脫");
+      } else if (player && player.hidingInGrave) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn
           ? `⚰️ [F] / Tap: Hidden inside [${tGraveLabel(player.hidingInGrave)}] · Come out`
@@ -14226,6 +14258,10 @@
           if ((a.frenzyTimer || 0) > 0) a.frenzyTimer = Math.max(0, a.frenzyTimer - dt);
           if ((a.slowT || 0) > 0) a.slowT = Math.max(0, a.slowT - dt);
           if ((a.chantT || 0) > 0) a.chantT = Math.max(0, a.chantT - dt);
+          if ((a.cultBoostT || 0) > 0) a.cultBoostT = Math.max(0, a.cultBoostT - dt);
+          if ((a.cultImmuneT || 0) > 0) a.cultImmuneT = Math.max(0, a.cultImmuneT - dt);
+          if ((a.struggleT || 0) > 0) { a.struggleT -= dt; if (a.struggleT <= 0) a.struggle = 0; }
+          if ((a.pullT || 0) <= 0) a.pullAge = 0;
           if ((a.pullT || 0) > 0) {
             a.pullT = Math.max(0, a.pullT - dt);
             if (isLocalSim(a) && !a.caught && !a.isGhost) {
@@ -14497,7 +14533,7 @@
             const barbieWardMult = (a.side === "survivor" && (a.barbieWardTimer || 0) > 0) ? 1.25 : 1.0;
             const wolfTrailMult = (a.side === "killer" && a.hero.id === "hunter" && (a.wolfTrailBoostTimer || 0) > 0) ? BAL.wolfBoost : 1.0;
             const falconMult = (a.side === "killer" && a.hero.id === "hunter" && (a.falconBoostTimer || 0) > 0) ? BAL.falconBoost : 1.0;
-            const frenzyMult = (a.side === "killer" && (a.frenzyTimer || 0) > 0) ? BAL.frenzyBoost : 1.0;
+            const frenzyMult = ((a.side === "killer" && (a.frenzyTimer || 0) > 0) ? BAL.frenzyBoost : 1.0) * ((a.side === "killer" && (a.cultBoostT || 0) > 0) ? BAL.cult.chantBoostK : 1.0);
             const bloodMoonMult = (a.side === "killer" && bloodMoonActive) ? BAL.bloodMoonBoost : 1.0;
             const bellMult = (a.side === "killer" && MAP.colony && bellState.boostT > 0) ? BAL.bell.boost : 1.0;
             const towerMult = (a.side === "survivor" && (a.towerBoostTimer || 0) > 0) ? BAL.towerBoostMult : 1.0;
@@ -14878,17 +14914,20 @@
         } else if (ef.kind === "cult_chant") {
           const C = BAL.cult, o = ef.actor;
           ef.ringT -= dt;
-          if (ef.ringT <= 0) { ef.ringT = 0.7; spawnGlowRingPulse(o.x, o.z, 0xfbbf24, C.chantR, 0.8); spawnGlowRingPulse(o.x, o.z, 0x6b7280, C.chantR * 0.55, 0.8); }
+          if (ef.ringT <= 0) { ef.ringT = 0.7; spawnGlowRingPulse(o.x, o.z, 0xfbbf24, C.chantR, 0.9); spawnGlowRingPulse(o.x, o.z, 0x6b7280, C.chantR * 0.55, 0.8); }
           for (const s of actors) {
             if (!skillTargetOk(s)) continue;
+            if ((s.cultImmuneT || 0) > 0) continue;
             if (Math.hypot(s.x - o.x, s.z - o.z) <= C.chantR) {
+              if (ef.ringT > 0.62) spawnGlowRingPulse(s.x, s.z, 0xfde047, 1.3, 0.6);
+              if (isLocalSim(s) && !s.isPlayer && !s.remote) { s.pullAge = (s.pullAge || 0) + dt; if (s.pullAge > 2.5 && Math.random() < dt * 0.4) { s.cultImmuneT = 2.5; s.pullT = 0; s.slowT = 0; s.pullAge = 0; continue; } }
               if ((s.slowT || 0) <= 0.1 && s.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🙏 The sermon drags at your mind — slowed and pulled in!" : "🙏 被洗腦布道牽制：減速並被慢慢拉近！";
               applySlow(s, C.chantSlowK, 0.35);
               s.pullT = 0.35; s.pullX = o.x; s.pullZ = o.z;
               if (isLocalSim(s)) { /* pull is applied in the actor update */ }
             }
           }
-          if (ef.life <= 0) o.chantT = 0;
+          if (ef.life <= 0) { o.chantT = 0; o.cultBoostT = C.chantBoostSec; }
         } else if (ef.kind === "slipper") {
           const A = BAL.aunt, tg = ef.target;
           let tx, tz;
@@ -14923,7 +14962,8 @@
             else if (!isWorldPointBlocked(g.position.x + stx, g.position.z, 0.4)) g.position.x += stx;
             else if (!isWorldPointBlocked(g.position.x, g.position.z + stz, 0.4)) g.position.z += stz;
             g.rotation.y = Math.atan2(dx, dz);
-            ef.step -= dt; g.position.y = Math.abs(Math.sin((ef.maxLife - ef.life) * 14)) * 0.18;
+            ef.step -= dt; const ph = (ef.maxLife - ef.life) * 11; g.position.y = Math.abs(Math.sin(ph)) * 0.06;
+            const L = g.userData.limbs; if (L) { const sw = Math.sin(ph); L.legL.rotation.x = sw * 0.9; L.legR.rotation.x = -sw * 0.9; L.armL.rotation.x = -2.3 + sw * 0.25; L.armR.rotation.x = -2.3 - sw * 0.25; }
             if (ef.step <= 0) { ef.step = 0.22; sound.playHeroSkillSound("cult_leader", "R", g.position.x, g.position.z, player ? player.x : g.position.x, player ? player.z : g.position.z); }
             if (d < 1.1) {
               ef.life = 0;
