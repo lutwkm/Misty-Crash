@@ -1643,6 +1643,7 @@
     </div>
 
     <!-- 結算彈窗 -->
+    <div id="launchLoading" style="display:none;position:fixed;inset:0;z-index:99999;background:#05080cee;color:#e8d9a8;align-items:center;justify-content:center;font:600 22px sans-serif;letter-spacing:2px"></div>
     <div id="modalResult" class="modal-mask">
       <div class="survival-panel modal-card result-card" style="text-align:center;">
         <h3 id="resultHeading" style="font-size:24px; color:#fbbf24; margin-bottom:10px;">對局結束</h3>
@@ -3073,7 +3074,7 @@
         this.envTimer -= dt;
         if (this.envTimer <= 0) {
           this.envTimer = 7 + Math.random() * 6;
-          if (this.ambOn && typeof running !== "undefined" && running) this.fx(1850 + Math.random() * 450, 2350, 0.11, "sine", 0.02); // 只在對局中、很輕的蟲鳥聲；主選單不播
+          if (this.ambOn && typeof running !== "undefined" && running) this.fx(1850 + Math.random() * 450, 2350, 0.11, "sine", 0.008); // 只在對局中、很輕的蟲鳥聲；主選單不播
         }
       }
       heartbeat(intensity, nowMs) {
@@ -3136,11 +3137,11 @@
       // 海浪：低頻海潮聲，離海岸越近越明顯；木麻黃林間的風聲；蟲鳴；湖邊蛙鳴；遠處犬吠與夜鷺
       updateKinmen(dt, fx, fz, raining) {
         try {
-          if (!this.started || this.muted || !this.ctx || !this._natOut(0.36) || this.ctx.state !== "running") return;
+          if (!this.started || this.muted || !this.ctx || !this._natOut(0.17) || this.ctx.state !== "running") return;
           if (!this.ambOn) { this.muteNature(false); return; }
           const ctx = this.ctx, now = ctx.currentTime;
           if (!this._kmBed) {
-            const mk = (type, f, q) => { const s = ctx.createBufferSource(); s.buffer = this._noiseBuf(); s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q || 0.7; const g = ctx.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(this._natOut(0.36)); s.start(0, Math.random() * 2); return { g, fl, s }; };
+            const mk = (type, f, q) => { const s = ctx.createBufferSource(); s.buffer = this._noiseBuf(); s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q || 0.7; const g = ctx.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(this._natOut(0.17)); s.start(0, Math.random() * 2); return { g, fl, s }; };
             const surf = mk("lowpass", 520, 0.5), foam = mk("bandpass", 1500, 0.6), wind = mk("bandpass", 2600, 1.1);
             const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.11; lg.gain.value = 0.5; lfo.connect(lg); lg.connect(surf.g.gain); lfo.start();
             this._kmBed = { surf, foam, wind }; this._kmT = { cricket: 1, frog: 3, dog: 80 + Math.random() * 60, heron: 110 + Math.random() * 90 }; this._kmPh = 0;
@@ -3153,11 +3154,11 @@
           this._kmBed.foam.g.gain.setTargetAtTime((0.001 + 0.006 * near) * swell, now, 0.8);
           this._kmBed.wind.g.gain.setTargetAtTime((0.0025 + 0.003 * Math.max(0, Math.sin(this._kmPh * 0.23))) * (raining ? 0.6 : 1), now, 1.2);
           const T = this._kmT; T.cricket -= dt; T.frog -= dt; T.dog -= dt; T.heron -= dt;
-          const tone = (f, dur, v, t0, type, am) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t0); const o2 = am ? ctx.createOscillator() : null; g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.02); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); if (am) { const a2 = ctx.createGain(); a2.gain.value = v * 0.9; o2.frequency.value = am; o2.connect(a2); a2.connect(g.gain); o2.start(t0); o2.stop(t0 + dur + 0.05); } o.connect(g); g.connect(this._natOut(0.36)); o.start(t0); o.stop(t0 + dur + 0.05); };
+          const tone = (f, dur, v, t0, type, am) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t0); const o2 = am ? ctx.createOscillator() : null; g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.02); g.gain.linearRampToValueAtTime(0.0001, t0 + dur); if (am) { const a2 = ctx.createGain(); a2.gain.value = v * 0.9; o2.frequency.value = am; o2.connect(a2); a2.connect(g.gain); o2.start(t0); o2.stop(t0 + dur + 0.05); } o.connect(g); g.connect(this._natOut(0.17)); o.start(t0); o.stop(t0 + dur + 0.05); };
           if (T.cricket <= 0 && !raining) { T.cricket = 0.7 + Math.random() * 1.8; const f = 4100 + Math.random() * 700; tone(f, 0.35 + Math.random() * 0.3, 0.0035 + Math.random() * 0.002, now + 0.02, "sine", 38); }
           if (T.frog <= 0) { T.frog = (raining ? 0.5 : 1.4) + Math.random() * 2.5; if (lakeNear > 0.05) { const n = 2 + Math.floor(Math.random() * 3), v = 0.012 * lakeNear + 0.002; for (let i = 0; i < n; i++) tone(520 + Math.random() * 90, 0.07, v, now + 0.03 + i * 0.11, "square", 52); } }
-          if (T.dog <= 0) { T.dog = 90 + Math.random() * 110; const n = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) { const t0 = now + 0.05 + i * 0.42, o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(430, t0); o.frequency.exponentialRampToValueAtTime(230, t0 + 0.2); lp.type = "lowpass"; lp.frequency.value = 900; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.0075, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.24); o.connect(lp); lp.connect(g); g.connect(this._natOut(0.36)); if (this.reverbNode) g.connect(this.reverbNode); o.start(t0); o.stop(t0 + 0.28); } }
-          if (T.heron <= 0) { T.heron = 130 + Math.random() * 150; const t0 = now + 0.05, s = ctx.createBufferSource(); s.buffer = this._noiseBuf(); const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(900, t0); bp.frequency.exponentialRampToValueAtTime(420, t0 + 0.25); bp.Q.value = 3; const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.016, t0 + 0.04); g.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.34); s.connect(bp); bp.connect(g); g.connect(this._natOut(0.36)); if (this.reverbNode) g.connect(this.reverbNode); s.start(t0, Math.random(), 0.4); }
+          if (T.dog <= 0) { T.dog = 90 + Math.random() * 110; const n = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) { const t0 = now + 0.05 + i * 0.42, o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = "sawtooth"; o.frequency.setValueAtTime(430, t0); o.frequency.exponentialRampToValueAtTime(230, t0 + 0.2); lp.type = "lowpass"; lp.frequency.value = 900; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.0075, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.24); o.connect(lp); lp.connect(g); g.connect(this._natOut(0.17)); if (this.reverbNode) g.connect(this.reverbNode); o.start(t0); o.stop(t0 + 0.28); } }
+          if (T.heron <= 0) { T.heron = 130 + Math.random() * 150; const t0 = now + 0.05, s = ctx.createBufferSource(); s.buffer = this._noiseBuf(); const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(900, t0); bp.frequency.exponentialRampToValueAtTime(420, t0 + 0.25); bp.Q.value = 3; const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.016, t0 + 0.04); g.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.34); s.connect(bp); bp.connect(g); g.connect(this._natOut(0.17)); if (this.reverbNode) g.connect(this.reverbNode); s.start(t0, Math.random(), 0.4); }
         } catch (e) {}
       }
       // 摩托車引擎：騎乘中的車（依與鏡頭距離、車速調整）。gain 0 時關閉
@@ -3201,14 +3202,14 @@
       }
       updateRain(dt, raining, foliage) {
         try {
-          if (!this.started || this.muted || !this.ctx || !this._natOut(0.6) || this.ctx.state !== "running") return;
+          if (!this.started || this.muted || !this.ctx || !this._natOut(0.27) || this.ctx.state !== "running") return;
           if (!this.ambOn) { this.muteNature(false); return; }
           const ctx = this.ctx, now = ctx.currentTime;
           if (!this._rainBed) {
             const src = ctx.createBufferSource(); src.buffer = this._noiseBuf(); src.loop = true;
             const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 650;
             const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5200;
-            const g = ctx.createGain(); g.gain.value = 0; src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(this._natOut(0.6));
+            const g = ctx.createGain(); g.gain.value = 0; src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(this._natOut(0.27));
             src.start(0, Math.random()); this._rainBed = g; this._rainLp = lp; this._patAcc = 0; this._dripAcc = 0;
           }
           const f = Math.max(0, Math.min(1, foliage || 0)), k = raining ? 1 : 0;
@@ -3223,7 +3224,7 @@
             const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2400 + Math.random() * 3800; bp.Q.value = 1.6;
             const g = ctx.createGain(), t = now + Math.random() * 0.03, v = (0.016 + 0.03 * f) * (0.5 + Math.random() * 0.8), d = 0.025 + Math.random() * 0.045;
             g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0004, t + d);
-            s.connect(bp); bp.connect(g); g.connect(this._natOut(0.6)); s.start(t, Math.random() * 1.5, d + 0.02);
+            s.connect(bp); bp.connect(g); g.connect(this._natOut(0.27)); s.start(t, Math.random() * 1.5, d + 0.02);
           }
           // 偶爾的水珠滴落（樹冠下才有）
           this._dripAcc += dt * 3.2 * f;
@@ -3232,7 +3233,7 @@
             const o = ctx.createOscillator(), g = ctx.createGain(), t = now + 0.01, f0 = 1500 + Math.random() * 1400;
             o.type = "sine"; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 0.62, t + 0.07);
             g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.012, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0003, t + 0.09);
-            o.connect(g); g.connect(this._natOut(0.6)); if (this.reverbNode) g.connect(this.reverbNode); o.start(t); o.stop(t + 0.11);
+            o.connect(g); g.connect(this._natOut(0.27)); if (this.reverbNode) g.connect(this.reverbNode); o.start(t); o.stop(t + 0.11);
           }
         } catch (e) {}
       }
@@ -6879,6 +6880,22 @@
       if (c1 !== c2) return (navEdge[r1 * navCols + Math.min(c1, c2)] & 1) !== 0;
       return (navEdge[Math.min(r1, r2) * navCols + c1] & 2) !== 0;
     }
+    let _navMain = null;
+    function navMainOk(x, z) { // 此點所在的導航格是否與出生區主連通區相連（出生點不可落在被殘骸圍住的小袋子）
+      if (!navGrid) return true;
+      if (!_navMain || _navMain.g !== navGrid) {
+        const seen = new Uint8Array(navCols * navRows), cs = MAP.crashSpots[0];
+        let c0 = Math.floor((cs.x + WORLD_HALF_W) / NAV_CELL), r0 = Math.floor((cs.z + WORLD_HALF_H) / NAV_CELL), best = -1;
+        for (let rad = 0; rad < 8 && best < 0; rad++) for (let dr = -rad; dr <= rad && best < 0; dr++) for (let dc = -rad; dc <= rad; dc++) { const c = c0 + dc, r = r0 + dr; if (c >= 0 && c < navCols && r >= 0 && r < navRows && navGrid[r * navCols + c] === 0) { best = r * navCols + c; break; } }
+        const q = [];
+        if (best >= 0) { seen[best] = 1; q.push(best); }
+        while (q.length) { const i = q.pop(), c = i % navCols, r = (i / navCols) | 0; for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nc = c + dc, nr = r + dr; if (nc < 0 || nc >= navCols || nr < 0 || nr >= navRows) continue; const j = nr * navCols + nc; if (seen[j] || navGrid[j] !== 0) continue; seen[j] = 1; q.push(j); } }
+        _navMain = { g: navGrid, seen };
+      }
+      const c = Math.floor((x + WORLD_HALF_W) / NAV_CELL), r = Math.floor((z + WORLD_HALF_H) / NAV_CELL);
+      if (c < 0 || c >= navCols || r < 0 || r >= navRows) return false;
+      return _navMain.seen[r * navCols + c] === 1;
+    }
     function buildNavigationGrid() {
       navCols = Math.ceil((WORLD_HALF_W * 2) / NAV_CELL);
       navRows = Math.ceil((WORLD_HALF_H * 2) / NAV_CELL);
@@ -8666,7 +8683,7 @@
         const area = Math.PI * isl.rx * isl.rz;
         const k = area / 1400; // 以 ~1400 m² 為基準
         let idx = isl.seed * 100;
-        const nh = Math.max(6, Math.round(area / 100));
+        const nh = Math.max(4, Math.round(area / 230));
         const hide = (kind, frac, minD, maxD, hexes) => { for (let i = 0; i < Math.max(1, Math.round(nh * frac)); i++) { const p = pick(isl, minD, maxD, 2.4, 5.2, 90); if (p) addHide(kind === "scrub" ? "rockPlain" : kind, p.x, p.z, hexes); } };
         const naupaka = [0x6f9a5a, 0x7ea866, 0x5f8a4f];
         if (isl.biome === "jungle") {
@@ -8683,7 +8700,7 @@
           for (let i = 0; i < Math.round(16 * k); i++) { const p = pick(isl, 3, 99, 1.4, 3.0); if (p) addTreeFern(p.x, p.z, 0.9 + Math.random() * 0.5); }
           for (let i = 0; i < Math.round(10 * k); i++) { const p = pick(isl, 3, 99, 1.6, 3.0); if (p) addBanana(p.x, p.z, 0.95 + Math.random() * 0.4); }
           for (let i = 0; i < Math.round(5 * k); i++) { const p = pick(isl, 2.5, 99, 1.2, 5.0); if (p) addBush(p.x, p.z, 0.95 + Math.random() * 0.3, i % 2 ? hibiscusMat : plumeriaMat, i % 3 === 0); }
-          for (let i = 0; i < Math.round(8 * k); i++) { const p = pick(isl, 2, 99, 1.4, 4.4); if (p) addRock(p.x, p.z, 0.8 + Math.random() * 1.0, false); }
+          for (let i = 0; i < Math.round(3 * k); i++) { const p = pick(isl, 2, 99, 1.4, 4.4); if (p) addRock(p.x, p.z, 0.8 + Math.random() * 1.0, false); }
           for (let i = 0; i < Math.round(60 * k); i++) { const p = pick(isl, 2, 99, 0.6, 1.1, 20); if (p) ferns.push(p); }
           for (let i = 0; i < Math.round(480 * k); i++) { const p = pick(isl, 1, 99, 0.3, 0.0, 16); if (p) addGrassPts(key, p.x, p.z); }
         } else if (isl.biome === "dry") {
@@ -8691,19 +8708,19 @@
           for (let i = 0; i < Math.round(8 * k); i++) { const p = pick(isl, 5, 99, 2.2, 5.0); if (p) addUmbrellaTree(p.x, p.z, 0.85 + Math.random() * 0.3, idx++, true); }
           for (let i = 0; i < Math.round(9 * k); i++) { const p = pick(isl, 1.6, 6, 1.0, 4.0); if (p) addBush(p.x, p.z, 0.8 + Math.random() * 0.3, plumeriaMat, i % 2 === 0, naupaka); }
           for (let i = 0; i < Math.round(8 * k); i++) { const p = pick(isl, 4, 99, 1.2, 4.0); if (p) addBush(p.x, p.z, 0.8 + Math.random() * 0.3, null, i % 3 === 0, [0x7d8244, 0x6c7a3c, 0x8d8a4c]); }
-          for (let i = 0; i < Math.round(8 * k); i++) { const p = pick(isl, 2, 99, 1.4, 4.4); if (p) addRock(p.x, p.z, 0.8 + Math.random() * 1.0, false); }
+          for (let i = 0; i < Math.round(3 * k); i++) { const p = pick(isl, 2, 99, 1.4, 4.4); if (p) addRock(p.x, p.z, 0.8 + Math.random() * 1.0, false); }
           for (let i = 0; i < Math.round(520 * k); i++) { const p = pick(isl, 1, 99, 0.3, 0.0, 16); if (p) addGrassPts(key, p.x, p.z); }
         } else if (isl.biome === "volcano") {
           for (let i = 0; i < Math.round(8 * k); i++) { const p = pick(isl, 3, 99, 1.8, 4.6); if (p) addLehua(p.x, p.z, 0.9 + Math.random() * 0.5, idx++); }
           for (let i = 0; i < Math.round(4 * k); i++) { const p = pick(isl, 1.8, 7, 2.2, 4.6); if (p) addPalm(p.x, p.z, 0.8 + Math.random() * 0.4, idx++); }
-          for (let i = 0; i < Math.round(17 * k); i++) { const p = pick(isl, 1.6, 99, 1.3, 3.6); if (p) addRock(p.x, p.z, 0.7 + Math.random() * 1.0, true); }
+          for (let i = 0; i < Math.round(7 * k); i++) { const p = pick(isl, 1.6, 99, 1.3, 3.6); if (p) addRock(p.x, p.z, 0.7 + Math.random() * 1.0, true); }
           for (let i = 0; i < Math.round(4 * k); i++) { const p = pick(isl, 3, 99, 1.0, 5.4); if (p) addBush(p.x, p.z, 0.8 + Math.random() * 0.25, null, i % 2 === 0, [0x55703a, 0x4a6634, 0x607a3e]); }
           for (let i = 0; i < Math.round(90 * k); i++) { const p = pick(isl, 1.2, 99, 0.3, 0.0, 16); if (p) addGrassPts(key, p.x, p.z); }
           for (let i = 0; i < Math.round(22 * k); i++) { const p = pick(isl, 2, 99, 0.6, 1.2, 20); if (p) ferns.push(p); }
         } else { // atoll
           for (let i = 0; i < Math.max(3, Math.round(5 * k * 2.2)); i++) { const p = pick(isl, 1.4, 99, 1.6, 3.4); if (p) addPalm(p.x, p.z, 0.9 + Math.random() * 0.35, idx++); }
           for (let i = 0; i < 3; i++) { const p = pick(isl, 1.2, 99, 1.0, 4.2); if (p) addBush(p.x, p.z, 0.7 + Math.random() * 0.2, plumeriaMat, i === 0, naupaka); }
-          for (let i = 0; i < 2; i++) { const p = pick(isl, 1.2, 99, 1.1, 3.4); if (p) addRock(p.x, p.z, 0.6 + Math.random() * 0.6, false); }
+          for (let i = 0; i < 1; i++) { const p = pick(isl, 1.2, 99, 1.1, 3.4); if (p) addRock(p.x, p.z, 0.6 + Math.random() * 0.6, false); }
           for (let i = 0; i < Math.round(40 * Math.max(1, k * 3)); i++) { const p = pick(isl, 1, 99, 0.3, 0.0, 16); if (p) addGrassPts(key, p.x, p.z); }
         }
       }
@@ -8776,7 +8793,7 @@
         hawaii:  [["bird", 3, 99, "nene"], ["bird", 3, 99, "nene"], ["pig", 4, 99], ["pig", 4, 99], ["mongoose", 3, 99], ["turtle", 0.6, 2.4], ["turtle", 0.6, 2.4], ["crab", 0.8, 3], ["crab", 0.8, 3]],
         south:   [["crab", 0.8, 3], ["crab", 0.8, 3], ["bird", 0.8, 3, "tern"], ["bird", 0.8, 3, "tern"], ["turtle", 0.6, 2.4], ["mongoose", 3, 99]]
       };
-      for (const isl of ARCH_ISLANDS) for (const f of (fauna[isl.id] || [])) spawnAnimal(f[0], isl, f[1], f[2], f[3]);
+      for (const isl of ARCH_ISLANDS) { const seen = {}; for (const f of (fauna[isl.id] || [])) { const key = f[0] + (f[3] || ''); if (seen[key]) continue; seen[key] = 1; spawnAnimal(f[0], isl, f[1], f[2], f[3]); } } // 每種動物每島只留一隻
     }
 
     // ===== 荒野群島夜空：星星、月亮與海面月光 =====
@@ -8881,7 +8898,7 @@
       archFishSchools = [];
       const palette = [0x9ad7e8, 0xf2c14e, 0xe97a5b, 0x7fd1a8, 0xc7d4f5];
       let tries = 0;
-      while (archFishSchools.length < 14 && tries++ < 400) {
+      while (archFishSchools.length < 5 && tries++ < 400) {
         const isl = ARCH_ISLANDS[Math.floor(Math.random() * ARCH_ISLANDS.length)];
         const a = Math.random() * Math.PI * 2;
         const e = archIslandEdge(isl, a);
@@ -8889,7 +8906,7 @@
         const w = archIslandWorld(isl, Math.cos(a) * f * e * isl.rx, Math.sin(a) * f * e * isl.rz);
         if (!archIsWater(w.x, w.z, 4.5) || archLandDepth(w.x, w.z) > -2.5) continue;
         const col = palette[archFishSchools.length % palette.length];
-        const n = 4 + Math.floor(Math.random() * 4);
+        const n = 3 + Math.floor(Math.random() * 2);
         const fish = [];
         for (let i = 0; i < n; i++) {
           const m = makeFishMesh(col, 0.9 + Math.random() * 0.8);
@@ -9510,7 +9527,7 @@
       };
       const col = (x, z, hx, hz, ry, kind) => obstacles.push({ shape: "box", x, z, hx, hz, rotY: ry || 0, kind: kind || "ruin" });
       const circ = (x, z, r, kind) => obstacles.push({ shape: "circle", x, z, r, kind: kind || "ruin" });
-      let vineBudget = 60;
+      let vineBudget = 18;
       const hangVine = (x, y, z, h, ry) => {
         if (vineBudget <= 0) return;
         vineBudget--;
@@ -9550,7 +9567,7 @@
         rd.rotation.x = -Math.PI / 2; rd.position.set(s[0], 0.045, s[1]); rd.receiveShadow = true; worldGroup.add(rd);
       });
       const mossPO = M.moss.clone(); mossPO.polygonOffset = true; mossPO.polygonOffsetFactor = -6; mossPO.polygonOffsetUnits = -6;
-      for (let i = 0; i < 70; i++) {
+      for (let i = 0; i < 22; i++) {
         const mm = new THREE.Mesh(new THREE.CircleGeometry(rr(0.8, 2.4), 8), mossPO);
         mm.rotation.x = -Math.PI / 2; mm.position.set(rr(-70, 70), 0.06, rr(-54, 54)); mm.receiveShadow = true; worldGroup.add(mm);
       }
@@ -9919,7 +9936,7 @@
 
       // ================= 零星殘垣與石堆 =================
       const PV = COLONY.paved;
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 9; i++) {
         const x = rr(-PV.hx + 4, PV.hx - 4), z = rr(-PV.hz + 4, PV.hz - 4);
         if (Math.abs(x - px) < S0 + 4 && Math.abs(z - pz) < S0 + 4) continue;
         if (x > ch.x0 - 4 && x < ch.x1 + 4 && z < ch.z1 + 5 && z > ch.z0 - 3) continue;
@@ -10235,7 +10252,7 @@
         leafBright: new THREE.MeshStandardMaterial({ color: 0x3d8a3a, roughness: 0.92 }), leafDeep: new THREE.MeshStandardMaterial({ color: 0x1f5530, roughness: 0.93 }),
         bloom: new THREE.MeshStandardMaterial({ color: 0xd4421f, emissive: 0x3a0e04, roughness: 0.8 })
       };
-      const wantOuter = 16, wantInner = 0, leafKit = colonyLeafKit(), vineSp = [];
+      const wantOuter = 8, wantInner = 0, leafKit = colonyLeafKit(), vineSp = [];
       const inTown = (x, z) => colonyOnStone(x, z);
       while ((nOuter < wantOuter || nInner < wantInner) && tries < 4200) {
         tries++;
@@ -10271,10 +10288,10 @@
       // 地面蕨叢、枯葉、散落石塊（遠景填充）
       const fernMat = new THREE.MeshStandardMaterial({ color: 0x24512a, roughness: 1, side: THREE.DoubleSide });
       const fernGeo = new THREE.ConeGeometry(0.32, 0.5, 6, 1, true);
-      const ferns = new THREE.InstancedMesh(fernGeo, fernMat, 260);
+      const ferns = new THREE.InstancedMesh(fernGeo, fernMat, 80);
       const dm = new THREE.Object3D();
       let fc = 0;
-      for (let i = 0; i < 700 && fc < 260; i++) {
+      for (let i = 0; i < 700 && fc < 80; i++) {
         const x = -WORLD_HALF_W + 3 + Math.random() * (WORLD_HALF_W * 2 - 6), z = -WORLD_HALF_H + 3 + Math.random() * (WORLD_HALF_H * 2 - 6);
         if (inTown(x, z) && Math.random() < 0.6) continue;
         if (isWorldPointBlocked(x, z, 0.8)) continue;
@@ -10283,7 +10300,7 @@
       }
       ferns.count = fc; ferns.instanceMatrix.needsUpdate = true; worldGroup.add(ferns);
       // 中美洲植物：龍舌蘭、柱仙人掌、香蕉（實例化，只增加 3 個繪製呼叫）
-      const PYp = COLONY.pyr, plantSpec = [["agave", 85], ["cactus", 30], ["banana", 34]];
+      const PYp = COLONY.pyr, plantSpec = [["agave", 28], ["cactus", 10], ["banana", 12]];
       plantSpec.forEach(([kind, want]) => {
         const asset = colonyPlantAsset(kind), inst = new THREE.InstancedMesh(asset.geo, asset.mat, want), o3 = new THREE.Object3D();
         let c = 0;
@@ -10299,7 +10316,7 @@
         inst.count = c; inst.instanceMatrix.needsUpdate = true; inst.castShadow = true; worldGroup.add(inst);
       });
       // 花卉：成片點綴在石地邊緣、叢林灣與廢墟旁（避開道路與金字塔）
-      [["bougainvillea", 46], ["hibiscus", 30], ["marigold", 90], ["heliconia", 34], ["plumeria", 14]].forEach(([kind, want]) => {
+      [["bougainvillea", 12], ["hibiscus", 8], ["marigold", 28], ["heliconia", 10], ["plumeria", 5]].forEach(([kind, want]) => {
         const asset = colonyFlowerAsset(kind), inst = new THREE.InstancedMesh(asset.geo, asset.mat, want), o3 = new THREE.Object3D();
         let c = 0, cx0 = 0, cz0 = 0, inCl = 0;
         for (let i = 0; i < want * 30 && c < want; i++) {
@@ -10319,7 +10336,7 @@
       const crownMat = new THREE.MeshStandardMaterial({ color: 0x2f6a3a, roughness: 0.9 });
       let cb = 0;
       let cbStone = 0;
-      for (let i = 0; i < 400 && cb < 10; i++) {
+      for (let i = 0; i < 400 && cb < 4; i++) {
         const x = -WORLD_HALF_W + 6 + Math.random() * (WORLD_HALF_W * 2 - 12), z = -WORLD_HALF_H + 6 + Math.random() * (WORLD_HALF_H * 2 - 12);
         if (isWorldPointBlocked(x, z, 3.2)) continue;
         if (Math.abs(x - PYp.x) < PYp.tiers[0] + 4 && Math.abs(z - PYp.z) < PYp.tiers[0] + 4) continue;
@@ -10338,23 +10355,23 @@
     function buildColonyCreepers(worldGroup, spots) {
       const kit = colonyLeafKit(), geo = kit.geos.bush[0], o3 = new THREE.Object3D(), cc = new THREE.Color();
       const mk = (n) => { const m = new THREE.InstancedMesh(geo, kit.mats.ramon, n); m.setColorAt(0, new THREE.Color(1, 1, 1)); worldGroup.add(m); return m; };
-      const trunkV = mk(420), floorV = mk(360); let nt = 0, nf = 0;
+      const trunkV = mk(130), floorV = mk(110); let nt = 0, nf = 0;
       for (const [x, z, hMax] of spots) {
         const turns = 1.3 + Math.random() * 1.2, n = 9 + Math.floor(Math.random() * 6), ph = Math.random() * 6.28;
-        for (let k = 0; k < n && nt < 420; k++) {
+        for (let k = 0; k < n && nt < 130; k++) {
           const u = k / n, a = ph + u * turns * Math.PI * 2, r = 0.55 - u * 0.08;
           o3.position.set(x + Math.cos(a) * r, 0.25 + u * Math.min(3.1, hMax), z + Math.sin(a) * r); o3.rotation.set((Math.random() - 0.5) * 0.4, -a, (Math.random() - 0.5) * 0.4);
           const sc = 0.2 + Math.random() * 0.12; o3.scale.set(sc, sc, sc); o3.updateMatrix(); trunkV.setMatrixAt(nt, o3.matrix);
           cc.setHSL(0.28 + Math.random() * 0.05, 0.45, 0.5 + Math.random() * 0.18); trunkV.setColorAt(nt, cc); nt++;
         }
-        for (let k = 0; k < 4 && nf < 360; k++) { // 樹根旁貼地蔓生
+        for (let k = 0; k < 4 && nf < 110; k++) { // 樹根旁貼地蔓生
           const a = Math.random() * 6.28, d = 0.8 + Math.random() * 2.2;
           o3.position.set(x + Math.cos(a) * d, 0.08, z + Math.sin(a) * d); o3.rotation.set(-Math.PI / 2 + (Math.random() - 0.5) * 0.4, Math.random() * 6.28, 0);
           const sc = 0.3 + Math.random() * 0.25; o3.scale.set(sc, sc, sc); o3.updateMatrix(); floorV.setMatrixAt(nf, o3.matrix); cc.setHSL(0.27 + Math.random() * 0.05, 0.45, 0.46 + Math.random() * 0.16); floorV.setColorAt(nf, cc); nf++;
         }
       }
       // 外圍石地帶：低矮蔓生葉叢，攀在碎石與殘牆邊
-      for (let i = 0; i < 700 && nf < 360; i++) {
+      for (let i = 0; i < 700 && nf < 110; i++) {
         const x = (Math.random() * 2 - 1) * (WORLD_HALF_W - 5), z = (Math.random() * 2 - 1) * (WORLD_HALF_H - 5);
         if (!colonyInside(x, z, 2) || colonyOnStone(x, z) || isWorldPointBlocked(x, z, 0.6)) continue;
         o3.position.set(x, 0.08, z); o3.rotation.set(-Math.PI / 2 + (Math.random() - 0.5) * 0.4, Math.random() * 6.28, 0);
@@ -11431,7 +11448,7 @@
 
       // ===== 灌木與高粱叢（可蹲伏）=====
       const bushSpots = []; const tryBush = (x, z, m) => { if (!kinmenInside(x, z, 2) || kmInLake(x, z, 2) || kmOnRoad(x, z) || !freeSpot(x, z, 2) || isWorldPointBlocked(x, z, 1.2)) return false; if (bushes.some((b) => Math.hypot(b.x - x, b.z - z) < 5.5)) return false; bushSpots.push([x, z]); return true; };
-      let nb = 0; for (let t = 0; t < 1200 && nb < 46; t++) { const x = -145 + R() * 290, z = -92 + R() * 134; if (tryBush(x, z)) nb++; }
+      let nb = 0; for (let t = 0; t < 1200 && nb < 22; t++) { const x = -(KM_X - 3) + R() * 2 * (KM_X - 3), z = -92 + R() * 134; if (tryBush(x, z)) nb++; }
       bushSpots.forEach(([x, z], i) => { const g = new THREE.Group(); g.position.set(x, 0, z); const bs = 0.95 + R() * 0.35; const ball = foliageAssets.buildFluffyFoliageBall(bs, i, true, true); ball.position.set(0, 0.44 * bs, 0); g.add(ball); worldGroup.add(g); forestFoliageSwayList.push({ mesh: g, x, z, phase: R() * 6, freq: 1.4 + R(), amp: 0.03 }); bushes.push({ x, z, r: 1.7 * bs, isDense: i % 3 === 0, mesh: g, mat: "leaf" }); });
       { const clump = (x, z) => { const mg = new THREE.Group(); mg.position.set(x, 0, z); const mm = new THREE.Mesh(sgM, new THREE.MeshStandardMaterial({ map: sorgTex, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 })); const mu = []; for (let k = 0; k < 5; k++) { const m2 = new THREE.Mesh(sgM, mm.material); m2.position.set((R() - 0.5) * 1.8, 0, (R() - 0.5) * 1.8); m2.rotation.y = R() * 6; m2.scale.setScalar(1.1 + R() * 0.4); mg.add(m2); } worldGroup.add(mg); bushes.push({ x, z, r: 1.9, isDense: true, mesh: mg, mat: "leaf" }); };
         for (let i = 0; i < 9; i++) { const x = -96 + R() * 44, z = 17 + R() * 8; if (!bushes.some((b) => Math.hypot(b.x - x, b.z - z) < 4)) clump(x, z); } }
@@ -12125,7 +12142,7 @@
       // ===== 灌木、蕨類 =====
       const shrubProtos = [ftShrubProto(71), ftShrubProto(72), ftShrubProto(73)];
       let nb = 0;
-      for (let t = 0; t < 1600 && nb < 100; t++) {
+      for (let t = 0; t < 1600 && nb < 38; t++) {
         const x = -94 + rnd() * 188, z = -68 + rnd() * 136;
         if (!forestInside(x, z, 3) || isNonSoilZone(x, z, 0.9) || forestSwampAt(x, z, 1) || forestBrambleAt(x, z, 1) || bushes.some((b) => Math.hypot(b.x - x, b.z - z) < 5.5) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 1.9) || obstacles.some((o) => o.shape === "circle" && Math.hypot(o.x - x, o.z - z) < o.r + 1.2)) continue;
         const dense = nb % 3 === 0, sc = (dense ? 1.15 : 0.9) + rnd() * 0.3, g = new THREE.Group(); g.position.set(x, forestHillH(x, z), z);
@@ -16424,9 +16441,10 @@
         const diffBonus = 0.0;
 
         const spawnSurvivor = (name, hObj, isPlayer, x, z, sectorIdx = 0) => {
-          if (isWorldPointBlocked(x, z, 0.5) || !isReachableXZ(x, z)) { // 出生點壓在障礙上或被碎片圍住：向外找最近的可到達空位
+          const okAt = (px, pz, rad) => !isWorldPointBlocked(px, pz, rad) && isReachableXZ(px, pz) && navMainOk(px, pz);
+          if (!okAt(x, z, 0.95)) { // 出生點壓在障礙上、貼著殘骸或被碎片圍住：向外找最近的寬鬆可到達空位
             let done = false;
-            for (let r = 1; r <= 10 && !done; r += 1) for (let k = 0; k < 16; k++) { const an = k * Math.PI / 8, nx = x + Math.cos(an) * r, nz = z + Math.sin(an) * r; if (!isWorldPointBlocked(nx, nz, 0.5) && isReachableXZ(nx, nz)) { x = nx; z = nz; done = true; break; } }
+            for (const rad of [0.95, 0.5]) { for (let r = 1; r <= 10 && !done; r += 1) for (let k = 0; k < 16; k++) { const an = k * Math.PI / 8, nx = x + Math.cos(an) * r, nz = z + Math.sin(an) * r; if (okAt(nx, nz, rad)) { x = nx; z = nz; done = true; break; } } if (done) break; }
           }
           const rig = createArticulatedCharacter(hObj);
           rig.root.position.set(x, 0, z);
@@ -20030,9 +20048,17 @@
         loadSelectedHeroShowcase();
         broadcastPresence();
       } else {
-        launchSurvivalBattle(false);
+        launchWithLoading();
       }
     });
+    function launchWithLoading() {
+      // 先顯示「載入中」並讓畫面真的畫出來，再做同步的場景建置，避免按下去像當機
+      const el = document.getElementById("launchLoading");
+      el.textContent = currentLang === "en" ? "Loading..." : "載入中…"; el.style.display = "flex";
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
+        try { launchSurvivalBattle(false); } finally { el.style.display = "none"; }
+      }, 30)));
+    }
 
     (function setupDropBtn() {
       const d = document.getElementById("btnDropItem");
@@ -20108,7 +20134,7 @@
     document.getElementById("btnResultAgain").addEventListener("click", () => {
       document.getElementById("modalResult").style.display = "none";
       running = false;
-      launchSurvivalBattle(false);
+      launchWithLoading();
     });
 
 
