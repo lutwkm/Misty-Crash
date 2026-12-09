@@ -315,6 +315,7 @@
     .map-card .map-thumb.forest { background: linear-gradient(160deg, #2f5a33 0%, #1d3a2a 55%, #0e4356 56%, #0e4356 66%, #1d3a2a 67%); }
     .map-card .map-thumb.arch { background: radial-gradient(circle at 28% 42%, #d9c690 0 26%, transparent 27%), radial-gradient(circle at 70% 60%, #d9c690 0 22%, transparent 23%), linear-gradient(160deg, #1a9aa8, #0f6f80); }
     .map-card .map-thumb.kinmen { background: linear-gradient(180deg, #131c33 0 38%, #6d5a40 39% 62%, #1d3a4a 63% 100%), radial-gradient(circle at 30% 50%, #8e3a28 0 18%, transparent 19%); background-blend-mode: normal; }
+    .map-card .map-thumb.polar { background: linear-gradient(180deg, #0f2036 0 36%, #dfe9f2 37% 100%), radial-gradient(circle at 55% 62%, #6fb0d2 0 24%, transparent 25%), linear-gradient(90deg, transparent 70%, #ea580c 71% 88%, transparent 89%); background-blend-mode: normal; }
     .map-card .map-thumb.colony { background: linear-gradient(180deg, #232842 0 40%, #6b5a46 41% 100%), radial-gradient(circle at 70% 55%, #9a8f7a 0 22%, transparent 23%); background-blend-mode: normal; }
     .map-card b { display: block; font-size: 13px; color: #e5e7eb; }
     .map-card small { display: block; font-size: 11px; line-height: 1.35; margin-top: 2px; }
@@ -1357,7 +1358,7 @@
             </div>
             <h3 id="uiSingleCardTitle" style="font-size:20px; font-weight:900; margin:14px 0 6px;">單人求生（Single Player）</h3>
             <p id="uiSingleCardDesc" style="font-size:13px; color:#d1d5db; line-height:1.55;">
-              自由選擇扮演 10 名倖存者或 8 名逃犯，可選迷霧森林、荒野群島或殖民廢城三張地圖，在墳墓、遺跡與大型客機殘骸間展開生存對決。
+              選擇倖存者或逃犯，在墜毀的客機殘骸周圍展開追逐、躲藏與撤離的生存對決。
             </p>
           </div>
           <button type="button" id="uiSingleCardBtn" class="btn-danger-cta" style="padding:12px; font-size:15px;">選擇單人求生 ➔</button>
@@ -1403,13 +1404,17 @@
             <span class="map-thumb kinmen"></span>
             <span><b id="mapKinmenName">🏮 魁莫伊小島</b><small id="mapKinmenDesc">紅磚燕尾古厝聚落、風獅爺、木麻黃防風林、柏油路與可騎的摩托車</small></span>
           </button>
+          <button type="button" id="btnMapPolar" class="map-card" data-map="polar">
+            <span class="map-thumb polar"></span>
+            <span><b id="mapPolarName">❄️ 極地科考站</b><small id="mapPolarDesc">冰湖與薄冰裂縫、橘紅貨櫃實驗室、極夜暴風雪</small></span>
+          </button>
           <button type="button" id="btnMapArch" class="map-card" data-map="archipelago">
             <span class="map-thumb arch"></span>
             <span><b id="mapArchName">🏝️ 荒野群島</b><small id="mapArchDesc">分散的熱帶島嶼、火山、叢林與橋/石徑</small></span>
           </button>
         </div>
         <div class="side-switch">
-          <button type="button" id="btnTabSurv" class="side-btn surv-on">倖存者陣營 (11)</button>
+          <button type="button" id="btnTabSurv" class="side-btn surv-on">倖存者陣營 (12)</button>
           <button type="button" id="btnTabKill" class="side-btn">逃犯陣營 (9)</button>
         </div>
 
@@ -1500,7 +1505,7 @@
         </div>
 
         <div id="roomSyncInfo" style="font-size:11px; color:#86efac; background:rgba(21,128,61,0.16); border:1px solid rgba(34,197,94,0.35); padding:6px 10px; border-radius:6px; text-align:center;">
-          一進入遊戲立即自由行動 · 10 秒準備倒數後逃犯現身（無移速難度加成，由 AI 技巧與戰術決定難度）
+          一進入遊戲立即自由行動 · 10 秒準備倒數後逃犯現身
         </div>
 
         <button type="button" id="btnLockHeroStart" class="btn-danger-cta" style="padding:14px; font-size:16px; width:100%;">
@@ -1626,7 +1631,7 @@
       <div class="survival-panel modal-card">
         <h3 id="uiGuideTitle" style="font-size:20px; color:#fbbf24; margin-bottom:10px;">生存指南</h3>
         <ul id="uiGuideList" style="padding-left:18px; font-size:13px; color:#e5e7eb; line-height:1.68; margin-bottom:16px;">
-          <li><strong>目標</strong>：倖存者撐過 8 分鐘；最後 60 秒直升機降落，攀繩梯登機即可撤離。逃犯在準備 10 秒後現身。人數為 1 逃犯對 5 倖存者，高難度 2 對 7。</li>
+          <li><strong>目標</strong>：倖存者撐過 8 分鐘；最後 60 秒直升機降落，攀繩梯登機即可撤離。逃犯在準備 10 秒後現身。</li>
           <li><strong>倒地與救援</strong>：被擊中會倒地，20 秒內隊友按 <strong>[F]</strong> 可扶起（每人限一次）。</li>
           <li><strong>無線電塔</strong>：啟動可縮短救援倒數，但信號會吸引逃犯。</li>
           <li><strong>躲藏</strong>：在草叢蹲下，或在墳墓、遺跡藏身物旁按 <strong>[F]</strong> 躲進去；停留太久會被雷達標出。</li>
@@ -1790,88 +1795,88 @@
     const EN_HERO_DATA = {
       butcher: {
         name: "Quickblade", title: "Swift Striker", skillName: "Blade Dash", rSkillName: "Killing Intent",
-        skillUsage: "[Controls & Effect] [E] Blade Dash (6s CD): Dash forward with a short-blade slash; [R] Killing Intent (18s CD): Menacing aura in a 8m radius that slows survivors for 2.6s and forces them out of crouch."
+        skillUsage: "[Skills] [E] Blade Dash (6s CD): Dash and slash; a hit counts as a strike and speeds you up for 2s. [R] Killing Intent (18s CD): Survivors within 8m are slowed 2.6s and forced out of crouch; if any are hit you gain a 2.5s speed boost."
       },
       gunman: {
         name: "Wanted Gunman", title: "Ranged Sniper", skillName: "Precision Shot", rSkillName: "Flashbang",
-        skillUsage: "[Controls & Effect] [E] Precision Shot (6.5s CD): 1st hit slows/limps, 2nd hit downs; [R] Tactical Flashbang (20s CD): Lobs a flashbang 6.5m ahead to disorient and slow survivors in a 5.5m radius for 3.0s."
+        skillUsage: "[Skills] [E] Precision Shot (6.5s CD): First hit limps the survivor with a 1.5s stagger; the second downs them. [R] Tactical Flashbang (20s CD): Thrown 6.5m ahead; survivors within 5.5m are dazed and slowed 3s."
       },
       hunter: {
         name: "Feral Hunter", title: "Wolf & Falcon Tracker", skillName: "Dire Wolf Hunt", rSkillName: "Falcon Recon",
-        skillUsage: "[Controls & Effect] [E] Wolf Hunt (16s CD): Unleashes a wolf across bridges with 1.12x paw-print speed boost; [R] Falcon Recon (22s CD): Sends a 3D falcon to mark the nearest survivor within 42m for 5s with a golden beacon and +12% pursuit speed."
+        skillUsage: "[Skills] [E] Wolf Hunt (14s CD): Sends a wolf after survivors who aren't hiding, leaving paw prints that boost your speed by 6%. [R] Falcon Recon (22s CD): A falcon marks the nearest survivor within 42m for 5s (golden beacon through trees); you gain +6% speed meanwhile."
       },
       web_stalker: {
         name: "Grout King", title: "Ranged Snare", skillName: "Cement Spray", rSkillName: "Cement Pool",
-        skillUsage: "[Controls & Effect] [E] Cement Spray (6.5s CD): Encases a hit survivor's feet in cement for 1.3s; [R] Cement Pool (19s CD): Pours a cement slick (2.1m radius, up to 2 for 25s) that sets around the feet of stepping survivors for 1.2s."
+        skillUsage: "[Skills] [E] Cement Spray (6.5s CD): A hit survivor's feet are stuck for 1.3s. [R] Cement Pool (19s CD): Lays a 2.1m-radius cement patch (25s, up to 2); stepping on it sticks feet for 1.2s."
       },
       yandere: {
         name: "Obsessive Lover", title: "Chain Restraint", skillName: "Obsession Chains", rSkillName: "Obsessive Frenzy",
-        skillUsage: "[Controls & Effect] [E] Obsession Chains (9.5s CD): Binds a survivor within 8.8m line-of-sight for 1.5s; [R] Obsessive Frenzy (19s CD): Gains +12% movement speed for 2.4s."
+        skillUsage: "[Skills] [E] Obsession Chains (9.5s CD): Binds a survivor within 8.8m in line of sight for 1.5s. [R] Obsessive Frenzy (19s CD): +12% speed for 2.4s."
       },
       mamas_boy: {
         name: "Mama's Boy", title: "Short-Range Blink", skillName: "Clingy Tantrum", rSkillName: "Crying Tantrum",
-        skillUsage: "[Controls & Effect] [E] Clingy Tantrum (13.0s CD): Short-range blink within 9.5m line-of-sight to 3.2m near a survivor; [R] Crying Tantrum (17s CD): Sonic tantrum in a 5.2m radius slowing nearby survivors by 24% for 2.2s."
+        skillUsage: "[Skills] [E] Clingy Blink (13s CD): Teleports to 3.2m beside a visible survivor within 9.5m. [R] Crying Tantrum (17s CD): Survivors within 5.2m are slowed 24% for 2.2s."
       },
       auntie: {
         name: "Lazy Auntie", title: "Stomp & Slipper", skillName: "Brazen Stomp", rSkillName: "Deadly Slipper",
-        skillUsage: "[Controls & Effect] [E] Brazen Stomp (11s CD): Leaps ~8m forward; on landing, survivors within 4m are stunned for 0.8s; [R] Deadly Slipper (17s CD): Hurls a homing slipper at the nearest survivor within 14m (blocked by walls); a hit slows them 40% for 3s."
+        skillUsage: "[Skills] [E] Brazen Stomp (11s CD): Leaps ~8m; survivors within 4m of the landing are stunned 0.8s. [R] Deadly Slipper (17s CD): A homing slipper chases the nearest survivor within 14m (slides along obstacles); a hit slows 40% for 3s."
       },
       cult_leader: {
         name: "Cult Leader", title: "Zealot Control", skillName: "Brainwashing Sermon", rSkillName: "Fanatic",
-        skillUsage: "[Controls & Effect] [E] Brainwashing Sermon (24s CD): Chants for 5s (you can keep moving); locks onto the single nearest survivor within 20m (no line of sight needed), who is slowed 25% and drawn slowly toward you (tap [F] twice to break free); you gain +15% speed for 3s afterwards; [R] Fanatic (20s CD): Summons a follower that rushes the nearest survivor within 22m for 6s; touching slows 40% for 3s (no down)."
+        skillUsage: "[Skills] [E] Brainwashing Sermon (18s CD): Chant for 5s (you can move), locking the nearest survivor within 20m (no line of sight) — slowed 25% and slowly pulled toward you; tap [F] twice to break free. You gain +15% speed for 3s afterwards. [R] Fanatic (20s CD): A follower rushes the nearest survivor within 22m for 6s; touching slows 40% for 3s (no down)."
       },
       little_fu: {
         name: "Little Fu", title: "Doll Sanctuary", skillName: "Doll Ward",
-        skillUsage: "[Controls & Effect] A nimble 5-year-old girl! Press [E] to activate Doll Ward for 2.5s: becomes completely invulnerable to attacks, immune to all negative status effects, and gains +25% movement speed (14.0s CD)."
+        skillUsage: "[Skills] [E] Doll Ward (11s CD): For 2.5s you can't be attacked, ignore all debuffs, and move 25% faster."
       },
       tai_handsome: {
         name: "Handsome Tai", title: "Decoy Trickster", skillName: "Signed Photo",
-        skillUsage: "[Controls & Effect] Press [E] to toss a Signed Photo decoy lasting 2s that charges the nearest fugitive while granting you a brief sprint boost (9.0s CD)."
+        skillUsage: "[Skills] [E] Signed Photo (9s CD): A 2s decoy rushes the nearest fugitive to draw fire while you sprint away briefly."
       },
       mystic_master: {
         name: "Mystic Master", title: "Spatial Swap", skillName: "Yin-Yang Shift",
-        skillUsage: "[Controls & Effect] Press [E] to lock a Bagua formation onto a random surviving teammate; after a 1s windup you two forcibly swap places. Getting hit during the windup cancels it. Full cooldown starts on cast (7.0s)."
+        skillUsage: "[Skills] [E] Bagua Swap (7s CD): Locks onto a surviving teammate; after a 1s windup you swap places. Getting hit during the windup cancels it."
       },
       painter: {
         name: "Little Painter", title: "Doodle Door", skillName: "Doodle Door",
-        skillUsage: "[Controls & Effect] Press [E] while facing a solid wall, boulder or thick trunk (within ~2m) to paint a door over 1s (stay still). Two doors link into a glowing portal pair: the first person (survivor or fugitive) to step through is carried to the other door, then both doors vanish into paint splatters. Max 2 doors (a 3rd replaces the oldest), no distance limit, 10s cooldown after each paint (doors vanishing doesn't affect it)."
+        skillUsage: "[Skills] [E] Paint Door (10s CD): Face a wall, boulder or thick trunk (within 2m) and stand still 1s to paint a door. Two doors link up: anyone stepping into one is carried to the other, then both vanish. Max 2 doors; a 3rd replaces the oldest."
       },
       counselor: {
         name: "School Counselor", title: "Empathy Stun", skillName: "Unconditional Acceptance",
-        skillUsage: "[Controls & Effect] Press [E] to launch an empathetic garbled text wave at the fugitive, stunning them for 0.8s on impact (9.0s CD)."
+        skillUsage: "[Skills] [E] Unconditional Acceptance (9s CD): Sends a healing text wave at the fugitive; a hit stuns them for 0.8s."
       },
       veterinarian: {
         name: "Veterinarian", title: "Animal Mimic", skillName: "Animal Mimicry",
-        skillUsage: "[Controls & Effect] Press [E] to mimic the nearest wild animal (forest: rabbit, bluebird, squirrel, deer, fox; islands: crab, sea turtle, boar, mongoose, nene goose, tern; colonial ruins: spider monkey, coati, armadillo, iguana, macaw, toucan) for 4.0s while still moving freely! Undetected by fugitive AI, but contact with a fugitive or any fugitive skill still affects you and reverts you to human form (7.0s CD)."
+        skillUsage: "[Skills] [E] Animal Mimicry (11s CD): Become the nearest wild animal for 4s (varies by map); move freely, undetected by fugitives. Contact with a fugitive or their skills reverts you instantly."
       },
       betrayer: {
         name: "Scheming Betrayer", title: "Ally Shove", skillName: "Scapegoat Shove",
-        skillUsage: "[Controls & Effect] When another survivor is within 4.8m, press [E] to shove them toward the nearest fugitive while sprinting away in the opposite direction (7.0s CD)."
+        skillUsage: "[Skills] [E] Shove (7s CD): With a teammate within 4.8m, shove them toward the nearest fugitive and sprint away the opposite way."
       },
       gardener: {
         name: "Forest Maiden", title: "Nature Mimic", skillName: "Bush Disguise",
-        skillUsage: "[Controls & Effect] Press [E] to disguise yourself as a Ghibli-style tree for 4s (in Colonial Ruins you become the nearest local plant: agave, cactus, banana or palm; moving cancels early, 11.0s CD)."
+        skillUsage: "[Skills] [E] Bush Disguise (11s CD): Become a local tree or plant for 4s; fugitives can't see your nameplate or body. Moving cancels it early."
       },
       skater: {
         name: "Skater Kid", title: "High Mobility", skillName: "Pro Skateboard",
-        skillUsage: "[Controls & Effect] Highest base sprint speed! Press [E] to ride your skateboard at high speed for 2.5s (9.0s CD)."
+        skillUsage: "[Skills] [E] Extreme Skateboard (9s CD): Glide fast for 2.5s leaving a trail, shaking off pursuers."
       },
       engineer: {
         name: "Electrical Engineer", title: "Homing Shock", skillName: "High-Voltage Ring",
-        skillUsage: "[Controls & Effect] Press [E] to fire a homing electric ring at the nearest fugitive, paralyzing them for 1.2s on hit (9.0s CD)."
+        skillUsage: "[Skills] [E] Shock Ring (9s CD): Fires a homing ring at the nearest fugitive; a hit paralyzes them for 1.2s."
       },
       camper: {
         name: "Alpine Hiker", title: "Smoke Trail", skillName: "Smoke Trail",
-        skillUsage: "[Controls & Effect] Wilderness-hardened! Press [E] and run: for 3s you leave a trail of smoke puffs behind you. Each puff lingers 4s (oldest fades first), hides you and breaks lock-ons, and fugitives inside it are slowed 30%; they recover once they step out (15s CD)."
+        skillUsage: "[Skills] [E] Smoke Trail (12s CD): For 3s leave smoke puffs as you run; each lasts 4s, hides you and breaks lock-ons, and slows fugitives inside by 30%."
       }
       ,
       tcm_doctor: {
         name: "Retired TCM Doctor", title: "Acupuncture & Cupping Support", skillName: "Acupuncture", rSkillName: "Cupping",
-        skillUsage: "[Controls & Effect] Old and slow, he saves people instead. [E] Acupuncture (12s CD): faintly glowing silver needles drop from above and sink into the body; you and teammates within 7m get +15% speed and faster stamina recovery for 6s (just you if nobody is near); [R] Cupping (17s CD): only on a teammate within 2.8m who was downed less than 20s ago. Instantly revives them and resets their injuries as if they were never hit (the next hit downs them for 20s again)."
+        skillUsage: "[Skills] [E] Acupuncture (12s CD): You and teammates within 7m get +15% speed and faster stamina recovery for 6s. [R] Cupping (17s CD): On a teammate within 2.8m who was downed under 20s ago: revives them and resets their injuries."
       },
       wanted: {
         name: "Most Wanted", title: "Brute Smasher", skillName: "Charge", rSkillName: "Smash",
-        skillUsage: "[Controls & Effect] Big, strong and tireless, but not fast. [E] Charge (12s CD): rush about 9m forward; survivors hit are knocked back and stunned for 1.5s, hitting a wall staggers you briefly; [R] Smash (17s CD): only within 2m. Hitting a person counts as a hit; smashing a hiding spot (bush, rock pile, coffin, gravestone...) forces out whoever is inside, ruins it so nobody can hide there again, and leaves wreckage."
+        skillUsage: "[Skills] [E] Charge (12s CD): Rush ~9m; survivors hit are knocked back and stunned 1.5s; hitting a wall staggers you. [R] Smash (17s CD): Within 2m only; hitting a person counts as a strike; smashing a hiding spot forces out whoever is inside and ruins it for good."
       }
     };
 
@@ -1945,7 +1950,7 @@
         const gl = document.getElementById("uiGuideList");
         if (gl) {
           if (gl.dataset.zh === undefined) gl.dataset.zh = gl.innerHTML;
-          if (!window.__guideEn) window.__guideEn = `<li><strong>Goal</strong>: Survivors last 8 minutes; in the final 60 seconds a helicopter lands, climb the ladder to evacuate. The fugitive appears after 10 seconds of prep. 1 fugitive vs 5 survivors; on the highest difficulty, 2 vs 7.</li>
+          if (!window.__guideEn) window.__guideEn = `<li><strong>Goal</strong>: Survivors last 8 minutes; in the final 60 seconds a helicopter lands, climb the ladder to evacuate. The fugitive appears after 10 seconds of prep.</li>
 <li><strong>Downed &amp; rescue</strong>: A hit puts you down. A teammate has 20 seconds to press <strong>[F]</strong> and revive you (once per player).</li>
 <li><strong>Radio towers</strong>: Activating one shortens the rescue countdown, but its signal attracts the fugitive.</li>
 <li><strong>Hiding</strong>: Crouch in bushes, or press <strong>[F]</strong> beside a grave or ruin hiding spot; staying too long gets you marked on radar.</li>
@@ -2008,8 +2013,8 @@
         : "即刻開局 10 秒準備 + 8 分鐘生存撤離 · 可自訂登場逃犯";
       document.getElementById("uiSingleCardTitle").textContent = isEn ? "Single Player Survival" : "單人求生（Single Player）";
       document.getElementById("uiSingleCardDesc").textContent = isEn
-        ? "Choose from 10 Survivors or 8 Fugitives and battle across three maps (Misty Forest, Wild Archipelago or Colonial Ruins) with graveyards, ruins and aircraft wreckage."
-        : "自由選擇扮演 10 名倖存者或 8 名逃犯，可選迷霧森林、荒野群島或殖民廢城三張地圖，在墳墓、遺跡與大型客機殘骸間展開生存對決。";
+        ? "Play as a survivor or a fugitive in a tense game of chase, hiding and escape around a crashed airliner."
+        : "選擇倖存者或逃犯，在墜毀的客機殘骸周圍展開追逐、躲藏與撤離的生存對決。";
       document.getElementById("uiSingleCardBtn").textContent = isEn ? "Select Single Player ➔" : "選擇單人求生 ➔";
 
       document.getElementById("uiMultiBannerSub").textContent = isEn
@@ -2025,8 +2030,8 @@
         ? "Action begins immediately with a 10s loot & evasion prep phase"
         : "進入遊戲即刻開始 10 秒搜刮與撤離準備";
       document.getElementById("btnBackMode").textContent = isEn ? "← Switch Mode" : "← 切換模式";
-      document.getElementById("btnTabSurv").textContent = isEn ? "Survivors (11)" : "倖存者陣營 (11)";
-      document.getElementById("btnTabKill").textContent = isEn ? "Fugitives (9)" : "逃犯陣營 (9)";
+      document.getElementById("btnTabSurv").textContent = (isEn ? "Survivors (" : "倖存者陣營 (") + HEROES.filter((h) => h.side === "survivor").length + ")";
+      document.getElementById("btnTabKill").textContent = (isEn ? "Fugitives (" : "逃犯陣營 (") + HEROES.filter((h) => h.side === "killer").length + ")";
       document.getElementById("uiStatSpeedLabel").textContent = isEn ? "Speed" : "移速";
       document.getElementById("uiStatVisionLabel").textContent = isEn ? "Stamina" : "體力";
       document.getElementById("uiTextAiFill").textContent = isEn ? "AI fill (host)" : "AI 補位（房主）";
@@ -3024,6 +3029,7 @@
           if (!this.ctx) return; const now = this.ctx.currentTime;
           if (this._kmBed) for (const k of ["surf", "foam", "wind"]) this._kmBed[k].g.gain.setTargetAtTime(0, now, 0.15);
           if (this._rainBed) this._rainBed.gain.setTargetAtTime(0, now, 0.15);
+          if (this._polBed) { this._polBed.g1.gain.setTargetAtTime(0, now, 0.15); this._polBed.g2.gain.setTargetAtTime(0, now, 0.15); }
           if (bike && this._bike) this._bike.g.gain.setTargetAtTime(0, now, 0.1);
         } catch (e) {}
       }
@@ -3196,6 +3202,30 @@
           [523, 659, 784, 1046].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), t0 = t + i * 0.09; o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.05, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.9); o.connect(g); g.connect(this.sfxGain); if (this.reverbNode) g.connect(this.reverbNode); o.start(t0); o.stop(t0 + 1.0); });
         } catch (e) {}
       }
+      // ===== 極地科考站：極夜環境音（只有很輕的風聲、偶爾遠處冰層低鳴；暴風雪時風稍強但仍壓在背景音樂之下）=====
+      updatePolar(dt, wx, fx, fz) {
+        try {
+          if (!this.started || this.muted || !this.ctx || !this._natOut(0.17) || this.ctx.state !== "running") return;
+          if (!this.ambOn) { this.muteNature(false); return; }
+          const ctx = this.ctx, now = ctx.currentTime;
+          if (!this._polBed) {
+            const mk = (type, f, q) => { const s = ctx.createBufferSource(); s.buffer = this._noiseBuf(); s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ctx.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(this._natOut(0.17)); s.start(0, Math.random()); return { g, fl }; };
+            const w1 = mk("bandpass", 420, 0.6), w2 = mk("bandpass", 3200, 1.0);
+            const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.07; lg.gain.value = 0.45; lfo.connect(lg); lg.connect(w1.g.gain); lfo.start();
+            this._polBed = { g1: w1.g, g2: w2.g, f1: w1.fl }; this._polT = { creak: 40 + Math.random() * 40 };
+          }
+          const blz = wx === "rain" ? 1 : 0, fog = wx === "heavy_fog" ? 1 : 0;
+          this._polBed.g1.gain.setTargetAtTime(0.010 + 0.016 * blz + 0.003 * fog, now, 1.0);
+          this._polBed.g2.gain.setTargetAtTime(0.0015 + 0.0045 * blz, now, 1.0);
+          this._polBed.f1.frequency.setTargetAtTime(380 + 260 * blz, now, 1.0);
+          this._polT.creak -= dt;
+          if (this._polT.creak <= 0) {
+            this._polT.creak = 45 + Math.random() * 50;
+            const L = POLAR.lake, d = Math.hypot((fx - L.x) / L.rx, (fz - L.z) / L.rz);
+            if (d < 1.9) { const o = ctx.createOscillator(), g = ctx.createGain(), t = now + 0.02, f0 = 150 + Math.random() * 60; o.type = "sine"; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 0.55, t + 0.9); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.02, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0003, t + 1.0); o.connect(g); g.connect(this._natOut(0.17)); if (this.reverbNode) g.connect(this.reverbNode); o.start(t); o.stop(t + 1.1); }
+          }
+        } catch (e) {}
+      }
       updateRain(dt, raining, foliage) {
         try {
           if (!this.started || this.muted || !this.ctx || !this._natOut(0.27) || this.ctx.state !== "running") return;
@@ -3301,7 +3331,7 @@
     const BAL = {
       humanSurvScale: 1.0, aiSurvScale: 1.0,
       humanKillerScale: 1.0, aiKillerScale: 1.0,
-      hasteSec: 3.2, hasteMult: 1.24, flyMult: 1.15, injuredMult: 0.8,
+      hasteSec: 2.5, hasteMult: 1.15, flyMult: 1.15, injuredMult: 0.8,
       sprintSec: 5.0, sprintRegenSec: 7.0, sprintRegenDelay: 0.8, sprintResume: 0.3,
       killerMinSpawnDist: 88, detectScale: 0.72,
       aiCd: { butcher: 1.1, gunman: 2.0, hunter: 1.0, web_stalker: 1.2, yandere: 2.2, mamas_boy: 2.0, auntie: 1.0, cult_leader: 1.0, wanted: 1.3 },
@@ -3315,9 +3345,9 @@
       aunt: { leapDist: 8, leapSec: 0.5, stunR: 4, stunSec: 0.8, slipR: 14, slipSpeed: 17, slowK: 0.6, slowSec: 3 },
       cult: { chantSec: 5, chantR: 20, chantSlowK: 0.75, chantPull: 3.5, chantBoostK: 1.15, chantBoostSec: 3, folR: 22, folSpeed: 7.5, folLife: 6, folSlowK: 0.6, folSlowSec: 3 }
     };
-    // 逃犯隨時間加強：每過 1 分鐘，速度 +5%（上限 +25%）、技能冷卻 -0.5 秒（不低於原本的一半）
+    // 逃犯隨時間加強：每過 1 分鐘，速度 +3%（上限 +15%）、技能冷卻 -0.5 秒（不低於原本的一半）
     const killerMinutes = () => (gamePhase === "active_hunt" && typeof timeLeft === "number") ? Math.max(0, Math.floor((MATCH_SEC - timeLeft) / 60)) : 0;
-    const killerTimeSpeed = () => Math.min(1.25, 1 + 0.05 * killerMinutes());
+    const killerTimeSpeed = () => Math.min(1.15, 1 + 0.03 * killerMinutes());
     const cdOf = (a, base) => (a && a.side === "killer") ? Math.max(base * 0.5, base - 0.5 * killerMinutes()) : base;
     const isLocalSim = (a) => a === player || (mpRole !== "client" && !a.remote);
     function skillTargetOk(s) { return s.side === "survivor" && !s.caught && !s.isGhost && !s.hidingInGrave && (s.cloakTimer || 0) <= 0; }
@@ -3336,34 +3366,34 @@
       {
         id: "butcher", name: "快刀手", title: "迅捷突襲型", iconKey: "cleaver", skillName: "疾刃突進",
         rSkillName: "殺氣震懾", rIconKey: "blood_roar", rCd: 18.0,
-        side: "killer", walkSpeed: 112, runSpeed: 188, vision: 15, cd: 6.0,
+        side: "killer", walkSpeed: 112, runSpeed: 186, vision: 15, cd: 6.0,
         outfit: { roleStyle: "butcher", skin: "#c8a28e", torso: "#586579", apron: null, pants: "#3f4a5c", hair: "#1f1f1f", prop: "cleaver" },
         stats: { speed: 92, vision: 70, control: 88 },
-        skillUsage: "【操作與效果】[E] 疾刃突進（冷卻 6s）：持短刀向前高速突進並斬擊前方範圍；[R] 殺氣震懾（冷卻 18s）：爆發兇狠殺氣，使 8 公尺內倖存者驚恐減速 持續 2.6 秒並解除蹲伏。"
+        skillUsage: "【技能】[E] 疾刃突進（6s）：向前突進斬擊，命中即一次擊中，並讓你加速 2 秒。[R] 殺氣震懾（18s）：8 公尺內的倖存者驚恐減速 2.6 秒並被迫站起，命中後你加速 2.5 秒。"
       },
       {
         id: "gunman", name: "槍擊要犯", title: "遠程狙擊型", iconKey: "rifle", skillName: "遠程精準射擊",
         rSkillName: "戰術閃光彈", rIconKey: "flashbang", rCd: 20.0,
-        side: "killer", walkSpeed: 106, runSpeed: 176, vision: 20, cd: 6.5,
+        side: "killer", walkSpeed: 108, runSpeed: 180, vision: 20, cd: 6.5,
         outfit: { roleStyle: "gunman", skin: "#c49a84", torso: "#1c1917", apron: null, pants: "#27272a", hair: "#18181b", prop: "rifle" },
         stats: { speed: 78, vision: 96, control: 92 },
-        skillUsage: "【操作與效果】[E] 遠程精準射擊（冷卻 6.5s）：首槍使倖存者受傷跛行、次槍直接擊倒；[R] 戰術閃光彈（冷卻 20s）：向前方 6.5 公尺投擲閃光彈，使半徑 5.5 公尺內倖存者目眩緩速 持續 3.0 秒，創造狙擊窗口。"
+        skillUsage: "【技能】[E] 精準射擊（6.5s）：第一槍使倖存者受傷跛行並僵直 1.5 秒，第二槍直接倒地。[R] 戰術閃光彈（20s）：向前 6.5 公尺投擲，5.5 公尺內的倖存者目眩減速 3 秒。"
       },
       {
         id: "hunter", name: "失控獵戶", title: "野狼獵鷹雙追蹤", iconKey: "wolf", skillName: "野狼追擊",
         rSkillName: "獵鷹偵察", rIconKey: "falcon_eye", rCd: 22.0,
-        side: "killer", walkSpeed: 114, runSpeed: 186, vision: 18.5, cd: 16.0,
+        side: "killer", walkSpeed: 114, runSpeed: 186, vision: 18.5, cd: 14.0,
         outfit: { roleStyle: "hunter", skin: "#b89078", torso: "#365314", apron: "#5c3a1e", pants: "#292524", hair: "#44403c", prop: "hatchet_light" },
         stats: { speed: 66, vision: 92, control: 92 },
-        skillUsage: "【操作與效果】[E] 野狼追擊（冷卻 16s）：放出野狼沿橋追蹤未隱身倖存者並留下 1.12x 加速爪印；[R] 獵鷹偵察（冷卻 22s）：放出 3D 金羽獵鷹飛向 42 公尺內最近一名倖存者上空盤旋標記 5 秒（穿透樹木顯示金色追蹤光柱）並賦予獵人 +12% 追風移速！"
+        skillUsage: "【技能】[E] 野狼追擊（14s）：放出野狼追蹤未躲藏的倖存者，並留下可讓你加速 6% 的爪印。[R] 獵鷹偵察（22s）：獵鷹標記 42 公尺內最近的倖存者 5 秒（穿透樹木顯示光柱），期間你加速 6%。"
       },
       {
         id: "web_stalker", name: "灌漿王", title: "遠程束縛型", iconKey: "beartrap", skillName: "噴射水泥",
         rSkillName: "灌漿陷阱", rIconKey: "web_snare", rCd: 19.0,
-        side: "killer", walkSpeed: 104, runSpeed: 172, vision: 17, cd: 6.5,
+        side: "killer", walkSpeed: 108, runSpeed: 180, vision: 17, cd: 6.5,
         outfit: { roleStyle: "web_stalker", skin: "#b08d78", torso: "#ea580c", apron: null, pants: "#c2410c", hair: "#27272a", prop: "spraygun" },
         stats: { speed: 82, vision: 82, control: 94 },
-        skillUsage: "【操作與效果】[E] 噴射水泥（冷卻 6.5s）：噴出水泥漿，命中的倖存者雙腳被水泥灌住，動彈不得 1.3 秒；[R] 灌漿陷阱（冷卻 19s）：在腳下鋪出半徑 2.1 公尺的水泥漿地面（持續 25 秒，最多 2 處），踩中的倖存者雙腳被灌住 1.2 秒。"
+        skillUsage: "【技能】[E] 噴射水泥（6.5s）：命中的倖存者被灌住雙腳 1.3 秒。[R] 灌漿陷阱（19s）：在腳下鋪一片半徑 2.1 公尺的水泥地（25 秒、最多 2 處），踩中者被灌住 1.2 秒。"
       },
       {
         id: "yandere", name: "恐怖情人", title: "執念鎖鏈型", iconKey: "chains_heart", skillName: "執念鎖鏈",
@@ -3371,7 +3401,7 @@
         side: "killer", walkSpeed: 112, runSpeed: 182, vision: 18, cd: 9.5,
         outfit: { roleStyle: "yandere", skin: "#d6b09c", torso: "#4c0519", apron: null, pants: "#18181b", hair: "#111827", prop: "chains_heart" },
         stats: { speed: 88, vision: 86, control: 94 },
-        skillUsage: "【操作與效果】[E] 執念鎖鏈（冷卻 9.5s）：視線 8.8 公尺內發射金屬鎖鏈鎖住倖存者 1.5 秒；[R] 病嬌狂熱（冷卻 19s）：激發病態執念，獲得 +12% 移動速度爆發持續 2.4 秒。"
+        skillUsage: "【技能】[E] 執念鎖鏈（9.5s）：鎖住 8.8 公尺內視線可及的倖存者 1.5 秒。[R] 病嬌狂熱（19s）：2.4 秒內移速 +12%。"
       },
       {
         id: "mamas_boy", name: "媽寶男", title: "短距瞬移型", iconKey: "pacifier", skillName: "糾纏不清",
@@ -3379,108 +3409,108 @@
         side: "killer", walkSpeed: 110, runSpeed: 178, vision: 17.5, cd: 13.0,
         outfit: { roleStyle: "mamas_boy", skin: "#f0cbb8", torso: "#38bdf8", apron: "#fef08a", pants: "#1e3a8a", hair: "#292524", prop: "pacifier" },
         stats: { speed: 64, vision: 84, control: 93 },
-        skillUsage: "【操作與效果】[E] 糾纏不清（冷卻 13.0s）：短距瞬移至 9.5 公尺內可見倖存者身旁 3.2 公尺（留下反應空間）；[R] 哭鬧打滾（冷卻 17s）：原地大聲哭鬧釋放半徑 5.2 公尺的音波震懾，使周遭倖存者失衡減速 24% 持續 2.2 秒。"
+        skillUsage: "【技能】[E] 糾纏不清（13s）：瞬移到 9.5 公尺內可見倖存者身旁 3.2 公尺處。[R] 哭鬧打滾（17s）：5.2 公尺內的倖存者減速 24%、2.2 秒。"
       },
       {
         id: "auntie", name: "賴皮大媽", title: "賴皮纏鬥型", iconKey: "stomp", skillName: "賴皮重踏",
         rSkillName: "奪命拖鞋", rIconKey: "slipper", rCd: 17.0,
-        side: "killer", walkSpeed: 102, runSpeed: 168, vision: 16, cd: 11.0,
+        side: "killer", walkSpeed: 106, runSpeed: 176, vision: 16, cd: 11.0,
         outfit: { roleStyle: "auntie", skin: "#e6b79e", torso: "#c0527a", apron: null, pants: "#6b7280", hair: "#2b1a14", prop: "slipper" },
         stats: { speed: 26, vision: 70, control: 90 },
-        skillUsage: "【操作與效果】[E] 賴皮重踏（冷卻 11s）：向前跳躍約 8 公尺，落地震地，4 公尺內的倖存者停頓 0.8 秒；[R] 奪命拖鞋（冷卻 17s）：甩出會追蹤的拖鞋，自動鎖定 14 公尺內最近的倖存者（被牆擋住會打不到），命中後減速 40% 持續 3 秒。"
+        skillUsage: "【技能】[E] 賴皮重踏（11s）：向前跳約 8 公尺，落地時 4 公尺內的倖存者停頓 0.8 秒。[R] 奪命拖鞋（17s）：拖鞋自動追蹤 14 公尺內最近的倖存者（可沿障礙滑行），命中減速 40%、3 秒。"
       },
       {
         id: "cult_leader", name: "邪教教主", title: "蠱惑控場型", iconKey: "preach", skillName: "洗腦布道",
         rSkillName: "狂信徒", rIconKey: "follower", rCd: 20.0,
-        side: "killer", walkSpeed: 108, runSpeed: 184, vision: 17, cd: 24.0,
+        side: "killer", walkSpeed: 108, runSpeed: 184, vision: 17, cd: 18.0,
         outfit: { roleStyle: "cult_leader", skin: "#d2a78d", torso: "#6b7280", apron: null, pants: "#4b5563", hair: "#2a211c", prop: "staff" },
         stats: { speed: 47, vision: 80, control: 92 },
-        skillUsage: "【操作與效果】[E] 洗腦布道（冷卻 24s）：誦經 5 秒（可照常移動），鎖定 20 公尺內最近的一位倖存者（不需視線），使其減速 25% 並緩緩被拉向教主（連按兩次 [F] 可掙脫），結束後教主加速 15% 持續 3 秒；[R] 狂信徒（冷卻 20s）：召喚信徒衝向 22 公尺內最近的倖存者，存在 6 秒，碰到減速 40% 持續 3 秒（不會倒地）。"
+        skillUsage: "【技能】[E] 洗腦布道（18s）：誦經 5 秒（可移動），鎖定 20 公尺內最近的倖存者（不需視線）使其減速 25% 並被緩慢拉近，連按兩次 [F] 可掙脫；結束後你加速 15%、3 秒。[R] 狂信徒（20s）：信徒衝向 22 公尺內最近的倖存者，存在 6 秒，碰到減速 40%、3 秒（不會倒地）。"
       },
       {
         id: "little_fu", name: "符小妹", title: "童真護體型", iconKey: "barbie", skillName: "洋娃娃護體",
-        side: "survivor", walkSpeed: 108, runSpeed: 178, vision: 15.5, cd: 14.0,
+        side: "survivor", walkSpeed: 108, runSpeed: 178, vision: 15.5, cd: 11.0,
         outfit: { roleStyle: "little_fu", skin: "#f3cdb8", torso: "#f472b6", apron: "#fbcfe8", pants: "#ffffff", hair: "#3f2314", prop: "barbie" },
         stats: { speed: 74, vision: 80, control: 97 },
-        skillUsage: "【操作與效果】五歲的小妹妹，身形嬌小靈活！按 [E] 舉起手上的「洋娃娃」釋放粉金護體靈光，2.5 秒內無法被攻擊、免疫所有負面效果且移動速度加快 25%（冷卻 14.0s）。"
+        skillUsage: "【技能】[E] 洋娃娃護體（11s）：2.5 秒內無法被攻擊、免疫負面效果，且移速 +25%。"
       },
       {
         id: "tai_handsome", name: "泰英俊", title: "分身誘敵型", iconKey: "autograph", skillName: "簽名照",
         side: "survivor", walkSpeed: 110, runSpeed: 180, vision: 15, cd: 9.0,
         outfit: { roleStyle: "tai_handsome", skin: "#e2baa2", torso: "#111827", apron: null, pants: "#111827", hair: "#09090b", prop: "autograph" },
         stats: { speed: 78, vision: 78, control: 92 },
-        skillUsage: "【操作與效果】按 [E] 拋出閃亮「簽名照」召喚分身（維持 2 秒），分身會主動衝向最近逃犯吸引火力並迫使逃犯誤判追擊，同時自身獲得短暫加速脫逃（冷卻 9.0s）。"
+        skillUsage: "【技能】[E] 簽名照（9s）：召喚 2 秒分身衝向最近的逃犯吸引火力，自己短暫加速脫身。"
       },
       {
         id: "mystic_master", name: "玄學大師", title: "乾坤換位型", iconKey: "yin_yang", skillName: "乾坤換位",
         side: "survivor", walkSpeed: 106, runSpeed: 182, vision: 17, cd: 7.0,
         outfit: { roleStyle: "mystic_master", skin: "#d9b29a", torso: "#1e3a8a", apron: "#172554", pants: "#1e293b", hair: "#18181b", prop: "whisk" },
         stats: { speed: 60, vision: 88, control: 95 },
-        skillUsage: "【操作與效果】長袍道骨體質（基礎移速偏慢，擅長空間移形）！按 [E] 施展「乾坤換位」，八卦陣會鎖定一位存活隊友並緊跟其腳下，1 秒前搖後強制互換位置；前搖期間被逃犯擊中則中斷。按下即進入完整冷卻（7.0s）。"
+        skillUsage: "【技能】[E] 乾坤換位（7s）：鎖定一位存活隊友，1 秒前搖後互換位置；前搖中被擊中則中斷。"
       },
       {
         id: "painter", name: "小畫家", title: "任意塗鴉門型", iconKey: "doodle_door", skillName: "任意塗鴉門",
-        side: "survivor", walkSpeed: 110, runSpeed: 188, vision: 16, cd: 10.0,
+        side: "survivor", walkSpeed: 110, runSpeed: 182, vision: 16, cd: 10.0,
         outfit: { roleStyle: "painter", skin: "#e8c4a8", torso: "#be185d", apron: null, pants: "#1e293b", hair: "#3b2418", prop: "brush" },
         stats: { speed: 64, vision: 84, control: 90 },
-        skillUsage: "【操作與效果】面對建築牆面、大岩石或粗樹幹（約 1.5～2 公尺內）按 [E]，站定不動畫 1 秒即可畫出一扇門。兩扇門連通後發出單色光芒：任何人（倖存者或逃犯）走近其中一扇就會被傳到另一扇門前，第一次穿越後兩扇門同時消失並留下顏料噴濺。場上最多 2 扇門（第 3 扇取代最舊的）、兩門距離不限、畫完一扇門後技能冷卻 10 秒（門消失不影響冷卻）。找不到牆面或位置已被占用不會進入冷卻。"
+        skillUsage: "【技能】[E] 畫門（10s）：面對牆面、大岩石或粗樹幹（2 公尺內）站定 1 秒畫出一扇門。兩扇門連通後，任何人走進其中一扇都會傳到另一扇，第一次穿越後兩扇同時消失。最多 2 扇，第 3 扇取代最舊的。"
       },
       {
         id: "counselor", name: "輔導老師", title: "療癒感化型", iconKey: "counseling", skillName: "無條件接納",
         side: "survivor", walkSpeed: 108, runSpeed: 180, vision: 16, cd: 9.0,
         outfit: { roleStyle: "counselor", skin: "#e0b69f", torso: "#9a3412", apron: null, pants: "#27272a", hair: "#292524", prop: "badge" },
         stats: { speed: 66, vision: 84, control: 92 },
-        skillUsage: "【操作與效果】按 [E] 釋放一長串「無條件接納」療癒亂碼文字飄向逃犯，命中後深度感化並定身困住逃犯 0.8 秒（冷卻 9.0s）。"
+        skillUsage: "【技能】[E] 無條件接納（9s）：釋放療癒文字波飄向逃犯，命中後定身 0.8 秒。"
       },
       {
         id: "veterinarian", name: "獸醫", title: "動物擬態型", iconKey: "vet_mimic", skillName: "動物擬態",
-        side: "survivor", walkSpeed: 106, runSpeed: 180, vision: 16.5, cd: 14.0,
+        side: "survivor", walkSpeed: 106, runSpeed: 180, vision: 16.5, cd: 11.0,
         outfit: { roleStyle: "veterinarian", skin: "#e2b8a0", torso: "#0d9488", apron: "#f8fafc", pants: "#115e59", hair: "#292524", prop: "stethoscope" },
         stats: { speed: 72, vision: 86, control: 95 },
-        skillUsage: "【操作與效果】精通森林動物習性！按 [E] 立即擬態成距離最近的野生動物（森林：野兔、藍雀、松鼠、梅花鹿、赤狐；群島：岩蟹、綠蠵龜、野豬、貓鼬、夏威夷雁、白燕鷗；殖民廢城：蜘蛛猴、白鼻浣熊、犰狳、綠鬣蜥、金剛鸚鵡、巨嘴鳥）持續 4.0 秒（期間可自由移動且不會驚動烏鴉），不被逃犯察覺；但若被逃犯本體碰撞或遭逃犯技能波及，一樣會受到影響並立即變回原形（冷卻 14.0s）。"
+        skillUsage: "【技能】[E] 動物擬態（11s）：擬態成最近的野生動物 4 秒（各地圖動物不同），可自由移動、不被逃犯察覺；被逃犯碰到或波及會立即變回原形。"
       },
       {
         id: "betrayer", name: "卑鄙小人", title: "推人脫身型", iconKey: "shove", skillName: "推人陷害",
-        side: "survivor", walkSpeed: 112, runSpeed: 186, vision: 14.5, cd: 7.0,
+        side: "survivor", walkSpeed: 112, runSpeed: 182, vision: 14.5, cd: 7.0,
         outfit: { roleStyle: "betrayer", skin: "#d9b098", torso: "#4c1d95", apron: null, pants: "#1f2937", hair: "#18181b", prop: "none" },
         stats: { speed: 84, vision: 74, control: 94 },
-        skillUsage: "【操作與效果】狡猾敏捷體質！身邊 4.8 公尺內有其他存活倖存者時按 [E]，將隊友猛力推向最近逃犯的方向使其失衡，自身借力反向高速衝刺脫身（冷卻 7.0s）。"
+        skillUsage: "【技能】[E] 推人陷害（7s）：4.8 公尺內有隊友時，將其推向最近的逃犯使其失衡，自己反向衝刺脫身。"
       },
       {
         id: "gardener", name: "森林少女", title: "自然偽裝型", iconKey: "tree_mimic", skillName: "灌木偽裝",
         side: "survivor", walkSpeed: 104, runSpeed: 178, vision: 15, cd: 11.0,
         outfit: { roleStyle: "gardener", skin: "#f0c8b0", torso: "#4d7c0f", apron: "#65a30d", pants: "#365314", hair: "#5b3a1e", prop: "trowel" },
         stats: { speed: 61, vision: 78, control: 90 },
-        skillUsage: "【操作與效果】隱蔽潛行體質（跑速較慢，但能完美融入自然）！按 [E] 發動「灌木偽裝」就地擬態成吉卜力雲朵樹冠樹木 4 秒（殖民廢城中改為擬態成附近的龍舌蘭、柱仙人掌、香蕉樹或棕櫚；逃犯無法看到頭頂名牌與本體，移動會提前解除，冷卻 11.0s）。"
+        skillUsage: "【技能】[E] 灌木偽裝（11s）：擬態成當地的樹木或植物 4 秒，逃犯看不到名牌與本體；移動會提前解除。"
       },
       {
         id: "skater", name: "滑板少年", title: "極速機動型", iconKey: "skateboard", skillName: "極限滑板",
-        side: "survivor", walkSpeed: 116, runSpeed: 190, vision: 14, cd: 9.0,
+        side: "survivor", walkSpeed: 116, runSpeed: 184, vision: 14, cd: 9.0,
         outfit: { roleStyle: "skater", skin: "#dfb49c", torso: "#0284c7", apron: null, pants: "#1e293b", hair: "#27272a", prop: "skateboard" },
         stats: { speed: 94, vision: 70, control: 84 },
-        skillUsage: "【操作與效果】倖存者陣營最高基礎移速與爆發力！按 [E] 踏上「極限滑板」壓低重心高速滑行 2.5 秒並留下流光軌跡，迅速甩開追擊（冷卻 9.0s）。"
+        skillUsage: "【技能】[E] 極限滑板（9s）：高速滑行 2.5 秒並留下軌跡，迅速甩開追擊。"
       },
       {
         id: "engineer", name: "電機工程師", title: "追蹤麻痺型", iconKey: "trap", skillName: "高壓電擊圈",
         side: "survivor", walkSpeed: 108, runSpeed: 182, vision: 15, cd: 9.0,
         outfit: { roleStyle: "engineer", skin: "#c8967a", torso: "#1d4ed8", apron: null, pants: "#1e293b", hair: "#1c1917", prop: "wrench" },
         stats: { speed: 67, vision: 76, control: 95 },
-        skillUsage: "【操作與效果】按 [E] 發射追蹤高壓「電擊圈」自動飛向最近逃犯，命中後使其觸電麻痺定身 1.2 秒並打斷追擊（冷卻 9.0s）。"
+        skillUsage: "【技能】[E] 電擊圈（9s）：發射追蹤電擊圈飛向最近的逃犯，命中麻痺 1.2 秒。"
       },
       {
         id: "camper", name: "登山高手", title: "煙霧尾跡型", iconKey: "smoke", skillName: "煙霧尾跡",
-        side: "survivor", walkSpeed: 110, runSpeed: 186, vision: 17.5, cd: 15.0,
+        side: "survivor", walkSpeed: 110, runSpeed: 184, vision: 17.5, cd: 12.0,
         outfit: { roleStyle: "hiker", skin: "#cfa086", torso: "#3f6212", apron: null, pants: "#3f3f46", hair: "#451a03", prop: "radio_pack" },
         stats: { speed: 80, vision: 90, control: 88 },
-        skillUsage: "【操作與效果】耐力越野體質（移速與野外視野俱佳）！按 [E] 後邊跑邊放煙：3 秒內身後一路留下煙團，每團停留 4 秒（先放的先消失），能遮蔽身形、干擾鎖定，逃犯踩進煙裡會減速 30%，走出煙就恢復（冷卻 15.0s）。"
+        skillUsage: "【技能】[E] 放煙（12s）：3 秒內邊跑邊留下煙團，每團停留 4 秒，遮蔽身形並干擾鎖定，逃犯踩進煙裡減速 30%。"
       },
       {
         id: "tcm_doctor", name: "退休中醫", title: "針灸拔罐輔助型", iconKey: "acupuncture", skillName: "針灸",
         rSkillName: "拔罐", rIconKey: "cupping", rCd: 17.0,
-        side: "survivor", walkSpeed: 96, runSpeed: 158, vision: 15, cd: 12.0,
+        side: "survivor", walkSpeed: 96, runSpeed: 165, vision: 15, cd: 12.0,
         outfit: { roleStyle: "tcm", skin: "#d6b29c", torso: "#27405e", apron: null, pants: "#1f2937", hair: "#e5e7eb", prop: "cane" },
         stats: { speed: 40, vision: 70, control: 96 },
-        skillUsage: "【操作與效果】年邁、走得慢，專靠輔助救人。[E] 針灸（冷卻 12s）：頭頂落下幾根微光銀針刺入身體，自己與 7 公尺內的隊友移速 +15%、體力回復變快，持續 6 秒（旁邊沒人就只強化自己）；[R] 拔罐（冷卻 17s）：只能對倒地 20 秒內、2.8 公尺內的隊友使用，立刻救起並把傷勢重置成「沒被打過」（再被碰到仍是倒地 20 秒）。"
+        skillUsage: "【技能】[E] 針灸（12s）：自己與 7 公尺內的隊友移速 +15%、體力回復加快，持續 6 秒。[R] 拔罐（17s）：對倒地 20 秒內、2.8 公尺內的隊友使用，立刻救起並重置傷勢。"
       },
       {
         id: "wanted", name: "通緝犯", title: "蠻力破壞型", iconKey: "charge", skillName: "衝撞",
@@ -3488,7 +3518,7 @@
         side: "killer", walkSpeed: 108, runSpeed: 180, vision: 15, cd: 12.0,
         outfit: { roleStyle: "wanted", skin: "#b98b73", torso: "#ea580c", apron: null, pants: "#44403c", hair: "#1c1917", prop: "none" },
         stats: { speed: 70, vision: 72, control: 90 },
-        skillUsage: "【操作與效果】身強體壯、體力充沛，但步伐不快。[E] 衝撞（冷卻 12s）：向前猛衝約 9 公尺，撞到的倖存者被擊退並暈眩 1.5 秒，撞上牆壁則自己停頓一下；[R] 破壞（冷卻 17s）：必須貼近 2 公尺內——砸中人就是一次擊中；砸藏身處（草叢、石堆、棺木、墓碑…）會把裡面的人逼出來，該處報廢、不能再躲，並留下殘骸。"
+        skillUsage: "【技能】[E] 衝撞（12s）：向前衝約 9 公尺，撞到的倖存者被擊退並暈眩 1.5 秒；撞牆自己會停頓。[R] 破壞（17s）：貼近 2 公尺內，砸中人算一次擊中；砸藏身處會逼出裡面的人，該處報廢不能再躲。"
       }
     ];
 
@@ -3664,7 +3694,7 @@
     let selectedSide = "survivor";
     let selectedHeroId = "tai_handsome";
     let selectedMapId = "forest";
-    try { const sm = localStorage.getItem("mistyCrashMap"); if (sm === "forest" || sm === "archipelago" || sm === "colony" || sm === "kinmen") selectedMapId = sm; } catch (e) {}
+    try { const sm = localStorage.getItem("mistyCrashMap"); if (sm === "forest" || sm === "archipelago" || sm === "colony" || sm === "kinmen" || sm === "polar") selectedMapId = sm; } catch (e) {}
     let myReadyState = false;
     let mpChannel = null;
     const mpClientId = "P_" + Math.random().toString(36).slice(2, 8);
@@ -4119,6 +4149,7 @@
       if (mpSnapMeta.ev) { if (!evac) startEvac({ x: mpSnapMeta.ev[0], z: mpSnapMeta.ev[1] }, false); if (mpSnapMeta.ev[2] && !evac.liftT) evac.liftT = 0.01; }
       if (!mpSnapMeta._done) {
         mpSnapMeta._done = true;
+        if (mpSnapMeta.pt && MAP.polar) mpSnapMeta.pt.forEach((st, i) => { if (POLAR.thin[i]) POLAR.thin[i].state = st; });
         if (mpSnapMeta.bl && MAP.colony) { bellState.rings = mpSnapMeta.bl[0]; bellState.cd = mpSnapMeta.bl[1]; bellState.boostT = mpSnapMeta.bl[2]; }
         if (mpSnapMeta.bc) {
           mpSnapMeta.bc.forEach((b, i) => {
@@ -4174,7 +4205,8 @@
           } : {})
         }));
         const snap = { type: "snap", id: mpClientId, tl: timeLeft, ph: gamePhase, a: arr };
-        if (MAP.colony) snap.bl = [bellState.rings, +bellState.cd.toFixed(1), +bellState.boostT.toFixed(1)];
+        if (MAP.polar) snap.pt = POLAR.thin.map((t) => t.state);
+      if (MAP.colony) snap.bl = [bellState.rings, +bellState.cd.toFixed(1), +bellState.boostT.toFixed(1)];
         { const ms = swapFx.filter((f) => !f.visualOnly).map((f) => [f.caster.netId, f.mate.netId]); if (ms.length) snap.ms = ms; }
         if (allTowersActivated) snap.at = 1;
         if (evac) snap.ev = [evac.x, evac.z, evac.liftT > 0 ? 1 : 0];
@@ -4261,8 +4293,8 @@
         document.getElementById("selectDifficulty").disabled = false;
         document.getElementById("selectCustomKiller").disabled = false;
         document.getElementById("roomSyncInfo").textContent = isEn
-          ? "Move freely immediately · Fugitives spawn after 10s prep countdown (No speed bonus; AI tactics determine difficulty)"
-          : "一進入遊戲立即自由行動 · 10 秒準備倒數後逃犯現身（無移速難度加成，由 AI 技巧與戰術決定難度）";
+          ? "Move freely immediately · Fugitives spawn after the 10s prep countdown"
+          : "一進入遊戲立即自由行動 · 10 秒準備倒數後逃犯現身";
         return;
       }
       const code = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
@@ -5679,8 +5711,8 @@
       mimicAnimalGroup.visible = false;
       const mimicAnimalModels = {};
       if (style === "veterinarian") {
-        ["rabbit", "bird", "squirrel", "deer", "fox", "crab", "turtle", "pig", "mongoose", "nene", "tern", "monkey", "armadillo", "iguana", "coati", "macaw", "toucan", "otter", "python", "horseshoe"].forEach((ak) => {
-          const m = (ak === "nene" || ak === "tern" || ak === "macaw" || ak === "toucan") ? createWildlifeMesh3D("bird", ak) : createWildlifeMesh3D(ak);
+        ["rabbit", "bird", "squirrel", "deer", "fox", "crab", "turtle", "pig", "mongoose", "nene", "tern", "monkey", "armadillo", "iguana", "coati", "macaw", "toucan", "otter", "python", "horseshoe", "arctic_fox", "snowy_owl", "seal"].forEach((ak) => {
+          const m = (ak === "nene" || ak === "tern" || ak === "macaw" || ak === "toucan" || ak === "snowy_owl") ? createWildlifeMesh3D("bird", ak) : createWildlifeMesh3D(ak);
           m.visible = false;
           mimicAnimalGroup.add(m);
           mimicAnimalModels[ak] = m;
@@ -5694,6 +5726,14 @@
           const as = colonyPlantAsset(pk), m = new THREE.Mesh(as.geo, as.mat);
           m.castShadow = true; const gg = new THREE.Group(); gg.visible = false; gg.add(m); root.add(gg); mimicPlantGroups[pk] = gg;
         });
+        { // 極地：覆雪矮松
+          const gg = new THREE.Group(), pm = new THREE.MeshStandardMaterial({ color: 0x2f5d46, roughness: 0.9 }), cm = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.95 }), tm = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.95 });
+          const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.9, 6), tm); tr.position.y = 0.45;
+          const c1 = new THREE.Mesh(new THREE.ConeGeometry(1.05, 1.9, 8), pm); c1.position.y = 1.6;
+          const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.5, 8), pm); c2.position.y = 2.6;
+          const c3 = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.8, 8), cm); c3.position.y = 3.25;
+          [tr, c1, c2, c3].forEach((q) => { q.castShadow = true; gg.add(q); }); gg.visible = false; root.add(gg); mimicPlantGroups.snowpine = gg;
+        }
       }
 
       const copterProp = new THREE.Group();
@@ -5886,7 +5926,7 @@
           if (activeModel) {
             const animSpd = a.isMoving ? (a.isRunning ? 22 : 13) : 4.5;
             rig.gaitPhase += dt * animSpd;
-            if (kind === "bird" || kind === "nene" || kind === "tern" || kind === "macaw" || kind === "toucan") {
+            if (kind === "bird" || kind === "nene" || kind === "tern" || kind === "macaw" || kind === "toucan" || kind === "snowy_owl") {
               activeModel.position.y = a.isMoving ? (0.35 + Math.abs(Math.sin(rig.gaitPhase)) * 0.25) : 0;
               if (activeModel.userData.leftWing && activeModel.userData.rightWing) {
                 const flap = a.isMoving ? Math.sin(rig.gaitPhase * 1.45) * 0.72 : 0.14;
@@ -6627,6 +6667,40 @@
       killerFallback: { x: -30, z: 2 },
       sky: { 0x0c171d: 0x070d18, 0x0f1d24: 0x0a121e, 0x1b2621: 0x101826, 0x1f2c26: 0x141c2c, 0x132019: 0x070d18, 0x15221b: 0x0d1626 }
     };
+    MAP_DEFS.polar = {
+      id: "polar",
+      polar: true,
+      river: { a1: 0, f1: 0.05, a2: 0, f2: 0.05, hw: 0, hwA: 0, hwF: 0.05, hwP: 0 },
+      bridges: [],
+      wreck: { x: -72, z: 38, rotY: 0.4 },
+      graves: [
+        { x: -52, z: 22, rotY: 0.3, capacity: 2, style: "pod", label: "橘色救生艙", labelEn: "Survival Pod" },
+        { x: 20, z: -36, rotY: 0.0, capacity: 2, style: "pod", label: "橘色救生艙", labelEn: "Survival Pod" },
+        { x: -66, z: -30, rotY: 0.6, capacity: 2, style: "pod", label: "橘色救生艙", labelEn: "Survival Pod" },
+        { x: -28, z: 28, rotY: 0.2, capacity: 2, style: "snowcat", label: "履帶雪車", labelEn: "Snowcat" },
+        { x: 40, z: 24, rotY: -0.3, capacity: 2, style: "snowcat", label: "履帶雪車", labelEn: "Snowcat" },
+        { x: 70, z: -14, rotY: 1.2, capacity: 2, style: "snowcat", label: "履帶雪車", labelEn: "Snowcat" },
+        { x: 36, z: -20, rotY: 0.0, capacity: 2, style: "cryo", label: "樣本恆溫櫃", labelEn: "Sample Cryo Case" },
+        { x: -10, z: -44, rotY: 0.1, capacity: 2, style: "cryo", label: "樣本恆溫櫃", labelEn: "Sample Cryo Case" },
+        { x: 78, z: 26, rotY: 0.5, capacity: 2, style: "cryo", label: "樣本恆溫櫃", labelEn: "Sample Cryo Case" },
+        { x: -40, z: -10, rotY: 0.4, capacity: 2, style: "drift", label: "雪堆掩體", labelEn: "Snowdrift Shelter" }
+      ],
+      crashSpots: [
+        { x: -78, z: 32 }, { x: -76, z: 44 }, { x: -64, z: 33 }, { x: -63, z: 43 }, { x: -86, z: 38 }, { x: -70, z: 27 }, { x: -69, z: 50 }
+      ],
+      homeSectors: [
+        { x: -44, z: -22 }, { x: -20, z: 14 }, { x: 30, z: 36 }, { x: 56, z: -8 }, { x: 14, z: -30 }, { x: -50, z: 48 }, { x: 80, z: -30 }, { x: 0, z: 4 }
+      ],
+      beaconZones: [
+        { xMin: -58, xMax: -34, zMin: -40, zMax: -24, fallbackX: -46, fallbackZ: -32, label: "西岸冰原無線電塔", labelEn: "West Ice Field Radio Beacon" },
+        { xMin: 26, xMax: 48, zMin: -24, zMax: -14, fallbackX: 34, fallbackZ: -16, label: "考察站貨櫃無線電塔", labelEn: "Container Lab Radio Beacon" },
+        { xMin: -6, xMax: 22, zMin: 26, zMax: 42, fallbackX: 8, fallbackZ: 34, label: "南岸無線電塔", labelEn: "South Shore Radio Beacon" },
+        { xMin: 52, xMax: 78, zMin: 4, zMax: 22, fallbackX: 62, fallbackZ: 12, label: "東側冰川無線電塔", labelEn: "East Glacier Radio Beacon" },
+        { xMin: -44, xMax: -20, zMin: 40, zMax: 56, fallbackX: -32, fallbackZ: 48, label: "墜機區無線電塔", labelEn: "Crash Site Radio Beacon" }
+      ],
+      killerFallback: { x: 4, z: 6 },
+      sky: { 0x0c171d: 0x0a1628, 0x0f1d24: 0x0c1a2e, 0x1b2621: 0x16243a, 0x1f2c26: 0x1b2a40, 0x132019: 0x0a1a2c, 0x15221b: 0x0e1f33 }
+    };
     let currentMapId = "forest";
     let MAP = MAP_DEFS.forest;
     let BRIDGES = MAP.bridges;
@@ -6735,7 +6809,7 @@
     }
     function isNearImpassableRiver(x, z, margin = 0.45) {
       if (MAP.islands) return archIsWater(x, z, margin);
-      if (MAP.colony || MAP.kinmen) return false;
+      if (MAP.colony || MAP.kinmen || MAP.polar) return false;
       if (getBridgeWalkInfo(x, z, 3.5, 1.2) !== null) return false;
       return Math.abs(x - getRiverCenterX(z)) < getRiverHalfWidth(z) + margin;
     }
@@ -7341,6 +7415,22 @@
     }
 
     function createWildlifeMesh3D(kind, variant) {
+      if (kind === "arctic_fox") { // 北極狐：沿用赤狐模型，毛色換成雪白
+        const fg = createWildlifeMesh3D("fox");
+        fg.traverse((o) => { if (o.isMesh && o.material && o.material.color) { const m = o.material.clone(); if (m.color.r + m.color.g + m.color.b > 0.9) m.color.setHex(0xf3f6f9); o.material = m; } });
+        return fg;
+      }
+      if (kind === "seal") { // 海豹：灰色流線身體、淺色腹部、短鰭
+        const sg = new THREE.Group(), bodyM = new THREE.MeshStandardMaterial({ color: 0x7c8794, roughness: 0.7 }), bellyM = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.75 });
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 10), bodyM); body.scale.set(1, 0.78, 2.5); body.position.set(0, 0.2, 0); body.castShadow = true;
+        const belly = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), bellyM); belly.scale.set(0.95, 0.5, 2.2); belly.position.set(0, 0.1, 0.02);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), bodyM); head.scale.set(1, 0.9, 1.1); head.position.set(0, 0.3, 0.6); head.castShadow = true;
+        const eyeM = new THREE.MeshBasicMaterial({ color: 0x0b0f16 }), e1 = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), eyeM), e2 = e1.clone(); e1.position.set(-0.06, 0.34, 0.72); e2.position.set(0.06, 0.34, 0.72);
+        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6), eyeM); nose.position.set(0, 0.3, 0.76);
+        const f1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 0.12), bodyM), f2 = f1.clone(); f1.position.set(-0.27, 0.1, 0.25); f2.position.set(0.27, 0.1, 0.25); f1.rotation.z = 0.5; f2.rotation.z = -0.5;
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.03, 0.1), bodyM); tl.position.set(0, 0.14, -0.66);
+        sg.add(body, belly, head, e1, e2, nose, f1, f2, tl); return sg;
+      }
       if (kind === "otter") return kmMakeOtter();
       if (kind === "python") return kmMakePython();
       if (kind === "horseshoe") return kmMakeHorseshoe();
@@ -7545,12 +7635,13 @@
       }
 
       if (kind === "bird") {
-        const vTern = variant === "tern", vNene = variant === "nene", vMacaw = variant === "macaw", vToucan = variant === "toucan";
+        const vTern = variant === "tern", vNene = variant === "nene", vMacaw = variant === "macaw", vToucan = variant === "toucan", vOwl = variant === "snowy_owl";
         const featherMain = new THREE.MeshStandardMaterial({ color: vMacaw ? 0xdc2626 : (vToucan ? 0x141414 : (vTern ? 0xf4f7f8 : (vNene ? 0x8a7d6a : 0x0284c7))), roughness: 0.72 });
         const bellyMat = new THREE.MeshStandardMaterial({ color: vMacaw ? 0xef4444 : (vToucan ? 0xfef9c3 : (vTern ? 0xffffff : (vNene ? 0xe3d9c3 : 0xfef3c7))), roughness: 0.8 });
         const wingMat = new THREE.MeshStandardMaterial({ color: vMacaw ? 0x2563eb : (vToucan ? 0x1c1c1c : (vTern ? 0xd6dde0 : (vNene ? 0x4d4337 : 0x0369a1))), roughness: 0.68 });
         const beakMat = new THREE.MeshStandardMaterial({ color: vMacaw ? 0xe5e7eb : (vToucan ? 0xf97316 : (vTern ? 0xf59e0b : (vNene ? 0x2a2622 : 0xfacc15))), roughness: 0.45 });
 
+        if (vOwl) { featherMain.color.setHex(0xf3f4f6); bellyMat.color.setHex(0xffffff); wingMat.color.setHex(0xdde3ea); beakMat.color.setHex(0x3f3a2c); grp.scale.setScalar(1.7); }
         const body = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 12), featherMain);
         body.scale.set(0.88, 0.92, 1.48);
         body.position.set(0, 0.13, 0);
@@ -8971,6 +9062,8 @@
       turtle:   { walk: 0.22, flee: 0.85, turn: 1.1, scare: 2.4, restMin: 4, restMax: 10, goMin: 3, goMax: 7, side: false, legRate: 3.5 },
       pig:      { walk: 0.75, flee: 3.9, turn: 2.0, scare: 5.8, restMin: 3, restMax: 7, goMin: 2.5, goMax: 5.5, side: false, legRate: 3.0 },
       mongoose: { walk: 0.9,  flee: 4.6, turn: 3.2, scare: 6.2, restMin: 1.5, restMax: 4, goMin: 1.2, goMax: 3.2, side: false, legRate: 3.4 },
+      arctic_fox: { walk: 1.0,  flee: 6.2, turn: 3.2, scare: 7.5, restMin: 2, restMax: 6, goMin: 2, goMax: 5, side: false, legRate: 3.6 },
+      seal:     { walk: 0.28, flee: 1.4, turn: 1.4, scare: 3.2, restMin: 5, restMax: 12, goMin: 1.5, goMax: 3.5, side: false, legRate: 2.5 },
       fox:      { walk: 1.0,  flee: 6.2, turn: 3.2, scare: 7.5, restMin: 2, restMax: 6, goMin: 2, goMax: 5, side: false, legRate: 3.6 },
       deer:     { walk: 0.85, flee: 7.0, turn: 2.4, scare: 9.0, restMin: 3, restMax: 8, goMin: 2.5, goMax: 6, side: false, legRate: 3.0 },
       rabbit:   { walk: 0.55, flee: 5.6, turn: 3.4, scare: 6.5, restMin: 2, restMax: 6, goMin: 0.8, goMax: 2.2, side: false, legRate: 4.0 },
@@ -9063,7 +9156,7 @@
         heading = w.rotY + (P.side ? (w.sideDir || 1) * Math.PI * 0.5 : 0);
         const nx = w.x + Math.sin(heading) * w.curSpd * dt, nz = w.z + Math.cos(heading) * w.curSpd * dt;
         const homeOk = w.homeIsland === undefined || archIslandIndexAt(nx, nz) === w.homeIsland;
-        if (isNearImpassableRiver(nx, nz, 0.5) || !homeOk || (MAP.kinmen && kmAnimalBlocked(w, nx, nz)) || (MAP.colony && (isWorldPointBlocked(nx, nz, 0.55) || colonyElevAt(nx, nz) > 0 || Math.abs(nx - COLONY.pyr.x) < COLONY.pyr.tiers[0] + 0.5 && Math.abs(nz - COLONY.pyr.z) < COLONY.pyr.tiers[0] + 0.5))) {
+        if (isNearImpassableRiver(nx, nz, 0.5) || !homeOk || (MAP.kinmen && kmAnimalBlocked(w, nx, nz)) || (MAP.polar && isWorldPointBlocked(nx, nz, 0.7)) || (MAP.colony && (isWorldPointBlocked(nx, nz, 0.55) || colonyElevAt(nx, nz) > 0 || Math.abs(nx - COLONY.pyr.x) < COLONY.pyr.tiers[0] + 0.5 && Math.abs(nz - COLONY.pyr.z) < COLONY.pyr.tiers[0] + 0.5))) {
           // 海岸／島緣：原地停住，挑一個「前方確實有路」的方向，再平滑轉過去（過去每幀隨機轉 100°+，造成高速旋轉）
           w.curSpd *= 0.3;
           if ((w.turnCd || 0) <= 0) {
@@ -9075,7 +9168,7 @@
               const h = (k / 16) * Math.PI * 2;
               const ax = w.x + Math.sin(h) * 1.6, az = w.z + Math.cos(h) * 1.6;
               const bx = w.x + Math.sin(h) * 0.8, bz = w.z + Math.cos(h) * 0.8;
-              const okP = (qx, qz) => !isNearImpassableRiver(qx, qz, 0.5) && (w.homeIsland === undefined || archIslandIndexAt(qx, qz) === w.homeIsland) && !(MAP.kinmen && kmAnimalBlocked(w, qx, qz)) && !(MAP.colony && (isWorldPointBlocked(qx, qz, 0.55) || colonyElevAt(qx, qz) > 0 || Math.abs(qx - COLONY.pyr.x) < COLONY.pyr.tiers[0] + 0.5 && Math.abs(qz - COLONY.pyr.z) < COLONY.pyr.tiers[0] + 0.5));
+              const okP = (qx, qz) => !isNearImpassableRiver(qx, qz, 0.5) && (w.homeIsland === undefined || archIslandIndexAt(qx, qz) === w.homeIsland) && !(MAP.kinmen && kmAnimalBlocked(w, qx, qz)) && !(MAP.polar && isWorldPointBlocked(qx, qz, 0.7)) && !(MAP.colony && (isWorldPointBlocked(qx, qz, 0.55) || colonyElevAt(qx, qz) > 0 || Math.abs(qx - COLONY.pyr.x) < COLONY.pyr.tiers[0] + 0.5 && Math.abs(qz - COLONY.pyr.z) < COLONY.pyr.tiers[0] + 0.5));
               if (!okP(ax, az) || !okP(bx, bz)) continue;
               const score = Math.abs(angDiff(h, toHome)) + Math.random() * 0.5;
               if (score < bestScore) { bestScore = score; best = h; }
@@ -10303,6 +10396,7 @@
       for (let i = 0; i < 700 && fc < 80; i++) {
         const x = -WORLD_HALF_W + 3 + Math.random() * (WORLD_HALF_W * 2 - 6), z = -WORLD_HALF_H + 3 + Math.random() * (WORLD_HALF_H * 2 - 6);
         if (inTown(x, z)) continue;
+        if (Math.random() > Math.min(1, Math.max(0.12, (Math.hypot(x / WORLD_HALF_W, z / WORLD_HALF_H) - 0.3) / 0.5))) continue; // 由鎮中心往外漸增（有消有長）
         if (isWorldPointBlocked(x, z, 0.8)) continue;
         dm.position.set(x, 0.4, z); dm.rotation.set(0, Math.random() * 6, 0); const s = 0.7 + Math.random() * 0.9; dm.scale.set(s, s * 0.8, s); dm.updateMatrix();
         ferns.setMatrixAt(fc++, dm.matrix);
@@ -10319,6 +10413,7 @@
           if (Math.abs(x - PYp.x) < PYp.tiers[0] + 2 && Math.abs(z - PYp.z) < PYp.tiers[0] + 2) continue;
           if (Math.abs(x) < 3.8 || Math.abs(z - PYp.z) < 3.8) continue;
           if (inTown(x, z)) continue;
+          if (Math.random() > Math.min(1, Math.max(0.12, (Math.hypot(x / WORLD_HALF_W, z / WORLD_HALF_H) - 0.3) / 0.5))) continue; // 由鎮中心往外漸增（有消有長）
           if (obstacles.some((ob) => ob.kind === "tree" && Math.hypot(ob.x - x, ob.z - z) < 1.6)) continue;
           o3.position.set(x, 0, z); o3.rotation.set(0, Math.random() * 6.28, 0); const sc = (kind === "cactus" ? 0.8 : 0.85) + Math.random() * 0.6; o3.scale.set(sc, sc, sc); o3.updateMatrix();
           inst.setMatrixAt(c++, o3.matrix); colonyPlants.push({ x, z, kind });
@@ -10337,6 +10432,7 @@
           if (Math.abs(x - PYp.x) < PYp.tiers[0] + 2 && Math.abs(z - PYp.z) < PYp.tiers[0] + 2) continue;
           if (Math.abs(x) < 3.9 || Math.abs(z - PYp.z) < 3.9) continue;
           if (inTown(x, z)) continue;
+          if (Math.random() > Math.min(1, Math.max(0.12, (Math.hypot(x / WORLD_HALF_W, z / WORLD_HALF_H) - 0.3) / 0.5))) continue; // 由鎮中心往外漸增（有消有長）
           if (obstacles.some((ob) => ob.kind !== "boundary_cliff" && (ob.shape === "circle" ? Math.hypot(ob.x - x, ob.z - z) < ob.r + 0.9 : (Math.abs(ob.x - x) < Math.max(ob.hx, ob.hz) + 0.9 && Math.abs(ob.z - z) < Math.max(ob.hx, ob.hz) + 0.9)))) continue;
           o3.position.set(x, 0, z); o3.rotation.set(0, Math.random() * 6.28, 0); const sc = 0.8 + Math.random() * 0.5; o3.scale.set(sc, sc, sc); o3.updateMatrix(); inst.setMatrixAt(c++, o3.matrix);
         }
@@ -10830,6 +10926,152 @@
       return g;
     }
 
+    // ===== 第五張地圖：極地科考站 =====
+    const POLAR = { lake: { x: 4, z: -2, rx: 33, rz: 20 }, thin: [], pines: 0 };
+    const polarOnLake = (x, z, pad = 0) => { const L = POLAR.lake; return ((x - L.x) / (L.rx + pad)) ** 2 + ((z - L.z) / (L.rz + pad)) ** 2 < 1; };
+    let polarMats = null;
+    function polarGetMats() {
+      if (polarMats) return polarMats;
+      const m = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85 }, o || {}));
+      polarMats = {
+        snow: m(0xe8f0f7, { roughness: 0.95 }), orange: m(0xea580c, { roughness: 0.6 }), orangeD: m(0xc2410c), yellow: m(0xf5b82e, { roughness: 0.6 }),
+        white: m(0xe5e7eb), gray: m(0x6b7280), dark: m(0x1f2937), steel: m(0x94a3b8, { metalness: 0.5, roughness: 0.4 }),
+        glass: new THREE.MeshBasicMaterial({ color: 0xfde68a }), trunk: m(0x4a3a2a), pine: m(0x2f5d46, { roughness: 0.9 }), cap: m(0xf1f5f9, { roughness: 0.95 }),
+        black: m(0x0b0f16), red: m(0xb91c1c), barrel: m(0xf97316, { roughness: 0.5 })
+      };
+      return polarMats;
+    }
+    function polarIceTex(thin) {
+      const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+      g.fillStyle = thin ? "#2c5a78" : "#79b5d6"; g.fillRect(0, 0, 256, 256);
+      let sd = thin ? 7 : 3; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      g.strokeStyle = thin ? "rgba(235,248,255,0.85)" : "rgba(235,248,255,0.4)"; g.lineWidth = thin ? 2.2 : 1.3;
+      for (let i = 0; i < (thin ? 16 : 22); i++) { let x = r() * 256, y = r() * 256; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (r() - 0.5) * 90; y += (r() - 0.5) * 90; g.lineTo(x, y); } g.stroke(); }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+    }
+    function buildPolarWorld(env) {
+      const { worldGroup, obstacles } = env, M = polarGetMats();
+      let sd = 4242; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      const box = (mat, sx, sy, sz, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.position.set(x, y, z); m.rotation.y = ry || 0; m.castShadow = true; m.receiveShadow = true; worldGroup.add(m); return m; };
+      const solid = (x, z, hx, hz, ry, kind) => obstacles.push({ shape: "box", x, z, hx, hz, rotY: ry || 0, kind: kind || "polar_building" });
+      // 冰湖（不透明貼圖，可直接行走）
+      const L = POLAR.lake, iceTex = polarIceTex(false); iceTex.repeat.set(5, 3);
+      const lake = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: iceTex, color: 0xcfe6f3, roughness: 0.28, metalness: 0.12 }));
+      lake.scale.set(L.rx, 1, L.rz); lake.position.set(L.x, 0.035, L.z); lake.receiveShadow = true; worldGroup.add(lake);
+      // 薄冰裂縫（深色、帶白色裂紋）：4～5 處固定位置，狀態由 updatePolarThinIce 管理
+      const thinTex = polarIceTex(true);
+      POLAR.thin = [[-14, -6], [-1, 9], [12, -11], [24, 3], [-27, 5]].map(([x, z]) => {
+        const mesh = new THREE.Mesh(new THREE.CircleGeometry(2.5, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: thinTex, color: 0xffffff, roughness: 0.3 }));
+        mesh.position.set(x, 0.055, z); mesh.receiveShadow = true; worldGroup.add(mesh);
+        const hole = new THREE.Mesh(new THREE.CircleGeometry(2.5, 20).rotateX(-Math.PI / 2), M.black); hole.position.set(x, 0.062, z); hole.visible = false; worldGroup.add(hole);
+        return { x, z, r: 2.5, state: 0, t: 0, mesh, hole };
+      });
+      // 墜機區：機身周圍的雪堆與橘色燃油桶
+      const W = MAP.wreck;
+      for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3, d = 9 + R() * 4; const s = new THREE.Mesh(new THREE.SphereGeometry(1.1 + R() * 0.8, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.snow); s.scale.set(1.4, 0.4, 1.0); s.position.set(W.x + Math.cos(a) * d, 0, W.z + Math.sin(a) * d); s.rotation.y = R() * 3; worldGroup.add(s); }
+      [[-12, 8], [-13.5, 9.5], [-10.5, 9.5], [-12.3, 11]].forEach(([dx, dz]) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.0, 10), M.barrel); b.position.set(W.x + dx, 0.5, W.z + dz); b.castShadow = true; worldGroup.add(b); obstacles.push({ shape: "circle", x: W.x + dx, z: W.z + dz, r: 0.5, kind: "polar_barrel" }); });
+      // 東北科考站：3 棟貨櫃實驗室、圓頂雷達站、儲油槽
+      [[42, -46, 0], [55, -40, 0.0], [46, -30, 0]].forEach(([x, z, ry], i) => {
+        box(i === 1 ? M.yellow : M.orange, 9, 3.2, 3.6, x, 2.9, z, ry);
+        box(M.dark, 9.4, 0.3, 3.9, x, 4.6, z, ry); box(M.gray, 0.5, 1.3, 0.5, x - 3.6, 0.65, z + 1.3, 0); box(M.gray, 0.5, 1.3, 0.5, x + 3.6, 0.65, z + 1.3, 0); box(M.gray, 0.5, 1.3, 0.5, x - 3.6, 0.65, z - 1.3, 0); box(M.gray, 0.5, 1.3, 0.5, x + 3.6, 0.65, z - 1.3, 0);
+        box(M.glass, 1.1, 0.7, 0.06, x - 2.2, 3.1, z + 1.83, ry); box(M.glass, 1.1, 0.7, 0.06, x + 2.2, 3.1, z + 1.83, ry);
+        box(M.snow, 9.2, 0.18, 3.8, x, 4.84, z, ry); solid(x, z, 4.5, 1.9, ry);
+      });
+      { const d = new THREE.Mesh(new THREE.SphereGeometry(4.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.white); d.position.set(66, 0.8, -52); d.castShadow = true; worldGroup.add(d);
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(4.3, 4.3, 0.8, 16), M.gray); base.position.set(66, 0.4, -52); worldGroup.add(base); obstacles.push({ shape: "circle", x: 66, z: -52, r: 4.3, kind: "polar_building" });
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 6, 6), M.steel); mast.position.set(70.6, 3.6, -46); worldGroup.add(mast); obstacles.push({ shape: "circle", x: 70.6, z: -46, r: 0.3, kind: "polar_building" }); }
+      { const t = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 4.4, 18), M.steel); t.position.set(28, 2.2, -54); t.castShadow = true; worldGroup.add(t); const tc = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, 0.3, 18), M.cap); tc.position.set(28, 4.5, -54); worldGroup.add(tc); obstacles.push({ shape: "circle", x: 28, z: -54, r: 3.5, kind: "polar_building" }); }
+      // 燈柱（只有發光材質，不增加光源）
+      [[36, -38], [50, -35], [58, -48], [30, -44]].forEach(([x, z]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.6, 6), M.gray); p.position.set(x, 1.8, z); worldGroup.add(p); const l = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), M.glass); l.position.set(x, 3.7, z); worldGroup.add(l); obstacles.push({ shape: "circle", x, z, r: 0.2, kind: "polar_building" }); });
+      // 覆雪針葉樹（最多 60 棵，貼近地圖邊緣，不擋中央視野）
+      const keep = (x, z) => polarOnLake(x, z, 3) || (x > 22 && x < 76 && z < -22 && z > -60) || Math.hypot(x - W.x, z - W.z) < 13 || MAP.crashSpots.some((c) => Math.hypot(c.x - x, c.z - z) < 7) || MAP.graves.some((g) => Math.hypot(g.x - x, g.z - z) < 6);
+      const pts = []; for (let t = 0; t < 4000 && pts.length < 60; t++) {
+        const x = (R() * 2 - 1) * 97, z = (R() * 2 - 1) * 69, edge = Math.max(Math.abs(x) / 97, Math.abs(z) / 69);
+        if (edge < 0.62 || R() > edge || keep(x, z) || pts.some((p) => Math.hypot(p[0] - x, p[1] - z) < 7)) continue; pts.push([x, z, 0.85 + R() * 0.5]);
+      }
+      POLAR.pines = pts.length;
+      const tr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.24, 1.6, 6).translate(0, 0.8, 0), M.trunk, pts.length);
+      const c1 = new THREE.InstancedMesh(new THREE.ConeGeometry(1.5, 3.2, 8).translate(0, 2.9, 0), M.pine, pts.length);
+      const c2 = new THREE.InstancedMesh(new THREE.ConeGeometry(1.0, 2.3, 8).translate(0, 4.5, 0), M.pine, pts.length);
+      const cp = new THREE.InstancedMesh(new THREE.ConeGeometry(0.62, 1.1, 8).translate(0, 5.3, 0), M.cap, pts.length);
+      const o = new THREE.Object3D();
+      pts.forEach(([x, z, s], i) => { o.position.set(x, 0, z); o.rotation.set(0, R() * 6, 0); o.scale.set(s, s, s); o.updateMatrix(); [tr, c1, c2, cp].forEach((im) => im.setMatrixAt(i, o.matrix)); obstacles.push({ shape: "circle", x, z, r: 0.55 * s, kind: "tree" }); });
+      [tr, c1, c2, cp].forEach((im) => { im.castShadow = im !== cp; im.frustumCulled = false; worldGroup.add(im); });
+      // 覆雪冰岩（少量、可當掩體）
+      const rk = []; for (let t = 0; t < 3000 && rk.length < 14; t++) {
+        const x = (R() * 2 - 1) * 94, z = (R() * 2 - 1) * 66;
+        if (polarOnLake(x, z, 4) || (x > 22 && x < 76 && z < -22 && z > -60) || Math.hypot(x - W.x, z - W.z) < 14 || MAP.crashSpots.some((c) => Math.hypot(c.x - x, c.z - z) < 8) || MAP.graves.some((g) => Math.hypot(g.x - x, g.z - z) < 7) || pts.some((q) => Math.hypot(q[0] - x, q[1] - z) < 4.5) || rk.some((q) => Math.hypot(q[0] - x, q[1] - z) < 9)) continue;
+        rk.push([x, z, 1.2 + R() * 1.0]);
+      }
+      const rim = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xb8c7d6, roughness: 0.85, flatShading: true }), rk.length);
+      rk.forEach(([x, z, r], i) => { o.position.set(x, r * 0.45, z); o.rotation.set(0, R() * 6, 0); o.scale.set(r * 1.25, r * 0.85, r); o.updateMatrix(); rim.setMatrixAt(i, o.matrix); obstacles.push({ shape: "circle", x, z, r: r * 1.05, kind: "polar_rock" }); });
+      rim.castShadow = true; rim.frustumCulled = false; worldGroup.add(rim);
+      // ===== 氛圍特效（全部是少量精靈／單一 Points，不增加光源、不用即時陰影）=====
+      const fx = POLAR.fx = { puffs: [], glints: null, aurora: [], t: 0 };
+      const soft = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const q = c.getContext("2d"), gr = q.createRadialGradient(32, 32, 0, 32, 32, 31); gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.5, "rgba(255,255,255,0.35)"); gr.addColorStop(1, "rgba(255,255,255,0)"); q.fillStyle = gr; q.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+      [[42, 5.2, -46], [55, 5.2, -40], [46, 5.2, -30], [28, 4.8, -54]].forEach(([x, y, z]) => { for (let k = 0; k < 4; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0xe8f2fb, transparent: true, opacity: 0, depthWrite: false })); sp.position.set(x, y, z); worldGroup.add(sp); fx.puffs.push({ sp, x, y, z, ph: k / 4 + R() * 0.1, sp0: 0.8 + R() * 0.5 }); } });
+      [[36, -38], [50, -35], [58, -48], [30, -44]].forEach(([x, z]) => {
+        const hl = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0xffd9a0, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); hl.scale.set(3.2, 3.2, 1); hl.position.set(x, 3.7, z); worldGroup.add(hl);
+        const pool = new THREE.Mesh(new THREE.CircleGeometry(4.2, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: soft, color: 0xffcf8a, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })); pool.position.set(x, 0.07, z); worldGroup.add(pool);
+      });
+      { const n = 44, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = R() * 6.283, d = Math.sqrt(R()) * 0.92; pos[i * 3] = POLAR.lake.x + Math.cos(a) * POLAR.lake.rx * d; pos[i * 3 + 1] = 0.12; pos[i * 3 + 2] = POLAR.lake.z + Math.sin(a) * POLAR.lake.rz * d; }
+        const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        fx.glints = new THREE.Points(gg, new THREE.PointsMaterial({ map: soft, color: 0xdff4ff, size: 0.7, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); fx.glints.frustumCulled = false; worldGroup.add(fx.glints); }
+      { const mkTex = (c1, c2) => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const q = c.getContext("2d"); for (let x = 0; x < 256; x += 2) { const h = 0.45 + 0.5 * Math.abs(Math.sin(x * 0.05) * Math.cos(x * 0.021 + 1)); const gr = q.createLinearGradient(0, 128, 0, 0); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.25, c1); gr.addColorStop(0.65 * h + 0.1, c2); gr.addColorStop(1, "rgba(0,0,0,0)"); q.fillStyle = gr; q.fillRect(x, 0, 2, 128); } return new THREE.CanvasTexture(c); };
+        [[0, 34, -100, 240, 0, 0x4dffb0, "rgba(60,255,170,0.55)", "rgba(40,200,200,0.35)"], [-50, 40, -98, 160, 0.12, 0xb48cff, "rgba(120,255,190,0.4)", "rgba(170,120,255,0.35)"]].forEach(([x, y, z, w, ry, , c1, c2]) => {
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 38), new THREE.MeshBasicMaterial({ map: mkTex(c1, c2), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.y = ry; m.frustumCulled = false; worldGroup.add(m); fx.aurora.push(m); }); }
+    }
+    function updatePolarFx(dt) {
+      const fx = POLAR.fx; if (!fx) return; fx.t += dt; const t = fx.t;
+      for (const p of fx.puffs) { const k = (t * 0.28 + p.ph) % 1; p.sp.position.set(p.x + k * 2.2, p.y + k * 5.5, p.z + k * 0.8); const sc = p.sp0 * (1.2 + k * 3.2); p.sp.scale.set(sc, sc, 1); p.sp.material.opacity = 0.34 * Math.sin(Math.PI * k) * (currentWeather === "rain" ? 0.4 : 1); }
+      if (fx.glints) fx.glints.material.opacity = 0.35 + 0.3 * Math.sin(t * 1.7);
+      const aTarget = currentWeather === "clear" ? 0.62 : (currentWeather === "heavy_fog" ? 0.2 : 0.05);
+      fx.aurora.forEach((m, i) => { m.material.opacity += (aTarget * (0.8 + 0.2 * Math.sin(t * 0.5 + i * 2)) - m.material.opacity) * Math.min(1, dt * 0.8); m.position.x += Math.sin(t * 0.12 + i) * dt * 0.8; });
+    }
+    // 薄冰：跑步（或重型逃犯）踩上去 0.6 秒後碎裂成窟窿，掉進去減速 45% 持續 2 秒，15 秒後重新結凍；蹲下慢走不會碎。狀態由房主決定、快照同步。
+    const POLAR_HEAVY = new Set(["wanted", "auntie", "web_stalker"]);
+    function updatePolarThinIce(dt) {
+      const host = mpRole !== "client";
+      for (const t of POLAR.thin) {
+        if (host) {
+          if (t.state === 0) {
+            for (const a of actors) {
+              if (a.isGhost || a.caught || (a.flyTimer || 0) > 0 || a.hidingInGrave) continue;
+              if (Math.hypot(a.x - t.x, a.z - t.z) > t.r - 0.2) continue;
+              const heavy = a.side === "killer" && a.hero && POLAR_HEAVY.has(a.hero.id);
+              if ((a.isMoving || (a.currentSpeed || 0) > 0.5) && !a.isCrouching && (a.isRunning || heavy)) { t.state = 1; t.t = 0.6; break; }
+            }
+          } else if (t.state === 1) { t.t -= dt; if (t.t <= 0) { t.state = 2; t.t = 15; } }
+          else { t.t -= dt; if (t.t <= 0) t.state = 0; }
+        }
+        if (t._vs !== t.state) {
+          t._vs = t.state; t.mesh.visible = t.state !== 2; t.hole.visible = t.state === 2;
+          const near = Math.hypot(camFocus.x - t.x, camFocus.z - t.z) < 38;
+          if (near && t.state === 1) sound.fx(620, 210, 0.22, "triangle", 0.3);
+          if (near && t.state === 2) sound.fx(240, 90, 0.3, "sine", 0.35);
+        }
+        if (t.state === 2) for (const a of actors) { if (a.isGhost || a.caught || !isLocalSim(a)) continue; if (Math.hypot(a.x - t.x, a.z - t.z) < t.r) applySlow(a, 0.55, 2.0); }
+      }
+    }
+    function buildPolarHideModel(gv, grp, addCollider) {
+      const M = polarGetMats(), st = gv.style;
+      const box = (mat, sx, sy, sz, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.position.set(x, y, z); m.rotation.y = ry || 0; m.castShadow = true; m.receiveShadow = true; grp.add(m); return m; };
+      if (st === "pod") { // 橘色緊急救生艙：圓頂艙體，門半開
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 5.2, 14, 1, false, 0, Math.PI), M.orange); body.rotation.z = Math.PI / 2; body.position.set(0, 0.06, 0); body.castShadow = true; grp.add(body);
+        box(M.orangeD, 5.4, 0.12, 3.0, 0, 0.06, 0); box(M.dark, 3.0, 1.9, 0.12, 0, 0.98, 1.45); box(M.glass, 0.9, 0.5, 0.06, -1.7, 1.5, 1.4);
+        addCollider(-2.7, 0, 0.45, 1.5); addCollider(2.7, 0, 0.45, 1.5);
+      } else if (st === "snowcat") { // 履帶雪車：後車廂帆布掀開
+        box(M.orange, 5.0, 1.5, 2.6, 0, 1.2, -0.2); box(M.dark, 5.4, 0.7, 0.8, 0, 0.4, 1.05); box(M.dark, 5.4, 0.7, 0.8, 0, 0.4, -1.45); box(M.glass, 1.4, 0.7, 0.06, -1.6, 1.7, 1.12);
+        box(M.cap, 5.0, 0.15, 2.6, 0, 2.0, -0.2); box(M.gray, 0.3, 1.0, 2.2, 2.4, 1.0, 0, 0);
+        addCollider(-2.75, -0.2, 0.5, 1.6); addCollider(2.75, -0.2, 0.5, 1.6);
+      } else if (st === "cryo") { // 銀白色樣本恆溫櫃
+        box(M.steel, 5.2, 2.7, 2.8, 0, 1.4, -0.2); box(M.dark, 3.2, 2.1, 0.1, 0, 1.2, 1.25); box(M.cap, 5.3, 0.15, 2.9, 0, 2.8, -0.2); box(M.glass, 0.5, 0.3, 0.05, 2.2, 2.3, 1.22);
+        addCollider(-2.8, -0.2, 0.5, 1.6); addCollider(2.8, -0.2, 0.5, 1.6);
+      } else { // drift：雪堆掩體
+        for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(1.7 + i * 0.2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.snow); s.scale.set(1.5, 0.75, 1.1); s.position.set(-2.0 + i * 2.0, 0, i === 1 ? -0.9 : -0.2); grp.add(s); }
+        addCollider(-2.9, -0.3, 0.5, 1.3); addCollider(2.9, -0.3, 0.5, 1.3);
+      }
+    }
     function buildKinmenWorld(env) {
       const { worldGroup, obstacles, stoneTex } = env;
       const R = kmRng(20241209), rr = (a, b) => a + R() * (b - a);
@@ -12178,6 +12420,7 @@
       const isArch = currentMapId === "archipelago";
       const isColony = currentMapId === "colony";
       const isKinmen = currentMapId === "kinmen";
+      const isPolar = currentMapId === "polar";
       const { turfTex, turfBumpTex, barkTex, stoneTex } = createTerrainAndBarkTextures(isArch);
 
       const isForestNew = isForestMap();
@@ -12185,17 +12428,17 @@
       floorGeo.rotateX(-Math.PI / 2);
       if (isForestNew) forestDisplaceFloor(floorGeo);
       const floorMat = new THREE.MeshStandardMaterial({
-        map: turfTex,
-        bumpMap: turfBumpTex,
+        map: isPolar ? null : turfTex,
+        bumpMap: isPolar ? null : turfBumpTex,
         bumpScale: 0.16,
-        color: isArch ? 0xd6cfa8 : ((isColony || isKinmen) ? 0x5e5642 : 0x8ea388),
+        color: isPolar ? 0xe3ecf4 : (isArch ? 0xd6cfa8 : ((isColony || isKinmen) ? 0x5e5642 : 0x8ea388)),
         roughness: 0.92
       });
       const floorMesh = new THREE.Mesh(floorGeo, floorMat);
       floorMesh.receiveShadow = true;
       if (!isArch && !isKinmen) worldGroup.add(floorMesh);
 
-      const cliffMat = new THREE.MeshStandardMaterial({ color: isArch ? 0x8a7d66 : 0x374151, roughness: 0.94 });
+      const cliffMat = new THREE.MeshStandardMaterial({ color: isPolar ? 0xcfdbe6 : (isArch ? 0x8a7d66 : 0x374151), roughness: 0.94 });
       if (isColony) {
         // 殖民廢城邊界：外圍只留稀疏的幾叢有葉片的樹（不是一圈密林），其餘靠破碎石地、雜草與廢墟慢慢淡出
         let seed = 17; const rs = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -12276,7 +12519,7 @@
       bankGeo.computeVertexNormals();
       const bankMesh = new THREE.Mesh(bankGeo, new THREE.MeshStandardMaterial({ color: isArch ? 0xd8c690 : 0x3b2c1d, roughness: 0.95, side: THREE.DoubleSide }));
       bankMesh.receiveShadow = true;
-      if (!isArch && !isColony && !isKinmen) worldGroup.add(bankMesh);
+      if (!isArch && !isColony && !isKinmen && !isPolar) worldGroup.add(bankMesh);
 
       const wCan = document.createElement("canvas");
       wCan.width = 128; wCan.height = 128;
@@ -12307,7 +12550,7 @@
       });
       const riverMesh = new THREE.Mesh(waterGeo, riverWaterMat);
       riverMesh.receiveShadow = true;
-      if (!isArch && !isColony && !isKinmen) worldGroup.add(riverMesh);
+      if (!isArch && !isColony && !isKinmen && !isPolar) worldGroup.add(riverMesh);
       if (isArch && archSeaMat) riverWaterMat = archSeaMat;
 
       const landCausewayMat = new THREE.MeshStandardMaterial({
@@ -12387,6 +12630,7 @@
       }
 
       if (isColony) buildColonyWorld({ worldGroup, obstacles, stoneTex });
+      if (isPolar) buildPolarWorld({ worldGroup, obstacles });
       if (isKinmen) buildKinmenWorld({ worldGroup, obstacles, stoneTex, bushes, forestFoliageSwayList, foliageAssets });
       graveSites = [];
       const graveStoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x4b5563, roughness: 0.94 });
@@ -12401,7 +12645,7 @@
         graveGrp.rotation.y = gv.rotY;
         if (gv.style) {
           const cR = Math.cos(gv.rotY), sR = Math.sin(gv.rotY);
-          (MAP.kinmen ? buildKinmenHideModel : buildColonyHideModel)(gv, graveGrp, (lx, lz, hx, hz) => obstacles.push({ shape: "box", x: gv.x + lx * cR + lz * sR, z: gv.z - lx * sR + lz * cR, hx, hz, rotY: gv.rotY, kind: "hide_obj" }));
+          (MAP.polar ? buildPolarHideModel : (MAP.kinmen ? buildKinmenHideModel : buildColonyHideModel))(gv, graveGrp, (lx, lz, hx, hz) => obstacles.push({ shape: "box", x: gv.x + lx * cR + lz * sR, z: gv.z - lx * sR + lz * cR, hx, hz, rotY: gv.rotY, kind: "hide_obj" }));
           const slotsC = [];
           [-1.15, 1.15].forEach((sxLocal, sIdx) => slotsC.push({ slotIndex: sIdx, x: gv.x + sxLocal * cR + 0.15 * sR, z: gv.z - sxLocal * sR + 0.15 * cR, rotY: gv.rotY, occupant: null }));
           worldGroup.add(graveGrp);
@@ -12946,7 +13190,7 @@
       // 撞擊翻起的泥土堆與滑行溝（機頭前方）
       const dirtMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1b, roughness: 1 });
       const dirtMat2 = new THREE.MeshStandardMaterial({ color: 0x4a3724, roughness: 1 });
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 0; i++) { // 已移除：機頭前方咖啡色泥土堆
         const dx = -9.5 - wr() * 8.5, dz = (wr() - 0.5) * 4.6;
         const r = 0.35 + wr() * 0.8;
         const m = new THREE.Mesh(new THREE.SphereGeometry(r, 7, 5), wr() > 0.5 ? dirtMat : dirtMat2);
@@ -12955,7 +13199,7 @@
         m.rotation.y = wr() * 3;
         wreckGroup.add(m);
       }
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 0; i++) {
         const m = new THREE.Mesh(new THREE.SphereGeometry(0.28 + wr() * 0.3, 6, 5), dirtMat);
         m.scale.set(1, 0.5, 1);
         m.position.set(-6 + wr() * 14, 0.08, -3.2 + wr() * 6.4);
@@ -13043,7 +13287,7 @@
       };
 
       let placedTrees = 0, attempts = 0;
-      const treeTarget = (isArch || isColony || isKinmen || isForestNew) ? 0 : 265;
+      const treeTarget = (isArch || isColony || isKinmen || isForestNew || isPolar) ? 0 : 265;
       while (placedTrees < treeTarget && attempts < 1900) {
         attempts++;
         const tx = -WORLD_HALF_W + 4.5 + Math.random() * (WORLD_HALF_W * 2 - 9);
@@ -13099,7 +13343,7 @@
 
       if (isForestNew) buildForestNature({ worldGroup, obstacles, barkTex, stoneTex, bushes, forestFoliageSwayList });
       if (isColony) { buildColonyJungle({ worldGroup, obstacles, barkTex, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); buildColonyNightLife({ worldGroup }); }
-      const grassCount = isKinmen ? 700 : (isColony ? 350 : 1400);
+      const grassCount = (isPolar || isForestNew) ? 1 : (isKinmen ? 700 : (isColony ? 350 : 1400));
       const grassInst = new THREE.InstancedMesh(foliageAssets.crossedGrassGeo, foliageAssets.crossedGrassMat, grassCount);
       grassInst.receiveShadow = true;
       registerDecorInst(grassInst);
@@ -13129,10 +13373,10 @@
       grassInst.count = placedGrass;
       grassInst.instanceMatrix.needsUpdate = true;
       if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
-      if (!isArch) worldGroup.add(grassInst);
+      if (!isArch && !isPolar && !isForestNew) worldGroup.add(grassInst);
 
       let placedBushes = 0, bTries = 0;
-      while (placedBushes < ((isArch || isColony || isKinmen || isForestNew) ? 0 : 95) && bTries < 1300) {
+      while (placedBushes < ((isArch || isColony || isKinmen || isForestNew || isPolar) ? 0 : 95) && bTries < 1300) {
         bTries++;
         const bx = -WORLD_HALF_W + 4.5 + Math.random() * (WORLD_HALF_W * 2 - 9);
         const bz = -WORLD_HALF_H + 4.5 + Math.random() * (WORLD_HALF_H * 2 - 9);
@@ -13160,7 +13404,7 @@
         placedBushes++;
       }
 
-      const animalSpecs = (isArch || isColony || isKinmen) ? [] : ["rabbit", "bird", "squirrel", "deer", "fox", "rabbit", "bird"];
+      const animalSpecs = (isArch || isColony || isKinmen || isPolar) ? [] : ["rabbit", "bird", "squirrel", "deer", "fox", "rabbit", "bird"];
       animalSpecs.forEach((kind, idx) => {
         let ax = -74 + ((idx * 29) % 148);
         let az = -52 + ((idx * 31) % 104);
@@ -13188,6 +13432,15 @@
           aGrp.position.set(ax, 0, az);
           worldGroup.add(aGrp);
           wildlifeEntities.push({ kind, variant, grp: aGrp, x: ax, z: az, y: 0, rotY: Math.random() * Math.PI * 2, stateTimer: 1 + Math.random() * 3, fleeTimer: 0, flyHeight: 0, animPhase: Math.random() * Math.PI * 2 });
+        });
+      }
+      if (isPolar) {
+        const polarAnimals = [["arctic_fox", -50, -8], ["arctic_fox", 52, 30], ["bird", 20, 42, "snowy_owl"], ["bird", -30, -40, "snowy_owl"], ["seal", -26, 2], ["seal", 30, -6], ["rabbit", -12, 40], ["rabbit", 60, -16]];
+        polarAnimals.forEach(([kind, ax, az, variant]) => {
+          const aGrp = createWildlifeMesh3D(kind, variant);
+          aGrp.position.set(ax, 0, az);
+          worldGroup.add(aGrp);
+          wildlifeEntities.push({ kind, variant, grp: aGrp, x: ax, z: az, y: 0, rotY: Math.random() * Math.PI * 2, stateTimer: 1 + Math.random() * 3, fleeTimer: 0, flyHeight: 0, animPhase: Math.random() * Math.PI * 2, homeX: ax, homeZ: az });
         });
       }
       if (isArch) buildArchSky(); else disposeArchSky();
@@ -13404,6 +13657,7 @@
         { x: 28, z: -34 },  { x: -42, z: 6 }, { x: 60, z: -10 }
       ];
       if (MAP.colony) candidates.splice(0, candidates.length, { x: -38, z: -6 }, { x: 36, z: 4 }, { x: -28, z: 44 }, { x: 30, z: -26 }, { x: -56, z: 14 }, { x: 14, z: 46 });
+      if (MAP.polar) candidates.splice(0, candidates.length, { x: -40, z: -4 }, { x: 40, z: 6 }, { x: -10, z: 30 }, { x: 14, z: -34 }, { x: 64, z: -8 }, { x: -50, z: 24 });
       if (MAP.kinmen) candidates.splice(0, candidates.length, { x: -66, z: -10 }, { x: 14, z: 4 }, { x: 46, z: -16 }, { x: -20, z: 30 }, { x: 60, z: 4 }, { x: -86, z: -6 });
       let spot = candidates[Math.floor(Math.random() * candidates.length)];
       if (MAP.islands) {
@@ -13737,8 +13991,8 @@
 
     function getAnimalDisplayName(kind) {
       const isEn = currentLang === "en";
-      const mapZh = { rabbit: "野兔", bird: "藍雀", squirrel: "松鼠", deer: "梅花鹿", fox: "赤狐", crab: "岩蟹", turtle: "綠蠵龜", pig: "野豬", mongoose: "貓鼬", nene: "夏威夷雁", tern: "白燕鷗", monkey: "蜘蛛猴", armadillo: "犰狳", iguana: "綠鬣蜥", coati: "白鼻浣熊", macaw: "金剛鸚鵡", toucan: "巨嘴鳥", otter: "水獺", python: "蟒蛇", horseshoe: "鱟" };
-      const mapEn = { rabbit: "Wild Rabbit", bird: "Forest Bluebird", squirrel: "Tree Squirrel", deer: "Sika Deer", fox: "Red Fox", crab: "Rock Crab", turtle: "Green Sea Turtle", pig: "Feral Boar", mongoose: "Mongoose", nene: "Nene Goose", tern: "White Tern", monkey: "Spider Monkey", armadillo: "Armadillo", iguana: "Green Iguana", coati: "White-nosed Coati", macaw: "Scarlet Macaw", toucan: "Keel-billed Toucan", otter: "Eurasian Otter", python: "Python", horseshoe: "Horseshoe Crab" };
+      const mapZh = { arctic_fox: "北極狐", snowy_owl: "雪鴞", seal: "海豹", rabbit: "野兔", bird: "藍雀", squirrel: "松鼠", deer: "梅花鹿", fox: "赤狐", crab: "岩蟹", turtle: "綠蠵龜", pig: "野豬", mongoose: "貓鼬", nene: "夏威夷雁", tern: "白燕鷗", monkey: "蜘蛛猴", armadillo: "犰狳", iguana: "綠鬣蜥", coati: "白鼻浣熊", macaw: "金剛鸚鵡", toucan: "巨嘴鳥", otter: "水獺", python: "蟒蛇", horseshoe: "鱟" };
+      const mapEn = { arctic_fox: "Arctic Fox", snowy_owl: "Snowy Owl", seal: "Seal", rabbit: "Wild Rabbit", bird: "Forest Bluebird", squirrel: "Tree Squirrel", deer: "Sika Deer", fox: "Red Fox", crab: "Rock Crab", turtle: "Green Sea Turtle", pig: "Feral Boar", mongoose: "Mongoose", nene: "Nene Goose", tern: "White Tern", monkey: "Spider Monkey", armadillo: "Armadillo", iguana: "Green Iguana", coati: "White-nosed Coati", macaw: "Scarlet Macaw", toucan: "Keel-billed Toucan", otter: "Eurasian Otter", python: "Python", horseshoe: "Horseshoe Crab" };
       return isEn ? (mapEn[kind] || "Wild Animal") : (mapZh[kind] || "野生動物");
     }
 
@@ -15330,13 +15584,15 @@
         actor.rig.actionTimer = 0.55;
         actor.dashTimer = 0.52;
         spawnGlowRingPulse(actor.x + dirX * 1.1, actor.z + dirZ * 1.1, 0xdc2626, 3.8, 0.5);
+        let bladeHit = false;
         for (const s of actors) {
           if (s.side === "survivor" && !s.caught && !s.isGhost && s.flyTimer <= 0 &&
               Math.hypot(s.x - actor.x, s.z - actor.z) <= actor.r + s.r + 0.95 &&
               hasLineOfSight(actor.x, actor.z, s.x, s.z, 0.25)) {
-            handleKillerStrikeSurvivor(actor, s);
+            handleKillerStrikeSurvivor(actor, s); bladeHit = true;
           }
         }
+        if (bladeHit) actor.frenzyTimer = Math.max(actor.frenzyTimer || 0, 2.0);
       } else if (id === "gunman") {
         actor.rig.actionType = "aim_rifle";
         actor.rig.actionTimer = 0.65;
@@ -15675,6 +15931,9 @@
           const pk = nearestColonyPlantKind(actor.x, actor.z);
           actor.mimicAnimalKind = pk;
           if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? `🌿 Disguised as a [${COLONY_PLANT_NAMES[pk][1]}] — the plant nearest to you!` : `🌿 擬態成附近的【${COLONY_PLANT_NAMES[pk][0]}】！`;
+        } else if (MAP.polar) {
+          actor.mimicAnimalKind = "snowpine";
+          if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🌲 Disguised as a [Snow-covered Pine]!" : "🌲 擬態成【覆雪矮松】！";
         } else actor.mimicAnimalKind = null;
         actor.isCrouching = false;
         spawnGlowRingPulse(actor.x, actor.z, 0x22c55e, 3.2, 0.65);
@@ -15881,8 +16140,8 @@
 
           if (killerActor.isPlayer) {
             document.getElementById("battleTipBanner").textContent = isEn
-              ? `🦅 Falcon locked onto [${nearestS.name}] (${bestD.toFixed(1)}m)! Golden beacon & +12% pursuit speed for 5s!`
-              : `🦅 獵鷹已鎖定【${nearestS.name}】（距離 ${bestD.toFixed(1)}m）！高空金色光柱持續標記 5 秒並獲得 +12% 追風加速！`;
+              ? `🦅 Falcon locked onto [${nearestS.name}] (${bestD.toFixed(1)}m)! Golden beacon & +6% pursuit speed for 5s!`
+              : `🦅 獵鷹已鎖定【${nearestS.name}】（距離 ${bestD.toFixed(1)}m）！高空金色光柱持續標記 5 秒並獲得 +6% 追風加速！`;
           } else if (nearestS.isPlayer) {
             document.getElementById("battleTipBanner").textContent = isEn
               ? "🦅 Feral Hunter's Falcon spotted you from above! Break line of sight!"
@@ -16197,13 +16456,13 @@
     function applyMapTheme() {
       if (!scene) return;
       const arch = currentMapId === "archipelago";
-      const colo = currentMapId === "colony" || currentMapId === "kinmen";
+      const colo = currentMapId === "colony" || currentMapId === "kinmen" || currentMapId === "polar";
       scene.background.setHex(mapSky(0x132019));
       scene.fog.color.setHex(mapSky(0x15221b));
       if (hemiLightRef) {
-        hemiLightRef.color.setHex(colo ? 0x7580b0 : (arch ? 0x5f86b8 : 0x98c2a6));
+        hemiLightRef.color.setHex(currentMapId === "polar" ? 0xa9c4e6 : (colo ? 0x7580b0 : (arch ? 0x5f86b8 : 0x98c2a6)));
         hemiLightRef.groundColor.setHex(colo ? 0x2a2630 : (arch ? 0x1c2128 : 0x263829));
-        hemiLightRef.intensity = colo ? 0.78 : (arch ? 0.62 : 1.02);
+        hemiLightRef.intensity = currentMapId === "polar" ? 1.15 : (colo ? 0.78 : (arch ? 0.62 : 1.02));
       }
       if (dirLight) { dirLight.color.setHex(colo ? 0xaebcff : (arch ? 0x9fbcff : 0xfffbeb)); dirLight.intensity = colo ? 0.78 : (arch ? 0.62 : 1.28); }
     }
@@ -16212,6 +16471,12 @@
       const isEn = currentLang === "en";
       const f = document.getElementById("btnMapForest"), a = document.getElementById("btnMapArch"), co = document.getElementById("btnMapColony"), kn = document.getElementById("btnMapKinmen");
       if (!f || !a || !co || !kn) return;
+      const po = document.getElementById("btnMapPolar");
+      if (po) {
+        po.classList.toggle("on", selectedMapId === "polar");
+        document.getElementById("mapPolarName").textContent = isEn ? "❄️ Polar Research Station" : "❄️ 極地科考站";
+        document.getElementById("mapPolarDesc").textContent = isEn ? "Frozen lake with thin-ice cracks · orange container labs · polar-night blizzards" : "冰湖與薄冰裂縫 · 橘紅貨櫃實驗室 · 極夜暴風雪";
+      }
       kn.classList.toggle("on", selectedMapId === "kinmen");
       document.getElementById("mapKinmenName").textContent = isEn ? "🏮 Quemoy Isle" : "🏮 魁莫伊小島";
       document.getElementById("mapKinmenDesc").textContent = isEn ? "Red-brick swallow-tail village houses · stone wind lions · casuarina belts · asphalt roads · rideable motorbikes" : "紅磚燕尾古厝聚落 · 風獅爺 · 木麻黃防風林 · 柏油路 · 可騎的摩托車";
@@ -16226,7 +16491,7 @@
       document.getElementById("mapArchDesc").textContent = isEn ? "Scattered tropical isles, volcanoes, jungle, bridges & stone paths" : "分散的熱帶島嶼、火山、叢林與橋/石徑";
     }
     (function setupMapPicker() {
-      ["btnMapForest", "btnMapArch", "btnMapColony", "btnMapKinmen"].forEach((id) => {
+      ["btnMapForest", "btnMapArch", "btnMapColony", "btnMapKinmen", "btnMapPolar"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("click", () => {
@@ -16247,6 +16512,7 @@
       }
       currentWeather = next;
       weatherChangeTimer = 42 + Math.random() * 28;
+      if (rainParticleSystem) { const sn = !!MAP.polar; rainParticleSystem.material.size = sn ? 0.2 : 0.1; rainParticleSystem.material.color.setHex(sn ? 0xffffff : 0xcfeaff); rainParticleSystem.material.opacity = sn ? 0.9 : 0.8; }
       const isEn = currentLang === "en";
 
       const badge = document.getElementById("weatherBadge");
@@ -16260,14 +16526,16 @@
         }
         if (dirLight) dirLight.intensity = 0.92 * ((MAP.islands || MAP.colony || MAP.kinmen) ? 0.45 : 1);
         if (badge) {
-          badge.textContent = MAP.kinmen ? (isEn ? "🌧️ Island Rainstorm" : "🌧️ 小島暴雨") : MAP.colony ? (isEn ? "🌧️ Ruin Rainstorm" : "🌧️ 古城暴雨") : MAP.islands ? (isEn ? "🌧️ Tropical Downpour" : "🌧️ 熱帶暴雨") : (isEn ? "🌧️ Forest Rainstorm" : "🌧️ 森林暴雨");
+          badge.textContent = MAP.polar ? (isEn ? "🌨️ Polar Blizzard" : "🌨️ 極地暴風雪") : MAP.kinmen ? (isEn ? "🌧️ Island Rainstorm" : "🌧️ 小島暴雨") : MAP.colony ? (isEn ? "🌧️ Ruin Rainstorm" : "🌧️ 古城暴雨") : MAP.islands ? (isEn ? "🌧️ Tropical Downpour" : "🌧️ 熱帶暴雨") : (isEn ? "🌧️ Forest Rainstorm" : "🌧️ 森林暴雨");
           badge.style.background = "rgba(14, 116, 144, 0.35)";
           badge.style.color = "#67e8f9";
           badge.style.borderColor = "rgba(34, 211, 238, 0.65)";
         }
         sound.fx(240, 140, 0.45, "sine", 0.32);
         if (announce && tipBanner) {
-          tipBanner.textContent = MAP.kinmen
+          tipBanner.textContent = MAP.polar
+            ? (isEn ? "🌨️ Weather Shift: A polar blizzard sweeps the station — vision drops and the wind hides footsteps!" : "🌨️ 天氣變化：極地暴風雪席捲科考站，能見度驟降，風聲掩蓋腳步聲！")
+            : MAP.kinmen
             ? (isEn ? "🌧️ Weather Shift: Rain sweeps across the village roofs and the shore, drowning out footsteps!" : "🌧️ 天氣變化：暴雨打在聚落屋瓦與海岸上，雨聲干擾腳步聲與視線！")
             : MAP.colony
             ? (isEn ? "🌧️ Weather Shift: Rain hammers the old town's ruins, drowning out footsteps!" : "🌧️ 天氣變化：暴雨打在古城殘垣上，雨聲干擾腳步聲與視線！")
@@ -16285,14 +16553,16 @@
         }
         if (dirLight) dirLight.intensity = 0.82 * ((MAP.islands || MAP.colony || MAP.kinmen) ? 0.45 : 1);
         if (badge) {
-          badge.textContent = MAP.kinmen ? (isEn ? "🌫️ Sea Fog" : "🌫️ 海霧瀰漫") : MAP.colony ? (isEn ? "🌫️ Jungle Mist" : "🌫️ 叢林濃霧") : MAP.islands ? (isEn ? "🌫️ Dense Sea Fog" : "🌫️ 海霧瀰漫") : (isEn ? "🌫️ Heavy Fog" : "🌫️ 濃霧瀰漫");
+          badge.textContent = MAP.polar ? (isEn ? "🌫️ Ice Fog" : "🌫️ 冰霧瀰漫") : MAP.kinmen ? (isEn ? "🌫️ Sea Fog" : "🌫️ 海霧瀰漫") : MAP.colony ? (isEn ? "🌫️ Jungle Mist" : "🌫️ 叢林濃霧") : MAP.islands ? (isEn ? "🌫️ Dense Sea Fog" : "🌫️ 海霧瀰漫") : (isEn ? "🌫️ Heavy Fog" : "🌫️ 濃霧瀰漫");
           badge.style.background = "rgba(75, 85, 99, 0.45)";
           badge.style.color = "#e5e7eb";
           badge.style.borderColor = "rgba(156, 163, 175, 0.7)";
         }
         sound.fx(180, 120, 0.4, "sine", 0.28);
         if (announce && tipBanner) {
-          tipBanner.textContent = MAP.kinmen
+          tipBanner.textContent = MAP.polar
+            ? (isEn ? "🌫️ Weather Shift: Ice fog creeps in over the frozen lake — visibility is low!" : "🌫️ 天氣變化：冰霧從冰湖面升起，能見度大幅降低！")
+            : MAP.kinmen
             ? (isEn ? "🌫️ Weather Shift: Sea fog drifts through the lanes and casuarina belts!" : "🌫️ 天氣變化：海霧飄進巷弄與木麻黃林，能見度大幅降低！")
             : MAP.colony
             ? (isEn ? "🌫️ Weather Shift: Jungle mist creeps through the ruined streets!" : "🌫️ 天氣變化：叢林濃霧漫進廢棄街道，能見度大幅降低！")
@@ -16305,18 +16575,20 @@
       } else {
         if (rainParticleSystem) rainParticleSystem.visible = false;
         if (scene) {
-          scene.background.setHex(mapSky(0x132019));
-          scene.fog.color.setHex(mapSky(0x15221b));
+          scene.background.setHex(MAP.polar ? 0x0a2a34 : mapSky(0x132019));
+          scene.fog.color.setHex(MAP.polar ? 0x123a44 : mapSky(0x15221b));
         }
-        if (dirLight) dirLight.intensity = 1.28 * ((MAP.islands || MAP.kinmen) ? 0.48 : 1);
+        if (dirLight) dirLight.intensity = 1.28 * ((MAP.islands || MAP.kinmen) ? 0.48 : (MAP.polar ? 0.8 : 1));
         if (badge) {
-          badge.textContent = MAP.kinmen ? (isEn ? "🌙 Night Sea Wind" : "🌙 夜間海風") : MAP.colony ? (isEn ? "🌙 Warm Night Wind" : "🌙 溫熱夜風") : MAP.islands ? (isEn ? "🌙 Night Sea Breeze" : "🌙 夜間海風") : (isEn ? "☁️ Misty Breeze" : "☁️ 陰霧微風");
+          badge.textContent = MAP.polar ? (isEn ? "🌌 Clear Polar Night" : "🌌 晴朗極夜") : MAP.kinmen ? (isEn ? "🌙 Night Sea Wind" : "🌙 夜間海風") : MAP.colony ? (isEn ? "🌙 Warm Night Wind" : "🌙 溫熱夜風") : MAP.islands ? (isEn ? "🌙 Night Sea Breeze" : "🌙 夜間海風") : (isEn ? "☁️ Misty Breeze" : "☁️ 陰霧微風");
           badge.style.background = "rgba(30, 58, 138, 0.32)";
           badge.style.color = "#93c5fd";
           badge.style.borderColor = "rgba(59, 130, 246, 0.65)";
         }
         if (announce && tipBanner) {
-          tipBanner.textContent = (MAP.islands || MAP.kinmen)
+          tipBanner.textContent = MAP.polar
+            ? (isEn ? "🌌 Weather Shift: The sky clears — a faint green aurora glows over the snow." : "🌌 天氣變化：天空放晴，雪原上方透出淡淡的綠色極光。")
+            : (MAP.islands || MAP.kinmen)
             ? (isEn ? "🌙 Weather Shift: The fog thins and a cool night breeze rolls in off the sea." : "🌙 天氣變化：霧氣稍散，海上吹起涼涼的夜風。")
             : (isEn
             ? "☁️ Weather Shift: Fog thins out into a calm misty breeze."
@@ -16709,6 +16981,8 @@
       });
       killerReleased = true;
       sound.fx(110, 260, 0.45, "sawtooth", 0.55);
+      // 逃犯現身提示：出生點出現三圈向外擴散的紅色警示圈，讓倖存者知道逃犯從哪裡出現
+      actors.filter((a) => a.side === "killer").forEach((ka) => { const kx = ka.x, kz = ka.z; [0, 650, 1300].forEach((d) => setTimeout(() => { try { spawnGlowRingPulse(kx, kz, 0xef4444, 11, 1.1); } catch (e) {} }, d)); });
       if (player && player.side === "killer") {
         document.getElementById("battleTipBanner").textContent = currentLang === "en"
           ? "You have arrived! Touch survivors to down them · [E] Skill · [Q] Blink · [R] Skill!"
@@ -16788,7 +17062,7 @@
     }
 
     function buildCrossRiverWaypoints(sx, sz, tx, tz) {
-      if (MAP.colony || MAP.kinmen) return null;
+      if (MAP.colony || MAP.kinmen || MAP.polar) return null;
       if (MAP.islands) {
         const mids = archRouteMids(sx, sz, tx, tz);
         if (!mids) return null;
@@ -17881,8 +18155,9 @@
           for (const o of obstacles) { if (o.kind !== "tree") continue; const d = Math.hypot(o.x - lp.x, o.z - lp.z); if (d < best) best = d; }
           rainFoliage = Math.max(0, Math.min(1, 1 - best / 9));
         }
-        sound.updateRain(dt, currentWeather === "rain", rainFoliage);
-        updateLightning(dt, currentWeather === "rain");
+        sound.updateRain(dt, currentWeather === "rain" && !MAP.polar, rainFoliage);
+        if (MAP.polar) sound.updatePolar(dt, currentWeather, camFocus.x, camFocus.z);
+        updateLightning(dt, currentWeather === "rain" && !MAP.polar);
       }
       if (riverWaterMat && riverWaterMat.map) riverWaterMat.map.offset.y -= dt * 0.45;
 
@@ -17901,8 +18176,8 @@
         rainParticleSystem.position.set(camFocus.x, 0, camFocus.z);
         for (let i = 0; i < RAIN_DROP_COUNT; i++) {
           const idx = i * 3;
-          rainPositions[idx] -= dt * 2.2;
-          rainPositions[idx + 1] -= rainVelocities[i] * dt;
+          rainPositions[idx] -= dt * (MAP.polar ? 9 : 2.2);
+          rainPositions[idx + 1] -= rainVelocities[i] * dt * (MAP.polar ? 0.3 : 1);
           if (rainPositions[idx + 1] < 0) {
             rainPositions[idx] = (Math.random() - 0.5) * 68;
             rainPositions[idx + 1] = 20 + Math.random() * 6;
@@ -17921,7 +18196,7 @@
 
       updateArchFish(dt);
       for (const w of wildlifeEntities) {
-        const islandWalker = (MAP.islands || MAP.colony || MAP.kinmen) && w.kind !== "bird";
+        const islandWalker = (MAP.islands || MAP.colony || MAP.kinmen || MAP.polar) && w.kind !== "bird";
         if (!islandWalker) w.animPhase = (w.animPhase || 0) + dt * (w.fleeTimer > 0 ? 22 : 6);
         let threatD = 999, threatAng = 0;
         for (const a of actors) {
@@ -18297,6 +18572,7 @@
       updateBellHud(dt);
       if (MAP.colony && mpRole !== "client" && bellState.cd <= 0 && bellState.rings < BAL.bell.max) { for (const a of actors) { if (a.side === "survivor" && !a.isPlayer && !a.remote && nearBell(a) && Math.random() < dt * 0.12) { ringBell(a); break; } } }
       if (MAP.colony) updateColonyLife(dt, nowMs * 0.001);
+      if (MAP.polar) { updatePolarThinIce(dt); updatePolarFx(dt); }
       if (MAP.kinmen) updateKinmenLife(dt, nowMs * 0.001);
       const fugitives = actors.filter((a) => a.side === "killer");
 
@@ -19439,7 +19715,7 @@
       if (gamePhase === "active_hunt" && endNow) {
         running = false;
         const isEn = currentLang === "en";
-        const place = MAP.kinmen ? (isEn ? "the island" : "小島") : MAP.colony ? (isEn ? "the old town" : "古城") : MAP.islands ? (isEn ? "the islands" : "群島") : (isEn ? "the forest" : "森林");
+        const place = MAP.polar ? (isEn ? "the research station" : "科考站") : MAP.kinmen ? (isEn ? "the island" : "小島") : MAP.colony ? (isEn ? "the old town" : "古城") : MAP.islands ? (isEn ? "the islands" : "群島") : (isEn ? "the forest" : "森林");
         const stuck = aliveCount;
         document.getElementById("resultHeading").textContent = boardedCount > 0
           ? (isEn ? "Evacuation Complete" : "撤離結束")
@@ -19509,8 +19785,8 @@
 
       const alive = actors.filter((a) => a.side === "survivor" && !a.caught && !a.isGhost).length;
       document.getElementById("battleStatusText").textContent = isEn
-        ? `Survivors Alive: ${alive} · ${currentMapId === "archipelago" ? "Wild Archipelago" : (currentMapId === "colony" ? "Colonial Ruins" : (currentMapId === "kinmen" ? "Quemoy Isle" : "Misty Forest"))}`
-        : `存活倖存者 ${alive} 人 · ${currentMapId === "archipelago" ? "荒野群島" : (currentMapId === "colony" ? "殖民廢城" : (currentMapId === "kinmen" ? "魁莫伊小島" : "生態森林"))}`;
+        ? `Survivors Alive: ${alive} · ${currentMapId === "archipelago" ? "Wild Archipelago" : (currentMapId === "colony" ? "Colonial Ruins" : (currentMapId === "kinmen" ? "Quemoy Isle" : (currentMapId === "polar" ? "Polar Research Station" : "Misty Forest")))}`
+        : `存活倖存者 ${alive} 人 · ${currentMapId === "archipelago" ? "荒野群島" : (currentMapId === "colony" ? "殖民廢城" : (currentMapId === "kinmen" ? "魁莫伊小島" : (currentMapId === "polar" ? "極地科考站" : "生態森林")))}`;
 
       if (!player) return;
       const cov = getCoverStatus(player);
@@ -19553,8 +19829,8 @@
       }
       else if (isHiddenInGrave) statusLine = isEn ? "⚰️ Hidden" : "⚰️ 隱藏中";
       else if (player.side === "killer" && (player.skillSilenceTimer || 0) > 0) statusLine = isEn ? `🎀 Skills Silenced (${player.skillSilenceTimer.toFixed(1)}s)` : `🎀 遭洋娃娃封印技能中 (${player.skillSilenceTimer.toFixed(1)}s)`;
-      else if (player.side === "killer" && player.hero.id === "hunter" && (player.falconBoostTimer || 0) > 0) statusLine = isEn ? `🦅 Falcon Pursuit +12% Speed (${player.falconBoostTimer.toFixed(1)}s)` : `🦅 獵鷹鎖定目標！追風加速 +12% (${player.falconBoostTimer.toFixed(1)}s)`;
-      else if (player.side === "killer" && player.hero.id === "hunter" && (player.wolfTrailBoostTimer || 0) > 0) statusLine = isEn ? "🐺 Wolf Trail 1.12x Speed Boost!" : "🐺 追蹤野狼腳印 1.12x 加速中！";
+      else if (player.side === "killer" && player.hero.id === "hunter" && (player.falconBoostTimer || 0) > 0) statusLine = isEn ? `🦅 Falcon Pursuit +6% Speed (${player.falconBoostTimer.toFixed(1)}s)` : `🦅 獵鷹鎖定目標！追風加速 +6% (${player.falconBoostTimer.toFixed(1)}s)`;
+      else if (player.side === "killer" && player.hero.id === "hunter" && (player.wolfTrailBoostTimer || 0) > 0) statusLine = isEn ? "🐺 Wolf Trail 1.06x Speed Boost!" : "🐺 追蹤野狼腳印 1.06x 加速中！";
       else if (isHiddenInBush) statusLine = isEn ? "🌿 Hidden" : "🌿 隱藏中";
       else if ((player.chainedTimer || 0) > 0) statusLine = isEn ? `⛓️ Chained (${player.chainedTimer.toFixed(1)}s)` : `⛓️ 遭恐怖情人執念鎖鏈鎖住 (${player.chainedTimer.toFixed(1)}s)`;
       else if ((player.barbieWardTimer || 0) > 0) statusLine = isEn ? `🎀 Doll Ward - Invulnerable & Speed Up (${player.barbieWardTimer.toFixed(1)}s)` : `🎀 洋娃娃護體中（無敵免疫負面＋加速 ${player.barbieWardTimer.toFixed(1)}s）`;
