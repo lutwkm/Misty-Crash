@@ -3350,7 +3350,7 @@
     const killerTimeSpeed = () => Math.min(1.15, 1 + 0.03 * killerMinutes());
     const cdOf = (a, base) => (a && a.side === "killer") ? Math.max(base * 0.5, base - 0.5 * killerMinutes()) : base;
     const isLocalSim = (a) => a === player || (mpRole !== "client" && !a.remote);
-    function skillTargetOk(s) { return s.side === "survivor" && !s.caught && !s.isGhost && !s.hidingInGrave && (s.cloakTimer || 0) <= 0; }
+    function skillTargetOk(s) { return s.side === "survivor" && !s.caught && !s.isGhost && !s.hidingInGrave && !s.inSnowman && (s.cloakTimer || 0) <= 0; }
     function applySlow(s, k, sec) {
       s.slowK = Math.min(k, (s.slowT || 0) > 0 ? (s.slowK || 1) : 1); s.slowT = Math.max(s.slowT || 0, sec);
     }
@@ -3991,7 +3991,7 @@
     }
     // 房主代替遠端玩家執行互動（撿道具、救人、啟動電塔、躲墳墓、技能、使用道具）
     function mpRunAs(actor, fn) {
-      const sv = { pl: player, ni: nearestGroundItem, ng: nearestGrave, nb: nearestBeacon };
+      const sv = { pl: player, ni: nearestGroundItem, ng: nearestGrave, nb: nearestBeacon, nsn: nearestSnowman };
       const banner = document.getElementById("battleTipBanner");
       const bt = banner.textContent;
       let bi = null, bd = 2.4;
@@ -4003,11 +4003,12 @@
       player = actor;
       nearestGroundItem = bi;
       nearestGrave = findNearbyGrave(actor);
+      nearestSnowman = findNearbySnowman(actor);
       nearestBeacon = findNearbyRadioBeacon(actor);
       mpProxying = true;
       try { fn(); }
       finally {
-        player = sv.pl; nearestGroundItem = sv.ni; nearestGrave = sv.ng; nearestBeacon = sv.nb;
+        player = sv.pl; nearestGroundItem = sv.ni; nearestGrave = sv.ng; nearestSnowman = sv.nsn; nearestBeacon = sv.nb;
         mpProxying = false;
         banner.textContent = bt;
         refreshInventoryHud();
@@ -4049,7 +4050,7 @@
       else if (msg.k === "G") mpRunAs(a, () => dropCurrentInventoryItem());
       else if (msg.k === "U") mpRunAs(a, () => activateSurvivorItem(a, 0));
       else if (msg.k === "E") {
-        if (a.caught || a.isGhost || a.hidingInGrave || a.skillCd > 0) return;
+        if (a.caught || a.isGhost || a.hidingInGrave || a.inSnowman || a.skillCd > 0) return;
         if (a.hero.id !== "little_fu" && (a.trappedTimer > 0 || (a.webbedTimer || 0) > 0 || (a.chainedTimer || 0) > 0 || (a.skillSilenceTimer || 0) > 0)) return;
         mpRunAs(a, () => {
           a.skillCd = cdOf(a, a.hero.cd);
@@ -4112,6 +4113,14 @@
         if (e.hg >= 0 && cur !== e.hg && graveSites[e.hg]) { if (cur >= 0) exitGraveHiding(a, false); enterGraveHiding(a, graveSites[e.hg]); }
         else if (e.hg < 0 && cur >= 0) exitGraveHiding(a, a === player);
       }
+      if (e.sw !== undefined && e.sw !== a._lastSw && MAP.polar) {
+        a._lastSw = e.sw;
+        const curSw = a.inSnowman ? a.inSnowman.id + 1 : 0;
+        if (e.sw !== curSw) {
+          if (curSw) exitSnowman(a, false);
+          if (e.sw > 0) { const sn = polarSnowmen()[e.sw - 1]; if (sn && !sn.destroyed) { sn.occupant = null; enterSnowman(a, sn); } }
+        }
+      }
       if (a === player && e.inv && e.inv.join() !== a.inventory.join()) { a.inventory = e.inv.slice(); refreshInventoryHud(); }
       a.slowT = e.sl || 0; a.slowK = e.slk || 1; if (e.pl) { a.pullX = e.pl[0]; a.pullZ = e.pl[1]; a.pullT = e.pl[2]; } else a.pullT = 0;
       a.injuredCount = e.inj; a.stunTimer = e.st; a.shield = e.sh; a.rescueCount = e.rc; a.trappedTimer = e.tr;
@@ -4150,6 +4159,7 @@
       if (!mpSnapMeta._done) {
         mpSnapMeta._done = true;
         if (mpSnapMeta.pt && MAP.polar) mpSnapMeta.pt.forEach((st, i) => { if (POLAR.thin[i]) POLAR.thin[i].state = st; });
+        if (mpSnapMeta.swd !== undefined && MAP.polar) polarApplyDestroyedMask(mpSnapMeta.swd);
         if (mpSnapMeta.bl && MAP.colony) { bellState.rings = mpSnapMeta.bl[0]; bellState.cd = mpSnapMeta.bl[1]; bellState.boostT = mpSnapMeta.bl[2]; }
         if (mpSnapMeta.bc) {
           mpSnapMeta.bc.forEach((b, i) => {
@@ -4201,11 +4211,11 @@
           ...(slowTick ? {
             cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1),
             bw: +(a.barbieWardTimer || 0).toFixed(1), tb: +(a.towerBoostTimer || 0).toFixed(1), ac: +(a.acuTimer || 0).toFixed(1), tm: +(a.treeMimicTimer || 0).toFixed(1), am: +(a.animalMimicTimer || 0).toFixed(1), ak: a.mimicAnimalKind || null,
-            hg: a.hidingInGrave ? graveSites.indexOf(a.hidingInGrave) : -1, inv: a.inventory || [], sc: scPack(a), bk: (a.bikeIdx >= 0 ? a.bikeIdx + 1 : 0)
+            hg: a.hidingInGrave ? graveSites.indexOf(a.hidingInGrave) : -1, sw: a.inSnowman ? a.inSnowman.id + 1 : 0, inv: a.inventory || [], sc: scPack(a), bk: (a.bikeIdx >= 0 ? a.bikeIdx + 1 : 0)
           } : {})
         }));
         const snap = { type: "snap", id: mpClientId, tl: timeLeft, ph: gamePhase, a: arr };
-        if (MAP.polar) snap.pt = POLAR.thin.map((t) => t.state);
+        if (MAP.polar) { snap.pt = POLAR.thin.map((t) => t.state); snap.swd = polarSnowmen().reduce((m, q) => m | (q.destroyed ? (1 << q.id) : 0), 0); }
       if (MAP.colony) snap.bl = [bellState.rings, +bellState.cd.toFixed(1), +bellState.boostT.toFixed(1)];
         { const ms = swapFx.filter((f) => !f.visualOnly).map((f) => [f.caster.netId, f.mate.netId]); if (ms.length) snap.ms = ms; }
         if (allTowersActivated) snap.at = 1;
@@ -6699,7 +6709,7 @@
         { xMin: -44, xMax: -20, zMin: 40, zMax: 56, fallbackX: -32, fallbackZ: 48, label: "墜機區無線電塔", labelEn: "Crash Site Radio Beacon" }
       ],
       killerFallback: { x: 4, z: 6 },
-      sky: { 0x0c171d: 0x0a1628, 0x0f1d24: 0x0c1a2e, 0x1b2621: 0x16243a, 0x1f2c26: 0x1b2a40, 0x132019: 0x0a1a2c, 0x15221b: 0x0e1f33 }
+      sky: { 0x0c171d: 0x050b16, 0x0f1d24: 0x08111f, 0x1b2621: 0x0b1424, 0x1f2c26: 0x0d1829, 0x132019: 0x050c18, 0x15221b: 0x08131f }
     };
     let currentMapId = "forest";
     let MAP = MAP_DEFS.forest;
@@ -6870,6 +6880,7 @@
     let pointerRunFlag = false;
     let nearestGroundItem = null;
     let nearestGrave = null;
+    let nearestSnowman = null;
     let nearestBeacon = null;
     let aiDebugVisible = false;
 
@@ -7179,6 +7190,16 @@
       labelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    // 換局時釋放舊場景的幾何／材質／貼圖，避免手機 GPU 記憶體越用越多而當掉
+    function disposeGroupChildren(grp) {
+      const geos = new Set(), mats = new Set();
+      while (grp.children.length > 0) {
+        const ch = grp.children[0]; grp.remove(ch);
+        ch.traverse((o) => { if (o.geometry) geos.add(o.geometry); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats.add(m)); });
+      }
+      geos.forEach((q) => { try { q.dispose(); } catch (e) {} });
+      mats.forEach((m) => { try { for (const k in m) { const v = m[k]; if (v && v.isTexture) v.dispose(); } m.dispose(); } catch (e) {} });
+    }
     function initThreeEngine() {
       const container = document.getElementById("battleViewport");
       if (!container || typeof THREE === "undefined") return;
@@ -10956,14 +10977,17 @@
       const solid = (x, z, hx, hz, ry, kind) => obstacles.push({ shape: "box", x, z, hx, hz, rotY: ry || 0, kind: kind || "polar_building" });
       // 冰湖（不透明貼圖，可直接行走）
       const L = POLAR.lake, iceTex = polarIceTex(false); iceTex.repeat.set(5, 3);
-      const lake = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: iceTex, color: 0xcfe6f3, roughness: 0.28, metalness: 0.12 }));
+      const lake = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: iceTex, color: 0xcfe6f3, roughness: 0.82, metalness: 0 }));
       lake.scale.set(L.rx, 1, L.rz); lake.position.set(L.x, 0.035, L.z); lake.receiveShadow = true; worldGroup.add(lake);
       // 薄冰裂縫（深色、帶白色裂紋）：4～5 處固定位置，狀態由 updatePolarThinIce 管理
       const thinTex = polarIceTex(true);
       POLAR.thin = [[-14, -6], [-1, 9], [12, -11], [24, 3], [-27, 5]].map(([x, z]) => {
         const mesh = new THREE.Mesh(new THREE.CircleGeometry(2.5, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: thinTex, color: 0xffffff, roughness: 0.3 }));
         mesh.position.set(x, 0.055, z); mesh.receiveShadow = true; worldGroup.add(mesh);
-        const hole = new THREE.Mesh(new THREE.CircleGeometry(2.5, 20).rotateX(-Math.PI / 2), M.black); hole.position.set(x, 0.062, z); hole.visible = false; worldGroup.add(hole);
+        const hole = new THREE.Group(); hole.position.set(x, 0.1, z); hole.visible = false;
+        { const wm = new THREE.Mesh(new THREE.CircleGeometry(2.2, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x2a6f9c, roughness: 0.9, metalness: 0 })); hole.add(wm);
+          for (let q = 0; q < 7; q++) { const a = q / 7 * 6.283 + R() * 0.5, d = 0.6 + R() * 1.4; const sh = new THREE.Mesh(new THREE.BoxGeometry(0.7 + R() * 0.6, 0.09, 0.5 + R() * 0.5), new THREE.MeshStandardMaterial({ color: 0xeaf4fb, roughness: 0.9 })); sh.position.set(Math.cos(a) * d, 0.04 + q * 0.004, Math.sin(a) * d); sh.rotation.set((R() - 0.5) * 0.25, R() * 6, (R() - 0.5) * 0.25); hole.add(sh); } }
+        worldGroup.add(hole);
         return { x, z, r: 2.5, state: 0, t: 0, mesh, hole };
       });
       // 墜機區：機身周圍的雪堆與橘色燃油桶
@@ -10983,6 +11007,21 @@
       { const t = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 4.4, 18), M.steel); t.position.set(28, 2.2, -54); t.castShadow = true; worldGroup.add(t); const tc = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, 0.3, 18), M.cap); tc.position.set(28, 4.5, -54); worldGroup.add(tc); obstacles.push({ shape: "circle", x: 28, z: -54, r: 3.5, kind: "polar_building" }); }
       // 燈柱（只有發光材質，不增加光源）
       [[36, -38], [50, -35], [58, -48], [30, -44]].forEach(([x, z]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.6, 6), M.gray); p.position.set(x, 1.8, z); worldGroup.add(p); const l = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), M.glass); l.position.set(x, 3.7, z); worldGroup.add(l); obstacles.push({ shape: "circle", x, z, r: 0.2, kind: "polar_building" }); });
+      // ===== 地形變化：冰脊、物資堆、旗桿（固定位置，有碰撞，避開出生點／藏身處／信標）=====
+      { let s2 = 777; const R2 = () => { s2 = (s2 * 16807) % 2147483647; return s2 / 2147483647; };
+        const clear = (x, z, r) => !(polarOnLake(x, z, r + 2) || (x > 20 && x < 78 && z < -20 && z > -62) || Math.hypot(x - W.x, z - W.z) < 15 || MAP.crashSpots.some((c) => Math.hypot(c.x - x, c.z - z) < r + 6) || MAP.graves.some((q) => Math.hypot(q.x - x, q.z - z) < r + 6) || (MAP.beaconZones || []).some((b) => x > b.xMin - r - 6 && x < b.xMax + r + 6 && z > b.zMin - r - 6 && z < b.zMax + r + 6) || Math.hypot(x - 4, z - 6) < r + 8 || obstacles.some((o) => o.x !== undefined && Math.hypot(o.x - x, o.z - z) < r + (o.r || Math.max(o.hx || 0, o.hz || 0)) + 2));
+        const crateMat = new THREE.MeshStandardMaterial({ color: 0x8a6a3c, roughness: 0.85 }), flagMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.7, side: THREE.DoubleSide });
+        let ridges = 0, stacks = 0, flags = 0;
+        for (let t = 0; t < 900 && (ridges < 9 || stacks < 6 || flags < 6); t++) {
+          const x = (R2() * 2 - 1) * 90, z = (R2() * 2 - 1) * 64, ry = R2() * 3.14, kind = t % 3;
+          if (kind === 0 && ridges < 9) { const L = 6 + R2() * 4; if (!clear(x, z, L / 2)) continue;
+            const m = box(M.snow, L, 1.6, 1.8, x, 0.7, z, ry); m.rotation.z = 0; box(M.white, L * 0.7, 0.8, 1.2, x, 1.7, z, ry); solid(x, z, L / 2, 0.9, ry, "polar_rock"); ridges++; }
+          else if (kind === 1 && stacks < 6) { if (!clear(x, z, 2.2)) continue;
+            box(crateMat, 1.6, 1.4, 1.6, x, 0.7, z, ry); box(crateMat, 1.4, 1.2, 1.4, x + 1.5, 0.6, z + 0.3, ry + 0.4); box(crateMat, 1.2, 1.1, 1.2, x + 0.4, 1.95, z + 0.1, ry + 0.8); solid(x + 0.7, z + 0.1, 2.0, 1.2, ry, "polar_building"); stacks++; }
+          else if (kind === 2 && flags < 6) { if (!clear(x, z, 1)) continue;
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 3.4, 6), M.gray); pole.position.set(x, 1.7, z); worldGroup.add(pole);
+            const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), flagMat); fl.position.set(x + 0.58, 3.0, z); fl.rotation.y = ry; worldGroup.add(fl); solid(x, z, 0.25, 0.25, 0, "polar_building"); flags++; }
+        } }
       // 覆雪針葉樹（最多 60 棵，貼近地圖邊緣，不擋中央視野）
       const keep = (x, z) => polarOnLake(x, z, 3) || (x > 22 && x < 76 && z < -22 && z > -60) || Math.hypot(x - W.x, z - W.z) < 13 || MAP.crashSpots.some((c) => Math.hypot(c.x - x, c.z - z) < 7) || MAP.graves.some((g) => Math.hypot(g.x - x, g.z - z) < 6);
       const pts = []; for (let t = 0; t < 4000 && pts.length < 60; t++) {
@@ -11007,16 +11046,32 @@
       rk.forEach(([x, z, r], i) => { o.position.set(x, r * 0.45, z); o.rotation.set(0, R() * 6, 0); o.scale.set(r * 1.25, r * 0.85, r); o.updateMatrix(); rim.setMatrixAt(i, o.matrix); obstacles.push({ shape: "circle", x, z, r: r * 1.05, kind: "polar_rock" }); });
       rim.castShadow = true; rim.frustumCulled = false; worldGroup.add(rim);
       // ===== 氛圍特效（全部是少量精靈／單一 Points，不增加光源、不用即時陰影）=====
-      const fx = POLAR.fx = { puffs: [], glints: null, aurora: [], t: 0 };
+      const fx = POLAR.fx = { puffs: [], glints: null, aurora: [], t: 0, lamps: [], plights: [], srcs: [] };
       const soft = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const q = c.getContext("2d"), gr = q.createRadialGradient(32, 32, 0, 32, 32, 31); gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.5, "rgba(255,255,255,0.35)"); gr.addColorStop(1, "rgba(255,255,255,0)"); q.fillStyle = gr; q.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
       [[42, 5.2, -46], [55, 5.2, -40], [46, 5.2, -30], [28, 4.8, -54]].forEach(([x, y, z]) => { for (let k = 0; k < 4; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0xe8f2fb, transparent: true, opacity: 0, depthWrite: false })); sp.position.set(x, y, z); worldGroup.add(sp); fx.puffs.push({ sp, x, y, z, ph: k / 4 + R() * 0.1, sp0: 0.8 + R() * 0.5 }); } });
       [[36, -38], [50, -35], [58, -48], [30, -44]].forEach(([x, z]) => {
+        fx.lamps.push({ x, z, y: 3.7, ph: x * 0.7, k: 0.85 });
         const hl = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0xffd9a0, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); hl.scale.set(3.2, 3.2, 1); hl.position.set(x, 3.7, z); worldGroup.add(hl);
         const pool = new THREE.Mesh(new THREE.CircleGeometry(4.2, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: soft, color: 0xffcf8a, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })); pool.position.set(x, 0.07, z); worldGroup.add(pool);
       });
-      { const n = 44, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = R() * 6.283, d = Math.sqrt(R()) * 0.92; pos[i * 3] = POLAR.lake.x + Math.cos(a) * POLAR.lake.rx * d; pos[i * 3 + 1] = 0.12; pos[i * 3 + 2] = POLAR.lake.z + Math.sin(a) * POLAR.lake.rz * d; }
-        const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-        fx.glints = new THREE.Points(gg, new THREE.PointsMaterial({ map: soft, color: 0xdff4ff, size: 0.7, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); fx.glints.frustumCulled = false; worldGroup.add(fx.glints); }
+      // 火把：藏身處旁、無線電塔旁、墜機區（只用精靈與地面光暈，不加即時光源）
+      fx.torches = [];
+      { const spots = [];
+        MAP.graves.forEach((q) => spots.push([q.x + 3.6 * Math.cos(q.rotY) - 2.4 * Math.sin(q.rotY), q.z - 3.6 * Math.sin(q.rotY) - 2.4 * Math.cos(q.rotY)]));
+        (MAP.beaconZones || []).forEach((b) => spots.push([b.fallbackX + 2.2, b.fallbackZ + 2.2]));
+        spots.push([W.x + 8, W.z - 8], [W.x - 8, W.z + 12], [W.x + 12, W.z + 4]);
+        const woodM = new THREE.MeshStandardMaterial({ color: 0x4a2f1a, roughness: 0.9 });
+        spots.forEach(([x, z], i) => {
+          if (polarOnLake(x, z, 1)) return;
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.9, 6), woodM); pole.position.set(x, 0.95, z); worldGroup.add(pole);
+          const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0xffa23a, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })); fl.position.set(x, 2.15, z); fl.scale.set(0.9, 1.3, 1); worldGroup.add(fl);
+          const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0xfff1c0, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })); core.position.set(x, 2.1, z); core.scale.set(0.4, 0.6, 1); worldGroup.add(core);
+          const pool = new THREE.Mesh(new THREE.CircleGeometry(5.5, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: soft, color: 0xffb04a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false })); pool.position.set(x, 0.09, z); worldGroup.add(pool);
+          fx.torches.push({ fl, core, pool, ph: i * 1.7, x, z, y: 2.2, k: 1 });
+        }); }
+      // 池化暖光點光源：只有「離鏡頭最近的幾盞」會真的發光，其餘只剩精靈與地面光暈
+      fx.srcs = fx.torches.concat(fx.lamps); fx._sorted = fx.srcs.slice();
+      for (let i = 0; i < 4; i++) { const pl = new THREE.PointLight(0xffa447, 0, 11, 1.4); pl.position.set(0, 2.4, 0); worldGroup.add(pl); fx.plights.push(pl); }
       { const mkTex = (c1, c2) => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const q = c.getContext("2d"); for (let x = 0; x < 256; x += 2) { const h = 0.45 + 0.5 * Math.abs(Math.sin(x * 0.05) * Math.cos(x * 0.021 + 1)); const gr = q.createLinearGradient(0, 128, 0, 0); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.25, c1); gr.addColorStop(0.65 * h + 0.1, c2); gr.addColorStop(1, "rgba(0,0,0,0)"); q.fillStyle = gr; q.fillRect(x, 0, 2, 128); } return new THREE.CanvasTexture(c); };
         [[0, 34, -100, 240, 0, 0x4dffb0, "rgba(60,255,170,0.55)", "rgba(40,200,200,0.35)"], [-50, 40, -98, 160, 0.12, 0xb48cff, "rgba(120,255,190,0.4)", "rgba(170,120,255,0.35)"]].forEach(([x, y, z, w, ry, , c1, c2]) => {
           const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 38), new THREE.MeshBasicMaterial({ map: mkTex(c1, c2), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.y = ry; m.frustumCulled = false; worldGroup.add(m); fx.aurora.push(m); }); }
@@ -11024,7 +11079,22 @@
     function updatePolarFx(dt) {
       const fx = POLAR.fx; if (!fx) return; fx.t += dt; const t = fx.t;
       for (const p of fx.puffs) { const k = (t * 0.28 + p.ph) % 1; p.sp.position.set(p.x + k * 2.2, p.y + k * 5.5, p.z + k * 0.8); const sc = p.sp0 * (1.2 + k * 3.2); p.sp.scale.set(sc, sc, 1); p.sp.material.opacity = 0.34 * Math.sin(Math.PI * k) * (currentWeather === "rain" ? 0.4 : 1); }
-      if (fx.glints) fx.glints.material.opacity = 0.35 + 0.3 * Math.sin(t * 1.7);
+      for (const q of fx.torches || []) { const f = 0.85 + 0.15 * Math.sin(t * 11 + q.ph) * Math.sin(t * 7.3 + q.ph * 2); q.fl.scale.set(0.9 * f, 1.3 * (0.9 + 0.2 * f), 1); q.pool.material.opacity = 0.34 + 0.12 * f; q.core.material.opacity = 0.7 + 0.25 * f; }
+      if (fx.plights && fx.plights.length && fx._sorted) {
+        const cx = camFocus.x, cz = camFocus.z, srt = fx._sorted;
+        for (const q of srt) q._d = Math.hypot(q.x - cx, q.z - cz);
+        srt.sort((p, q) => p._d - q._d);
+        fx.plights.forEach((pl, i) => {
+          const q = srt[i];
+          let target = 0;
+          if (q && q._d < 34) {
+            if (pl.userData.src !== q) { pl.userData.src = q; pl.position.set(q.x, q.y + 0.25, q.z); }
+            const fall = Math.max(0, Math.min(1, (34 - q._d) / 12)), fl = 0.88 + 0.12 * Math.sin(t * 9.5 + q.ph) * Math.sin(t * 5.7 + q.ph * 1.9);
+            target = 2.7 * (q.k || 1) * fall * fl;
+          }
+          pl.intensity += (target - pl.intensity) * Math.min(1, dt * 9);
+        });
+      }
       const aTarget = currentWeather === "clear" ? 0.62 : (currentWeather === "heavy_fog" ? 0.2 : 0.05);
       fx.aurora.forEach((m, i) => { m.material.opacity += (aTarget * (0.8 + 0.2 * Math.sin(t * 0.5 + i * 2)) - m.material.opacity) * Math.min(1, dt * 0.8); m.position.x += Math.sin(t * 0.12 + i) * dt * 0.8; });
     }
@@ -11059,17 +11129,231 @@
       if (st === "pod") { // 橘色緊急救生艙：圓頂艙體，門半開
         const body = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 5.2, 14, 1, false, 0, Math.PI), M.orange); body.rotation.z = Math.PI / 2; body.position.set(0, 0.06, 0); body.castShadow = true; grp.add(body);
         box(M.orangeD, 5.4, 0.12, 3.0, 0, 0.06, 0); box(M.dark, 3.0, 1.9, 0.12, 0, 0.98, 1.45); box(M.glass, 0.9, 0.5, 0.06, -1.7, 1.5, 1.4);
-        addCollider(-2.7, 0, 0.45, 1.5); addCollider(2.7, 0, 0.45, 1.5);
+        addCollider(-2.7, 0, 0.45, 1.5); addCollider(2.7, 0, 0.45, 1.5); addCollider(0, -1.45, 2.7, 0.2);
       } else if (st === "snowcat") { // 履帶雪車：後車廂帆布掀開
         box(M.orange, 5.0, 1.5, 2.6, 0, 1.2, -0.2); box(M.dark, 5.4, 0.7, 0.8, 0, 0.4, 1.05); box(M.dark, 5.4, 0.7, 0.8, 0, 0.4, -1.45); box(M.glass, 1.4, 0.7, 0.06, -1.6, 1.7, 1.12);
         box(M.cap, 5.0, 0.15, 2.6, 0, 2.0, -0.2); box(M.gray, 0.3, 1.0, 2.2, 2.4, 1.0, 0, 0);
-        addCollider(-2.75, -0.2, 0.5, 1.6); addCollider(2.75, -0.2, 0.5, 1.6);
+        addCollider(-2.75, -0.2, 0.5, 1.6); addCollider(2.75, -0.2, 0.5, 1.6); addCollider(0, -1.45, 2.7, 0.2);
       } else if (st === "cryo") { // 銀白色樣本恆溫櫃
         box(M.steel, 5.2, 2.7, 2.8, 0, 1.4, -0.2); box(M.dark, 3.2, 2.1, 0.1, 0, 1.2, 1.25); box(M.cap, 5.3, 0.15, 2.9, 0, 2.8, -0.2); box(M.glass, 0.5, 0.3, 0.05, 2.2, 2.3, 1.22);
-        addCollider(-2.8, -0.2, 0.5, 1.6); addCollider(2.8, -0.2, 0.5, 1.6);
+        addCollider(-2.8, -0.2, 0.5, 1.6); addCollider(2.8, -0.2, 0.5, 1.6); addCollider(0, -1.55, 2.7, 0.2);
       } else { // drift：雪堆掩體
         for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(1.7 + i * 0.2, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.snow); s.scale.set(1.5, 0.75, 1.1); s.position.set(-2.0 + i * 2.0, 0, i === 1 ? -0.9 : -0.2); grp.add(s); }
-        addCollider(-2.9, -0.3, 0.5, 1.3); addCollider(2.9, -0.3, 0.5, 1.3);
+        addCollider(-2.9, -0.3, 0.5, 1.3); addCollider(2.9, -0.3, 0.5, 1.3); addCollider(0, -1.0, 2.9, 0.35);
+      }
+    }
+    // =====================================================================
+    // 極地科考站：5 尊小雪人（3 尊純裝飾、2 尊可躲藏）＋「雪人走路」躲藏機制
+    // - 位置用世界種子（Math.random 已被 mpSeededRandom 包住）→ 每局不同、多人連線一致
+    // - 可躲藏者外觀與裝飾雪人完全相同；只有靠近的倖存者會看到 [F] 提示
+    // - 躲進去後：本體與名牌隱藏，由雪人代替移動（一跳一跳、略慢於步行），不能用道具／技能
+    // - 逃犯碰觸（或揮擊波及）藏人的雪人 → 雪人炸碎、玩家被震出並倒地／身亡
+    // =====================================================================
+    const SNOWMAN_SPEED_K = 0.82;
+    function polarSnowmen() { return (MAP.polar && POLAR.snowmen) ? POLAR.snowmen : []; }
+    function snowmanSetBlock(sn, on) {
+      if (!sn || !sn.ob) return;
+      if (on) { sn.ob.x = sn.x; sn.ob.z = sn.z; } else { sn.ob.x = 1e6; sn.ob.z = 1e6; }
+    }
+    function buildSnowmanModel(mats) {
+      const grp = new THREE.Group(), bob = new THREE.Group();
+      grp.add(bob);
+      const sph = (r, y, sy) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mats.snow); m.position.y = y; m.scale.y = sy || 1; m.castShadow = true; m.receiveShadow = true; bob.add(m); return m; };
+      sph(0.52, 0.47, 0.92); sph(0.38, 1.1, 0.95); sph(0.28, 1.6, 1);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.34, 8).rotateX(Math.PI / 2), mats.carrot); nose.position.set(0, 1.6, 0.43); bob.add(nose);
+      [-0.09, 0.09].forEach((ex) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), mats.coal); e.position.set(ex, 1.67, 0.245); bob.add(e); });
+      [1.22, 1.1, 0.98].forEach((by) => { const dy = by - 1.1, bz = Math.sqrt(Math.max(0.01, 0.38 * 0.38 - dy * dy)); const b = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 5), mats.coal); b.position.set(0, by, bz); bob.add(b); });
+      [-1, 1].forEach((sd) => {
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.028, 0.78, 5), mats.stick); arm.position.set(sd * 0.55, 1.2, 0); arm.rotation.z = -sd * 1.05; arm.castShadow = true; bob.add(arm);
+        const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.26, 4), mats.stick); tw.position.set(sd * 0.82, 1.43, 0); tw.rotation.z = sd * 0.5; bob.add(tw);
+      });
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.065, 8, 18).rotateX(Math.PI / 2), mats.scarf); scarf.position.y = 1.4; bob.add(scarf);
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.36, 0.05), mats.scarf); tail.position.set(0.14, 1.2, 0.27); tail.rotation.z = 0.15; bob.add(tail);
+      grp.scale.setScalar(0.95);
+      return { grp, bob };
+    }
+    function buildPolarSnowmen(env) {
+      const { worldGroup, obstacles } = env;
+      POLAR.snowmen = []; POLAR.debris = []; POLAR._snT = 0;
+      const mats = {
+        snow: new THREE.MeshStandardMaterial({ color: 0xf2f7fb, roughness: 0.92, emissive: 0x0c121a }),
+        carrot: new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.7 }),
+        stick: new THREE.MeshStandardMaterial({ color: 0x4a2f1a, roughness: 0.95 }),
+        scarf: new THREE.MeshStandardMaterial({ color: 0xc0262d, roughness: 0.85 }),
+        coal: new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: 0.6 })
+      };
+      POLAR.snowMats = mats;
+      const W = MAP.wreck || { x: -72, z: 38 };
+      const ok = (x, z) => {
+        if (Math.abs(x) > 90 || Math.abs(z) > 62) return false;
+        if (polarOnLake(x, z, 6)) return false;                                   // 冰湖與薄冰區
+        if (x > 16 && x < 82 && z < -16 && z > -66) return false;                 // 實驗室／貨櫃區
+        if (Math.hypot(x - W.x, z - W.z) < 18) return false;                      // 墜機區
+        if (MAP.crashSpots.some((c) => Math.hypot(c.x - x, c.z - z) < 9)) return false;
+        if (MAP.graves.some((g) => Math.hypot(g.x - x, g.z - z) < 8)) return false;
+        if ((MAP.beaconZones || []).some((b) => x > b.xMin - 6 && x < b.xMax + 6 && z > b.zMin - 6 && z < b.zMax + 6)) return false;
+        if ((MAP.homeSectors || []).some((h) => Math.hypot(h.x - x, h.z - z) < 5)) return false;
+        for (const o of obstacles) {
+          if (o.x === undefined || Math.abs(o.x) > 1e5) continue;
+          const orad = o.r !== undefined ? o.r : Math.hypot(o.hx || 0, o.hz || 0);
+          if (Math.hypot(o.x - x, o.z - z) < orad + 2.4) return false;
+        }
+        return true;
+      };
+      const pts = [];
+      for (let spacing = 18; spacing >= 6 && pts.length < 5; spacing -= 4) {
+        for (let tries = 0; tries < 3000 && pts.length < 5; tries++) {
+          const x = (Math.random() * 2 - 1) * 90, z = (Math.random() * 2 - 1) * 62;
+          if (!ok(x, z) || pts.some((q) => Math.hypot(q[0] - x, q[1] - z) < spacing)) continue;
+          pts.push([x, z]);
+        }
+      }
+      const order = pts.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      const hideSet = new Set(order.slice(0, 2));
+      pts.forEach(([x, z], i) => {
+        const { grp, bob } = buildSnowmanModel(mats);
+        const rotY = Math.random() * Math.PI * 2;
+        grp.position.set(x, 0, z); grp.rotation.y = rotY; worldGroup.add(grp);
+        const ob = { shape: "circle", x, z, r: 0.6, kind: "polar_snowman" };
+        obstacles.push(ob);
+        POLAR.snowmen.push({ id: i, x, z, rotY, hideable: hideSet.has(i), destroyed: false, occupant: null, grp, bob, ob, obArr: obstacles, hop: 0 });
+      });
+    }
+    function findNearbySnowman(actor) {
+      if (!MAP.polar || !actor || actor.side !== "survivor" || actor.caught || actor.isGhost || actor.inSnowman || actor.hidingInGrave || actor.bikeIdx >= 0) return null;
+      let best = null, bd = 2.7;
+      for (const sn of polarSnowmen()) {
+        if (!sn.hideable || sn.destroyed || sn.occupant) continue;
+        const d = Math.hypot(actor.x - sn.x, actor.z - sn.z);
+        if (d < bd) { bd = d; best = sn; }
+      }
+      return best;
+    }
+    function enterSnowman(actor, sn) {
+      if (!sn || sn.destroyed || sn.occupant || !sn.hideable) return false;
+      if (!actor || actor.side !== "survivor" || actor.caught || actor.isGhost || actor.inSnowman || actor.hidingInGrave || actor.bikeIdx >= 0) return false;
+      if (actor.isPlayer) pointerTarget = null;
+      sn.occupant = actor; actor.inSnowman = sn;
+      snowmanSetBlock(sn, false);
+      actor.x = sn.x; actor.z = sn.z; actor.currentSpeed = 0;
+      actor.isCrouching = false; actor.isRunning = false; actor.treeMimicTimer = 0; actor.animalMimicTimer = 0;
+      actor.stayX = actor.x; actor.stayZ = actor.z; actor.stayT = 0;
+      sound.fx(320, 560, 0.16, "sine", 0.4);
+      spawnGlowRingPulse(sn.x, sn.z, 0xdbeafe, 1.8, 0.4);
+      if (actor.isPlayer) {
+        const cb = document.getElementById("btnCrouchToggle"); if (cb) cb.classList.remove("active-toggle");
+        document.getElementById("battleTipBanner").textContent = currentLang === "en"
+          ? "⛄ You're inside the snowman! Hop around unseen — but if the fugitive touches it, it shatters and you go down!"
+          : "⛄ 你鑽進雪人裡了！可一跳一跳地移動而不被發現——但逃犯一碰到，雪人就會碎、你也會倒地！";
+      }
+      return true;
+    }
+    function exitSnowman(actor, announce = true) {
+      const sn = actor && actor.inSnowman;
+      if (!sn) return;
+      actor.inSnowman = null;
+      if (sn.occupant === actor) sn.occupant = null;
+      sn.x = actor.x; sn.z = actor.z;
+      for (let k = 0; k < 8; k++) {
+        const ang = actor.rotY + k * Math.PI / 4, cx = sn.x + Math.sin(ang) * 1.5, cz = sn.z + Math.cos(ang) * 1.5;
+        if (!isWorldPointBlocked(cx, cz, 0.45)) { actor.x = cx; actor.z = cz; break; }
+      }
+      snowmanSetBlock(sn, true);
+      sound.fx(260, 420, 0.14, "sine", 0.36);
+      if (actor.isPlayer && announce) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "⛄ You climbed out of the snowman." : "⛄ 你鑽出雪人了。";
+    }
+    function snowmanRelease(sn) { // 躲藏者倒地／幽靈／登機等：雪人留在原地，變回空雪人
+      const occ = sn.occupant;
+      if (occ && occ.inSnowman === sn) occ.inSnowman = null;
+      sn.occupant = null; snowmanSetBlock(sn, true);
+    }
+    function spawnSnowDebris(x, z) {
+      if (!POLAR._debGeo) POLAR._debGeo = new THREE.IcosahedronGeometry(0.13, 0);
+      for (let i = 0; i < 18; i++) {
+        const m = new THREE.Mesh(POLAR._debGeo, POLAR.snowMats.snow);
+        m.position.set(x, 0.4 + Math.random() * 1.2, z); const s = 0.5 + Math.random() * 1.1; m.scale.setScalar(s);
+        propFxGroup.add(m);
+        const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 4;
+        POLAR.debris.push({ m, vx: Math.cos(a) * sp, vy: 2.5 + Math.random() * 4, vz: Math.sin(a) * sp, life: 1.1 + Math.random() * 0.5, spin: Math.random() * 8 });
+      }
+    }
+    function destroySnowmanCore(sn) { // 雪人炸成雪花碎片、永久摧毀；回傳原本躲在裡面的人
+      if (!sn || sn.destroyed) return null;
+      sn.destroyed = true;
+      const victim = sn.occupant;
+      if (victim && victim.inSnowman === sn) victim.inSnowman = null;
+      sn.occupant = null;
+      if (sn.ob && sn.obArr) { const i = sn.obArr.indexOf(sn.ob); if (i >= 0) sn.obArr.splice(i, 1); }
+      sn.ob = null;
+      if (sn.grp.parent) sn.grp.parent.remove(sn.grp);
+      spawnSnowDebris(sn.x, sn.z);
+      spawnGlowRingPulse(sn.x, sn.z, 0xffffff, 3.2, 0.5);
+      sound.fx(520, 90, 0.35, "triangle", 0.6);
+      return victim;
+    }
+    function smashSnowman(sn, killer) {
+      const victim = destroySnowmanCore(sn);
+      if (!victim || !killer) return;
+      scSpot(killer, victim);
+      killer.inspectSpot = null; killer.inspectTimer = 0; killer.snSusp = null;
+      killer.rotY = Math.atan2(victim.x - killer.x, victim.z - killer.z);
+      if (victim.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
+        ? "💥 The fugitive smashed your snowman! You were thrown out!" : "💥 雪人被逃犯碰碎了！你被震了出來！";
+      if (mpRole !== "client" && (killer.stunTimer || 0) <= 0) handleKillerStrikeSurvivor(killer, victim);
+      killer.chaseTarget = victim;
+    }
+    function polarApplyDestroyedMask(mask) {
+      polarSnowmen().forEach((sn) => { if ((mask >> sn.id) & 1 && !sn.destroyed) destroySnowmanCore(sn); });
+    }
+    function updateSnowmen(dt) {
+      const list = polarSnowmen();
+      if (!list.length) return;
+      const host = mpRole !== "client";
+      POLAR._snT = (POLAR._snT || 0) + dt;
+      const kn = actors.filter((k) => k.side === "killer" && !k.isGhost && !k.caught);
+      for (const sn of list) {
+        if (sn.destroyed) continue;
+        const occ = sn.occupant;
+        if (occ) {
+          if (occ.inSnowman !== sn || occ.caught || occ.isGhost || occ.boarded || occ.climbing) { snowmanRelease(sn); }
+          else {
+            sn.x = occ.x; sn.z = occ.z;
+            let da = occ.rotY - sn.rotY; da = Math.atan2(Math.sin(da), Math.cos(da)); sn.rotY += da * Math.min(1, dt * 10);
+            if (occ.isMoving) sn.hop += dt * 9.5; else sn.hop += (Math.ceil(sn.hop / Math.PI) * Math.PI - sn.hop) * Math.min(1, dt * 8);
+            const h = Math.abs(Math.sin(sn.hop));
+            sn.bob.position.y = h * 0.2; sn.bob.scale.set(1 + (1 - h) * 0.04, 1 - (1 - h) * 0.05, 1 + (1 - h) * 0.04);
+          }
+        } else if (sn.bob.position.y !== 0) { sn.bob.position.y = 0; sn.bob.scale.set(1, 1, 1); }
+        sn.grp.position.set(sn.x, 0, sn.z); sn.grp.rotation.y = sn.rotY;
+        if (!host || !sn.occupant) continue;
+        // 逃犯碰觸（或揮擊／技能動作波及）有人的雪人 → 摧毀
+        for (const k of kn) {
+          const d = Math.hypot(k.x - sn.x, k.z - sn.z);
+          const acting = k.rig && (k.rig.actionTimer || 0) > 0;
+          if (d < 1.5 || (acting && d < 3.0)) { smashSnowman(sn, k); break; }
+        }
+      }
+      // 高強度逃犯 AI：路過藏人的雪人時，小機率起疑、走過去檢查
+      if (host && kn.length) {
+        const key = getAiDifficultyConfig(activeDifficulty).key, p = { standard: 0.015, nightmare: 0.03, hell: 0.045 }[key] || 0, now = performance.now();
+        if (p > 0) for (const k of kn) {
+          if (k.isPlayer || k.remote || k.chaseTarget || (k.snSusp && k.snSusp.until > now)) continue;
+          for (const sn of list) {
+            if (sn.destroyed || !sn.occupant) continue;
+            const d = Math.hypot(k.x - sn.x, k.z - sn.z);
+            if (d < 16 && Math.random() < p * dt && hasLineOfSight(k.x, k.z, sn.x, sn.z, 0.35)) { k.snSusp = { sn, until: now + 9000 }; break; }
+          }
+        }
+      }
+      // 碎片
+      const db = POLAR.debris;
+      if (db && db.length) for (let i = db.length - 1; i >= 0; i--) {
+        const q = db[i]; q.life -= dt; q.vy -= 14 * dt;
+        q.m.position.x += q.vx * dt; q.m.position.y = Math.max(0.05, q.m.position.y + q.vy * dt); q.m.position.z += q.vz * dt;
+        q.m.rotation.x += q.spin * dt; q.m.rotation.z += q.spin * 0.7 * dt;
+        if (q.m.position.y <= 0.06) { q.vx *= 0.8; q.vz *= 0.8; q.vy = 0; }
+        if (q.life <= 0) { if (q.m.parent) q.m.parent.remove(q.m); db.splice(i, 1); }
       }
     }
     function buildKinmenWorld(env) {
@@ -12408,7 +12692,7 @@
     let forestWindOn = false;
 
     function buildSurvivalForest3D() {
-      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
+      disposeGroupChildren(worldGroup);
       obstacles = [];
       bushes = [];
       wildlifeEntities = [];
@@ -12431,14 +12715,14 @@
         map: isPolar ? null : turfTex,
         bumpMap: isPolar ? null : turfBumpTex,
         bumpScale: 0.16,
-        color: isPolar ? 0xe3ecf4 : (isArch ? 0xd6cfa8 : ((isColony || isKinmen) ? 0x5e5642 : 0x8ea388)),
+        color: isPolar ? 0x9aabc4 : (isArch ? 0xd6cfa8 : ((isColony || isKinmen) ? 0x5e5642 : 0x8ea388)),
         roughness: 0.92
       });
       const floorMesh = new THREE.Mesh(floorGeo, floorMat);
       floorMesh.receiveShadow = true;
       if (!isArch && !isKinmen) worldGroup.add(floorMesh);
 
-      const cliffMat = new THREE.MeshStandardMaterial({ color: isPolar ? 0xcfdbe6 : (isArch ? 0x8a7d66 : 0x374151), roughness: 0.94 });
+      const cliffMat = new THREE.MeshStandardMaterial({ color: isPolar ? 0x8d9bb0 : (isArch ? 0x8a7d66 : 0x374151), roughness: 0.94 });
       if (isColony) {
         // 殖民廢城邊界：外圍只留稀疏的幾叢有葉片的樹（不是一圈密林），其餘靠破碎石地、雜草與廢墟慢慢淡出
         let seed = 17; const rs = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -12630,7 +12914,7 @@
       }
 
       if (isColony) buildColonyWorld({ worldGroup, obstacles, stoneTex });
-      if (isPolar) buildPolarWorld({ worldGroup, obstacles });
+      if (isPolar) { buildPolarWorld({ worldGroup, obstacles }); buildPolarSnowmen({ worldGroup, obstacles }); }
       if (isKinmen) buildKinmenWorld({ worldGroup, obstacles, stoneTex, bushes, forestFoliageSwayList, foliageAssets });
       graveSites = [];
       const graveStoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x4b5563, roughness: 0.94 });
@@ -13744,7 +14028,7 @@
         // 全員都在移動時的保底：標出離逃犯最近那位的「大概區域」（範圍較大，持續與雷達同長）
         let near = null, nd = 1e9;
         for (const sv of actors) {
-          if (sv.side !== "survivor" || sv.caught || sv.isGhost || sv.hidingInGrave) continue;
+          if (sv.side !== "survivor" || sv.caught || sv.isGhost || sv.hidingInGrave || sv.inSnowman) continue;
           const d = Math.hypot(sv.x - killerActor.x, sv.z - killerActor.z);
           if (d < nd) { nd = d; near = sv; }
         }
@@ -14028,6 +14312,7 @@
         sound.playSkillCue("doll_toss", s.x, s.z, player ? player.x : s.x, player ? player.z : s.z);
         return;
       }
+      if (s.inSnowman) { scSpot(k, s); destroySnowmanCore(s.inSnowman); }
       if (s.hidingInGrave || (s.treeMimicTimer || 0) > 0) scSpot(k, s);
       // 獸醫在動物擬態狀態下被逃犯本體碰撞擊中：解除擬態變回原形並正常承受傷害
       breakAnimalMimicIfActive(
@@ -14564,7 +14849,7 @@
     }
     function inEvacRing(a) { return evac && Math.hypot(a.x - evac.x, a.z - evac.z) <= EVAC_RING; }
     function canClimb(a) {
-      return evac && !evac.liftT && a && a.side === "survivor" && !a.caught && !a.isGhost && !a.climbing && !a.boarded && !a.hidingInGrave
+      return evac && !evac.liftT && a && a.side === "survivor" && !a.caught && !a.isGhost && !a.climbing && !a.boarded && !a.hidingInGrave && !a.inSnowman
         && !(a.bikeIdx >= 0) && (a.flyTimer || 0) <= 0 && (a.trappedTimer || 0) <= 0 && (a.webbedTimer || 0) <= 0 && (a.chainedTimer || 0) <= 0 && inEvacRing(a);
     }
     function startClimb(a) {
@@ -14885,6 +15170,7 @@
         exitGraveHiding(player, true);
         return;
       }
+      if (player.inSnowman) { exitSnowman(player, true); return; }
       const trappedMate = findNearbyTrappedMate(player);
       if (trappedMate) {
         if (trappedMate.caught && (trappedMate.downedTimer || 0) > 0) {
@@ -14930,6 +15216,10 @@
         enterGraveHiding(player, nearestGrave);
         return;
       }
+      if (nearestSnowman) {
+        enterSnowman(player, nearestSnowman);
+        return;
+      }
       if (!nearestGroundItem) return;
       if (player.inventory.length >= 1) {
         const curName = tItem(player.inventory[0])?.name || (currentLang === "en" ? "Item" : "道具");
@@ -14962,7 +15252,7 @@
     }
 
     function activateSurvivorItem(actor, slotIdx = 0) {
-      if (!actor || actor.side !== "survivor" || actor.caught || actor.isGhost || actor.trappedTimer > 0 || (actor.chainedTimer || 0) > 0) return false;
+      if (!actor || actor.side !== "survivor" || actor.caught || actor.isGhost || actor.inSnowman || actor.trappedTimer > 0 || (actor.chainedTimer || 0) > 0) return false;
       const itemId = actor.inventory[slotIdx];
       if (!itemId) return false;
       actor.inventory.splice(slotIdx, 1);
@@ -15299,7 +15589,7 @@
       const W = BAL.wanted;
       let victim = null, vd = 1e9;
       for (const sv of actors) {
-        if (sv.side !== "survivor" || sv.caught || sv.isGhost || sv.hidingInGrave || (sv.cloakTimer || 0) > 0 || sv.flyTimer > 0) continue;
+        if (sv.side !== "survivor" || sv.caught || sv.isGhost || sv.hidingInGrave || sv.inSnowman || (sv.cloakTimer || 0) > 0 || sv.flyTimer > 0) continue;
         if (sv.isCrouching && getCoverStatus(sv).inBush) continue;
         const d = Math.hypot(sv.x - k.x, sv.z - k.z);
         if (d <= W.smashR + (sv.r || 0.4) && d < vd) { victim = sv; vd = d; }
@@ -15570,6 +15860,7 @@
     }
 
     function spawnPhysicalSkillEffect(actor) {
+      if (actor && actor.inSnowman) return;
       if (mpRole === "client" && actor === player && !mpProxying) mpSend({ type: "act", id: mpClientId, k: "E" });
       const id = actor.hero.id;
       const dirX = Math.sin(actor.rotY);
@@ -15679,7 +15970,7 @@
         actor.rig.actionTimer = 0.55;
         let targetSurv = null, bestD = 9.5;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.cloakTimer > 0 || s.hidingInGrave || (s.animalMimicTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.cloakTimer > 0 || s.hidingInGrave || s.inSnowman || (s.animalMimicTimer || 0) > 0) continue;
           const cov = getCoverStatus(s);
           if (s.isCrouching && cov.inBush) continue;
           const d = Math.hypot(s.x - actor.x, s.z - actor.z);
@@ -15744,7 +16035,7 @@
         }
         let nearestSurv = null, bestD = 38.0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.cloakTimer > 0 || s.hidingInGrave || (s.animalMimicTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.cloakTimer > 0 || s.hidingInGrave || s.inSnowman || (s.animalMimicTimer || 0) > 0) continue;
           if (s.isCrouching && getCoverStatus(s).inBush) continue;
           const d = Math.hypot(s.x - actor.x, s.z - actor.z);
           if (d < bestD) { bestD = d; nearestSurv = s; }
@@ -16028,7 +16319,7 @@
         spawnGlowRingPulse(killerActor.x, killerActor.z, 0xdc2626, 8.0, 0.65);
         let hitCnt = 0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.barbieWardTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || s.inSnowman || (s.barbieWardTimer || 0) > 0) continue;
           if (Math.hypot(s.x - killerActor.x, s.z - killerActor.z) <= 8.0) {
             breakAnimalMimicIfActive(
               s,
@@ -16059,7 +16350,7 @@
         spawnGlowRingPulse(gx, gz, 0xfef08a, 5.8, 0.55);
         let blindedCnt = 0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.barbieWardTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || s.inSnowman || (s.barbieWardTimer || 0) > 0) continue;
           if (Math.hypot(s.x - gx, s.z - gz) <= 5.5 && hasLineOfSight(gx, gz, s.x, s.z, 0.3)) {
             breakAnimalMimicIfActive(
               s,
@@ -16252,7 +16543,7 @@
         sound.playKillerEerieLaugh("mamas_boy", killerActor.x, killerActor.z, player ? player.x : killerActor.x, player ? player.z : killerActor.z);
         let hitCnt = 0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.barbieWardTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || s.inSnowman || (s.barbieWardTimer || 0) > 0) continue;
           if (Math.hypot(s.x - killerActor.x, s.z - killerActor.z) <= 5.2) {
             breakAnimalMimicIfActive(
               s,
@@ -16311,7 +16602,7 @@
       }
       if (e.code === "KeyE") {
         e.preventDefault();
-        if (player && !player.caught && !player.isGhost && !player.hidingInGrave && player.skillCd <= 0 &&
+        if (player && !player.caught && !player.isGhost && !player.hidingInGrave && !player.inSnowman && player.skillCd <= 0 &&
             ((player.hero.id === "little_fu") || (player.trappedTimer <= 0 && (player.webbedTimer || 0) <= 0 && (player.chainedTimer || 0) <= 0 && (player.skillSilenceTimer || 0) <= 0)) &&
             !(player.side === "killer" && !killerReleased)) {
           player.skillCd = cdOf(player, player.hero.cd);
@@ -16325,7 +16616,7 @@
       }
       if (e.code === "KeyC") {
         e.preventDefault();
-        if (player && player.side === "survivor" && !player.caught && !player.isGhost && !player.hidingInGrave && (player.animalMimicTimer || 0) <= 0 && player.trappedTimer <= 0 && (player.chainedTimer || 0) <= 0 && player.flyTimer <= 0) {
+        if (player && player.side === "survivor" && !player.caught && !player.isGhost && !player.hidingInGrave && !player.inSnowman && (player.animalMimicTimer || 0) <= 0 && player.trappedTimer <= 0 && (player.chainedTimer || 0) <= 0 && player.flyTimer <= 0) {
           player.isCrouching = !player.isCrouching;
           document.getElementById("btnCrouchToggle").classList.toggle("active-toggle", player.isCrouching);
         }
@@ -16446,10 +16737,10 @@
     function applyCharacterVisionAndFog(activeHeroObj) {
       if (!scene || !playerFlashSpot || !activeHeroObj) return;
       const v = activeHeroObj.vision || 15;
-      baseFogDensity = Math.max(0.0085, 0.022 - v * 0.00052) * (currentMapId === "archipelago" ? 0.8 : 1);
+      baseFogDensity = Math.max(0.0085, 0.022 - v * 0.00052) * (currentMapId === "archipelago" ? 0.8 : 1) * (currentMapId === "polar" ? 1.08 : 1);
       scene.fog.density = baseFogDensity;
-      playerFlashSpot.distance = 14 + v * 0.85;
-      flashBaseIntensity = (1.35 + (v - 14) * 0.06) * (currentMapId === "archipelago" ? 1.35 : 1);
+      playerFlashSpot.distance = (14 + v * 0.85) * (currentMapId === "polar" ? 0.7 : 1);
+      flashBaseIntensity = (1.35 + (v - 14) * 0.06) * (currentMapId === "archipelago" ? 1.35 : 1) * (currentMapId === "polar" ? 0.55 : 1);
       playerFlashSpot.intensity = flashBaseIntensity;
     }
 
@@ -16460,11 +16751,11 @@
       scene.background.setHex(mapSky(0x132019));
       scene.fog.color.setHex(mapSky(0x15221b));
       if (hemiLightRef) {
-        hemiLightRef.color.setHex(currentMapId === "polar" ? 0xa9c4e6 : (colo ? 0x7580b0 : (arch ? 0x5f86b8 : 0x98c2a6)));
-        hemiLightRef.groundColor.setHex(colo ? 0x2a2630 : (arch ? 0x1c2128 : 0x263829));
-        hemiLightRef.intensity = currentMapId === "polar" ? 1.15 : (colo ? 0.78 : (arch ? 0.62 : 1.02));
+        hemiLightRef.color.setHex(currentMapId === "polar" ? 0x5a7fb8 : (colo ? 0x7580b0 : (arch ? 0x5f86b8 : 0x98c2a6)));
+        hemiLightRef.groundColor.setHex(currentMapId === "polar" ? 0x141c2c : (colo ? 0x2a2630 : (arch ? 0x1c2128 : 0x263829)));
+        hemiLightRef.intensity = currentMapId === "polar" ? 0.34 : (colo ? 0.78 : (arch ? 0.62 : 1.02));
       }
-      if (dirLight) { dirLight.color.setHex(colo ? 0xaebcff : (arch ? 0x9fbcff : 0xfffbeb)); dirLight.intensity = colo ? 0.78 : (arch ? 0.62 : 1.28); }
+      if (dirLight) { dirLight.color.setHex(currentMapId === "polar" ? 0x9db4ff : colo ? 0xaebcff : (arch ? 0x9fbcff : 0xfffbeb)); dirLight.intensity = currentMapId === "polar" ? 0.26 : (colo ? 0.78 : (arch ? 0.62 : 1.28)); }
     }
 
     function refreshMapPickerUI() {
@@ -16524,7 +16815,7 @@
           scene.background.setHex(mapSky(0x0c171d));
           scene.fog.color.setHex(mapSky(0x0f1d24));
         }
-        if (dirLight) dirLight.intensity = 0.92 * ((MAP.islands || MAP.colony || MAP.kinmen) ? 0.45 : 1);
+        if (dirLight) dirLight.intensity = 0.92 * ((MAP.islands || MAP.colony || MAP.kinmen) ? 0.45 : (MAP.polar ? 0.24 : 1));
         if (badge) {
           badge.textContent = MAP.polar ? (isEn ? "🌨️ Polar Blizzard" : "🌨️ 極地暴風雪") : MAP.kinmen ? (isEn ? "🌧️ Island Rainstorm" : "🌧️ 小島暴雨") : MAP.colony ? (isEn ? "🌧️ Ruin Rainstorm" : "🌧️ 古城暴雨") : MAP.islands ? (isEn ? "🌧️ Tropical Downpour" : "🌧️ 熱帶暴雨") : (isEn ? "🌧️ Forest Rainstorm" : "🌧️ 森林暴雨");
           badge.style.background = "rgba(14, 116, 144, 0.35)";
@@ -16551,7 +16842,7 @@
           scene.background.setHex(mapSky(0x1b2621));
           scene.fog.color.setHex(mapSky(0x1f2c26));
         }
-        if (dirLight) dirLight.intensity = 0.82 * ((MAP.islands || MAP.colony || MAP.kinmen) ? 0.45 : 1);
+        if (dirLight) dirLight.intensity = 0.82 * ((MAP.islands || MAP.colony || MAP.kinmen) ? 0.45 : (MAP.polar ? 0.24 : 1));
         if (badge) {
           badge.textContent = MAP.polar ? (isEn ? "🌫️ Ice Fog" : "🌫️ 冰霧瀰漫") : MAP.kinmen ? (isEn ? "🌫️ Sea Fog" : "🌫️ 海霧瀰漫") : MAP.colony ? (isEn ? "🌫️ Jungle Mist" : "🌫️ 叢林濃霧") : MAP.islands ? (isEn ? "🌫️ Dense Sea Fog" : "🌫️ 海霧瀰漫") : (isEn ? "🌫️ Heavy Fog" : "🌫️ 濃霧瀰漫");
           badge.style.background = "rgba(75, 85, 99, 0.45)";
@@ -16575,10 +16866,10 @@
       } else {
         if (rainParticleSystem) rainParticleSystem.visible = false;
         if (scene) {
-          scene.background.setHex(MAP.polar ? 0x0a2a34 : mapSky(0x132019));
-          scene.fog.color.setHex(MAP.polar ? 0x123a44 : mapSky(0x15221b));
+          scene.background.setHex(MAP.polar ? 0x050c18 : mapSky(0x132019));
+          scene.fog.color.setHex(MAP.polar ? 0x08131f : mapSky(0x15221b));
         }
-        if (dirLight) dirLight.intensity = 1.28 * ((MAP.islands || MAP.kinmen) ? 0.48 : (MAP.polar ? 0.8 : 1));
+        if (dirLight) dirLight.intensity = 1.28 * ((MAP.islands || MAP.kinmen) ? 0.48 : (MAP.polar ? 0.2 : 1));
         if (badge) {
           badge.textContent = MAP.polar ? (isEn ? "🌌 Clear Polar Night" : "🌌 晴朗極夜") : MAP.kinmen ? (isEn ? "🌙 Night Sea Wind" : "🌙 夜間海風") : MAP.colony ? (isEn ? "🌙 Warm Night Wind" : "🌙 溫熱夜風") : MAP.islands ? (isEn ? "🌙 Night Sea Breeze" : "🌙 夜間海風") : (isEn ? "☁️ Misty Breeze" : "☁️ 陰霧微風");
           badge.style.background = "rgba(30, 58, 138, 0.32)";
@@ -16684,8 +16975,8 @@
           buildSurvivalForest3D();
           occPatchWorld();
 
-          while (actorGroup.children.length > 0) actorGroup.remove(actorGroup.children[0]);
-          while (propFxGroup.children.length > 0) propFxGroup.remove(propFxGroup.children[0]);
+          disposeGroupChildren(actorGroup);
+          disposeGroupChildren(propFxGroup);
 
           spawnWorldItems();
           spawnRadioBeacons();
@@ -16705,6 +16996,7 @@
         pointerTarget = null;
         nearestGroundItem = null;
         nearestGrave = null;
+        nearestSnowman = null;
         nearestBeacon = null;
         airdropCrates = [];
         airdropTriggered7 = false;
@@ -17211,7 +17503,7 @@
           const cov = getCoverStatus(s);
           const d = Math.hypot(k.x - s.x, k.z - s.z);
 
-          const isStealthHidden = (s.isCrouching && cov.inBush) || Boolean(s.hidingInGrave);
+          const isStealthHidden = (s.isCrouching && cov.inBush) || Boolean(s.hidingInGrave) || Boolean(s.inSnowman);
           if (isStealthHidden && !radarSees) {
             if (s.hidingInGrave && Math.hypot(k.x - s.hidingInGrave.x, k.z - s.hidingInGrave.z) <= 2.95 && isInsideGraveCorridor(k.x, k.z, s.hidingInGrave)) {
               scSpot(k, s);
@@ -17222,7 +17514,7 @@
               targetReason = `搜查墳墓揪出【${s.name}】！`;
               break;
             }
-            if (d <= 2.35 && (k.inspectTimer || 0) > 0 && !s.hidingInGrave) {
+            if (d <= 2.35 && (k.inspectTimer || 0) > 0 && !s.hidingInGrave && !s.inSnowman) {
               scSpot(k, s);
               s.isCrouching = false;
               bestTarget = s;
@@ -17340,10 +17632,15 @@
             }
           }
 
+          if (k.snSusp && k.snSusp.sn && k.snSusp.sn.occupant && !k.snSusp.sn.destroyed && performance.now() < k.snSusp.until) {
+            const ssn = k.snSusp.sn;
+            candSpot = { x: ssn.x, z: ssn.z, key: `snow_${ssn.id}`, label: "可疑的小雪人" };
+            bestSpotDist = Math.hypot(k.x - ssn.x, k.z - ssn.z);
+          }
           if (candSpot) {
             bestTarget = candSpot;
             targetReason = `前往檢查【${candSpot.label}】`;
-            const isGraveInspect = candSpot.key.startsWith("grave_");
+            const isGraveInspect = candSpot.key.startsWith("grave_") || candSpot.key.startsWith("snow_");
             const reachRadius = isGraveInspect ? 1.85 : 2.8;
             if (bestSpotDist < reachRadius) {
               k.inspectSpot = candSpot;
@@ -18490,11 +18787,13 @@
 
       nearestGroundItem = null;
       nearestGrave = null;
+      nearestSnowman = null;
       nearestBeacon = null;
       let nearestTrappedMate = null;
       if (player && !player.caught && !player.isGhost) {
         if (player.side === "survivor") {
           nearestGrave = findNearbyGrave(player);
+          nearestSnowman = findNearbySnowman(player);
           nearestTrappedMate = findNearbyTrappedMate(player);
           nearestBeacon = findNearbyRadioBeacon(player);
           let bestItemDist = 2.4;
@@ -18519,6 +18818,11 @@
         promptEl.textContent = player.climbing
           ? (isEn ? "🚁 Climbing the rope ladder…" : "🚁 攀爬繩梯中…")
           : (isEn ? "🚁 [F] / Tap: Climb the rope ladder and board (2.5s, invulnerable)" : "🚁 按 [F] 或點擊：攀爬繩梯登機（2.5 秒，期間無敵）");
+      } else if (player && player.inSnowman) {
+        promptEl.style.display = "block";
+        promptEl.textContent = isEn
+          ? "⛄ Hidden in a snowman · [F] / Tap: Climb out (no items or skills · standing still 20s shows up on radar)"
+          : "⛄ 躲在雪人裡（不能用道具／技能，原地停留超過 20 秒會被雷達鎖定）· 按 [F] 或點擊：鑽出來";
       } else if (player && player.hidingInGrave) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn
@@ -18559,6 +18863,11 @@
         promptEl.textContent = isEn
           ? `⚰️ [F] / Tap: Hide in [${tGraveLabel(nearestGrave)}] (${occCount}/2 inside)`
           : `⚰️ 按 [F] 或點擊：躺進【${tGraveLabel(nearestGrave)}】隱藏（${occCount}/2 人）`;
+      } else if (nearestSnowman) {
+        promptEl.style.display = "block";
+        promptEl.textContent = isEn
+          ? "⛄ [F] / Tap: Hide inside the snowman (hop around unseen · no items or skills)"
+          : "⛄ 按 [F] 或點擊：鑽進小雪人隱藏（可一跳一跳移動，躲藏時不能用道具／技能）";
       } else if (nearestGroundItem) {
         promptEl.style.display = "block";
         const itemLoc = tItem(nearestGroundItem.id);
@@ -18572,7 +18881,7 @@
       updateBellHud(dt);
       if (MAP.colony && mpRole !== "client" && bellState.cd <= 0 && bellState.rings < BAL.bell.max) { for (const a of actors) { if (a.side === "survivor" && !a.isPlayer && !a.remote && nearBell(a) && Math.random() < dt * 0.12) { ringBell(a); break; } } }
       if (MAP.colony) updateColonyLife(dt, nowMs * 0.001);
-      if (MAP.polar) { updatePolarThinIce(dt); updatePolarFx(dt); }
+      if (MAP.polar) { updatePolarThinIce(dt); updatePolarFx(dt); updateSnowmen(dt); }
       if (MAP.kinmen) updateKinmenLife(dt, nowMs * 0.001);
       const fugitives = actors.filter((a) => a.side === "killer");
 
@@ -18857,6 +19166,7 @@
             a.aiAngle = a.escapeAng;
           }
         }
+        if (a.inSnowman) { a.isRunning = false; a.isCrouching = false; }
         // 統一體力衝刺規則：真人與 AI 完全相同（道具／技能加速不耗體力）
         if (!a.isGhost && !a.remote) {
           if (a.stam === undefined) { a.stam = 1; a.stamLock = false; a.stamDelay = 0; }
@@ -18930,6 +19240,7 @@
             targetSpd = baseSpd * (1 + (a.dashSurge || 0) * maxBonus) * barbieWardMult * wolfTrailMult * falconMult * frenzyMult * bloodMoonMult * bellMult * towerMult * debuffMult * smokeSlow;
             if (a.bikeIdx >= 0) targetSpd = kmBikeSpeed(a) * debuffMult * smokeSlow;
             if (MAP.id === "forest") targetSpd *= forestZoneMult(a); else if (MAP.kinmen) targetSpd *= kmZoneMult(a);
+            if (a.inSnowman) targetSpd *= SNOWMAN_SPEED_K;
           }
 
           a.currentSpeed = (a.currentSpeed || 0) + (targetSpd - (a.currentSpeed || 0)) * Math.min(1, dt * 5.0);
@@ -19051,7 +19362,7 @@
         if (!w.target || w.target.caught || w.target.isGhost || w.target.cloakTimer > 0 || w.target.hidingInGrave || (w.target.animalMimicTimer || 0) > 0 || (w.target.isCrouching && getCoverStatus(w.target).inBush)) {
           let bestS = null, bestD = 38.0;
           for (const s of actors) {
-            if (s.side !== "survivor" || s.caught || s.isGhost || s.cloakTimer > 0 || s.hidingInGrave || (s.animalMimicTimer || 0) > 0) continue;
+            if (s.side !== "survivor" || s.caught || s.isGhost || s.cloakTimer > 0 || s.hidingInGrave || s.inSnowman || (s.animalMimicTimer || 0) > 0) continue;
             if (s.isCrouching && getCoverStatus(s).inBush) continue;
             const d = Math.hypot(s.x - w.x, s.z - w.z);
             if (d < bestD) { bestD = d; bestS = s; }
@@ -20057,8 +20368,8 @@
           player && player.side === "killer" && !hasLineOfSight(player.x, player.z, a.x, a.z, 0.35);
 
         const hiddenByPrep = a.side === "survivor" && isPrepKillerView();
-        a.rig.root.visible = !(hiddenByCloak || hiddenByBushForKiller || hiddenByGraveForKiller || hiddenByPrep);
-        if (hiddenByPrep || hiddenByCloak || hiddenByMimic || hiddenByAnimalForKiller || hiddenByBushForKiller || hiddenByGraveForKiller || blockedByWall) continue;
+        a.rig.root.visible = !(!!a.inSnowman || hiddenByCloak || hiddenByBushForKiller || hiddenByGraveForKiller || hiddenByPrep);
+        if (a.inSnowman || hiddenByPrep || hiddenByCloak || hiddenByMimic || hiddenByAnimalForKiller || hiddenByBushForKiller || hiddenByGraveForKiller || blockedByWall) continue;
 
         const worldPos = new THREE.Vector3(a.x, ((a.caught && !a.isGhost) || isGraveHidden || isAnimalMimic ? 1.15 : (a.side === "killer" ? 3.05 : 2.6)) + (a.flyTimer > 0 ? 2.4 : 0) + (MAP.colony ? getTerrainElevationAt(a.x, a.z, 0) : 0), a.z);
         worldPos.project(camera);
@@ -20373,7 +20684,7 @@
       document.getElementById("btnCrouchToggle").classList.toggle("active-toggle", player.isCrouching);
     });
     document.getElementById("btnSkillE").addEventListener("click", () => {
-      if (!player || player.caught || player.isGhost || player.hidingInGrave || player.skillCd > 0) return;
+      if (!player || player.caught || player.isGhost || player.hidingInGrave || player.inSnowman || player.skillCd > 0) return;
       if (player.hero.id !== "little_fu" && (player.trappedTimer > 0 || (player.webbedTimer || 0) > 0 || (player.chainedTimer || 0) > 0 || (player.skillSilenceTimer || 0) > 0)) return;
       if (player.side === "killer" && !killerReleased) return;
       player.skillCd = cdOf(player, player.hero.cd);
