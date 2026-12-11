@@ -189,6 +189,26 @@
       text-shadow: 0 6px 26px rgba(0, 0, 0, 0.95);
     }
 
+    .logo-tagline { font-size: clamp(17px, 2.3vw, 26px); font-weight: 900; letter-spacing: 0.5em; padding-left: 0.5em; color: #fbbf24; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 18px rgba(251, 191, 36, 0.35); margin-top: -4px; }
+    .logo-tagline.en-tag { letter-spacing: 0.2em; padding-left: 0.2em; text-transform: uppercase; }
+    /* 封面插畫：夜霧森林、墜機冒煙、直升機探照燈、遠處的黑影與奔跑的人 */
+    #coverArt { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    #coverArt svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #coverArt::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 52% at 50% 46%, rgba(4, 7, 9, 0.66), rgba(4, 7, 9, 0) 78%), linear-gradient(to bottom, rgba(4, 7, 9, 0.4), rgba(4, 7, 9, 0) 22%); }
+    #screen-title .top-nav-strip, #screen-title .title-center-stage { position: relative; z-index: 1; }
+    #coverArt .cv-smoke circle { animation: cvRise 7s linear infinite; }
+    #coverArt .cv-smoke .s2 { animation-delay: -1.8s; } #coverArt .cv-smoke .s3 { animation-delay: -3.6s; } #coverArt .cv-smoke .s4 { animation-delay: -5.3s; }
+    @keyframes cvRise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(60px, -380px); opacity: 0; } }
+    #coverArt .cv-fogA { animation: cvDrift 26s ease-in-out infinite alternate; } #coverArt .cv-fogB { animation: cvDrift 34s ease-in-out infinite alternate-reverse; }
+    @keyframes cvDrift { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+    #coverArt .cv-fire { animation: cvFlick 1.3s ease-in-out infinite alternate; }
+    @keyframes cvFlick { from { opacity: 0.65; } to { opacity: 1; } }
+    #coverArt .cv-eye { animation: cvFlick 2.2s ease-in-out infinite alternate; }
+    #coverArt .cv-blink { animation: cvBlink 1.6s steps(1) infinite; } @keyframes cvBlink { 50% { opacity: 0.1; } }
+    #coverArt .cv-rotor { animation: cvFlick 0.12s linear infinite alternate; }
+    #coverArt .cv-runner { animation: cvBob 0.5s ease-in-out infinite alternate; } @keyframes cvBob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+    #coverArt .cv-chaser { animation: cvSway 4s ease-in-out infinite alternate; } @keyframes cvSway { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+    @media (prefers-reduced-motion: reduce) { #coverArt * { animation: none !important; } }
     .logo-subtitle {
       font-size: clamp(13px, 1.5vw, 16px);
       color: #d1d5db;
@@ -628,7 +648,6 @@
       #radarMinimapCanvas { width: 140px !important; height: 100px !important; }
       #radarMinimapPanel { padding: 6px !important; }
       #fugitiveGuidePanel .fg-title { font-size: 11.5px; }
-      #fugitiveGuidePanel li:nth-child(3), #fugitiveGuidePanel li:nth-child(4) { display: none; }
     }
     #fugitiveGuidePanel .fg-title { font-size: 13px; font-weight: 900; color: #fca5a5; margin-bottom: 3px; }
     #fugitiveGuidePanel ul { margin: 0; padding-left: 15px; }
@@ -649,9 +668,10 @@
       #missionIntroBanner { left: 190px !important; right: 230px !important; transform: none !important; width: auto !important; max-width: none !important; text-align: center; }
     }
     @media (max-height: 420px) {
-      #howToPanel div:nth-of-type(n+3) { display: none; }
-      #fugitiveGuidePanel { top: 64px !important; }
-      #fugitiveGuidePanel li:nth-child(n+2) { display: none; }
+      #howToPanel { font-size: 10.5px !important; line-height: 1.35 !important; padding: 5px 8px 6px !important; }
+      #fugitiveGuidePanel { top: 64px !important; width: 168px !important; font-size: 10px !important; line-height: 1.3 !important; padding: 4px 7px !important; }
+      #fugitiveGuidePanel .fg-title { font-size: 10.5px !important; }
+      #fugitiveGuidePanel ul { padding-left: 12px; }
       #radarMinimapPanel, #radarMinimapPanel.prep-big { transform: scale(0.72); transform-origin: top right; }
     }
     #missionIntroBanner {
@@ -1030,6 +1050,63 @@
     .pl-grey .pl-body, .pl-grey .pl-wing, .pl-grey .pl-tail { fill: #4b5563; stroke: #2b3340; stroke-width: 0.8; }
     .pl-grey .pl-num { fill: #cbd5e1; }
     .sb-live { margin-left: 8px; font-size: 12px; color: #f5d77a; font-weight: 600; }
+    .res-grid { display: flex; flex-direction: column; }
+    .res-left { display: contents; }
+    #resultHeading { order: 1; } #resultBody { order: 2; } #resultHero { order: 3; } #resultBoard { order: 4; } .res-left .result-btns { order: 5; }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .modal-mask { padding: 6px; }
+      .modal-card.result-card { max-width: 98vw; width: 98vw; padding: 8px 12px; max-height: 98vh; overflow: hidden; }
+      .res-grid { display: grid; grid-template-columns: 34% 1fr; gap: 6px 14px; align-items: start; }
+      .res-left { display: flex; flex-direction: column; }
+      .res-left > * { order: 0; }
+      #resultHeading { font-size: 18px !important; margin-bottom: 2px !important; }
+      #resultBody { font-size: 11.5px !important; line-height: 1.35 !important; margin-bottom: 6px !important; }
+      .sb-hero { margin: 0 0 6px; padding: 6px 10px; gap: 10px; }
+      .sb-gr.big { width: 46px; height: 46px; line-height: 42px; font-size: 24px; }
+      .sb-hero-score { font-size: 28px; } .sb-hero-label { font-size: 11px; }
+      .result-btns { position: static; margin-top: 2px; padding: 0; flex-direction: column; gap: 5px; background: none; }
+      .result-btns button { padding: 7px !important; font-size: 13px; }
+      .sb-title { margin: 0 0 3px; font-size: 12px; }
+      .sb-list { max-height: none; gap: 3px; margin-bottom: 4px; }
+      .sb-row { padding: 2px 6px; grid-template-columns: 40px 22px 1fr auto 26px; gap: 6px; border-radius: 6px; }
+      .sb-row img { width: 22px; height: 22px; } .sb-plane { width: 34px; height: 26px; }
+      .sb-nm { font-size: 11.5px; gap: 3px; } .sb-sc { font-size: 15px; min-width: 30px; } .sb-gr { min-width: 22px; height: 22px; line-height: 20px; font-size: 12px; }
+      .sb-title-chip { font-size: 10px; padding: 0 5px; }
+    }
+    /* v122：手機橫屏（矮螢幕）選角頁：地圖在左、角色在右，一屏放完 */
+    @media (orientation: landscape) and (max-height: 520px) {
+      #screen-hero { padding: 4px 10px; gap: 2px; justify-content: flex-start; }
+      #screen-hero .header-bar { max-width: none !important; margin: 0; padding: 0; }
+      #screen-hero .header-bar h2 { font-size: 16px; } #uiHeroHallSub { display: none; }
+      #screen-hero .btn-tactical-ghost { padding: 4px 10px; font-size: 12px; }
+      .single-col-hall { max-width: none; display: grid; grid-template-columns: 36% 1fr; grid-auto-rows: min-content; column-gap: 12px; row-gap: 3px; padding: 3px 10px; align-items: start; }
+      .pick-h { font-size: 13px; margin: 0; }
+      #pickMapH { grid-column: 1; grid-row: 1; } #mapPickRow { grid-column: 1; grid-row: 2 / span 2; grid-template-columns: 1fr; gap: 3px; margin: 0; }
+      .map-card { padding: 3px 8px; gap: 8px; border-radius: 8px; } .map-card small { display: none; } .map-card b { font-size: 12.5px; }
+      .map-card .map-thumb { width: 30px; height: 22px; border-radius: 4px; flex-shrink: 0; }
+      #btnLockHeroStart { grid-column: 1; grid-row: 5; padding: 9px !important; font-size: 14px !important; }
+      #roomSyncInfo { display: none; }
+      #pickHeroH { grid-column: 2; grid-row: 1; } .side-switch { grid-column: 2; grid-row: 2; gap: 4px; } .side-btn { padding: 4px 6px; font-size: 12px; }
+      #heroListGrid { grid-column: 2; grid-row: 3; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+      .hero-tile { padding: 1px 4px; gap: 4px; border-radius: 6px; } .tile-thumb { width: 22px; height: 22px; } .hero-tile * { font-size: 11px; line-height: 1.15; } .hero-tile { min-height: 0; }
+      .compact-hero-summary { grid-column: 2; grid-row: 4 / span 2; padding: 5px 8px; gap: 3px; border-radius: 8px; }
+      .hero-portrait-mini { width: 36px; height: 36px; } .compact-hero-top { gap: 8px; }
+      #heroDisplayName { font-size: 15px !important; }
+      #infoHeroBio { display: none !important; } #infoSkillUsage { font-size: 10.5px !important; line-height: 1.3 !important; padding: 3px 7px !important; }
+      .compact-hero-summary .stat-line { display: none; } .compact-hero-summary > div[style*="grid-template-columns"] { display: none; }
+      .room-config-bar { grid-column: 1; grid-row: 4; padding: 3px 6px; gap: 4px 8px; font-size: 11px; }
+      .room-config-bar input, .room-config-bar select { padding: 2px 4px; font-size: 11px; }
+      #mpLobbyBox { grid-column: 1 / 3; grid-row: 6; }
+    }
+    /* v122：手機橫屏指南：三欄、小字，一屏看完 */
+    @media (orientation: landscape) and (max-height: 520px) {
+      #modalGuide.modal-mask { padding: 4px; }
+      #modalGuide .modal-card { max-width: 98vw; width: 98vw; padding: 8px 14px; max-height: 98vh; position: relative; }
+      #uiGuideTitle { font-size: 15px !important; margin-bottom: 4px !important; }
+      #uiGuideList { column-count: 3; column-gap: 18px; padding-left: 14px !important; font-size: 10.8px !important; line-height: 1.36 !important; margin-bottom: 0 !important; }
+      #uiGuideList li { break-inside: avoid; margin-bottom: 3px; }
+      #btnCloseGuide { position: absolute; top: 6px; right: 12px; width: auto !important; padding: 3px 14px !important; font-size: 12px; }
+    }
     /* 結局氣氛：有人生還＝暖金；全滅＝冷暗、淡紅標題、無皇冠 */
     .result-card.res-win #resultHeading { color: #f1c75b; text-shadow: 0 0 14px rgba(241,199,91,0.35); }
     .result-card.res-win { box-shadow: 0 0 40px rgba(214,169,60,0.18), inset 0 0 40px rgba(214,169,60,0.05); }
@@ -1264,6 +1341,24 @@
     @keyframes pulseHint { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
 </style>
 <style>
+  @media (hover: none) and (pointer: coarse) { #pickupPrompt { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,0.28); font-weight: 700; } }
+  /* 大廳輸入框（建立房間的公開／上鎖、加入房間的房號）：跟卡片同色系的深色玻璃質感 */
+  .lobby-field { width: 100%; max-width: 220px; height: 40px; box-sizing: border-box; padding: 0 12px; font-size: 15px; font-weight: 700; color: #e5e7eb; background: rgba(12, 18, 15, 0.82); border: 1px solid rgba(148, 163, 184, 0.4); border-radius: 10px; outline: none; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
+  .lobby-field:hover { border-color: rgba(148, 163, 184, 0.7); }
+  .lobby-field:focus { border-color: #38bdf8; background: rgba(8, 14, 12, 0.95); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22); }
+  .lobby-field::placeholder { color: rgba(156, 163, 175, 0.5); font-weight: 500; letter-spacing: 0; text-transform: none; }
+  select.lobby-field { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239ca3af' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+  select.lobby-field option { background: #0f1713; color: #e5e7eb; }
+  /* 選地圖、選角色、開始：三步驟提示列 */
+  .pick-h { font-size: 15px; font-weight: 900; color: #fef3c7; letter-spacing: 1px; margin: 4px 0 6px; padding-left: 8px; border-left: 3px solid #fbbf24; line-height: 1.2; }
+  .mc-lines { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: #d1d5db; }
+  .mc-lines b { color: #fbbf24; font-weight: 800; white-space: nowrap; }
+  #stepBar { display: flex; gap: 6px; justify-content: center; align-items: center; margin: 2px 0 8px; }
+  #stepBar .step-pill { flex: 1; max-width: 170px; text-align: center; padding: 6px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #6b7280; background: rgba(17, 24, 21, 0.7); border: 1px solid #2d3733; transition: all 0.2s; white-space: nowrap; }
+  #stepBar .step-pill.done { color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+  #stepBar .step-pill.on { color: #fef3c7; border-color: #fbbf24; background: rgba(217, 119, 6, 0.28); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18); animation: stepPulse 1.4s ease-in-out infinite; }
+  @keyframes stepPulse { 50% { box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.05); } }
+  #btnLockHeroStart.ready-pulse { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35); animation: stepPulse 1.4s ease-in-out infinite; }
   .wheel-btn, #pickupPrompt { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 </style>
 <style>
@@ -1328,6 +1423,41 @@
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
+      <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
+<radialGradient id="cvMoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fef9e7" stop-opacity=".95"/><stop offset=".25" stop-color="#dbe7ee" stop-opacity=".35"/><stop offset="1" stop-color="#9fb8c4" stop-opacity="0"/></radialGradient>
+<linearGradient id="cvBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7d6" stop-opacity=".75"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></linearGradient>
+<linearGradient id="cvFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8b0" stop-opacity="0"/><stop offset=".5" stop-color="#9fb8b0" stop-opacity=".28"/><stop offset="1" stop-color="#9fb8b0" stop-opacity="0"/></linearGradient>
+<radialGradient id="cvFire" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".9"/><stop offset=".4" stop-color="#f97316" stop-opacity=".45"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient>
+<radialGradient id="cvSmoke" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6b7280" stop-opacity=".55"/><stop offset="1" stop-color="#6b7280" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#cvSky)"/>
+<circle cx="683" cy="87" r="1.6" fill="#e2e8f0" opacity="0.61"/><circle cx="168" cy="284" r="0.8" fill="#e2e8f0" opacity="0.45"/><circle cx="138" cy="269" r="1" fill="#e2e8f0" opacity="0.27"/><circle cx="908" cy="224" r="0.8" fill="#e2e8f0" opacity="0.38"/><circle cx="1148" cy="227" r="0.8" fill="#e2e8f0" opacity="0.70"/><circle cx="273" cy="124" r="0.8" fill="#e2e8f0" opacity="0.57"/><circle cx="832" cy="35" r="1" fill="#e2e8f0" opacity="0.28"/><circle cx="292" cy="158" r="1.6" fill="#e2e8f0" opacity="0.33"/><circle cx="261" cy="302" r="1.2" fill="#e2e8f0" opacity="0.56"/><circle cx="1416" cy="102" r="0.8" fill="#e2e8f0" opacity="0.57"/><circle cx="1328" cy="106" r="1.2" fill="#e2e8f0" opacity="0.30"/><circle cx="1478" cy="42" r="0.8" fill="#e2e8f0" opacity="0.59"/><circle cx="1036" cy="282" r="1.6" fill="#e2e8f0" opacity="0.68"/><circle cx="973" cy="309" r="1.6" fill="#e2e8f0" opacity="0.45"/><circle cx="528" cy="102" r="1" fill="#e2e8f0" opacity="0.30"/><circle cx="634" cy="278" r="1.6" fill="#e2e8f0" opacity="0.73"/><circle cx="1513" cy="239" r="1.2" fill="#e2e8f0" opacity="0.58"/><circle cx="169" cy="70" r="1.6" fill="#e2e8f0" opacity="0.34"/><circle cx="720" cy="87" r="1.6" fill="#e2e8f0" opacity="0.48"/><circle cx="1388" cy="49" r="1.2" fill="#e2e8f0" opacity="0.44"/><circle cx="737" cy="314" r="1.6" fill="#e2e8f0" opacity="0.57"/><circle cx="954" cy="45" r="0.8" fill="#e2e8f0" opacity="0.77"/><circle cx="990" cy="43" r="0.8" fill="#e2e8f0" opacity="0.65"/><circle cx="654" cy="305" r="1.6" fill="#e2e8f0" opacity="0.41"/><circle cx="810" cy="187" r="0.8" fill="#e2e8f0" opacity="0.77"/><circle cx="747" cy="96" r="0.8" fill="#e2e8f0" opacity="0.52"/><circle cx="466" cy="157" r="1" fill="#e2e8f0" opacity="0.66"/><circle cx="834" cy="210" r="1.6" fill="#e2e8f0" opacity="0.29"/><circle cx="939" cy="215" r="1.2" fill="#e2e8f0" opacity="0.74"/><circle cx="901" cy="291" r="1.2" fill="#e2e8f0" opacity="0.64"/><circle cx="754" cy="204" r="1" fill="#e2e8f0" opacity="0.33"/><circle cx="380" cy="87" r="1" fill="#e2e8f0" opacity="0.61"/><circle cx="44" cy="258" r="1" fill="#e2e8f0" opacity="0.39"/><circle cx="28" cy="84" r="1.6" fill="#e2e8f0" opacity="0.54"/><circle cx="1268" cy="299" r="1.2" fill="#e2e8f0" opacity="0.77"/><circle cx="1434" cy="273" r="0.8" fill="#e2e8f0" opacity="0.50"/><circle cx="1413" cy="296" r="1.6" fill="#e2e8f0" opacity="0.47"/><circle cx="827" cy="63" r="1.6" fill="#e2e8f0" opacity="0.60"/><circle cx="147" cy="107" r="0.8" fill="#e2e8f0" opacity="0.79"/><circle cx="922" cy="93" r="0.8" fill="#e2e8f0" opacity="0.44"/><circle cx="127" cy="62" r="0.8" fill="#e2e8f0" opacity="0.56"/><circle cx="1118" cy="61" r="1.2" fill="#e2e8f0" opacity="0.59"/><circle cx="164" cy="116" r="1.6" fill="#e2e8f0" opacity="0.33"/><circle cx="536" cy="187" r="1.2" fill="#e2e8f0" opacity="0.51"/><circle cx="256" cy="259" r="1.6" fill="#e2e8f0" opacity="0.51"/><circle cx="658" cy="53" r="1" fill="#e2e8f0" opacity="0.31"/><circle cx="721" cy="145" r="1.6" fill="#e2e8f0" opacity="0.71"/><circle cx="350" cy="274" r="0.8" fill="#e2e8f0" opacity="0.36"/><circle cx="1101" cy="195" r="1" fill="#e2e8f0" opacity="0.63"/><circle cx="75" cy="280" r="1.2" fill="#e2e8f0" opacity="0.79"/><circle cx="206" cy="143" r="1.2" fill="#e2e8f0" opacity="0.75"/><circle cx="748" cy="124" r="1.2" fill="#e2e8f0" opacity="0.60"/><circle cx="1275" cy="109" r="1" fill="#e2e8f0" opacity="0.70"/><circle cx="1535" cy="126" r="1" fill="#e2e8f0" opacity="0.53"/><circle cx="748" cy="24" r="0.8" fill="#e2e8f0" opacity="0.68"/><circle cx="987" cy="142" r="1" fill="#e2e8f0" opacity="0.63"/><circle cx="725" cy="238" r="1.2" fill="#e2e8f0" opacity="0.78"/><circle cx="766" cy="51" r="1" fill="#e2e8f0" opacity="0.31"/><circle cx="982" cy="110" r="1.2" fill="#e2e8f0" opacity="0.36"/><circle cx="1298" cy="322" r="0.8" fill="#e2e8f0" opacity="0.51"/>
+<circle cx="1240" cy="150" r="170" fill="url(#cvMoon)"/><circle cx="1240" cy="150" r="34" fill="#f6f1dc" opacity=".92"/>
+<path d="M0,520 L120,470 L260,520 L420,430 L600,510 L760,450 L940,520 L1120,440 L1300,515 L1460,455 L1600,510 L1600,640 L0,640Z" fill="#0c1b1b" opacity=".9"/>
+<path d="M-36,448 L-11,521 L-25,521 L3,586 L-18,586 L19,640 L-91,640 L-53,586 L-74,586 L-47,521 L-60,521Z M15,438 L47,515 L29,515 L64,583 L38,583 L85,640 L-54,640 L-7,583 L-33,583 L2,515 L-16,515Z M69,477 L90,539 L78,539 L102,594 L84,594 L117,640 L21,640 L53,594 L35,594 L59,539 L47,539Z M121,490 L144,547 L131,547 L157,598 L137,598 L172,640 L69,640 L104,598 L85,598 L111,547 L98,547Z M177,484 L199,544 L187,544 L211,596 L192,596 L225,640 L128,640 L161,596 L143,596 L167,544 L155,544Z M227,455 L252,525 L238,525 L265,588 L244,588 L281,640 L173,640 L210,588 L189,588 L216,525 L203,525Z M255,506 L276,557 L264,557 L288,603 L270,603 L302,640 L208,640 L240,603 L222,603 L246,557 L234,557Z M325,507 L346,557 L334,557 L357,603 L340,603 L371,640 L279,640 L310,603 L293,603 L316,557 L304,557Z M381,461 L406,529 L392,529 L419,590 L398,590 L436,640 L326,640 L363,590 L342,590 L370,529 L356,529Z M420,508 L436,558 L427,558 L445,603 L431,603 L457,640 L382,640 L408,603 L394,603 L412,558 L403,558Z M482,462 L508,529 L494,529 L523,590 L501,590 L540,640 L425,640 L464,590 L442,590 L471,529 L456,529Z M532,481 L557,541 L543,541 L571,595 L550,595 L588,640 L477,640 L514,595 L493,595 L521,541 L507,541Z M580,501 L599,554 L588,554 L609,601 L593,601 L622,640 L538,640 L567,601 L551,601 L572,554 L561,554Z M616,498 L637,552 L625,552 L648,600 L631,600 L662,640 L570,640 L601,600 L584,600 L607,552 L595,552Z M666,482 L687,542 L675,542 L698,596 L681,596 L712,640 L620,640 L651,596 L634,596 L657,542 L645,542Z M735,488 L757,546 L745,546 L769,597 L751,597 L783,640 L687,640 L720,597 L701,597 L726,546 L713,546Z M777,439 L805,515 L790,515 L821,584 L797,584 L840,640 L714,640 L757,584 L733,584 L764,515 L748,515Z M837,475 L861,538 L848,538 L874,594 L854,594 L890,640 L784,640 L820,594 L800,594 L826,538 L813,538Z M877,518 L894,565 L885,565 L904,606 L889,606 L915,640 L839,640 L865,606 L850,606 L869,565 L860,565Z M918,520 L937,565 L927,565 L947,606 L932,606 L960,640 L877,640 L905,606 L889,606 L910,565 L900,565Z M969,477 L994,539 L980,539 L1007,594 L987,594 L1024,640 L914,640 L951,594 L931,594 L958,539 L944,539Z M1031,491 L1052,547 L1040,547 L1064,598 L1046,598 L1079,640 L983,640 L1015,598 L997,598 L1021,547 L1009,547Z M1082,449 L1106,522 L1093,522 L1120,587 L1099,587 L1137,640 L1027,640 L1064,587 L1043,587 L1071,522 L1057,522Z M1133,498 L1152,552 L1141,552 L1163,600 L1146,600 L1176,640 L1090,640 L1119,600 L1102,600 L1124,552 L1113,552Z M1189,474 L1214,537 L1200,537 L1227,594 L1207,594 L1243,640 L1136,640 L1172,594 L1152,594 L1179,537 L1165,537Z M1240,438 L1269,515 L1253,515 L1285,583 L1260,583 L1304,640 L1176,640 L1220,583 L1195,583 L1227,515 L1211,515Z M1287,475 L1311,537 L1297,537 L1324,594 L1304,594 L1340,640 L1234,640 L1270,594 L1250,594 L1276,537 L1263,537Z M1340,479 L1363,540 L1350,540 L1376,595 L1357,595 L1392,640 L1288,640 L1323,595 L1304,595 L1330,540 L1317,540Z M1385,435 L1416,513 L1399,513 L1433,583 L1407,583 L1454,640 L1316,640 L1363,583 L1337,583 L1371,513 L1354,513Z M1447,435 L1475,513 L1459,513 L1490,583 L1467,583 L1509,640 L1385,640 L1427,583 L1404,583 L1435,513 L1419,513Z M1489,435 L1521,513 L1503,513 L1539,583 L1512,583 L1560,640 L1418,640 L1466,583 L1439,583 L1475,513 L1457,513Z M1528,509 L1547,559 L1536,559 L1557,603 L1541,603 L1569,640 L1487,640 L1515,603 L1499,603 L1520,559 L1509,559Z M1577,498 L1595,552 L1585,552 L1605,600 L1590,600 L1618,640 L1537,640 L1564,600 L1549,600 L1569,552 L1559,552Z M1645,449 L1675,522 L1658,522 L1692,587 L1666,587 L1712,640 L1578,640 L1623,587 L1598,587 L1631,522 L1615,522Z" fill="#0a1716" opacity="0.95"/>
+<g class="cv-heli"><g transform="translate(1010,205)">
+<g class="cv-beam"><animateTransform attributeName="transform" type="rotate" values="-9 0 14;10 0 14;-9 0 14" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="10s" repeatCount="indefinite"/><polygon points="-6,14 6,14 190,640 -170,640" fill="url(#cvBeam)"/></g>
+<ellipse cx="0" cy="0" rx="34" ry="14" fill="#05080b"/><rect x="-96" y="-4" width="64" height="7" fill="#05080b"/><polygon points="-96,-4 -108,-24 -98,-24 -86,-4" fill="#05080b"/>
+<rect x="-6" y="-22" width="12" height="9" fill="#05080b"/><rect x="-62" y="-26" width="124" height="3" rx="1.5" fill="#05080b" class="cv-rotor"/>
+<rect x="-24" y="14" width="52" height="3" fill="#05080b"/><circle cx="26" cy="-2" r="3" fill="#ef4444" class="cv-blink"/>
+</g></g>
+<g transform="translate(330,690) rotate(-7)">
+<circle class="cv-fire" cx="40" cy="-8" r="90" fill="url(#cvFire)"/>
+<path d="M-210,-8 C-170,-44 -40,-52 70,-40 C120,-34 150,-14 160,6 C140,22 60,30 -40,26 C-130,22 -190,16 -210,-8Z" fill="#06090c"/>
+<path d="M-210,-8 L-262,-70 L-238,-74 L-180,-24Z" fill="#06090c"/>
+<path d="M70,-40 L96,-72 L118,-66 L98,-32Z" fill="#06090c" opacity=".9"/>
+<g fill="#16232a"><rect x="-120" y="-30" width="12" height="9" rx="2"/><rect x="-92" y="-32" width="12" height="9" rx="2"/><rect x="-64" y="-34" width="12" height="9" rx="2"/><rect x="-36" y="-35" width="12" height="9" rx="2"/></g>
+</g>
+<g class="cv-smoke"><circle class="s1" cx="390" cy="640" r="44" fill="url(#cvSmoke)"/><circle class="s2" cx="396" cy="640" r="52" fill="url(#cvSmoke)"/><circle class="s3" cx="384" cy="640" r="40" fill="url(#cvSmoke)"/><circle class="s4" cx="402" cy="640" r="58" fill="url(#cvSmoke)"/></g>
+<path d="M-70,490 L-25,604 L-50,604 L0,706 L-38,706 L30,790 L-170,790 L-102,706 L-140,706 L-90,604 L-115,604Z M12,466 L64,589 L35,589 L93,699 L49,699 L128,790 L-104,790 L-25,699 L-69,699 L-11,589 L-40,589Z M96,457 L143,583 L117,583 L169,697 L129,697 L200,790 L-8,790 L63,697 L23,697 L75,583 L49,583Z M185,451 L238,580 L209,580 L268,695 L223,695 L303,790 L68,790 L148,695 L103,695 L162,580 L133,580Z M258,530 L296,629 L275,629 L317,717 L285,717 L342,790 L174,790 L231,717 L200,717 L241,629 L220,629Z M345,563 L376,649 L359,649 L394,726 L367,726 L414,790 L276,790 L323,726 L296,726 L331,649 L314,649Z M438,587 L467,664 L451,664 L484,733 L459,733 L503,790 L372,790 L417,733 L392,733 L424,664 L408,664Z M512,587 L540,664 L524,664 L555,733 L532,733 L574,790 L450,790 L492,733 L468,733 L499,664 L484,664Z M599,518 L634,622 L614,622 L653,714 L624,714 L676,790 L521,790 L574,714 L544,714 L583,622 L564,622Z M691,480 L741,598 L713,598 L768,703 L726,703 L802,790 L580,790 L655,703 L613,703 L669,598 L641,598Z M748,553 L778,643 L761,643 L795,724 L769,724 L815,790 L681,790 L726,724 L701,724 L735,643 L718,643Z M849,552 L880,643 L863,643 L897,723 L871,723 L918,790 L780,790 L827,723 L800,723 L835,643 L818,643Z M921,462 L972,587 L943,587 L1000,698 L957,698 L1034,790 L807,790 L884,698 L841,698 L898,587 L870,587Z M998,569 L1033,653 L1014,653 L1053,728 L1023,728 L1076,790 L920,790 L973,728 L943,728 L982,653 L963,653Z M1089,492 L1127,605 L1106,605 L1149,707 L1116,707 L1174,790 L1003,790 L1061,707 L1029,707 L1072,605 L1050,605Z M1156,494 L1198,606 L1175,606 L1221,707 L1186,707 L1249,790 L1063,790 L1126,707 L1091,707 L1138,606 L1114,606Z M1239,459 L1288,585 L1260,585 L1315,697 L1274,697 L1348,790 L1129,790 L1203,697 L1162,697 L1217,585 L1189,585Z M1341,578 L1374,659 L1356,659 L1392,731 L1364,731 L1415,790 L1267,790 L1317,731 L1289,731 L1326,659 L1308,659Z M1402,469 L1448,591 L1422,591 L1473,700 L1435,700 L1504,790 L1301,790 L1370,700 L1331,700 L1382,591 L1356,591Z M1492,513 L1536,618 L1511,618 L1560,712 L1523,712 L1590,790 L1393,790 L1460,712 L1423,712 L1472,618 L1447,618Z M1572,572 L1603,655 L1586,655 L1621,729 L1594,729 L1642,790 L1501,790 L1549,729 L1522,729 L1558,655 L1540,655Z M1653,575 L1681,656 L1665,656 L1697,730 L1673,730 L1716,790 L1590,790 L1632,730 L1609,730 L1640,656 L1624,656Z" fill="#060d0d" opacity="1"/>
+<g class="cv-fogA"><ellipse cx="400" cy="760" rx="520" ry="60" fill="url(#cvFog)"/><ellipse cx="1150" cy="790" rx="620" ry="70" fill="url(#cvFog)"/></g>
+<g class="cv-fogB"><ellipse cx="800" cy="840" rx="760" ry="70" fill="url(#cvFog)"/></g>
+<g transform="translate(1450,752)"><g class="cv-chaser"><rect x="-9" y="-92" width="18" height="60" rx="8" fill="#04070a"/><circle cx="0" cy="-104" r="11" fill="#04070a"/><rect x="-26" y="-88" width="10" height="46" rx="5" fill="#04070a" transform="rotate(12 -21 -88)"/><rect x="16" y="-88" width="10" height="46" rx="5" fill="#04070a" transform="rotate(-12 21 -88)"/><rect x="-9" y="-36" width="7" height="38" rx="3" fill="#04070a"/><rect x="3" y="-36" width="7" height="38" rx="3" fill="#04070a"/><circle class="cv-eye" cx="-4" cy="-106" r="2.2" fill="#ef4444"/><circle class="cv-eye" cx="4" cy="-106" r="2.2" fill="#ef4444"/></g></g>
+<g transform="translate(1180,862)"><g class="cv-runner"><circle cx="0" cy="-62" r="8" fill="#02050a"/><path d="M-3,-54 L10,-30 L2,-8 M2,-30 L-12,-12 L-22,6 M-3,-52 L-16,-38 L-24,-48 M4,-50 L20,-42 L28,-52 M10,-30 L22,-6 L34,-2" stroke="#02050a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+<rect y="860" width="1600" height="40" fill="#02040a"/>
+</svg></div>
       <div id="audioHint" style="position:absolute; bottom:max(18px, env(safe-area-inset-bottom)); left:0; right:0; text-align:center; font-size:13px; font-weight:800; color:#fbbf24; letter-spacing:1px; opacity:0.9; pointer-events:none; display:none; animation:pulseHint 1.6s ease-in-out infinite;"></div>
       <div class="top-nav-strip">
         <div class="flight-status-badge">
@@ -1396,12 +1526,10 @@
           <div>
             <div class="mode-banner-box">
               <div style="font-size:13px; font-weight:900; color:#fbbf24;">SINGLE PLAYER // 荒野孤軍求生</div>
-              <div id="uiSingleBannerSub" style="font-size:12px; color:#9ca3af;">即刻開局 10 秒準備 + 8 分鐘生存撤離 · 可自訂登場逃犯</div>
+              <div id="uiSingleBannerSub" style="font-size:12px; color:#9ca3af;">準備 10 秒 ｜ 生存 8 分鐘</div>
             </div>
-            <h3 id="uiSingleCardTitle" style="font-size:20px; font-weight:900; margin:14px 0 6px;">單人求生（Single Player）</h3>
-            <p id="uiSingleCardDesc" style="font-size:13px; color:#d1d5db; line-height:1.55;">
-              選擇倖存者或逃犯，在墜毀的客機殘骸周圍展開追逐、躲藏與撤離的生存對決。
-            </p>
+            <h3 id="uiSingleCardTitle" style="font-size:20px; font-weight:900; margin:14px 0 6px;">單人求生</h3>
+            <div id="uiSingleCardDesc" class="mc-lines"><b>角色</b><span>可選倖存者或逃犯</span><b>對手</b><span>其餘角色由電腦擔任</span><b>目標</b><span>倖存者撐到救援；逃犯在時限內擊倒全員</span></div>
           </div>
           <button type="button" id="uiSingleCardBtn" class="btn-danger-cta" style="padding:12px; font-size:15px;">選擇單人求生 ➔</button>
         </div>
@@ -1410,12 +1538,10 @@
           <div>
             <div class="mode-banner-box">
               <div style="font-size:13px; font-weight:900; color:#93c5fd;">MULTIPLAYER LOBBY // 多人連線房間</div>
-              <div id="uiMultiBannerSub" style="font-size:12px; color:#9ca3af;">參與者列表 · 角色不重複鎖定 · 全員同意後開局</div>
+              <div id="uiMultiBannerSub" style="font-size:12px; color:#9ca3af;">與好友同場 ｜ 全員確認後開局</div>
             </div>
-            <h3 id="uiMultiCardTitle" style="font-size:20px; font-weight:900; margin:14px 0 6px;">多人連線（Multiplayer）</h3>
-            <p id="uiMultiCardDesc" style="font-size:13px; color:#d1d5db; line-height:1.55;">
-              輸入相同房號並複製邀請連結，大廳分倖存者／逃犯兩欄顯示（禁止重複選角）；房主可開關「AI 補位」，全員點擊同意後立即開局。
-            </p>
+            <h3 id="uiMultiCardTitle" style="font-size:20px; font-weight:900; margin:14px 0 6px;">多人連線</h3>
+            <div id="uiMultiCardDesc" class="mc-lines"><b>加入</b><span>建立房間、輸入房號或自由配對</span><b>角色</b><span>同一角色不可重複選擇</span><b>補位</b><span>房主可開啟電腦補位</span></div>
           </div>
           <button type="button" id="uiMultiCardBtn" class="btn-danger-cta" style="padding:12px; font-size:15px;">進入多人連線房間 ➔</button>
         </div>
@@ -1434,22 +1560,21 @@
       <div class="mode-grid">
         <div class="survival-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
           <h3 id="lobbyCreateTitle" style="font-size:18px; font-weight:900;"></h3>
-          <p id="lobbyCreateDesc" style="font-size:13px; color:#d1d5db; line-height:1.55; min-height:62px;"></p>
-          <label style="display:flex; align-items:center; gap:8px; height:42px; font-size:13px; color:#93c5fd; font-weight:700;">
-            <span id="lobbyLockLabel"></span>
-            <select id="lobbyLockSel" style="height:36px;"><option value="public"></option><option value="locked"></option></select>
-          </label>
+          <p id="lobbyCreateDesc" style="font-size:13px; color:#d1d5db; line-height:1.55; min-height:40px;"></p>
+          <div style="height:42px; display:flex; align-items:center;">
+            <select id="lobbyLockSel" class="lobby-field"><option value="public"></option><option value="locked"></option></select>
+          </div>
           <button type="button" id="btnLobbyCreate" class="btn-danger-cta" style="padding:12px; font-size:15px; margin-top:auto;"></button>
         </div>
         <div class="survival-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
           <h3 id="lobbyJoinTitle" style="font-size:18px; font-weight:900;"></h3>
-          <p id="lobbyJoinDesc" style="font-size:13px; color:#d1d5db; line-height:1.55; min-height:62px;"></p>
-          <div style="height:42px; display:flex; align-items:center;"><input id="lobbyJoinInput" type="text" maxlength="10" autocomplete="off" style="width:130px; height:36px; box-sizing:border-box; padding:4px 8px; font-size:15px; text-align:center; letter-spacing:2px; text-transform:uppercase;" /></div>
+          <p id="lobbyJoinDesc" style="font-size:13px; color:#d1d5db; line-height:1.55; min-height:40px;"></p>
+          <div style="height:42px; display:flex; align-items:center;"><input id="lobbyJoinInput" class="lobby-field" type="text" maxlength="10" autocomplete="off" style="text-align:center; letter-spacing:2px; text-transform:uppercase;" /></div>
           <button type="button" id="btnLobbyJoin" class="btn-danger-cta" style="padding:12px; font-size:15px; margin-top:auto;"></button>
         </div>
         <div class="survival-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
           <h3 id="lobbyMatchTitle" style="font-size:18px; font-weight:900;"></h3>
-          <p id="lobbyMatchDesc" style="font-size:13px; color:#d1d5db; line-height:1.55; min-height:62px;"></p>
+          <p id="lobbyMatchDesc" style="font-size:13px; color:#d1d5db; line-height:1.55; min-height:40px;"></p>
           <div style="height:42px;"></div>
           <button type="button" id="btnLobbyMatch" class="btn-danger-cta" style="padding:12px; font-size:15px; margin-top:auto;"></button>
         </div>
@@ -1468,6 +1593,7 @@
       </div>
 
       <div class="survival-panel single-col-hall">
+        <div class="pick-h" id="pickMapH">請選擇地圖</div>
         <div class="map-pick-row" id="mapPickRow">
           <button type="button" id="btnMapForest" class="map-card on" data-map="forest">
             <span class="map-thumb forest"></span>
@@ -1490,6 +1616,7 @@
             <span><b id="mapArchName">🏝️ 荒野群島</b><small id="mapArchDesc">分散的熱帶島嶼、火山、叢林與橋/石徑</small></span>
           </button>
         </div>
+        <div class="pick-h" id="pickHeroH">請選擇角色</div>
         <div class="side-switch">
           <button type="button" id="btnTabSurv" class="side-btn surv-on">倖存者陣營 (12)</button>
           <button type="button" id="btnTabKill" class="side-btn">逃犯陣營 (9)</button>
@@ -1506,9 +1633,11 @@
                 <h3 id="heroDisplayName" style="font-size:20px; font-weight:900; color:#f9fafb;">泰英俊</h3>
               </div>
               <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
-                <div id="infoSkillSvgBox" style="width:28px; height:28px; border-radius:6px; background:#141b18; border:1px solid #d97706; display:flex; align-items:center; justify-content:center; flex-shrink:0;"></div>
-                <span id="infoSkillName" style="font-size:14px; font-weight:900; color:#fbbf24;">簽名照</span>
-                <span id="infoSkillCd" style="font-size:12px; color:#93c5fd; font-weight:700;">冷卻：6.0s</span>
+                <div id="infoSkillSvgBox" style="width:28px; min-width:28px; height:28px; border-radius:6px; background:#141b18; border:1px solid #d97706; display:flex; align-items:center; justify-content:center; flex-shrink:0;"></div>
+                <div style="display:flex; flex-direction:column; gap:1px; min-width:0; flex:1;">
+                  <span id="infoSkillName" style="font-size:14px; font-weight:900; color:#fbbf24; line-height:1.25; overflow-wrap:anywhere;">簽名照</span>
+                  <span id="infoSkillCd" style="font-size:12px; color:#93c5fd; font-weight:700; white-space:nowrap;">冷卻：6.0s</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1530,7 +1659,7 @@
 
         <div id="mpLobbyBox" class="mp-lobby-box">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span id="uiMpLobbyHeader" style="font-size:12px; font-weight:900; color:#93c5fd;">房間參與者（角色不可重複 · 全員同意自動開局）</span>
+            <span id="uiMpLobbyHeader" style="font-size:12px; font-weight:900; color:#93c5fd;">房間成員</span>
             <span id="mpAgreeCount" style="font-size:11px; color:#86efac; font-weight:800;">0/1 已同意</span>
           </div>
           <div id="mpPeerList" class="mp-cols" style="max-height:170px; overflow-y:auto;"></div>
@@ -1692,6 +1821,12 @@
             <span id="uiWheelRadarLabel" style="font-size:9px; font-weight:700; color:#7dd3fc;">瞬移</span>
             <div class="wheel-cd" id="cdOverlayRadar"></div>
           </div>
+          <div class="wheel-btn" id="btnKillerVanish" style="display:none; border-color:#a78bfa;" title="逃犯通用技能：隱身 [V]（5 秒、冷卻 45 秒；半透明、不能碰人也不能用技能）">
+            <span class="keycap-badge">V</span>
+            <span style="font-size:15px; line-height:24px; height:24px;">🌫️</span>
+            <span id="uiWheelVanishLabel" style="font-size:9px; font-weight:700; color:#ddd6fe;">隱身</span>
+            <div class="wheel-cd" id="cdOverlayVanish"></div>
+          </div>
 
           <div class="dock-divider" id="invDivider"></div>
 
@@ -1707,6 +1842,16 @@
             <span style="font-size:13px; font-weight:900; color:#67e8f9;">👁️</span>
             <span id="uiWheelGhostLabel" style="font-size:9px; font-weight:700; color:#bae6fd;">切換</span>
           </div>
+          <div class="wheel-btn" id="btnGhostPing" style="display:none; border-color:#f87171;" title="標記逃犯 [Q]">
+            <span class="keycap-badge">Q</span>
+            <span style="font-size:13px; font-weight:900; color:#fca5a5;">📍</span>
+            <span id="uiWheelPingLabel" style="font-size:9px; font-weight:700; color:#fecaca;">標記</span>
+          </div>
+          <div class="wheel-btn" id="btnCryHelp" style="display:none; border-color:#ef4444;" title="呼救 [F]">
+            <span class="keycap-badge">F</span>
+            <span style="font-size:13px; font-weight:900; color:#fca5a5;">📣</span>
+            <span id="uiWheelCryLabel" style="font-size:9px; font-weight:700; color:#fecaca;">呼救</span>
+          </div>
           <div class="wheel-btn" id="btnGhostBless" style="display:none; border-color:#7dd3fc;" title="最後的祝福 [E]">
             <span class="keycap-badge">E</span>
             <span style="font-size:13px; font-weight:900; color:#bfe9ff;">💎</span>
@@ -1721,19 +1866,18 @@
       <div class="survival-panel modal-card">
         <h3 id="uiGuideTitle" style="font-size:20px; color:#fbbf24; margin-bottom:10px;">生存指南</h3>
         <ul id="uiGuideList" style="padding-left:18px; font-size:13px; color:#e5e7eb; line-height:1.68; margin-bottom:16px;">
-          <li><strong>倖存者三步上手</strong>：① 看左上小地圖，跑向 GPS 站，靠近後按 <strong>[F]</strong>（手機點提示按鈕）啟動；② 看到逃犯就躲開，找個躲藏處蹲進去；③ 最後 60 秒跑向直升機，爬上繩梯就算逃脫。</li>
-          <li><strong>逃犯怎麼玩</strong>：碰到倖存者就能抓倒。有人啟動 GPS 會亮出光束，先去那裡堵；別讓任何人爬上直升機。</li>
-          <li><strong>目標</strong>：倖存者撐過 8 分鐘；最後 60 秒直升機降落，攀繩梯登機即可撤離。逃犯在準備 10 秒後現身。</li>
-          <li><strong>倒地與救援</strong>：被擊中會倒地，20 秒內隊友按 <strong>[F]</strong> 可扶起（每人限一次），成功扶起會讓救援倒數縮短 10 秒。</li>
-          <li><strong>啟動 GPS</strong>：靠近 GPS 站停留約 9 秒（連按 <strong>[F]</strong> 可加速）即可啟動。啟動後救援倒數縮短 30 秒（最低縮到直升機抵達時間），啟動者加速 10%、持續 6 秒；但校準時會發出光束與信號，吸引逃犯趕來。全部 GPS 都啟動時，全隊獲得護盾，逃犯也會被強化。</li>
-          <li><strong>躲藏</strong>：每張地圖都有可以躲藏的地方，蹲下或靠近後按 <strong>[F]</strong> 躲進去；停留太久會被雷達標出。</li>
-          <li><strong>空投與教堂鐘</strong>：空投箱定時降落，內有道具；失落古城的教堂鐘可縮短救援倒數，但會讓逃犯加速。</li>
-          <li data-dev="pc"><strong>操作（電腦）</strong>：<strong>WASD</strong> 移動、<strong>[Shift]</strong> 衝刺、<strong>[C]</strong> 蹲下、<strong>[E]</strong> 技能、<strong>[F]</strong> 互動、<strong>[1]</strong> 用道具、<strong>[G]</strong> 丟棄、<strong>[Tab]</strong> 切換觀戰。</li>
-          <li data-dev="pc"><strong>操作（逃犯）</strong>：<strong>[E]</strong> 技能、<strong>[R]</strong> 或 <strong>[Space]</strong> 副技能、<strong>[Q]</strong> 瞬移（冷卻 60 秒）。</li>
-          <li><strong>幽靈玩法</strong>：被淘汰後變成幽靈，可穿牆飛行。按 [E]（手機按「祝福」）對 10 公尺內的活著隊友使出「最後的祝福」：他頭上出現淡淡的水晶，可化解殺手一次技能的負面效果，之後水晶消失。每個幽靈只能祝福一次，每人也只能被祝福一次。幫上忙會計入「幽靈助攻」分數。</li>
-          <li data-dev="touch"><strong>操作（手機／平板）</strong>：橫放。左側搖桿移動，推到搖桿邊緣即衝刺；右側按鈕施放技能、蹲下、用道具，靠近物件時按提示按鈕互動。</li>
-          <li data-dev="touch"><strong>操作（逃犯）</strong>：右側按鈕施放技能、副技能與瞬移（瞬移冷卻 60 秒）。</li>
-          <li><strong>計分</strong>：滿分 100，看存活、救人、GPS、探索與逃脫。</li>
+          <li><strong>遊戲簡介</strong>：班機墜毀，押送中的逃犯脫逃。倖存者須堅持至救援抵達；逃犯須在救援抵達前擊倒全部倖存者。</li>
+          <li><strong>勝負條件</strong>：生存時間為 8 分鐘；最後 60 秒直升機降落，登上繩梯即脫逃成功。倒地後 15 秒內無人扶起，即遭淘汰並成為幽靈。</li>
+          <li><strong>啟動 GPS</strong>：靠近 GPS 站，<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選提示按鈕</span>，持續約 9 秒。每啟動一座，救援時間縮短 30 秒，並於小地圖公開逃犯位置 10 秒（可累加）；三座全數啟動，再公開 20 秒。小地圖上的「G」為 GPS 站，綠色表示已啟動。啟動期間會出現光束，逃犯將前往阻止。</li>
+          <li><strong>技能</strong>：各角色技能不同，詳見選角畫面。<span data-dev="pc">按 <strong>[E]</strong> 施放。</span><span data-dev="touch">點選右側技能按鈕施放。</span></li>
+          <li><strong>躲藏</strong>：蹲入草叢，或靠近墳墓<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「躲進去」</span>；離開時<span data-dev="pc">再按 <strong>[F]</strong></span><span data-dev="touch">點選「出來」</span>。躲藏過久，大致位置將被標示。</li>
+          <li><strong>道具</strong>：空投箱定時降落。靠近後<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選提示</span>拾取（限 1 件）。<span data-dev="pc">按 <strong>[1]</strong> 使用、<strong>[G]</strong> 丟棄。</span><span data-dev="touch">點選道具格使用。</span></li>
+          <li><strong>救援隊友</strong>：隊友倒地時靠近<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「扶起」</span>，成功則救援時間縮短 10 秒（每人限一次）。自身倒地時<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「呼救」</span>，附近隊友的畫面邊緣將出現指向箭頭。</li>
+          <li><strong>幽靈</strong>：遭淘汰後可穿牆飛行。靠近存活隊友<span data-dev="pc">按 <strong>[E]</strong></span><span data-dev="touch">點選「祝福」</span>，其頭上將出現水晶；逃犯接觸時水晶碎裂，該隊友免於倒地並加速 3 秒。每位幽靈、每位對象限一次。</li>
+          <li><strong>地圖特色</strong>：森林有馬、魁莫伊小島有摩托車、失落古城有羊駝。靠近後<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「騎乘」</span>（腳下有發光圈）。極地可拾取雪板，加速 10 秒。失落古城敲響教堂鐘可縮短救援時間，但逃犯將加速。</li>
+          <li><strong>逃犯玩法</strong>：接觸倖存者即可擊倒。出現光束表示有人啟動 GPS，應前往阻止，並搜查躲藏點。<span data-dev="pc"><strong>[E]</strong> 技能、<strong>[R]</strong> 副技能、<strong>[Q]</strong> 瞬移（冷卻 60 秒）、<strong>[V]</strong> 隱身。</span><span data-dev="touch">點選右側按鈕施放技能、副技能、瞬移與隱身。</span>隱身持續 5 秒，期間呈半透明，無法接觸倖存者與施放技能，仍可被擊中；冷卻 45 秒。</li>
+          <li><strong>操作方式</strong>：<span data-dev="pc"><strong>WASD</strong> 移動、<strong>[Shift]</strong> 衝刺、<strong>[C]</strong> 蹲下、<strong>[Tab]</strong> 切換觀戰對象。</span><span data-dev="touch">請橫向持握裝置。左側搖桿移動，推至邊緣即衝刺；右側按鈕可蹲下、施放技能、使用道具。</span></li>
+          <li><strong>計分</strong>：滿分 100 分，依存活、救援、GPS、探索與脫逃表現計算。</li>
         </ul>
         <button type="button" id="btnCloseGuide" class="btn-danger-cta" style="width:100%; padding:10px;">我瞭解了</button>
       </div>
@@ -1743,12 +1887,17 @@
     <div id="launchLoading" style="display:none;position:fixed;inset:0;z-index:99999;background:#05080cee;color:#e8d9a8;align-items:center;justify-content:center;font:600 22px sans-serif;letter-spacing:2px"></div>
     <div id="modalResult" class="modal-mask">
       <div class="survival-panel modal-card result-card" style="text-align:center;">
-        <h3 id="resultHeading" style="font-size:24px; color:#fbbf24; margin-bottom:10px;">對局結束</h3>
-        <p id="resultBody" style="font-size:14px; color:#e5e7eb; line-height:1.6; margin-bottom:12px;"></p>
-        <div id="resultBoard"></div>
-        <div class="result-btns">
-          <button type="button" id="btnResultAgain" class="btn-danger-cta" style="padding:12px;">再來一局</button>
-          <button type="button" id="btnResultReturn" class="btn-danger-cta" style="padding:12px;">返回選角大廳</button>
+        <div class="res-grid">
+          <div class="res-left">
+            <h3 id="resultHeading" style="font-size:24px; color:#fbbf24; margin-bottom:10px;">對局結束</h3>
+            <p id="resultBody" style="font-size:14px; color:#e5e7eb; line-height:1.6; margin-bottom:12px;"></p>
+            <div id="resultHero"></div>
+            <div class="result-btns">
+              <button type="button" id="btnResultAgain" class="btn-danger-cta" style="padding:12px;">再來一局</button>
+              <button type="button" id="btnResultReturn" class="btn-danger-cta" style="padding:12px;">返回選角大廳</button>
+            </div>
+          </div>
+          <div id="resultBoard" class="res-right"></div>
         </div>
       </div>
     </div>
@@ -1844,7 +1993,7 @@
       document.querySelectorAll(".q-btn").forEach((b) => { b.textContent = currentLang === "en" ? ({ high: "High", mid: "Mid", low: "Low" })[b.dataset.q] : ({ high: "高", mid: "中", low: "低" })[b.dataset.q]; });
       const desc = document.getElementById("uiQualityDesc"); if (desc) desc.textContent = qualityDescText();
       if (typeof renderer === "undefined" || !renderer) return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, P.pr)); try { _dynPr = null; _dynEma = 16.7; } catch (e) {}
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, P.pr)); try { _dynPr = null; _dynEma = 16.7; _shThrottle = false; renderer.shadowMap.autoUpdate = true; } catch (e) {}
       if (typeof dirLight !== "undefined" && dirLight) {
         dirLight.castShadow = P.shadowOn;
         if (dirLight.shadow.mapSize.width !== P.shadow) {
@@ -1970,7 +2119,7 @@
       ,
       tcm_doctor: {
         name: "Retired TCM Doctor", title: "Acupuncture & Cupping Support", skillName: "Acupuncture", rSkillName: "Cupping",
-        skillUsage: "[Skills] [E] Acupuncture (12s CD): You and teammates within 7m get +15% speed and faster stamina recovery for 6s. [R] Cupping (17s CD): On a teammate within 2.8m who was downed under 20s ago: revives them and resets their injuries."
+        skillUsage: "[Skills] [E] Acupuncture (12s CD): You and teammates within 7m get +15% speed and faster stamina recovery for 6s. [R] Cupping (17s CD): On a teammate within 2.8m who was downed under 15s ago: revives them and resets their injuries."
       },
       wanted: {
         name: "Most Wanted", title: "Brute Smasher", skillName: "Charge", rSkillName: "Smash",
@@ -2049,21 +2198,21 @@
         const gl = document.getElementById("uiGuideList");
         if (gl) {
           if (gl.dataset.zh === undefined) gl.dataset.zh = gl.innerHTML;
-          if (!window.__guideEn) window.__guideEn = `<li><strong>Survivor quick start</strong>: ① Check the minimap and run to a GPS station; stay close and press <strong>[F]</strong> (tap the prompt on phones) to activate it. ② If you see the fugitive, break away and find somewhere to hide. ③ In the last 60 seconds run to the helicopter and climb the ladder to escape.</li>
-<li><strong>Playing the fugitive</strong>: Touch a survivor to knock them down. A beam shows where a GPS is being activated, so go there first. Don't let anyone climb onto the helicopter.</li>
-<li><strong>Goal</strong>: Survivors last 8 minutes; in the final 60 seconds a helicopter lands, climb the ladder to evacuate. The fugitive appears after 10 seconds of prep.</li>
-<li><strong>Downed &amp; rescue</strong>: A hit puts you down. A teammate has 20 seconds to press <strong>[F]</strong> and revive you (once per player); a successful revive cuts the rescue countdown by 10 seconds.</li>
-<li><strong>Activate GPS</strong>: Stay near a GPS station for about 9 seconds (tap <strong>[F]</strong> to speed it up). Once active, the rescue countdown drops by 30 seconds (never below the helicopter arrival time) and the activator gets +10% speed for 6 seconds. While calibrating, it sends out a beam and signal that draws the fugitive. When every GPS is on, the whole team gets a shield, but the fugitive is empowered too.</li>
-<li><strong>Hiding</strong>: Every map has places to hide. Crouch or get close and press <strong>[F]</strong> to slip in; staying too long gets you marked on radar.</li>
-<li><strong>Airdrops &amp; church bell</strong>: Crates drop on a timer with items; the bell in Lost City shortens the rescue countdown but speeds up the fugitive.</li>
-<li data-dev="pc"><strong>Controls (PC)</strong>: <strong>WASD</strong> move, <strong>[Shift]</strong> sprint, <strong>[C]</strong> crouch, <strong>[E]</strong> skill, <strong>[F]</strong> interact, <strong>[1]</strong> use item, <strong>[G]</strong> drop, <strong>[Tab]</strong> switch spectate.</li>
-<li data-dev="pc"><strong>Controls (Fugitive)</strong>: <strong>[E]</strong> skill, <strong>[R]</strong> or <strong>[Space]</strong> secondary skill, <strong>[Q]</strong> blink (60s cooldown).</li>
-<li data-dev="touch"><strong>Controls (Phone / Tablet)</strong>: Use landscape. Left joystick moves (push to the edge of the ring to sprint); right buttons cast skills, crouch and use items; tap the on-screen prompt to interact.</li>
-<li data-dev="touch"><strong>Controls (Fugitive)</strong>: Right-side buttons cast your skill, secondary skill and blink (60s cooldown).</li>
+          if (!window.__guideEn) window.__guideEn = `<li><strong>What is this game?</strong>: The plane crashed and the convicts it carried are loose. You are a survivor and must live until rescue arrives — or play a fugitive and down everyone before it does.</li>
+<li><strong>How it ends</strong>: Last 8 minutes; in the final 60 seconds the helicopter lands — climb the ladder to escape. If nobody lifts you within 15 seconds of being downed, you are out (you become a ghost). Fugitives must down every survivor before rescue arrives.</li>
+<li><strong>Activate GPS</strong>: Stay near a GPS station for about 9 seconds (<span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap the prompt</span>). Each GPS cuts the rescue by 30 s and reveals the fugitive on the minimap for 10 s (stacking); all three add 20 s more. "G" on the minimap marks a station; green = active. A light beam shows the activation and draws the fugitive.</li>
+<li><strong>Skills</strong>: Every hero is different — read it on the hero screen. <span data-dev="pc">Press <strong>[E]</strong> to use your skill.</span><span data-dev="touch">Tap the skill button on the right.</span></li>
+<li><strong>Hiding</strong>: Crouch in bushes, or get close to a grave and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Hide</span>; to leave, <span data-dev="pc">press <strong>[F]</strong> again</span><span data-dev="touch">tap Come out</span>. Hiding too long gets you marked on the map.</li>
+<li><strong>Items</strong>: Airdrop crates fall on a timer. Get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap the prompt</span> to grab an item (max 1). <span data-dev="pc">Press <strong>[1]</strong> to use, <strong>[G]</strong> to drop.</span><span data-dev="touch">Tap the item slot to use it.</span></li>
+<li><strong>Rescue</strong>: When a teammate is down, get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Revive</span>; it cuts the rescue by 10 s (once per player). When you are down, <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Help!</span> — nearby teammates see an arrow pointing to you.</li>
+<li><strong>Ghost</strong>: Once eliminated you become a ghost and fly through walls. Near a living teammate, <span data-dev="pc">press <strong>[E]</strong></span><span data-dev="touch">tap Bless</span>: a crystal appears over his head; when the fugitive touches him it breaks, he is not downed, and gets a 3 s speed boost. Once per ghost, once per person.</li>
+<li><strong>Map features</strong>: Horses in the forest, motorbikes on the island, llamas in the Lost City — get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Ride</span> (look for the glowing ring). Polar: grab a snowboard for a 10 s boost. Lost City: the church bell cuts the rescue time but speeds up the fugitive.</li>
+<li><strong>Playing the fugitive</strong>: Touch a survivor to down them. A light beam means someone is activating GPS — go stop them — and check hiding spots. <span data-dev="pc"><strong>[E]</strong> skill, <strong>[R]</strong> 2nd skill, <strong>[Q]</strong> Blink (60 s cooldown), <strong>[V]</strong> Vanish.</span><span data-dev="touch">Tap the right-side buttons: skill, 2nd skill, Blink, Vanish.</span> Vanish lasts 5 s: you turn translucent and can't touch anyone or use skills, but you can still be hit; 45 s cooldown.</li>
+<li><strong>Controls</strong>: <span data-dev="pc"><strong>WASD</strong> move, <strong>[Shift]</strong> sprint, <strong>[C]</strong> crouch, <strong>[Tab]</strong> switch spectate target.</span><span data-dev="touch">Use landscape. Left joystick moves (push to the edge to sprint); right buttons crouch, cast skills and use items.</span></li>
 <li><strong>Scoring</strong>: Out of 100, based on survival, rescues, GPS, exploration and escape.</li>`;
           gl.innerHTML = isEn ? window.__guideEn : gl.dataset.zh;
           { const dev = (window.matchMedia("(hover: none) and (pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && !window.matchMedia("(pointer: fine)").matches)) ? "touch" : "pc";
-            gl.querySelectorAll("li[data-dev]").forEach((li) => { if (li.dataset.dev !== dev) li.remove(); }); }
+            gl.querySelectorAll("[data-dev]").forEach((el) => { if (el.dataset.dev !== dev) el.remove(); }); }
           gl.querySelectorAll("li").forEach((li) => { // 避免最後一行只剩一兩個字／一個單字
             const tw = document.createTreeWalker(li, NodeFilter.SHOW_TEXT); let last = null, n;
             while ((n = tw.nextNode())) if (n.nodeValue.trim()) last = n;
@@ -2113,36 +2262,37 @@
         : "單人獨自對抗追獵 AI，或建立多人連線房間與好友同場競技";
       document.getElementById("btnBackTitle").textContent = isEn ? "← Back to Title" : "← 返回主畫面";
       document.getElementById("uiSingleBannerSub").textContent = isEn
-        ? "Instant 10s Prep + 8-Min Survive & Evacuate · Custom Fugitive Selection"
-        : "即刻開局 10 秒準備 + 8 分鐘生存撤離 · 可自訂登場逃犯";
-      document.getElementById("uiSingleCardTitle").textContent = isEn ? "Single Player Survival" : "單人求生（Single Player）";
-      document.getElementById("uiSingleCardDesc").textContent = isEn
-        ? "Play as a survivor or a fugitive in a tense game of chase, hiding and escape around a crashed airliner."
-        : "選擇倖存者或逃犯，在墜毀的客機殘骸周圍展開追逐、躲藏與撤離的生存對決。";
+        ? "10 s preparation | 8 min survival"
+        : "準備 10 秒 ｜ 生存 8 分鐘";
+      document.getElementById("uiSingleCardTitle").textContent = isEn ? "Single Player" : "單人求生";
+      document.getElementById("uiSingleCardDesc").innerHTML = isEn
+        ? "<b>Role</b><span>Survivor or fugitive</span><b>Rivals</b><span>All other roles are played by AI</span><b>Goal</b><span>Survivors hold out until rescue; fugitives down everyone in time</span>"
+        : "<b>角色</b><span>可選倖存者或逃犯</span><b>對手</b><span>其餘角色由電腦擔任</span><b>目標</b><span>倖存者撐到救援；逃犯在時限內擊倒全員</span>";
       document.getElementById("uiSingleCardBtn").textContent = isEn ? "Select Single Player ➔" : "選擇單人求生 ➔";
 
       document.getElementById("uiMultiBannerSub").textContent = isEn
-        ? "Live Participant List · Unique Hero Lock · Starts When All Ready"
-        : "參與者列表 · 角色不重複鎖定 · 全員同意後開局";
-      document.getElementById("uiMultiCardTitle").textContent = isEn ? "Multiplayer Lobby" : "多人連線（Multiplayer）";
-      document.getElementById("uiMultiCardDesc").textContent = isEn
-        ? "Create a room or join with a code (the host can lock it and approve joiners), or quick-match. The lobby lists Survivors and Fugitives in two columns; the match starts once everyone is ready."
-        : "建立房間或輸入房號加入（房主可上鎖，需同意才能進入），也能自由配對；大廳分倖存者／逃犯兩欄顯示，全員同意後開局。";
+        ? "Play with friends | Starts when all are ready"
+        : "與好友同場 ｜ 全員確認後開局";
+      document.getElementById("uiMultiCardTitle").textContent = isEn ? "Multiplayer" : "多人連線";
+      document.getElementById("uiMultiCardDesc").innerHTML = isEn
+        ? "<b>Join</b><span>Create a room, enter a code, or quick match</span><b>Roles</b><span>Each role can be chosen once</span><b>Fill</b><span>The host may enable AI fill</span>"
+        : "<b>加入</b><span>建立房間、輸入房號或自由配對</span><b>角色</b><span>同一角色不可重複選擇</span><b>補位</b><span>房主可開啟電腦補位</span>";
       document.getElementById("uiMultiCardBtn").textContent = isEn ? "Enter Multiplayer Room ➔" : "進入多人連線房間 ➔";
 
       document.getElementById("uiHeroHallSub").textContent = isEn
-        ? "Action begins immediately with a 10s loot & evasion prep phase"
-        : "進入遊戲即刻開始 10 秒搜刮與撤離準備";
+        ? "A 10 s preparation phase precedes the match"
+        : "開局前有 10 秒準備時間";
       document.getElementById("btnBackMode").textContent = isEn ? (gameMode === "multi" ? "← Lobby" : "← Switch Mode") : (gameMode === "multi" ? "← 多人大廳" : "← 切換模式");
       try { lobbyApplyText(); } catch (e) {}
+      try { stepBarRender(); } catch (e) {}
       document.getElementById("btnTabSurv").textContent = (isEn ? "Survivors (" : "倖存者陣營 (") + HEROES.filter((h) => h.side === "survivor").length + ")";
       document.getElementById("btnTabKill").textContent = (isEn ? "Fugitives (" : "逃犯陣營 (") + HEROES.filter((h) => h.side === "killer").length + ")";
       document.getElementById("uiStatSpeedLabel").textContent = isEn ? "Speed" : "移速";
       document.getElementById("uiStatVisionLabel").textContent = isEn ? "Stamina" : "體力";
       document.getElementById("uiTextAiFill").textContent = isEn ? "AI fill (host)" : "AI 補位（房主）";
       document.getElementById("uiMpLobbyHeader").textContent = isEn
-        ? "Room Participants (Unique Heroes · Auto-Start When All Ready)"
-        : "房間參與者（角色不可重複 · 全員同意自動開局）";
+        ? "Room Members"
+        : "房間成員";
       document.getElementById("uiLabelPlayerCode").textContent = isEn ? "Callsign:" : "代號:";
       document.getElementById("uiLabelSpawnKiller").textContent = isEn ? "🔪 Fugitive:" : "🔪 登場逃犯:";
       document.getElementById("uiLabelRoomCode").textContent = isEn ? "Room:" : "房號:";
@@ -2188,8 +2338,10 @@
       document.getElementById("uiMobileWalkLabel").textContent = isEn ? "MOVE" : "走路";
       document.getElementById("uiWheelCrouchLabel").textContent = isEn ? "Crouch" : "蹲下";
       document.getElementById("uiWheelRadarLabel").textContent = isEn ? "Blink" : "瞬移";
+      document.getElementById("uiWheelVanishLabel").textContent = isEn ? "Vanish" : "隱身";
       document.getElementById("uiWheelGhostLabel").textContent = isEn ? "Next" : "切換";
       document.getElementById("uiWheelBlessLabel").textContent = isEn ? "Bless" : "祝福";
+      document.getElementById("uiWheelCryLabel").textContent = isEn ? "Help!" : "呼救";
 
       renderHeroRoster();
       loadSelectedHeroShowcase();
@@ -3506,7 +3658,7 @@
       little_fu: 35, tai_handsome: 55, mystic_master: 40, painter: 62, counselor: 60, veterinarian: 65,
       betrayer: 70, gardener: 50, skater: 80, guilt_master: 65, engineer: 75, camper: 85, tcm_doctor: 45, wanted: 95
     };
-    const sprintSecOf = (a) => 3.5 + 3.0 * ((HERO_STAMINA[a.hero.id] || 60) / 100);
+    const sprintSecOf = (a) => (3.5 + 3.0 * ((HERO_STAMINA[a.hero.id] || 60) / 100)) * 1.5; // 體力 +50%（倖存者與逃犯都一樣；逃犯移速不變）
     const HEROES = [
       {
         id: "butcher", name: "快刀手", title: "迅捷突襲型", iconKey: "cleaver", skillName: "疾刃突進",
@@ -3655,7 +3807,7 @@
         side: "survivor", walkSpeed: 96, runSpeed: 165, vision: 15, cd: 12.0,
         outfit: { roleStyle: "tcm", skin: "#d6b29c", torso: "#27405e", apron: null, pants: "#1f2937", hair: "#e5e7eb", prop: "cane" },
         stats: { speed: 40, vision: 70, control: 96 },
-        skillUsage: "【技能】[E] 針灸（12s）：自己與 7 公尺內的隊友移速 +15%、體力回復加快，持續 6 秒。[R] 拔罐（17s）：對倒地 20 秒內、2.8 公尺內的隊友使用，立刻救起並重置傷勢。"
+        skillUsage: "【技能】[E] 針灸（12s）：自己與 7 公尺內的隊友移速 +15%、體力回復加快，持續 6 秒。[R] 拔罐（17s）：對倒地 15 秒內、2.8 公尺內的隊友使用，立刻救起並重置傷勢。"
       },
       {
         id: "guilt_master", name: "情勒大師", title: "續航吸取型", iconKey: "soul", skillName: "愧疚",
@@ -3924,7 +4076,7 @@
               : `角色「${hLoc.name}」已被 ${lockedBy} 選走，請選擇其他角色！`;
             return;
           }
-          selectedHeroId = hero.id;
+          selectedHeroId = hero.id; stepFlags.hero = true; if (!stepFlags.map) stepFlags.map = true; try { stepBarRender(); } catch (e) {}
           myReadyState = false;
           renderHeroRoster();
           loadSelectedHeroShowcase();
@@ -4199,6 +4351,8 @@
     }
     function mpPlayHeroFx(m) {
       const lx = player ? player.x : m.x, lz = player ? player.z : m.z;
+      if (m.h === "gps" && m.sl === "R") { killerRevealUntil = Math.max(killerRevealUntil, performance.now()) + (m.r || 10) * 1000; if (m.x > 0) gpsEventBanner(m.x, m.z, m.r || 10); return; }
+      if (m.h === "cry" && m.sl === "C") { cryArrowLocal(m.x, m.z, m.r || 5, null); return; }
       try {
         if (m.h === "tcm_doctor") {
           sound.playHeroSkillSound(m.h, m.sl, m.x, m.z, lx, lz);
@@ -4246,6 +4400,8 @@
         return;
       }
       if (msg.k === "B") { if (a.isGhost) mpRunAs(a, () => ghostBlessTry(a)); return; }
+      if (msg.k === "Q") return;
+      if (msg.k === "V") { if (a.side === "killer") mpRunAs(a, () => activateKillerVanish(a)); return; }
       if (msg.k === "F") mpRunAs(a, () => tryPickupNearbyItem());
       else if (msg.k === "R") mpRunAs(a, () => activateTcmCupping(a));
       else if (msg.k === "G") mpRunAs(a, () => dropCurrentInventoryItem());
@@ -4311,6 +4467,7 @@
     }
     // 客戶端：套用房主傳來的狀態
     function mpApplyStates(a, e) {
+      if (a.side === "killer") { a.vanishT = e.vn ? 1 : 0; return; }
       if (a.side !== "survivor") return;
       if (e.cl !== undefined) {
         a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.barbieWardTimer = e.bw;
@@ -4408,7 +4565,7 @@
           mv: a.isMoving ? 1 : 0, run: a.isRunning ? 1 : 0, cr: a.isCrouching ? 1 : 0,
           cg: a.caught ? 1 : 0, gh: a.isGhost ? 1 : 0, ...(a.boarded ? { bd: 1 } : {}), ...(a.climbing ? { cm: +a.climbT.toFixed(2) } : {}), dn: +(a.downedTimer || 0).toFixed(1),
           inj: a.injuredCount || 0, st: +(a.stunTimer || 0).toFixed(1), sh: a.shield || 0, rc: a.rescueCount || 0, tr: +(a.trappedTimer || 0).toFixed(1),
-          ...(a.guardUsed ? { gu: 1 } : {}), ...(a.soulTaken ? { gx: 1 } : {}), ...(a.blessed ? { bl: 1 } : {}), ...(a.blessedEver ? { be: 1 } : {}),
+          ...(a.guardUsed ? { gu: 1 } : {}), ...(a.soulTaken ? { gx: 1 } : {}), ...(a.blessed ? { bl: 1 } : {}), ...(a.blessedEver ? { be: 1 } : {}), ...((a.vanishT || 0) > 0 ? { vn: 1 } : {}),
           ...((a.slowT || 0) > 0 ? { sl: +a.slowT.toFixed(1), slk: a.slowK } : {}), ...((a.pullT || 0) > 0 ? { pl: [+a.pullX.toFixed(1), +a.pullZ.toFixed(1), +a.pullT.toFixed(1)] } : {}),
           ...(slowTick ? {
             cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1),
@@ -6234,7 +6391,7 @@
       rig.copterProp.visible = isFlying;
       if (isFlying) { const fl = Math.sin(performance.now() * 0.03) * 0.55; rig.rotorBlade.children.forEach((w, i) => { w.rotation.z = (i === 0 ? 1 : -1) * (-0.25 + fl); }); }
 
-      const isSkating = (a.skateTimer || 0) > 0;
+      const isSkating = (a.skateTimer || 0) > 0 && !a.caught && !a.isGhost;
       rig.skateMesh.visible = isSkating; if (isSkating) { const bm = !!a.boardMode; rig.skateMesh.scale.set(bm ? 1.1 : 1, 1, bm ? 1.7 : 1); rig.skateMesh.material.color.setHex(bm ? 0xf97316 : 0x0284c7); rig.skateMesh.material.emissive.setHex(bm ? 0x9a3412 : 0x0369a1); }
       if (rig.barbieWardGroup) {
         const isWardActive = (a.barbieWardTimer || 0) > 0;
@@ -6265,7 +6422,7 @@
       const isBushStealth = a.side === "survivor" && !a.caught && !a.isGhost && a.isCrouching && cov.inBush;
       const targetOpacity = a.isGhost
         ? (a.isPlayer ? 0.55 : 0.32)
-        : ((a.cloakTimer > 0 || isBushStealth) ? (a.isPlayer ? 0.28 : 0.0) : 1.0);
+        : ((a.vanishT || 0) > 0 ? (a.isPlayer ? 0.45 : 0.2) : ((a.cloakTimer > 0 || isBushStealth) ? (a.isPlayer ? 0.28 : 0.0) : 1.0));
       for (const m of rig.allMaterials) {
         const shouldTrans = targetOpacity < 0.99;
         if (m.transparent !== shouldTrans) {
@@ -6275,8 +6432,10 @@
         m.opacity += (targetOpacity - m.opacity) * Math.min(1, dt * 10);
       }
 
-      if (a.isGhost) {
-        // 幽靈：連未登記的配件（髮飾葉子、花、道具）也一起半透明，避免只剩身體透明
+      if ((a.vanishT || 0) > 0) a._vanTouched = true;
+      else if (a._vanTouched && rig.allMaterials.length && rig.allMaterials[0].opacity > 0.985) a._vanTouched = false;
+      if (a.isGhost || a._vanTouched) {
+        // 幽靈／隱身：連未登記的配件（髮飾葉子、花、道具）也一起半透明，避免只剩身體透明
         rig.root.traverse((m) => {
           if (!m.isMesh || !m.material || Array.isArray(m.material)) return;
           if (rig.allMaterials.includes(m.material)) return;
@@ -6417,7 +6576,7 @@
         lArmX = -0.5; rArmX = 0.5;
       } else if (targetState === "downed") {
         // 倒地：依剩餘救援時間逐漸虛弱（動作變慢、頭抬不起來、手臂無力）
-        const weak = Math.max(0, Math.min(1, 1 - ((a.downedTimer || 0) / 20)));
+        const weak = Math.max(0, Math.min(1, 1 - ((a.downedTimer || 0) / 15)));
         hipY = 0.28 * sc;
         rootPitchX = Math.PI * 0.44;
         rootY += 0.15;   // 身體有厚度：整體抬高，讓軀幹趴在地面上而不是陷進地裡
@@ -7184,6 +7343,44 @@
     const CAM_HEIGHT = 9.2;
     const CAM_OFFSET_Z = 7.8;
     const CAM_LOOK_Y = 0.95;
+
+    // ===== 手機／平板：自動把畫面上所有「電腦鍵盤」說明（[F]、[E]、WASD…）改成觸控說明 =====
+    (function setupTouchTextSanitizer() {
+      const touchUi = () => window.matchMedia("(hover: none) and (pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && !window.matchMedia("(pointer: fine)").matches);
+      if (!touchUi()) return;
+      const K = "F|E|R|Q|G|Tab|Shift|Space|C|V|Enter|Esc";
+      const reZhPress = new RegExp("按\\s*\\[(?:" + K + ")\\]", "g"), reEnPress = new RegExp("\\b([Pp])ress\\s*\\[(?:" + K + ")\\]", "g"), reKey = new RegExp("\\[(?:" + K + ")\\]\\s?", "g");
+      const reWasd = /\bWASD\b(?:\s*\/\s*方向鍵|\s*\/\s*arrow keys)?/g;
+      const test = new RegExp("\\[(?:" + K + ")\\]|\\bWASD\\b");
+      const reZhTap = new RegExp("按\\s*\\[(?:" + K + ")\\]\\s*或點擊：", "g"), reEnTap = new RegExp("\\[(?:" + K + ")\\]\\s*/\\s*Tap:", "g");
+      const fix = (t) => t.replace(reZhTap, "點這裡：").replace(reEnTap, "Tap here:").replace(reZhPress, "點對應按鈕").replace(reEnPress, (m, p) => (p === "P" ? "Tap" : "tap") + " the button").replace(reWasd, (m) => (/[a-z]/.test(m) && /arrow/.test(m) ? "joystick" : "搖桿")).replace(reKey, "").replace(/、\s*、/g, "、").replace(/（\s*）|\(\s*\)/g, "").replace(/ {2,}/g, " ");
+      const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1 };
+      const fixNode = (n) => {
+        const t = n.nodeValue; if (!t || !test.test(t)) return;
+        // <strong>[F]</strong> 單獨成一個節點：把前面的「按 / press」一起改成「點 / tap」
+        if (new RegExp("^\\s*\\[(?:" + K + ")\\]\\s*$").test(t)) {
+          const prev = n.previousSibling || (n.parentNode && n.parentNode.previousSibling);
+          if (prev && prev.nodeType === 3) { prev.nodeValue = prev.nodeValue.replace(/按\s*$/, "點").replace(/\b([Pp])ress\s*$/, (m, p) => (p === "P" ? "Tap " : "tap ")); }
+          n.nodeValue = /[\u4e00-\u9fa5]/.test((n.parentNode && n.parentNode.parentNode && n.parentNode.parentNode.textContent) || "") ? "對應按鈕" : "the button"; return;
+        }
+        n.nodeValue = fix(t);
+      };
+      const walk = (root) => {
+        if (!root) return;
+        if (root.nodeType === 3) { fixNode(root); return; }
+        if (root.nodeType !== 1 || SKIP[root.tagName]) return;
+        const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null); let n; const list = [];
+        while ((n = tw.nextNode())) { if (!n.parentNode || SKIP[n.parentNode.tagName]) continue; list.push(n); }
+        for (const x of list) fixNode(x);
+      };
+      let busy = false;
+      const mo = new MutationObserver((muts) => {
+        if (busy) return; busy = true;
+        try { for (const m of muts) { if (m.type === "characterData") fixNode(m.target); else for (const a of m.addedNodes) walk(a); } } finally { busy = false; mo.takeRecords(); }
+      });
+      const start = () => { walk(document.body); mo.observe(document.body, { subtree: true, childList: true, characterData: true }); };
+      if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    })();
     const keys = {};
 
     const NAV_CELL = 1.6;
@@ -7486,6 +7683,16 @@
     }
 
     // 換局時釋放舊場景的幾何／材質／貼圖，避免手機 GPU 記憶體越用越多而當掉
+    // v121：預先編譯場景裡所有材質，避免遊戲中第一次看到某物件時卡 1～2 秒
+    let _warmT = 0, _warmN = 0;
+    function warmCompile() {
+      if (!renderer || !scene || !camera) return;
+      let n = 0; scene.traverse(() => n++);
+      if (n === _warmN) return;
+      _warmN = n;
+      try { renderer.compile(scene, camera); } catch (e) {}
+    }
+    setInterval(() => { try { warmCompile(); } catch (e) {} }, 1500);
     function disposeGroupChildren(grp) {
       const geos = new Set(), mats = new Set();
       while (grp.children.length > 0) {
@@ -7520,6 +7727,9 @@
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.toneMapping = THREE.NoToneMapping;
       container.appendChild(renderer.domElement);
+      // v121：WebGL 被系統收回時不要直接黑掉，讓 three.js 自動復原
+      renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); }, false);
+      renderer.domElement.addEventListener("webglcontextrestored", () => { try { _warmT = 0; } catch (e) {} }, false);
 
       hemiLightRef = new THREE.HemisphereLight(0x98c2a6, 0x263829, 1.02);
       scene.add(hemiLightRef);
@@ -7572,6 +7782,12 @@
       worldGroup = new THREE.Group();
       actorGroup = new THREE.Group();
       propFxGroup = new THREE.Group();
+      // v121：特效移除時一併釋放顯示記憶體（只釋放幾何體；共用的會在下次使用時自動重新上傳）
+      { const _origRm = propFxGroup.remove.bind(propFxGroup);
+        propFxGroup.remove = function (...objs) {
+          for (const o of objs) { try { if (o && o.traverse && !(o.userData && o.userData.keepGeo)) o.traverse((q) => { if (q.geometry && !q.isInstancedMesh && !(q.geometry.userData && q.geometry.userData.keep)) q.geometry.dispose(); }); } catch (e) {} }
+          return _origRm(...objs);
+        }; }
       { // 失落古城有高低差（金字塔）：技能特效依出現位置的地面高度抬高，避免埋在階梯裡
         const _fxAdd = propFxGroup.add.bind(propFxGroup);
         propFxGroup.add = function (...objs) {
@@ -10897,7 +11113,9 @@
       { id: "cross", w: 6, pts: [[27, -74], [29, -30], [31, 9], [35, 28], [37, 40]] },
       { id: "coast", w: 5.2, pts: [-98.5, -80, -56, -32, -8, 16, 40, 64, 88, 98.5].map((x) => [x, kmCoastZ(x) - 12]) },
       { id: "loopW", w: 5.2, pts: [[-96, 9.3], [-96, kmCoastZ(-96) - 12 + 2.6]] }, // 西側連接路：主幹道與海岸路在西端接成環
-      { id: "loopE", w: 5.2, pts: [[96, 9.3], [96, kmCoastZ(96) - 12 + 2.6]] }  // 東側連接路：與西側一起讓機車可以環島一圈
+      { id: "loopE", w: 5.2, pts: [[96, 9.3], [96, kmCoastZ(96) - 12 + 2.6]] },  // 東側連接路：與西側一起讓機車可以環島一圈
+      { id: "ringE", w: 5.2, pts: [[96, 9.3], [96, -58], [95.4, -65], [92, -70], [85, -72], [60, -72], [40, -72], [28, -72.5]] }, // v121 東側外環：沿東界往北，接到中山路北端，形成封閉環
+      { id: "ringW", w: 4.4, pts: [[-96, 9.3], [-96, -28], [-95, -32.5], [-91, -34.6], [-86, -34.6]] } // v121 西側外環：沿西界往北，接村裡的東西向石板巷
     ];
     function kmRoadDist(x, z) { // 到最近馬路中心線的距離與該路寬度
       let best = 1e9, bw = 0;
@@ -10999,8 +11217,7 @@
       const R = kmRng(77), W = 128, H = 256, [c, g] = kmCanvas(W, H);
       g.fillStyle = "#2c2d2f"; g.fillRect(0, 0, W, H);
       for (let i = 0; i < 5200; i++) { const v = 30 + R() * 60; g.fillStyle = `rgba(${v},${v},${v + 3},${0.2 + R() * 0.5})`; g.fillRect(R() * W, R() * H, 1 + R() * 2, 1 + R() * 2); }
-      for (let i = 0; i < 6; i++) { g.fillStyle = `rgba(14,14,16,${0.25 + R() * 0.25})`; g.fillRect(R() * W * 0.8, R() * H, 14 + R() * 40, 8 + R() * 30); }
-      for (let i = 0; i < 5; i++) { g.strokeStyle = "rgba(10,10,10,0.7)"; g.lineWidth = 1; g.beginPath(); let x = R() * W, y = R() * H; g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += (R() - 0.5) * 16; y += 6 + R() * 12; g.lineTo(x, y); } g.stroke(); }
+      // v124：柏油路面維持均勻細粒，不畫深色方塊與裂縫，看起來工整
       const lw = 3.5, wpx = W / w; // 每公尺像素
       const line = (x0, wd, col) => { g.fillStyle = col; g.fillRect(x0, 0, wd, H); };
       for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(44,45,47,${0.45 + R() * 0.5})`; g.fillRect(R() * W, R() * H, 1 + R() * 3, 1 + R() * 4); } // 標線磨損
@@ -11709,15 +11926,9 @@
         const mkLines = (arr, col, po, y) => { if (!arr.length) return; const pos = [], idx = []; for (let q = 0; q < arr.length / 12; q++) { for (let v = 0; v < 4; v++) pos.push(arr[q * 12 + v * 3], y, arr[q * 12 + v * 3 + 2]); idx.push(q * 4, q * 4 + 1, q * 4 + 2, q * 4 + 1, q * 4 + 3, q * 4 + 2); }
           const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
           const mm = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, roughness: 0.85, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -po, polygonOffsetUnits: -po })); mm.receiveShadow = true; worldGroup.add(mm); };
-        mkLines(yl, 0xf0c419, 12 + ri, 0.02 + ri * 0.002); mkLines(wl, 0xf4f4ee, 12 + ri, 0.02 + ri * 0.002);
+        mkLines(yl, 0xf0c419, 12 + ri, 0.066 + ri * 0.002); mkLines(wl, 0xf4f4ee, 12 + ri, 0.066 + ri * 0.002);
       });
-      // 路面上的沙土堆積、補丁與落葉（貼地小塊）
-      for (let i = 0; i < 70; i++) {
-        const ro = KM_ROADS[Math.floor(R() * 2)], t = R(), seg = Math.floor(R() * (ro.pts.length - 1));
-        const a = ro.pts[seg], b = ro.pts[seg + 1], x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t;
-        const side = (R() < 0.5 ? 1 : -1) * (ro.w / 2 - rr(0.2, 1.2));
-        B(M.sand, rr(1.2, 3.4), 0.03, rr(0.5, 1.1), x + side * 0.0, 0.06, z + side, 0, 3, 0, 0, true);
-      }
+      // v124：路面維持乾淨工整，不再隨機撒補丁與沙土塊
       const flagT = kmFlagTexture(); const flagMat = new THREE.MeshStandardMaterial({ map: flagT.map, bumpMap: flagT.bump, bumpScale: 0.5, color: 0xfff1cf, roughness: 0.9 });
       flagT.map.repeat.set(1, 1);
       const floorT = kmFloorTexture(); const floorMat = new THREE.MeshStandardMaterial({ map: floorT.map, bumpMap: floorT.bump, bumpScale: 0.45, color: 0xf2eee4, roughness: 0.95 });
@@ -12003,8 +12214,16 @@
       // 村巷石板路
       const laneMat = floorMat.clone(); laneMat.polygonOffset = true; laneMat.polygonOffsetFactor = -4; laneMat.polygonOffsetUnits = -4; // 石板巷與院子地面分層，避免閃爍(z-fighting)
       let _laneN = 0;
-      const lane = (x0, z0, x1, z1, wd) => { const L = Math.hypot(x1 - x0, z1 - z0), g = new THREE.PlaneGeometry(wd, L), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * wd / 6.4, u.getY(i) * L / 6.4); _laneN = (_laneN || 0) + 1; KM_STONE.lanes.push([x0, z0, x1, z1, wd]); const lm2 = laneMat.clone(); lm2.polygonOffsetFactor = lm2.polygonOffsetUnits = -(4 + (_laneN % 9) * 0.5); const m = new THREE.Mesh(g, lm2); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(x1 - x0, z1 - z0) * -1 + Math.PI; m.position.set((x0 + x1) / 2, 0.07, (z0 + z1) / 2); m.receiveShadow = true; worldGroup.add(m); };
-      lane(-92, -34.6, 14, -34.6, 3.6); lane(-67, -60, -67, 2.2, 2.6); lane(-41, -60, -41, 2.2, 2.6); lane(-15, -60, -15, 2.2, 2.6);
+      const laneOne = (x0, z0, x1, z1, wd) => { const L = Math.hypot(x1 - x0, z1 - z0), g = new THREE.PlaneGeometry(wd, L), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * wd / 6.4, u.getY(i) * L / 6.4); _laneN = (_laneN || 0) + 1; KM_STONE.lanes.push([x0, z0, x1, z1, wd]); const lm2 = laneMat.clone(); lm2.polygonOffsetFactor = lm2.polygonOffsetUnits = -(4 + (_laneN % 9) * 0.5); const m = new THREE.Mesh(g, lm2); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(x1 - x0, z1 - z0) * -1 + Math.PI; m.position.set((x0 + x1) / 2, 0.07, (z0 + z1) / 2); m.receiveShadow = true; worldGroup.add(m); };
+      // v124：石板巷遇到柏油路時在路緣停下（不蓋在馬路上），路口乾淨銜接
+      const lane = (x0, z0, x1, z1, wd) => {
+        const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(2, Math.ceil(L / 0.25)); let runStart = -1;
+        const out = (t) => { const x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t, rd = kmRoadDist(x, z); return rd.d > rd.w * 0.5 + 0.12; };
+        const flush = (a, b) => { if ((b - a) * L < 0.9) return; laneOne(x0 + (x1 - x0) * a, z0 + (z1 - z0) * a, x0 + (x1 - x0) * b, z0 + (z1 - z0) * b, wd); };
+        for (let k = 0; k <= n; k++) { const t = k / n, ok = out(t); if (ok && runStart < 0) runStart = t; if (!ok && runStart >= 0) { flush(runStart, (k - 1) / n); runStart = -1; } }
+        if (runStart >= 0) flush(runStart, 1);
+      };
+      lane(-92, -34.6, 14, -34.6, 3.6); lane(14, -34.6, 28.6, -34.6, 3.6); lane(-67, -60, -67, 2.2, 2.6); lane(-41, -60, -41, 2.2, 2.6); lane(-15, -60, -15, 2.2, 2.6);
       // 關帝廟：金紙爐、香爐、紅燈籠串
       { const bx = 4.8, bz = -42.6; B(M.brick, 1.5, 2.8, 1.5, bx, 1.4, bz, 0, 2); B(M.granite, 1.7, 0.3, 1.7, bx, 0.15, bz, 0, 2); B(M.black, 0.7, 0.9, 0.1, bx, 1.0, bz + 0.78, 0, 1, 0, 0, true); const fl = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.7, 6), new THREE.MeshBasicMaterial({ color: 0xff7a1a })); fl.position.set(bx, 1.1, bz + 0.45); worldGroup.add(fl); kmAnim.flames = [fl]; glow(bx, 1.2, bz + 0.9, 3.2, 0xff8a30); MG.geo(M.roof, new THREE.ConeGeometry(1.2, 0.8, 4), bx, 3.2, bz, Math.PI / 4, 0.5); circ(bx, bz, 1.0);
         MG.geo(M.gold, new THREE.CylinderGeometry(0.55, 0.42, 0.7, 10), -5.2, 0.65, -43.0, 0, 1); B(M.granite, 1.0, 0.3, 1.0, -5.2, 0.15, -43.0, 0, 2); circ(-5.2, -43.0, 0.7); }
@@ -12021,7 +12240,7 @@
       modernList.forEach((m, i) => { const sg = KM_SIGNS.slice((i * 2) % 6, (i * 2) % 6 + 3); kmModernBuilding(ctx, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7] ? sg : null, i % 2 === 0); rects.push({ x0: m[0] - m[3] / 2 - 1, x1: m[0] + m[3] / 2 + 1, z0: m[1] - m[4] / 2 - 1, z1: m[1] + m[4] / 2 + 1 }); });
       // 鐵皮屋（農具棚、倉庫）
       const tinShed = (x, z, w, d, rot, mat) => { B(M[mat || "tin"], w, 2.4, d, x, 1.2, z, rot, 3, 0, 0, true); B(M.tinR, w + 0.5, 0.1, d + 0.5, x, 2.55, z, rot, 3, 0, 0.08, true); B(M.black, 1.6, 1.8, 0.1, x + Math.sin(rot) * 0.0, 0.95, z + (d / 2 + 0.04) * Math.cos(rot), rot, 1, 0, 0, true); col(x, z, w / 2 + 0.1, d / 2 + 0.1, rot, "km_shed"); rects.push({ x0: x - w / 2 - 1, x1: x + w / 2 + 1, z0: z - d / 2 - 1, z1: z + d / 2 + 1 }); };
-      tinShed(52, 27, 7, 5, 0, "tin"); tinShed(95, 4, 6, 5, 0, "tinR"); tinShed(-90, 8.6 - 14, 6, 4.5, 0, "tin");
+      tinShed(52, 27, 7, 5, 0, "tin"); tinShed(87.5, 2.6, 6, 5, 0, "tinR"); tinShed(-90, 8.6 - 14, 6, 4.5, 0, "tin");
 
       // ===== 電線桿、路燈、路牌、公車站、郵筒 =====
       const wires = [];
@@ -12038,8 +12257,31 @@
       { const cpts = KM_ROADS.find((r) => r.id === "coast").pts; const czAt = (x) => { for (let i = 0; i < cpts.length - 1; i++) { const p = cpts[i], q = cpts[i + 1]; if (x >= p[0] && x <= q[0]) return p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]); } return cpts[cpts.length - 1][1]; };
         for (let x = -90; x <= 90; x += 32) { const lz = czAt(x) - 4.4, rd = kmRoadDist(x, lz); if (rd.d >= rd.w * 0.5 + 1.4) lamp(x, lz, 0); } }
       // 路牌（綠底白字）與公車站、郵筒
-      const roadSign = (x, z, ry, txt) => { MG.geo(M.pole, new THREE.CylinderGeometry(0.06, 0.06, 3.0, 6), x, 1.5, z, 0, 1); const tx = kmSignTexture(txt, "#1c5a3c", "#f4f4ee", 256, 96, null, "#f4f4ee"); const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.8), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6 })); m.position.set(x, 3.1, z); m.rotation.y = ry; worldGroup.add(m); const m2 = m.clone(); m2.rotation.y = ry + Math.PI; m2.position.z += (Math.cos(ry) >= 0 ? -0.05 : 0.05); worldGroup.add(m2); };
-      roadSign(24.2, kmRoadZAt("main", 24.2) - 4.6, 0, "中山路 →"); roadSign(38.2, 17, -Math.PI / 2, "太湖路"); roadSign(-30, kmRoadZAt("main", -30) - 4.6, 0, "← 環島西路");
+      // v124：路口指示牌（綠底白字、箭頭＋路名／去向），兩面皆可讀；不使用真實地名
+      const dirSign = (x, z, ry, rows) => {
+        const n = rows.length, cw = 420, rh = 58, ch = rh * n + 18, [c, g] = kmCanvas(cw, ch);
+        g.fillStyle = "#14583a"; g.fillRect(0, 0, cw, ch); g.strokeStyle = "#f4f4ee"; g.lineWidth = 5; g.strokeRect(5, 5, cw - 10, ch - 10);
+        g.fillStyle = "#f4f4ee"; g.textBaseline = "middle"; g.font = 'bold 34px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif';
+        rows.forEach((r, i) => { g.textAlign = "left"; g.fillText(r, 24, 9 + rh * (i + 0.5) + 2, cw - 48); if (i > 0) { g.fillRect(18, 9 + rh * i, cw - 36, 2); } });
+        const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; const bw = 3.6, bh = bw * ch / cw;
+        MG.geo(M.pole, new THREE.CylinderGeometry(0.06, 0.06, 3.2, 6), x, 1.6, z, 0, 1);
+        const mat = new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6 }), m = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat);
+        m.position.set(x, 2.55 + bh * 0.5, z); m.rotation.y = ry; worldGroup.add(m);
+        const m2 = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat); m2.position.set(x, 2.55 + bh * 0.5, z); m2.rotation.y = ry + Math.PI; m2.translateZ(-0.001); worldGroup.add(m2);
+        obstacles.push({ shape: "circle", x, z, r: 0.12, kind: "km_pole" });
+      };
+      { const zm = (x) => kmRoadZAt("main", x), cp = KM_ROADS.find((r) => r.id === "cross").pts, cxAt = (z) => { for (let i = 0; i < cp.length - 1; i++) { const a = cp[i], b = cp[i + 1]; if (z >= a[1] && z <= b[1]) return a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]); } return cp[cp.length - 1][0]; };
+        const cx9 = cxAt(zm(31));
+        dirSign(cx9 + 5.6, zm(cx9) - 5.6, 0, ["↑ 村道 · 古厝聚落", "← 中央路 · 西環路", "→ 中央路 · 東環路"]);
+        dirSign(cx9 - 5.6, zm(cx9) + 5.6, 0, ["↓ 村道 · 濱海路", "← 中央路 · 西環路", "→ 中央路 · 東環路"]);
+        dirSign(-91.5, zm(-96) - 5.4, 0, ["↑ 西環路 · 古厝北區", "→ 中央路 · 村道"]);
+        dirSign(-91.5, kmCoastZ(-96) - 12 - 5.2, 0, ["↑ 西環路", "→ 濱海路 · 海岸"]);
+        dirSign(91.5, zm(96) - 5.4, 0, ["↑ 東環路 · 湖畔", "← 中央路 · 村道"]);
+        dirSign(91.5, kmCoastZ(96) - 12 - 5.2, 0, ["↑ 東環路", "← 濱海路 · 海岸"]);
+        dirSign(cx9 + 5.4, -72.5 + 5.4, 0, ["↓ 村道 · 中央路", "→ 東環路 · 湖畔"]);
+        dirSign(cx9 - 5.6, -34.6 - 5.0, 0, ["← 古厝巷 · 宗祠", "↓ 村道 · 中央路"]);
+        dirSign(-84, -34.6 + 5.0, 0, ["→ 古厝巷", "↓ 西環路"]);
+      }
       { const bx = 52, bz = 15.4; B(M.iron, 0.1, 2.6, 0.1, bx - 1.8, 1.3, bz, 0, 1, 0, 0, true); B(M.iron, 0.1, 2.6, 0.1, bx + 1.8, 1.3, bz, 0, 1, 0, 0, true); B(M.blue, 4.0, 0.14, 1.9, bx, 2.7, bz, 0, 2, 0, 0, true); B(M.glass, 3.6, 1.7, 0.06, bx, 1.5, bz - 0.9, 0, 1, 0, 0, true); B(M.wood2, 2.2, 0.1, 0.5, bx, 0.55, bz - 0.55, 0, 1, 0, 0, true); const tx = kmSignTexture("公車站", "#1f4f9a", "#ffffff", 192, 64); const sm = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.37), new THREE.MeshBasicMaterial({ map: tx })); sm.position.set(bx, 2.15, bz + 0.97); worldGroup.add(sm); glow(bx, 2.3, bz, 3, 0xcfe0ff); col(bx, bz, 2.0, 1.0, 0, "km_prop"); }
       { const mx = 26.6, mz = 3.4; MG.geo(M.red, new THREE.CylinderGeometry(0.36, 0.4, 1.35, 12), mx, 0.68, mz, 0, 1); MG.geo(M.red, new THREE.SphereGeometry(0.38, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), mx, 1.35, mz, 0, 1); B(M.black, 0.5, 0.06, 0.04, mx, 1.0, mz + 0.4, 0, 1, 0, 0, true); circ(mx, mz, 0.45, "km_prop"); }
 
@@ -12116,8 +12358,7 @@
       }
 
       // ===== 木麻黃防風林（針狀下垂小枝，高瘦）=====
-      const trees = [], tryTree = (x, z) => { if (isNaN(x) || Math.abs(x) > KM_X + 7 || z < -112 || z >= kmCoastZ(x) - 14 || kmInLake(x, z, 3) || ((rd) => rd.d < rd.w * 0.5 + 3.2)(kmRoadDist(x, z)) || kmInStone(x, z, 1.4) || !freeSpot(x, z, 1.5)) return; if (obstacles.some((o) => o.shape === "circle" && Math.hypot(o.x - x, o.z - z) < 2.4)) return; trees.push([x, z, 9 + R() * 6]); };
-      for (let x = -156; x <= 156; x += 6 + R() * 4) tryTree(x, -68 + R() * 2);                                         // 聚落北緣防風林
+      const trees = [], tryTree = (x, z) => { if (isNaN(x) || (x > -97 && x < 16 && z > -94 && z < 6) || Math.abs(x) > KM_X + 7 || z < -112 || z >= kmCoastZ(x) - 14 || kmInLake(x, z, 3) || ((rd) => rd.d < rd.w * 0.5 + 3.2)(kmRoadDist(x, z)) || kmInStone(x, z, 1.4) || !freeSpot(x, z, 1.5)) return; if (obstacles.some((o) => o.shape === "circle" && Math.hypot(o.x - x, o.z - z) < 2.4)) return; trees.push([x, z, 9 + R() * 6]); };
       for (const zr of [-97, -102]) for (let x = -(KM_X + 8); x <= KM_X + 8; x += 5 + R() * 3) tryTree(x, zr + R() * 2.4);   // 北界外圍密林
       for (let z = -108; z <= 42; z += 6 + R() * 3) for (const bx of [KM_X + 1.2, KM_X + 4.5]) { tryTree(-bx - R() * 1.6, z); tryTree(bx + R() * 1.6, z); } // 西／東界外圍（緊貼可走邊緣，不留空白帶）
       for (let z = -66; z <= 40; z += 9 + R() * 4) { tryTree(-100 + R() * 1.4, z); tryTree(98 + R() * 1.2, z); }       // 舊東西界線留作田埂防風
@@ -14407,6 +14648,20 @@
         : `🪂 空投緊急補給箱已空降！內含 3 件稀有物資的補給箱正降落在${MAP.kinmen ? "小島上" : (MAP.colony ? "老城中" : (MAP.islands ? "島上" : "森林中"))}！`;
     }
 
+    // ===== 逃犯通用技能：隱身（[V] / 手機按鈕）。5 秒半透明（看得到輪廓在動），期間不能碰人、不能放技能，但會被打到、也會被技能命中；冷卻 45 秒；小地圖（GPS 公開時）照樣顯示 =====
+    const VANISH = { sec: 5, cd: 45 };
+    function activateKillerVanish(a) {
+      if (!a || a.side !== "killer" || a.caught || a.isGhost || !killerReleased) return;
+      const en = currentLang === "en", tip = (t) => { if (a.isPlayer) document.getElementById("battleTipBanner").textContent = t; };
+      if ((a.vanishT || 0) > 0) return;
+      if ((a.skillSilenceTimer || 0) > 0) { tip(en ? "Skills are sealed right now." : "技能被封印中，無法隱身。"); return; }
+      if ((a.vanishCd || 0) > 0) { tip(en ? `Vanish on cooldown (${Math.ceil(a.vanishCd)}s)` : `隱身冷卻中（${Math.ceil(a.vanishCd)} 秒）`); return; }
+      if (mpRole === "client" && a === player && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "V" }); a.vanishCd = VANISH.cd; return; }
+      a.vanishT = VANISH.sec; a.vanishCd = VANISH.cd;
+      a.skillSilenceTimer = Math.max(a.skillSilenceTimer || 0, VANISH.sec); // 隱身期間不能用技能
+      sound.fx(260, 90, 0.4, "sine", 0.35);
+      tip(en ? "🌫️ Vanished for 5s: you can't touch survivors or use skills." : "🌫️ 隱身 5 秒：期間不能碰人、不能用技能，可以走到對方身邊等結束。");
+    }
     function activateKillerRadarSkill(killerActor) {
       if (mpRole === "client" && killerActor && killerActor === player && !mpProxying) mpSend({ type: "act", id: mpClientId, k: "Q" });
       if (!killerActor || killerActor.side !== "killer" || killerActor.caught || !killerReleased || (killerActor.radarCd || 0) > 0 || (killerActor.skillSilenceTimer || 0) > 0) return;
@@ -14758,7 +15013,7 @@
       scOf(g).gd = 1;
       spawnAbsorbStream(g.x, 1.3, g.z, s, 0xbfe9ff, 36, 1.6);
       spawnGlowRingPulse(s.x, s.z, 0x7dd3fc, 2.6, 1.1);
-      if (s.isPlayer) { FX.vib([30, 30, 60]); FX.float(s.x, 2.9, s.z, en ? "Blessed!" : "受到祝福", "#bfe9ff"); document.getElementById("battleTipBanner").textContent = en ? "💎 A ghost blessed you: the crystal blocks one harmful killer skill." : "💎 幽靈祝福了你：頭上的水晶可化解殺手一次技能的負面效果。"; }
+      if (s.isPlayer) { FX.vib([30, 30, 60]); FX.float(s.x, 2.9, s.z, en ? "Blessed!" : "受到祝福", "#bfe9ff"); document.getElementById("battleTipBanner").textContent = en ? "💎 A ghost blessed you: the crystal will block one fugitive hit, then you get a 3s speed boost." : "💎 幽靈祝福了你：頭上的水晶可擋下逃犯碰到你的那一擊（不會倒地），碎裂後還會讓你加速 3 秒逃開。"; }
       if (g.isPlayer) { FX.vib(40); document.getElementById("battleTipBanner").textContent = en ? `💎 Last Blessing given to [${s.name}] (used up).` : `💎 已把「最後的祝福」給了【${s.name}】（已用完）。`; }
     }
     function ghostBlessTry(g) {
@@ -14772,6 +15027,7 @@
     }
     // 殺手技能「負面效果」落在 s 身上時呼叫：回傳 true = 被水晶化解（同一個技能 1.2 秒內的重複判定也一併化解）
     function ghostGuardTry(s) {
+      return false; // 水晶改成「保命」（只擋被碰到倒地的那一下），不再化解技能效果
       if (!s || s.side !== "survivor" || s.isGhost) return false;
       const now = performance.now();
       if ((s._ggUntil || 0) > now) return true;
@@ -14810,6 +15066,95 @@
         a._crys.rotation.y = t * 1.6; a._crys.material.opacity = 0.55 + 0.2 * Math.sin(t * 3);
       }
     }
+    // ===== 幽靈標記殺手（幽靈 [Q]）：殺手在 40 公尺內時，所有活著的隊友的小地圖顯示殺手紅點 3 秒；殺手看不到、也不會被提示 =====
+    // ===== GPS 公開逃犯位置：每啟動一座 +10 秒（疊加不重疊），三座全開再 +20 秒（共 30 秒）；開局逃犯現身時閃 3 秒。倖存者（含亡魂）小地圖顯示逃犯即時位置 =====
+    let killerRevealUntil = 0;
+    function killerRevealAdd(sec, done, total) {
+      const now = performance.now();
+      killerRevealUntil = Math.max(killerRevealUntil, now) + sec * 1000;
+      if (mpRole === "host") fxMsg("gps", "R", done || 0, total || 0, sec);
+      if (done > 0) gpsEventBanner(done, total, sec);
+    }
+    function gpsEventBanner(done, total, sec) {
+      const en = currentLang === "en";
+      showRescueBanner(en ? `📡 GPS online (${done}/${total}): rescue −30s, fugitive revealed ${sec}s` : `📡 GPS 啟動（${done}/${total}）：救援縮短 30 秒，逃犯位置公開 ${sec} 秒`, 4000);
+    }
+    const PING = { r: 40, cd: 30, sec: 3 };
+    function ghostPingTry(g) {
+      return; // 已移除：亡魂只保留「最後的祝福」
+      if (!g || !g.isGhost || g.side !== "survivor") return;
+      const en = currentLang === "en", tip = (t) => { if (g.isPlayer) document.getElementById("battleTipBanner").textContent = t; };
+      if ((g.pingCd || 0) > 0) { tip(en ? `Mark on cooldown (${Math.ceil(g.pingCd)}s)` : `標記冷卻中（${Math.ceil(g.pingCd)} 秒）`); return; }
+      let k = null, bd = PING.r;
+      for (const a of actors) { if (a.side !== "killer" || a.isGhost) continue; const d = Math.hypot(a.x - g.x, a.z - g.z); if (d < bd) { bd = d; k = a; } }
+      if (!k) { tip(en ? `No fugitive within ${PING.r} m of you to mark.` : `你 ${PING.r} 公尺內沒有逃犯可以標記。`); return; }
+      if (mpRole === "client" && g === player && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "Q" }); g.pingCd = PING.cd; tip(en ? "Marking the fugitive…" : "標記送出…"); return; }
+      g.pingCd = PING.cd;
+      fxMsg("ghost", "P", k.x, k.z, PING.sec);
+      scOf(g).gd = Math.max(scOf(g).gd || 0, 1);
+      tip(en ? "👻 Fugitive marked on your teammates' minimaps for 3s." : "👻 已在隊友的小地圖標出逃犯位置 3 秒。");
+      if (g.isPlayer) FX.vib(30);
+    }
+    // ===== 呼救脈衝（倒地時按 [F]）：20 公尺內活著的隊友畫面邊緣出現指向你的箭頭 5 秒；近處的殺手會聽到小小的呼救聲 =====
+    const CRY = { r: 20, sec: 5, killerHear: 25 };
+    const cryArrows = [];
+    function cryForHelp(a) {
+      if (!a || !a.caught || a.isGhost || (a.downedTimer || 0) <= 0 || a.cried) return;
+      a.cried = true;
+      const en = currentLang === "en";
+      if (a.isPlayer) { FX.vib([30, 30, 30]); document.getElementById("battleTipBanner").textContent = en ? "📣 You called for help! Nearby teammates see an arrow." : "📣 你發出了呼救！附近的隊友會看到指向你的箭頭。"; }
+      fxMsg("cry", "C", a.x, a.z, CRY.sec);
+      cryArrowLocal(a.x, a.z, CRY.sec, a);
+    }
+    function cryArrowLocal(x, z, sec, src) {
+      const pl = player; if (!pl || pl === src) return;
+      const d = Math.hypot(pl.x - x, pl.z - z);
+      if (pl.side === "survivor" && !pl.caught && !pl.isGhost && d <= CRY.r) { cryArrows.push({ x, z, until: performance.now() + sec * 1000, src, el: null }); FX.vib(20); }
+      else if (pl.side === "killer" && d <= CRY.killerHear) { sound.fx(520, 380, 0.16, "sine", 0.18); }
+    }
+    // ===== 世界提示圈：可騎乘的馬／羊駝／摩托車腳下有發光圈（靠近出現「騎乘」按鈕）；附近有空位的躲藏點（墳墓）有淡綠色呼吸圈（靠近出現「躲進去」按鈕）=====
+    function updateWorldCues(t) {
+      const pl = player, ok = !!(pl && pl.side && !pl.caught && !pl.isGhost && !pl.hidingInGrave && !(pl.bikeIdx >= 0) && (pl.skateTimer || 0) <= 0);
+      const mk = (r0, r1, color) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 36).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 3; propFxGroup.add(m); return m; };
+      const gyOf = (x, z) => ((MAP.colony || MAP.polar) ? getTerrainElevationAt(x, z, 0) : 0);
+      for (const b of kmBikes) {
+        let show = false;
+        if (ok && b.state === "parked" && b.fuel >= 1 && !(b.kind === "horse" && (b.rest > 0 || pl.side !== "survivor"))) show = Math.hypot(b.x - pl.x, b.z - pl.z) < 45;
+        if (!show) { if (b.cue) b.cue.visible = false; continue; }
+        if (!b.cue) { const R = b.kind === "horse" ? HORSE.mountR : KM_BIKE.mountR; b.cue = mk(R - 0.4, R - 0.12, b.kind === "horse" ? 0xfacc15 : 0x4ade80); }
+        b.cue.visible = true; b.cue.position.set(b.x, gyOf(b.x, b.z) + 0.07, b.z);
+        b.cue.material.opacity = 0.5 + 0.3 * Math.sin(t * 3 + b.i); b.cue.scale.setScalar(1 + 0.05 * Math.sin(t * 3 + b.i));
+      }
+      for (const gv of graveSites) {
+        let show = false;
+        if (ok && pl.side === "survivor" && !gv.destroyed && Math.hypot(gv.x - pl.x, gv.z - pl.z) < 14 && gv.slots.some((sl) => !sl.occupant || sl.occupant.caught || sl.occupant.isGhost || sl.occupant.hidingInGrave !== gv)) show = true;
+        if (!show) { if (gv.cue) gv.cue.visible = false; continue; }
+        if (!gv.cue) gv.cue = mk(1.5, 1.75, 0x86efac);
+        gv.cue.visible = true; gv.cue.position.set(gv.x, gyOf(gv.x, gv.z) + 0.07, gv.z);
+        gv.cue.material.opacity = 0.3 + 0.3 * (0.5 + 0.5 * Math.sin(t * 2.4)); gv.cue.scale.setScalar(1 + 0.08 * Math.sin(t * 2.4));
+      }
+    }
+    function updateCryArrows(dt) {
+      const now = performance.now(), host = document.getElementById("screen-game");
+      for (let i = cryArrows.length - 1; i >= 0; i--) {
+        const c = cryArrows[i], dead = now > c.until || !player || player.caught || player.isGhost || (c.src && (!c.src.caught || c.src.isGhost));
+        if (dead) { if (c.el) c.el.remove(); cryArrows.splice(i, 1); continue; }
+        if (!c.el) { c.el = document.createElement("div"); c.el.style.cssText = "position:fixed;z-index:22;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;"; c.el.innerHTML = '<div class="cry-ar" style="width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:28px solid #ef4444;filter:drop-shadow(0 0 6px #ef4444);"></div>'; document.body.appendChild(c.el); }
+        const v = new THREE.Vector3(c.x, 1.2, c.z).project(camera);
+        let dx = v.x, dy = -v.y; if (v.z > 1) { dx = -dx; dy = -dy; }
+        const m = Math.max(Math.abs(dx) / 0.78, Math.abs(dy) / 0.7, 1e-6), W = innerWidth, H = innerHeight;
+        const sx = W / 2 + (dx / m) * 0.78 * W / 2 * (m < 1 ? m : 1), sy = H / 2 + (dy / m) * 0.7 * H / 2 * (m < 1 ? m : 1);
+        c.el.style.left = sx + "px"; c.el.style.top = sy + "px";
+        const onScreen = v.z < 1 && Math.abs(v.x) < 0.78 && Math.abs(v.y) < 0.7;
+        c.el.firstChild.style.transform = `rotate(${onScreen ? 180 : Math.atan2(dy, dx) * 180 / Math.PI + 90}deg) scale(${0.9 + 0.2 * Math.sin(now * 0.008)})`;
+      }
+      // 倒地者的呼救按鈕（手機）；倒地爬起後可再呼救
+      const cb = document.getElementById("btnCryHelp");
+      if (cb) { const show = !!(player && player.caught && !player.isGhost && (player.downedTimer || 0) > 0 && !player.cried); const want = show ? "flex" : "none"; if (cb.style.display !== want) cb.style.display = want; }
+      const pb = document.getElementById("btnGhostPing");
+      if (pb && player && player.isGhost) { const l = document.getElementById("uiWheelPingLabel"); if (l) { const t = (player.pingCd || 0) > 0 ? String(Math.ceil(player.pingCd)) : (currentLang === "en" ? "Mark" : "標記"); if (l.textContent !== t) l.textContent = t; } }
+      for (const a of actors) { if (a.side !== "survivor") continue; if (a.pingCd > 0) a.pingCd -= dt; if (!a.caught) a.cried = false; }
+    }
     function convertSurvivorToGhost(s) {
       if (!s || s.isGhost) return;
       if (s.hidingInGrave) exitGraveHiding(s, false);
@@ -14830,13 +15175,15 @@
         document.getElementById("btnInvSlot0").style.display = "none";
         document.getElementById("btnGhostCycle").style.display = "flex";
         document.getElementById("btnGhostBless").style.display = "flex";
-        document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? "Ghost mode! Fly through walls with WASD / Walking Pad · [Tab] cycles players · Press [E] near a living teammate to give your Last Blessing: a crystal over his head blocks one harmful killer skill. Once per ghost, once per teammate."
-          : "你已進入幽靈觀戰模式！WASD / 左下搖桿穿牆飛行 · [Tab] 切換跟隨 · 在活著的隊友附近按 [E]（手機按「祝福」）使出「最後的祝福」：他頭上出現水晶，可化解殺手一次技能的負面效果。每個幽靈只能祝福一次，每人只能被祝福一次。";
+        { const tch = window.matchMedia("(hover: none) and (pointer: coarse)").matches, en = currentLang === "en";
+          tipLong(en
+            ? `👻 You are a ghost: fly through walls. Near a living teammate, ${tch ? "tap Bless" : "press [E]"} — a crystal will save him from one fugitive touch.`
+            : `👻 你變成幽靈了：可以穿牆飛行。靠近活著的隊友，${tch ? "點「祝福」" : "按 [E]"}，水晶會替他擋下逃犯一次攻擊。`, 10000); }
       }
     }
 
     function handleKillerStrikeSurvivor(k, s) {
+      if (k && (k.vanishT || 0) > 0) return; // 隱身中不能碰人
       if (!s || s.side !== "survivor" || s.isGhost || s.climbing || s.boarded) return;
       if ((s.barbieWardTimer || 0) <= 0) { const en = currentLang === "en"; if (s.isPlayer) { FX.shakeAdd(0.85); FX.vib([70, 30, 90]); FX.flash(); FX.float(s.x, 2.4, s.z, en ? "Hit!" : "被擊中！", "#fca5a5"); } else if (k && k.isPlayer) { FX.shakeAdd(0.45); FX.vib(45); FX.float(s.x, 2.4, s.z, en ? "Hit!" : "擊中！", "#fde68a"); } else { FX.float(s.x, 2.4, s.z, en ? "Hit!" : "被擊中", "#fca5a5"); } }
       if ((s.barbieWardTimer || 0) > 0) {
@@ -14865,6 +15212,16 @@
         return;
       }
 
+      if (s.blessed) { // 最後的祝福：水晶替你擋下這一次倒地，碎裂並讓你加速 3 秒逃開
+        s.blessed = false; s.hasteTimer = Math.max(s.hasteTimer || 0, 3.0);
+        const en = currentLang === "en", pushAng = Math.atan2(s.x - k.x, s.z - k.z);
+        s.x += Math.sin(pushAng) * 2.2; s.z += Math.cos(pushAng) * 2.2; resolveWorldCollision(s, s.x, s.z);
+        k.attackRecoveryTimer = 1.2;
+        spawnGlowRingPulse(s.x, s.z, 0x7dd3fc, 3.4, 1.0); sound.fx(980, 420, 0.3, "triangle", 0.5);
+        if (s.isPlayer) { FX.vib([40, 30, 70]); FX.shakeAdd(0.3); FX.float(s.x, 2.6, s.z, en ? "Crystal saved you!" : "水晶救了你！", "#7dd3fc"); document.getElementById("battleTipBanner").textContent = en ? "💎 The crystal shattered and saved you! Run — 3s speed boost." : "💎 水晶碎裂，替你擋下這一擊！快跑，加速 3 秒。"; }
+        else FX.float(s.x, 2.6, s.z, en ? "Crystal broke!" : "水晶碎了！", "#7dd3fc");
+        return;
+      }
       if (s.hidingInGrave) exitGraveHiding(s, false);
       s.isCrouching = false;
       s.treeMimicTimer = 0;
@@ -14887,21 +15244,21 @@
 
       if (!isFatalHit) {
         s.caught = true;
-        s.downedTimer = 20.0;
+        s.downedTimer = 15.0;
         spawnGlowRingPulse(s.x, s.z, 0xef4444, 3.2, 0.65);
         const isEn = currentLang === "en";
         if (s.isPlayer) {
           document.getElementById("battleTipBanner").textContent = isEn
-            ? "🩸 DOWNED! Crawl away and wait for a teammate to press [F] to rescue you within 20s!"
-            : "🩸 你已重傷倒地！可緩慢爬行，20 秒內等待隊友靠近按 [F] 扶起救援！";
+            ? "🩸 DOWNED! Crawl away, press [F] to call for help, and wait for a teammate to rescue you within 15s!"
+            : "🩸 你已重傷倒地！可緩慢爬行，按 [F] 呼救，15 秒內等待隊友靠近扶起救援！";
         } else if (k.isPlayer) {
           document.getElementById("battleTipBanner").textContent = isEn
-            ? `🩸 Downed [${s.name}]! Watch out for teammates coming to rescue within 20s!`
-            : `🩸 已擊倒【${s.name}】（20 秒瀕死倒數）！留意前來救援的其他倖存者！`;
+            ? `🩸 Downed [${s.name}]! Watch out for teammates coming to rescue within 15s!`
+            : `🩸 已擊倒【${s.name}】（15 秒瀕死倒數）！留意前來救援的其他倖存者！`;
         } else if (player && player.side === "survivor" && !player.caught && !player.isGhost) {
           document.getElementById("battleTipBanner").textContent = isEn
-            ? `🆘 Teammate [${s.name}] is downed! Approach and press [F] within 20s to rescue!`
-            : `🆘 隊友【${s.name}】重傷倒地！快靠近按 [F] 扶起救援（剩餘 20 秒）！`;
+            ? `🆘 Teammate [${s.name}] is downed! Approach and press [F] within 15s to rescue!`
+            : `🆘 隊友【${s.name}】重傷倒地！快靠近按 [F] 扶起救援（剩餘 15 秒）！`;
         }
       } else {
         convertSurvivorToGhost(s);
@@ -15030,14 +15387,14 @@
       window._rbT2 = setTimeout(() => { rb.style.display = "none"; }, ms);
     }
     function towerBroadcastFx() {
-      showRescueBanner(currentLang === "en" ? "Rescue has locked onto the crash site and is rushing over! Hold on, survivors!" : "救援隊已鎖定墜機地點，正加速趕來！請倖存者堅持下去！", 7000);
+      showRescueBanner(currentLang === "en" ? "All 3 GPS online! The fugitive's position is revealed for 30s." : "三座 GPS 全開，逃犯位置公開 30 秒", 4000);
       sound.playRadioBroadcast();
       if (player && player.side === "survivor" && !player.caught && !player.isGhost) spawnGlowRingPulse(player.x, player.z, 0x67e8f9, 3.4, 0.8);
     }
     function triggerAllTowers() {
       if (allTowersActivated || mpRole === "client") return;
       allTowersActivated = true;
-      for (const a of actors) if (a.side === "survivor" && !a.caught && !a.isGhost) { a.shield = 1; a.epAura = true; }
+      killerRevealAdd(20, 0, 0); // 三座全開：護盾拿掉，改成逃犯位置再公開 20 秒（連同每座的 10 秒共 30 秒）
       towerBroadcastFx();
       if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "tow" });
     }
@@ -15046,7 +15403,7 @@
       const live = radioBeacons.filter((b) => !b.sunk);
       if (live.length >= 2 && live.every((b) => b.completed)) triggerAllTowers();
     }
-    // 倒地 20 秒內被隊友扶起 → 全隊救援倒數縮短（與無線電塔共用 15 秒下限，不會直接結束比賽）
+    // 倒地 15 秒內被隊友扶起 → 全隊救援倒數縮短（與無線電塔共用 15 秒下限，不會直接結束比賽）
     const ESCORT_SEC = 3.5;
     // 搀扶：救起隊友後兩人一起小加速；被救的 AI 隊友會跟著你走一小段
     function startEscort(rescuer, mate) {
@@ -15687,11 +16044,11 @@
         return `<div class="sb-row${cls}"><div class="sb-rk">${rk}</div><img src="${port}" alt=""><div class="sb-nm"><span>${nm}${a.isPlayer ? (isEn ? " (You)" : "（你）") : ""}</span>${tag}${ttl}</div><div class="sb-sc"><span class="sb-num" data-to="${r.score}">0</span></div><div class="sb-gr grade-${g}">${g}</div></div>`;
       };
       const me = actors.find((a) => a.isPlayer);
-      let h = "";
+      let h = "", hh = "";
       if (me) {
         const my = me.side === "survivor" ? survs.find((r) => r.a === me) : { a: me, c: scOf(me), score: scScore(me, aliveEnd, allDown) };
         const g = scGrade(my.score), myTitle = me.side === "survivor" ? titled.get(my) : "";
-        h += `<div class="sb-hero grade-box-${g}"><div class="sb-gr big grade-${g}">${g}</div><div class="sb-hero-main"><div class="sb-hero-label">${isEn ? "Your score" : "你的總分"}</div><div class="sb-hero-score"><span class="sb-num" data-to="${my.score}">0</span><small>/100</small></div>${myTitle ? `<div class="sb-title-chip">🏅 ${myTitle}</div>` : ""}</div></div>`;
+        hh += `<div class="sb-hero grade-box-${g}"><div class="sb-gr big grade-${g}">${g}</div><div class="sb-hero-main"><div class="sb-hero-label">${isEn ? "Your score" : "你的總分"}</div><div class="sb-hero-score"><span class="sb-num" data-to="${my.score}">0</span><small>/100</small></div>${myTitle ? `<div class="sb-title-chip">🏅 ${myTitle}</div>` : ""}</div></div>`;
       }
       const livingN = survs.filter((r) => !r.c.left && r.a.boarded).length;
       h += `<div class="sb-title">${isEn ? "Survivor ranking" : "倖存者排名"}${aliveEnd ? ` <span class="sb-live">${isEn ? livingN + " boarded" : livingN + " 人登機"}</span>` : ""}</div><div class="sb-list">${survs.map(rowHtml).join("")}</div>`;
@@ -15708,7 +16065,8 @@
       const box = document.getElementById("resultBoard");
       if (box) {
         box.innerHTML = h;
-        const nums = [...box.querySelectorAll(".sb-num")];
+        const heroBox = document.getElementById("resultHero"); if (heroBox) heroBox.innerHTML = hh;
+        const nums = [...(heroBox ? heroBox.querySelectorAll(".sb-num") : []), ...box.querySelectorAll(".sb-num")];
         const t0 = performance.now();
         const tick = (now) => {
           let done = true;
@@ -15735,17 +16093,15 @@
       if (by && by.side === "survivor") by.towerBoostTimer = BAL.towerBoostSec;
       spawnGlowRingPulse(bc.x, bc.z, 0x22c55e, 6.2, 0.85);
       sound.fx(620, 1180, 0.35, "sine", 0.65);
+      { const live = radioBeacons.filter((b) => !b.sunk), done = live.filter((b) => b.completed).length, allDone = live.length >= 2 && done === live.length;
+        killerRevealAdd(10, allDone ? 0 : done, live.length); }
       checkAllTowers();
-      if (player && player.side === "survivor") {
-        document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? `📡 GPS Activated! Rescue countdown -30s, and the activator gets +${Math.round((BAL.towerBoostMult - 1) * 100)}% speed for ${BAL.towerBoostSec}s!`
-          : `📡 GPS 已啟動！救援倒數縮短 30 秒，啟動者加速 ${Math.round((BAL.towerBoostMult - 1) * 100)}%（${BAL.towerBoostSec} 秒）！`;
-      }
     }
 
     function tryPickupNearbyItem() {
       if (mpRole === "client" && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "F" }); return; }
       // 隊友倒地/被困就在身邊時，[F] 優先救人（不被上車、敲鐘、爬梯搶走）
+      if (player && player.caught && !player.isGhost && (player.downedTimer || 0) > 0) { cryForHelp(player); return; }
       const _rescueMate = (player && player.side === "survivor" && !player.caught && !player.isGhost && !player.hidingInGrave) ? findNearbyTrappedMate(player) : null;
       if (player && !_rescueMate && canClimb(player)) { startClimb(player); return; }
       if (player && (player.pullT || 0) > 0 && !player.caught && !player.isGhost) {
@@ -16296,7 +16652,7 @@
         if (d < bd) { bd = d; t = m; }
       }
       if (!t) {
-        if (a.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🏺 Cupping only works on a teammate downed within 20s and within 2.8m!" : "🏺 拔罐只能對「倒地 20 秒內、2.8 公尺內」的隊友使用！";
+        if (a.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🏺 Cupping only works on a teammate downed within 15s and within 2.8m!" : "🏺 拔罐只能對「倒地 15 秒內、2.8 公尺內」的隊友使用！";
         return;
       }
       if (mpRole === "client" && a === player && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "R" }); a.trapCd = cdOf(a, a.hero.rCd); return; }
@@ -16559,7 +16915,7 @@
       if (done) {
         spawnGlowRingPulse(fx.caster.x, fx.caster.z, 0xfacc15, 3.6, 0.65); spawnGlowRingPulse(fx.mate.x, fx.mate.z, 0x38bdf8, 3.6, 0.65);
         sound.fx(880, 330, 0.28, "triangle", 0.45);
-      } else sound.fx(300, 140, 0.2, "sawtooth", 0.3);
+      } else sound.fx(300, 160, 0.12, "triangle", 0.14);
     }
     let _swapSweepT = 0;
     function updateSwapFx(dt) {
@@ -16569,17 +16925,17 @@
       for (let i = swapFx.length - 1; i >= 0; i--) {
         const fx = swapFx[i], c = fx.caster, m = fx.mate; fx.age += dt;
         if (fx.age > SWAP_WINDUP + (fx.visualOnly ? 2.5 : 1.5) || !c || !m) { endSwapFx(fx, false); continue; }
-        const pulse = 0.82 + 0.18 * Math.sin(fx.age * 14), grow = Math.min(1, fx.age / 0.18), op = 0.9 * grow;
+        const pulse = 0.82 + 0.18 * Math.sin(fx.age * 14), grow = Math.min(1, fx.age / 0.18), op = 0.5 * grow;
         for (const [ring, a] of [[fx.rA, c], [fx.rB, m]]) {
           ring.position.set(a.x, getTerrainElevationAt(a.x, a.z) + 0.07, a.z);
           ring.rotation.z += dt * 2.4; ring.scale.setScalar((0.8 + 0.25 * grow) * pulse); ring.material.opacity = op;
         }
         if (fx.visualOnly) continue;
         fx.t -= dt; fx.tick -= dt;
-        if (fx.tick <= 0) { fx.tick = 0.25; sound.fx(660 + (1 - fx.t) * 500, 700 + (1 - fx.t) * 500, 0.05, "sine", 0.16); }
+        if (fx.tick <= 0) { fx.tick = 0.5; sound.fx(660 + (1 - fx.t) * 500, 700 + (1 - fx.t) * 500, 0.04, "sine", 0.08); }
         // 中止條件：施法者被逃犯擊中（含護盾被擊碎）、被抓／淘汰；目標已陣亡或進入不可換位狀態
-        const hit = (c.injuredCount || 0) > fx.hit0[0] || (c.shield || 0) < fx.hit0[1] || c.caught || c.isGhost;
-        if (hit || !swapTargetValid(m) || c.hidingInGrave || c.bikeIdx >= 0) { if (c.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "Yin-Yang Shift interrupted!" : "乾坤換位被中斷了！"; endSwapFx(fx, false); continue; }
+        const hit = c.caught || c.isGhost;
+        if (hit || !swapTargetValid(m) || c.hidingInGrave || c.bikeIdx >= 0) { if (!hit) c.skillCd = Math.min(c.skillCd || 0, 3); if (c.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "Yin-Yang Shift interrupted!" : "乾坤換位被中斷了！"; endSwapFx(fx, false); continue; }
         if (fx.t <= 0) {
           const ox = c.x, oz = c.z;
           c.x = m.x; c.z = m.z; m.x = ox; m.z = oz;
@@ -16613,6 +16969,11 @@
     function spawnPhysicalSkillEffect(actor) {
       if (mpRole === "client" && actor === player && !mpProxying) mpSend({ type: "act", id: mpClientId, k: "E" });
       const id = actor.hero.id;
+      if (id === "mystic_master" && !(mpRole === "client" && !mpProxying) && !actors.some((m) => m !== actor && swapTargetValid(m))) { // 沒有可換位的隊友：不播音效、不放光圈，並設短冷卻，避免 AI 每幀重複施放
+        actor.skillCd = actor.isPlayer ? 0.8 : 4;
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "No valid teammate to swap positions with!" : "場上沒有可換位的存活隊友！";
+        return;
+      }
       if (actor.bikeIdx >= 0 && (id === "veterinarian" || id === "gardener" || id === "mystic_master")) kmBikeDismount(actor, "manual"); // 變身／換位技能：先自動下馬（下車），馬或車留在原地
       const dirX = Math.sin(actor.rotY);
       const dirZ = Math.cos(actor.rotY);
@@ -17349,7 +17710,10 @@
       }
       if (e.code === "KeyQ") {
         e.preventDefault();
-        if (player && player.side === "killer") activateKillerRadarSkill(player);
+        if (player && player.side === "killer" && !player.isGhost) activateKillerRadarSkill(player);
+      }
+      if (e.code === "KeyV") {
+        if (player && player.side === "killer" && !player.isGhost) { e.preventDefault(); activateKillerVanish(player); }
       }
       if (e.code === "KeyE") {
         e.preventDefault();
@@ -17360,6 +17724,8 @@
           player.skillCd = cdOf(player, player.hero.cd);
           player.skillTimer = player.hero.id === "veterinarian" ? 6.0 : 3.0;
           spawnPhysicalSkillEffect(player);
+        } else if (player && player.side === "killer" && (player.vanishT || 0) > 0) {
+          document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🌫️ You are vanished: no skills until it ends." : "🌫️ 隱身中不能用技能，等結束再動手。";
         } else if (player && player.side === "killer" && (player.skillSilenceTimer || 0) > 0) {
           document.getElementById("battleTipBanner").textContent = currentLang === "en"
             ? `🎀 Silenced by Little Fu's Doll! Cannot use skills for ${player.skillSilenceTimer.toFixed(1)}s!`
@@ -17533,12 +17899,27 @@
       document.getElementById("mapArchName").textContent = isEn ? "🏝️ Wild Archipelago" : "🏝️ 荒野群島";
       document.getElementById("mapArchDesc").textContent = isEn ? "Scattered tropical isles, volcanoes, jungle, bridges & stone paths" : "分散的熱帶島嶼、火山、叢林與橋/石徑";
     }
+    const stepFlags = { map: false, hero: false };
+    function stepBarRender() {
+      const en = currentLang === "en";
+      const a = document.getElementById("pickMapH"), h = document.getElementById("pickHeroH");
+      if (a) a.textContent = en ? "Select a Map" : "請選擇地圖";
+      if (h) h.textContent = en ? "Select a Character" : "請選擇角色";
+      const cur = !stepFlags.map ? 0 : (!stepFlags.hero ? 1 : 2);
+      const b = document.getElementById("btnLockHeroStart"); if (b) b.classList.toggle("ready-pulse", cur === 2);
+    }
+    (function setupStepBar() {
+      const sc = document.getElementById("screen-hero"); if (!sc) return;
+      let was = sc.classList.contains("active");
+      new MutationObserver(() => { const now = sc.classList.contains("active"); if (now && !was) { stepFlags.map = false; stepFlags.hero = false; stepBarRender(); } was = now; }).observe(sc, { attributes: true, attributeFilter: ["class"] });
+      stepBarRender();
+    })();
     (function setupMapPicker() {
       ["btnMapForest", "btnMapArch", "btnMapColony", "btnMapKinmen", "btnMapPolar"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("click", () => {
-          selectedMapId = el.dataset.map;
+          selectedMapId = el.dataset.map; stepFlags.map = true; stepBarRender();
           try { localStorage.setItem("mistyCrashMap", selectedMapId); } catch (e) {}
           refreshMapPickerUI();
         });
@@ -17575,7 +17956,7 @@
           badge.style.borderColor = "rgba(34, 211, 238, 0.65)";
         }
         sound.fx(240, 140, 0.45, "sine", 0.32);
-        if (announce && tipBanner) {
+        if (false && announce && tipBanner) {
           tipBanner.textContent = MAP.polar
             ? (isEn ? "🌨️ Weather Shift: A polar blizzard sweeps the station — vision drops and the wind hides footsteps!" : "🌨️ 天氣變化：極地暴風雪席捲科考站，能見度驟降，風聲掩蓋腳步聲！")
             : MAP.kinmen
@@ -17602,7 +17983,7 @@
           badge.style.borderColor = "rgba(156, 163, 175, 0.7)";
         }
         sound.fx(180, 120, 0.4, "sine", 0.28);
-        if (announce && tipBanner) {
+        if (false && announce && tipBanner) {
           tipBanner.textContent = MAP.polar
             ? (isEn ? "🌫️ Weather Shift: Ice fog creeps in over the frozen lake — visibility is low!" : "🌫️ 天氣變化：冰霧從冰湖面升起，能見度大幅降低！")
             : MAP.kinmen
@@ -17628,7 +18009,7 @@
           badge.style.color = "#93c5fd";
           badge.style.borderColor = "rgba(59, 130, 246, 0.65)";
         }
-        if (announce && tipBanner) {
+        if (false && announce && tipBanner) {
           tipBanner.textContent = MAP.polar
             ? (isEn ? "🌌 Weather Shift: The sky clears — a faint green aurora glows over the snow." : "🌌 天氣變化：天空放晴，雪原上方透出淡淡的綠色極光。")
             : (MAP.islands || MAP.kinmen)
@@ -17657,7 +18038,7 @@
         lastText = txt; shownAt = performance.now(); visible = true;
         el.style.display = "";
         el.style.opacity = "1";
-        const hold = Math.min(9000, 3800 + txt.length * 70);
+        const hold = (+el.dataset.hold) || Math.min(9000, 3800 + txt.length * 70); delete el.dataset.hold;
         tHide = setTimeout(hide, hold);
       };
       new MutationObserver(() => {
@@ -17695,6 +18076,8 @@
       }, 5500);
     }
 
+    // 教學提示：停留 10 秒（一般提示照字數 4～9 秒；事件提示 4 秒走 showRescueBanner）
+    function tipLong(text, ms) { const el = document.getElementById("battleTipBanner"); if (!el) return; el.dataset.hold = String(ms || 10000); el.textContent = text; }
     let howToT1 = null, howToT2 = null;
     function showHowToPanel() {
       const el = document.getElementById("howToPanel");
@@ -17703,11 +18086,14 @@
       if (howToT2) clearTimeout(howToT2);
       const en = currentLang === "en", touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
       const f = touch ? (en ? "tap the prompt" : "點提示") : (en ? "press [F]" : "按 [F]");
+      const rideZh = touch ? "點「騎乘」" : "按 [F] 騎乘", rideEn = touch ? "tap Ride" : "press [F] to ride";
+      const mapLineZh = ({ forest: `⑤ 本圖有馬：靠近後${rideZh}`, kinmen: `⑤ 本圖有摩托車：靠近後${rideZh}`, colony: `⑤ 本圖有羊駝：靠近後${rideZh}；敲鐘可縮短救援`, polar: "⑤ 本圖有雪板：撿到加速 10 秒" })[currentMapId] || "";
+      const mapLineEn = ({ forest: `⑤ Horses here: go near and ${rideEn}`, kinmen: `⑤ Motorbikes here: go near and ${rideEn}`, colony: `⑤ Llamas here: go near and ${rideEn}; ring the bell to cut the rescue time`, polar: "⑤ Snowboards here: grab one for a 10 s speed boost" })[currentMapId] || "";
       const L = selectedSide === "killer"
-        ? (en ? ["How to play", "① Touch survivors to knock them down", "② A light beam marks where GPS is being activated", "③ Stop anyone boarding the helicopter"]
-              : ["怎麼玩", "① 碰到倖存者就能擊倒", "② 光束亮起＝有人在啟動 GPS，去堵", "③ 別讓任何人爬上直升機"])
-        : (en ? ["How to play", "① Survive 8 minutes", `② Find a hiding spot, then ${f}`, "③ Activate GPS to speed up rescue", "④ Last 60 s: climb the helicopter ladder"]
-              : ["怎麼玩", "① 撐過 8 分鐘", `② 找躲藏處，靠近後${f}`, "③ 啟動 GPS 讓救援更快", "④ 最後 60 秒爬上直升機"]);
+        ? (en ? ["How to play", "① Down every survivor before rescue arrives (8 min)", "② Check hiding spots", "③ Use your skills well", "④ A light beam = someone is activating GPS — go stop them"]
+              : ["怎麼玩", "① 救援到達前（8 分鐘內）擊倒所有倖存者", "② 搜查躲藏點", "③ 善用技能", "④ 光束亮起＝有人在啟動 GPS，去阻止"])
+        : (en ? ["How to play", "① Survive 8 min; last 60 s: board the heli", "② Activate GPS: rescue −30 s", "③ Revive a teammate: −10 s", "④ Use skills, airdrops, hiding spots"].concat(mapLineEn ? [mapLineEn] : [])
+              : ["怎麼玩", "① 撐過 8 分鐘，最後 60 秒登直升機", "② 啟動 GPS：救援縮短 30 秒", "③ 扶起倒地隊友：縮短 10 秒", "④ 善用技能、空投道具、躲藏點"].concat(mapLineZh ? [mapLineZh] : []));
       el.innerHTML = "<b>" + L[0] + "</b>" + L.slice(1).map((t) => "<div>" + t + "</div>").join("");
       el.style.display = "block"; el.style.opacity = "1";
       howToT1 = setTimeout(() => { el.style.opacity = "0"; howToT2 = setTimeout(() => { el.style.display = "none"; }, 750); }, 10000);
@@ -17925,6 +18311,8 @@
         document.getElementById("wheelSkillName").textContent = activeHeroLoc.skillName;
         document.getElementById("btnGhostCycle").style.display = "none";
         document.getElementById("btnGhostBless").style.display = "none";
+        document.getElementById("btnGhostPing").style.display = "none";
+        document.getElementById("btnCryHelp").style.display = "none";
         document.getElementById("btnCrouchToggle").classList.remove("active-toggle");
         document.getElementById("btnSkillE").style.display = "flex";
         document.getElementById("btnSkillSpace").style.display = (chosenHero.side === "killer" || chosenHero.id === "tcm_doctor") ? "flex" : "none";
@@ -17933,6 +18321,7 @@
           const hLoc = tHero(chosenHero);
           document.getElementById("btnCrouchToggle").style.display = "none";
           document.getElementById("btnKillerRadar").style.display = "flex";
+          document.getElementById("btnKillerVanish").style.display = "flex";
           document.getElementById("svgIconSprint").innerHTML = CUSTOM_ICONS[chosenHero.rIconKey || "blood_roar"];
           document.getElementById("keycapSpaceBadge").textContent = "R";
           document.getElementById("wheelAuxLabel").textContent = hLoc.rSkillName || (isEn ? "R-Skill" : "副技能");
@@ -17942,6 +18331,7 @@
         } else {
           document.getElementById("btnCrouchToggle").style.display = "flex";
           document.getElementById("btnKillerRadar").style.display = "none";
+          document.getElementById("btnKillerVanish").style.display = "none";
           document.getElementById("svgIconSprint").innerHTML = CUSTOM_ICONS.sprint;
           document.getElementById("keycapSpaceBadge").textContent = "Space";
           document.getElementById("wheelAuxLabel").textContent = isEn ? "Sprint" : "衝刺";
@@ -18047,6 +18437,7 @@
         if (kd.isPlayer) player = kActor;
       });
       killerReleased = true;
+      killerRevealAdd(3, 0, 0); // 逃犯現身：位置在倖存者小地圖閃 3 秒
       sound.fx(110, 260, 0.45, "sawtooth", 0.55);
       // 逃犯現身提示：出生點出現三圈向外擴散的紅色警示圈，讓倖存者知道逃犯從哪裡出現
       actors.filter((a) => a.side === "killer").forEach((ka) => { const kx = ka.x, kz = ka.z; [0, 650, 1300].forEach((d) => setTimeout(() => { try { spawnGlowRingPulse(kx, kz, 0xef4444, 11, 1.1); } catch (e) {} }, d)); });
@@ -18454,6 +18845,10 @@
 
       const isHighSkill = aiCfg.key === "nightmare" || aiCfg.key === "hell";
 
+      if (k.chaseTarget && (k.vanishCd || 0) <= 0 && (k.vanishT || 0) <= 0 && (k.skillSilenceTimer || 0) <= 0 && killerReleased) { // AI：追人時、離目標 9～24 公尺就偶爾隱身靠近
+        const dv = Math.hypot(k.chaseTarget.x - k.x, k.chaseTarget.z - k.z);
+        if (dv > 9 && dv < 24 && Math.random() < 0.02) activateKillerVanish(k);
+      }
       if ((k.skillSilenceTimer || 0) > 0) {
         k.aiSkillReason = `🎀 遭洋娃娃封印技能 (${k.skillSilenceTimer.toFixed(1)}s)`;
       } else if (k.skillCd > 0) {
@@ -18859,7 +19254,7 @@
             const victim = actors.find((m) => m !== a && m.side === "survivor" && !m.caught && !m.isGhost && (m.barbieWardTimer || 0) <= 0 && Math.hypot(m.x - a.x, m.z - a.z) <= 4.6);
             if (victim && bestD < 11.5) useSkill = true;
           } else if (a.hero.id === "mystic_master") {
-            if (bestD < 6.5) useSkill = true;
+            if (bestD < 6.5 && actors.some((m) => m !== a && swapTargetValid(m))) useSkill = true;
           } else if (a.hero.id === "gardener") {
             if (bestD > 5.0 && bestD < 12.5 && !los) useSkill = true;
           } else if (a.hero.id === "veterinarian") {
@@ -18997,6 +19392,8 @@
             activeBeacon.bulbMat.color.setHex(0x22c55e);
             cutTimeLeft(30);
             spawnGlowRingPulse(activeBeacon.x, activeBeacon.z, 0x22c55e, 5.5, 0.75);
+            { const live = radioBeacons.filter((b) => !b.sunk), done = live.filter((b) => b.completed).length, allDone = live.length >= 2 && done === live.length;
+              killerRevealAdd(10, allDone ? 0 : done, live.length); }
             checkAllTowers();
           }
           return { vx: 0, vz: 0 };
@@ -19609,8 +20006,8 @@
       } else if (player && player.hidingInGrave) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn
-          ? `⚰️ [F] / Tap: Hidden inside [${tGraveLabel(player.hidingInGrave)}] · Come out`
-          : `⚰️ 按 [F] 或點擊：離開【${tGraveLabel(player.hidingInGrave)}】`;
+          ? `⚰️ [F] / Tap: Come out`
+          : `⚰️ 按 [F] 或點擊：出來`;
       } else if (isRideMap() && player && player.bikeIdx >= 0 && !player.caught && !player.isGhost && kmBikes[player.bikeIdx] && kmBikes[player.bikeIdx].kind === "horse") {
         promptEl.style.display = "block";
         { const hb = kmBikes[player.bikeIdx]; const lf = Math.max(0, Math.ceil(hb ? hb.fuel : 0)); const ll = hb && hb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙" : "🐎"} [F] / Tap: Dismount (≈${lf}s of stamina)` : `${ll ? "🦙" : "🐎"} 按 [F] 或點擊：下${ll ? "羊駝" : "馬"}（體力約剩 ${lf} 秒）`; }
@@ -19620,16 +20017,16 @@
         promptEl.textContent = isEn ? `🏍️ [F] / Tap: Get off (fuel ≈ ${Math.ceil(bb ? bb.fuel : 0)}s)` : `🏍️ 按 [F] 或點擊：下車（油量約剩 ${Math.ceil(bb ? bb.fuel : 0)} 秒）`;
       } else if (isMountMap() && player && player.side === "survivor" && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
-        { const mb = kmBikeAtMount(player), ll = mb && mb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙 [F] / Tap: Ride the llama" : "🐎 [F] / Tap: Ride the horse"} (${HORSE.rideSec}s max, faster than the killer)` : `${ll ? "🦙 按 [F] 或點擊：騎上羊駝" : "🐎 按 [F] 或點擊：騎上馬"}（最多 ${HORSE.rideSec} 秒，比逃犯跑得快）`; }
+        { const mb = kmBikeAtMount(player), ll = mb && mb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙 [F] / Tap: Ride the llama" : "🐎 [F] / Tap: Ride the horse"} (${HORSE.rideSec}s max, faster than the killer)` : `${ll ? "🦙 按 [F] 或點擊：騎乘羊駝" : "🐎 按 [F] 或點擊：騎乘馬"}（最多 ${HORSE.rideSec} 秒，比逃犯跑得快）`; }
       } else if (MAP.kinmen && player && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
-        promptEl.textContent = isEn ? `🏍️ [F] / Tap: Ride the motorbike (~${KM_BIKE.fuelSec}s of fuel, fastest on roads)` : `🏍️ 按 [F] 或點擊：騎上摩托車（約 ${KM_BIKE.fuelSec} 秒油量，馬路上最快）`;
+        promptEl.textContent = isEn ? `🏍️ [F] / Tap: Ride the motorbike (~${KM_BIKE.fuelSec}s of fuel, fastest on roads)` : `🏍️ 按 [F] 或點擊：騎乘摩托車（約 ${KM_BIKE.fuelSec} 秒油量，馬路上最快）`;
       } else if (MAP.kinmen && player && player.side === "survivor" && !player.caught && !player.isGhost && !nearestTrappedMate && kmNearLion(player)) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn ? "🦁 [F] / Tap: Pray to the wind lion (stamina refill + speed, once per lion)" : "🦁 按 [F] 或點擊：向風獅爺祈福（體力回滿＋加速，每尊限一次）";
       } else if (MAP.polar && player && player.side === "survivor" && !player.caught && !player.isGhost && !nearestTrappedMate && (((player.treeMimicTimer || 0) > 0 && player.mimicAnimalKind === "snowman") || polarNearestSnowman(player, 1.9))) {
         promptEl.style.display = "block";
-        promptEl.textContent = (player.treeMimicTimer || 0) > 0 ? (isEn ? "⛄ [F] / Tap: Leave the snowman" : "⛄ 按 [F] 或點擊：從雪人裡起身") : (isEn ? "⛄ [F] / Tap: Hide inside the snowman (can move, smashed if touched)" : "⛄ 按 [F] 或點擊：躲進雪人（可移動，被逃犯碰到會倒地）");
+        promptEl.textContent = (player.treeMimicTimer || 0) > 0 ? (isEn ? "⛄ [F] / Tap: Leave the snowman" : "⛄ 按 [F] 或點擊：出來") : (isEn ? "⛄ [F] / Tap: Hide inside the snowman (can move, smashed if touched)" : "⛄ 按 [F] 或點擊：躲進去（雪人，可移動，被逃犯碰到會倒地）");
       } else if (player && nearBell(player) && !nearestTrappedMate) {
         promptEl.style.display = "block";
         promptEl.textContent = bellState.rings >= BAL.bell.max
@@ -19653,8 +20050,8 @@
         const occCount = nearestGrave.slots.filter((sl) => sl.occupant && !sl.occupant.caught && !sl.occupant.isGhost && sl.occupant.hidingInGrave === nearestGrave).length;
         promptEl.style.display = "block";
         promptEl.textContent = isEn
-          ? `⚰️ [F] / Tap: Hide in [${tGraveLabel(nearestGrave)}] (${occCount}/${nearestGrave.slots.length} inside)`
-          : `⚰️ 按 [F] 或點擊：躺進【${tGraveLabel(nearestGrave)}】隱藏（${occCount}/${nearestGrave.slots.length} 人）`;
+          ? `⚰️ [F] / Tap: Hide inside [${tGraveLabel(nearestGrave)}] (${occCount}/${nearestGrave.slots.length} inside)`
+          : `⚰️ 按 [F] 或點擊：躲進去【${tGraveLabel(nearestGrave)}】（${occCount}/${nearestGrave.slots.length} 人）`;
       } else if (nearestGroundItem) {
         promptEl.style.display = "block";
         const itemLoc = tItem(nearestGroundItem.id);
@@ -19672,6 +20069,8 @@
       if (MAP.kinmen) updateKinmenLife(dt, nowMs * 0.001);
       if (isMountMap()) forestUpdateHorses(dt);
       ghostGuardUpdate(dt);
+      updateCryArrows(dt);
+      try { updateWorldCues(nowMs * 0.001); } catch (e) {}
       const fugitives = actors.filter((a) => a.side === "killer");
 
       for (const a of actors) {
@@ -19708,6 +20107,8 @@
           if ((a.towerBoostTimer || 0) > 0) a.towerBoostTimer = Math.max(0, a.towerBoostTimer - dt);
           if ((a.acuTimer || 0) > 0) a.acuTimer = Math.max(0, a.acuTimer - dt);
           if ((a.skillSilenceTimer || 0) > 0) a.skillSilenceTimer = Math.max(0, a.skillSilenceTimer - dt);
+          if ((a.vanishT || 0) > 0) { a.vanishT = Math.max(0, a.vanishT - dt); if (a.vanishT <= 0 && a.isPlayer) FX.vib(25); }
+          if ((a.vanishCd || 0) > 0) a.vanishCd = Math.max(0, a.vanishCd - dt);
           if (a.trapCd > 0) a.trapCd = Math.max(0, a.trapCd - dt);
           if ((a.radarCd || 0) > 0) a.radarCd = Math.max(0, a.radarCd - dt);
           if ((a.radarTimer || 0) > 0) a.radarTimer = Math.max(0, a.radarTimer - dt);
@@ -19731,6 +20132,7 @@
               }
             }
           }
+          if (a.caught || a.isGhost) { a.skateTimer = 0; a.boardMode = false; }
           if ((a.skateTimer || 0) > 0) a.skateTimer = Math.max(0, a.skateTimer - dt); else a.boardMode = false;
           if ((a.barbieWardTimer || 0) > 0) a.barbieWardTimer = Math.max(0, a.barbieWardTimer - dt);
           if ((a.staggerTimer || 0) > 0) a.staggerTimer = Math.max(0, a.staggerTimer - dt);
@@ -20939,6 +21341,23 @@
           q.fillStyle = "#fed7aa"; q.font = "bold 11px sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("?", x, z + 0.5);
         }
       }
+      { // GPS 三座塔：固定顯示（已啟動亮綠、未啟動琥珀色），倖存者與逃犯都看得到
+        for (const bc of radioBeacons) {
+          if (bc.sunk) continue;
+          const x = X(bc.x), z = Z(bc.z), on = bc.completed;
+          q.fillStyle = on ? "#22c55e" : "rgba(245,158,11,0.9)"; q.beginPath(); q.arc(x, z, 5.5, 0, 6.283); q.fill();
+          q.strokeStyle = "rgba(0,0,0,0.7)"; q.lineWidth = 1; q.stroke();
+          q.fillStyle = "#0b1410"; q.font = "bold 8px sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("G", x, z + 0.5);
+        }
+      }
+      if (!isK && performance.now() < killerRevealUntil) { // GPS／現身：逃犯即時位置（紅點＋脈動圈）；逃犯隱身時照樣顯示
+        for (const a of actors) {
+          if (a.side !== "killer" || a.isGhost) continue;
+          const x = X(a.x), z = Z(a.z), pr = 8 + 7 * ((tt * 2) % 1);
+          q.strokeStyle = `rgba(239,68,68,${1 - ((tt * 2) % 1)})`; q.lineWidth = 2; q.beginPath(); q.arc(x, z, pr, 0, 6.283); q.stroke();
+          q.fillStyle = "#ef4444"; q.beginPath(); q.arc(x, z, 5, 0, 6.283); q.fill(); q.fillStyle = "#fff"; q.font = "bold 9px sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("!", x, z + 0.5);
+        }
+      }
       for (const a of actors) {
         if (isK) break;
         if (a.side !== "survivor" || a === pl || a.isGhost || a.boarded) continue;
@@ -20959,7 +21378,7 @@
       // 自己：白色箭頭（朝向）
       if (!pl.isGhost) { const x = X(pl.x), z = Z(pl.z), r = pl.rotY || 0; q.save(); q.translate(x, z); q.rotate(Math.PI - r); q.fillStyle = "#fff"; q.strokeStyle = "#0ea5e9"; q.lineWidth = 1.5; q.beginPath(); q.moveTo(0, -7); q.lineTo(5, 5); q.lineTo(0, 2); q.lineTo(-5, 5); q.closePath(); q.fill(); q.stroke(); q.restore(); }
       q.fillStyle = "rgba(226,232,240,0.75)"; q.font = "9px sans-serif"; q.textAlign = "left"; q.textBaseline = "bottom";
-      q.fillText(isK ? (isEn ? "? hiding 10s+  ● fugitive" : "? 躲藏超過 10 秒  ● 逃犯") : (isEn ? "● mate  ✚ down  H heli" : "● 隊友  ✚ 倒地  H 直升機"), 4, H - 3);
+      q.fillText(isK ? (isEn ? "? hiding 10s+  ● fugitive  G GPS" : "? 躲藏超過 10 秒  ● 逃犯  G GPS") : (isEn ? "● mate  ✚ down  H heli  G GPS" : "● 隊友  ✚ 倒地  H 直升機  G GPS"), 4, H - 3);
     }
     function updateBattleHud() {
       const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
@@ -20980,17 +21399,21 @@
           const key = (isEn ? "e" : "z") + n + (hasGraves ? "g" : "n");
           if (fgPanel.dataset.k !== key) {
             fgPanel.dataset.k = key;
+            const tch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+            const skZh = tch ? "點技能按鈕，含瞬移、隱身" : "[E][R] 技能　[Q] 瞬移　[V] 隱身";
+            const skEn = tch ? "tap the skill buttons (incl. Blink, Vanish)" : "[E][R] skills　[Q] Blink　[V] Vanish";
+            const spotZh = hasGraves ? "草叢、墳墓" : "草叢", spotEn = hasGraves ? "bushes, graves" : "bushes";
             fgPanel.innerHTML = isEn
-              ? `<div class="fg-title">🔪 Fugitive Guide · you appear in ${n}s</div><ul>
-                  <li><b>Goal</b>: down survivors and stop them boarding the helicopter in the final 60 seconds.</li>
-                  <li><b>Touch</b> a survivor to down them. A downed survivor is out if nobody lifts them within 20s.</li>
-                  <li><b>[E]</b> main skill · <b>[R]</b> second skill · <b>[Q]</b> blink (60s cooldown; teleports you to the marked area's edge; marks survivors who stayed still for 20s as a rough area; if everyone is moving, it marks the nearest one; during the countdown you only see the crash site).</li>
-                  <li><b>Tips</b>: ${hideEn}. Guard a downed survivor—their teammates will come to rescue. Startled crows reveal sprinting survivors. Activating GPS shortens rescue time, so keep an eye on them.</li></ul>`
-              : `<div class="fg-title">🔪 逃犯指南 · ${n} 秒後現身</div><ul>
-                  <li><b>目標</b>：在最後 60 秒直升機撤離前，盡量擊倒倖存者、阻止他們登機。</li>
-                  <li><b>碰觸</b>倖存者即可擊倒；倒地的人 20 秒內沒被扶起就淘汰。</li>
-                  <li><b>[E]</b> 主技能、<b>[R]</b> 副技能、<b>[Q]</b> 瞬移（60 秒冷卻，標記後瞬移到區域邊緣；標出原地停留滿 20 秒的人（大概範圍）；若全員都在移動則標出最近的一位；倒數中只看得到墜機現場）。</li>
-                  <li><b>小技巧</b>：${hideZh}；擊倒一人後在附近守著，來救人的隊友會自己送上門；烏鴉被驚起代表有人在衝刺；啟動 GPS 會縮短救援時間，要盯緊。</li></ul>`;
+              ? `<div class="fg-title">🔪 How to play · ${n}s</div><ul>
+                  <li><b>Goal</b>: down everyone before rescue arrives.</li>
+                  <li><b>Check</b> hiding spots (${spotEn}).</li>
+                  <li><b>Use skills</b>: ${skEn}</li>
+                  <li><b>Stop GPS</b>: go to the light beam.</li></ul>`
+              : `<div class="fg-title">🔪 怎麼玩 · ${n} 秒後現身</div><ul>
+                  <li><b>任務</b>：救援到達前，擊倒所有倖存者。</li>
+                  <li><b>搜躲藏點</b>（${spotZh}）</li>
+                  <li><b>善用技能</b>：${skZh}</li>
+                  <li><b>阻止 GPS</b>：光束亮起就去堵。</li></ul>`;
           }
           fgPanel.style.display = "block";
           renderRadarMinimap(null, true);
@@ -21060,6 +21483,7 @@
           : `🐾 動物擬態【${aName}】(${player.animalMimicTimer.toFixed(1)}s · 逃犯無法察覺)`;
       }
       else if (isHiddenInGrave) statusLine = isEn ? "⚰️ Hidden" : "⚰️ 隱藏中";
+      else if (player.side === "killer" && (player.vanishT || 0) > 0) statusLine = isEn ? `🌫️ Vanished (${player.vanishT.toFixed(1)}s)` : `🌫️ 隱身中 (${player.vanishT.toFixed(1)}s)`;
       else if (player.side === "killer" && (player.skillSilenceTimer || 0) > 0) statusLine = isEn ? `🎀 Skills Silenced (${player.skillSilenceTimer.toFixed(1)}s)` : `🎀 遭洋娃娃封印技能中 (${player.skillSilenceTimer.toFixed(1)}s)`;
       else if (player.side === "killer" && player.hero.id === "hunter" && (player.falconBoostTimer || 0) > 0) statusLine = isEn ? `🦅 Falcon Pursuit +6% Speed (${player.falconBoostTimer.toFixed(1)}s)` : `🦅 獵鷹鎖定目標！追風加速 +6% (${player.falconBoostTimer.toFixed(1)}s)`;
       else if (player.side === "killer" && player.hero.id === "hunter" && (player.wolfTrailBoostTimer || 0) > 0) statusLine = isEn ? "🐺 Wolf Trail 1.06x Speed Boost!" : "🐺 追蹤野狼腳印 1.06x 加速中！";
@@ -21104,6 +21528,7 @@
       setCd("cdOverlaySpace", player.side === "killer" ? Math.max(player.trapCd, player.skillSilenceTimer || 0) : (player.hero.id === "tcm_doctor" ? (player.trapCd || 0) : player.dashCd));
       if (player.side === "killer") {
         setCd("cdOverlayRadar", Math.max(player.radarCd || 0, player.skillSilenceTimer || 0));
+        setCd("cdOverlayVanish", Math.max(player.vanishCd || 0, 0));
         renderRadarMinimap(player);
       } else if (gamePhase === "prep_countdown" && !killerReleased && Array.isArray(pendingKillerDefs) && pendingKillerDefs.some((k) => k.isPlayer && !k.remote)) {
         renderRadarMinimap(null, true);
@@ -21387,16 +21812,18 @@
     }
 
     // ===== 自動降載：幀時間太長就逐步降低解析度（最低 0.8），穩定後再慢慢回升；仍很卡才關陰影。只影響畫質，不影響玩法 =====
-    let _hudLast = 0, _hudPhase = "", _dynEma = 16.7, _dynT = 0, _dynCool = 0, _dynPr = null, _dynBad = 0;
+    let _hudLast = 0, _hudPhase = "", _dynEma = 16.7, _dynT = 0, _dynCool = 0, _dynPr = null, _dynBad = 0, _shThrottle = false, _shN = 0;
     function dynRes(dtMs) {
       if (!running || !renderer || dtMs > 250 || dtMs <= 0) return;
+      // v122：仍很卡時改成「陰影每 4 幀更新一次」，不再直接關陰影（關陰影會讓全場景材質重新編譯，造成約 0.4 秒的卡頓）
+      if (_shThrottle) { _shN = (_shN + 1) & 3; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = (_shN === 0); }
       _dynEma += (dtMs - _dynEma) * 0.06; _dynT += dtMs; if (_dynCool > 0) _dynCool -= dtMs;
       if (_dynT < 1500) return; _dynT = 0;
       const P = QUALITY_PRESETS[QUALITY], cap = Math.min(window.devicePixelRatio || 1, P.pr);
       if (_dynPr === null) _dynPr = cap;
       let np = _dynPr;
       if (_dynEma > 25 && _dynCool <= 0 && _dynPr > 0.8) { np = Math.max(0.8, _dynPr * 0.88); _dynCool = 3000; _dynBad = 0; }
-      else if (_dynEma > 28 && _dynPr <= 0.82 && dirLight && dirLight.castShadow) { if (++_dynBad >= 3) { dirLight.castShadow = false; _dynBad = 0; } }
+      else if (_dynEma > 28 && _dynPr <= 0.82 && dirLight && dirLight.castShadow && !_shThrottle) { if (++_dynBad >= 3) { _shThrottle = true; _dynBad = 0; } }
       else if (_dynEma < 18.5 && _dynCool <= 0 && _dynPr < cap) { np = Math.min(cap, _dynPr * 1.08); _dynCool = 6000; }
       if (Math.abs(np - _dynPr) > 0.005) { _dynPr = np; renderer.setPixelRatio(np); try { syncViewportAndCanvas(); } catch (e) {} }
     }
@@ -21445,7 +21872,7 @@
     // 手機多點觸控：技能 / 衝刺 / 蹲下 / 道具按鈕改用 pointerdown 即時觸發並阻止冒泡，
     // 左手按住移動搖桿時，右手點按鈕也不會被吃掉或中斷移動
     (function setupFastTapButtons() {
-      const ids = ["btnCrouchToggle", "btnSkillE", "btnSkillSpace", "btnKillerRadar", "btnInvSlot0", "btnGhostCycle", "btnGhostBless", "pickupPrompt"];
+      const ids = ["btnCrouchToggle", "btnSkillE", "btnSkillSpace", "btnKillerRadar", "btnKillerVanish", "btnInvSlot0", "btnGhostCycle", "btnGhostBless", "btnGhostPing", "btnCryHelp", "pickupPrompt"];
       const sel = ids.map((i) => "#" + i).join(",");
       ids.forEach((id) => {
         const el = document.getElementById(id);
@@ -21603,6 +22030,8 @@
     document.getElementById("btnInvSlot0").addEventListener("click", () => useInventorySlot(0));
     document.getElementById("btnGhostCycle").addEventListener("click", () => cycleGhostSpectateTarget());
     document.getElementById("btnGhostBless").addEventListener("click", () => { if (player && player.isGhost) ghostBlessTry(player); });
+    document.getElementById("btnGhostPing").addEventListener("click", () => { if (player && player.isGhost) ghostPingTry(player); });
+    document.getElementById("btnCryHelp").addEventListener("click", () => { if (player && player.caught && !player.isGhost) tryPickupNearbyItem(); });
 
     document.getElementById("survMinimap").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("survMinimap").classList.toggle("big"); });
     document.getElementById("btnCrouchToggle").addEventListener("click", () => {
@@ -21626,6 +22055,7 @@
       }
       if (player.hero.id === "tcm_doctor") activateTcmCupping(player);
     });
+    document.getElementById("btnKillerVanish").addEventListener("click", () => { if (player && player.side === "killer" && !player.caught && !player.isGhost) activateKillerVanish(player); });
     document.getElementById("btnKillerRadar").addEventListener("click", () => {
       if (!player || player.caught || player.isGhost || player.side !== "killer" || (player.skillSilenceTimer || 0) > 0) return;
       activateKillerRadarSkill(player);
@@ -21688,21 +22118,20 @@
     function lobbyApplyText() {
       const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
       set("lobbyTitle", LT("多人連線", "Multiplayer"));
-      set("lobbySub", LT("建立房間、輸入房號加入，或自由配對", "Create a room, join with a code, or quick match"));
+      set("lobbySub", LT("建立房間、輸入房號或自由配對", "Create a room, enter a code, or quick match"));
       set("btnBackFromLobby", LT("← 切換模式", "← Switch Mode"));
       set("lobbyCreateTitle", LT("建立房間", "Create Room"));
-      set("lobbyCreateDesc", LT("你會成為房主，把房號或邀請連結給朋友。", "You become the host. Share the room code or invite link with friends."));
-      set("lobbyLockLabel", LT("房間：", "Room:"));
+      set("lobbyCreateDesc", LT("建立後成為房主，將房號分享給好友。", "Become the host and share the room code."));
       const so = document.getElementById("lobbyLockSel").options;
-      so[0].textContent = LT("公開（直接加入）", "Public (anyone can join)");
-      so[1].textContent = LT("上鎖（需房主同意）", "Locked (host approval)");
+      so[0].textContent = LT("公開", "Public");
+      so[1].textContent = LT("上鎖（需同意）", "Locked (approval)");
       set("btnLobbyCreate", LT("建立房間 ➔", "Create Room ➔"));
       set("lobbyJoinTitle", LT("加入房間", "Join Room"));
-      set("lobbyJoinDesc", LT("輸入朋友給你的房號。若房間上鎖，要等房主同意。", "Enter the room code from your friend. Locked rooms need the host's approval."));
-      document.getElementById("lobbyJoinInput").placeholder = LT("房號", "Room code");
+      set("lobbyJoinDesc", LT("輸入房號。上鎖的房間需房主同意。", "Enter a room code. Locked rooms need host approval."));
+      document.getElementById("lobbyJoinInput").placeholder = LT("輸入房號", "Enter room code");
       set("btnLobbyJoin", LT("加入 ➔", "Join ➔"));
       set("lobbyMatchTitle", LT("自由配對", "Quick Match"));
-      set("lobbyMatchDesc", LT("自動加入有空位的公開房間；找不到就自己開一間等人加入。", "Auto-join a public room with an open slot; if none, a new one is opened for others to join."));
+      set("lobbyMatchDesc", LT("自動加入公開房間；無空位時自動建立新房間。", "Join an open public room, or create one if none is available."));
       set("btnLobbyMatch", LT("開始配對 ➔", "Find a Match ➔"));
     }
     function lobbyStatus(msg, color) { const e = document.getElementById("lobbyStatus"); e.textContent = msg || ""; e.style.color = color || "#93c5fd"; }
