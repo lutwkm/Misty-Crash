@@ -336,6 +336,7 @@
     .map-card .map-thumb.arch { background: radial-gradient(circle at 28% 42%, #d9c690 0 26%, transparent 27%), radial-gradient(circle at 70% 60%, #d9c690 0 22%, transparent 23%), linear-gradient(160deg, #1a9aa8, #0f6f80); }
     .map-card .map-thumb.kinmen { background: linear-gradient(180deg, #131c33 0 38%, #6d5a40 39% 62%, #1d3a4a 63% 100%), radial-gradient(circle at 30% 50%, #8e3a28 0 18%, transparent 19%); background-blend-mode: normal; }
     .map-card .map-thumb.polar { background: linear-gradient(180deg, #0f2036 0 36%, #dfe9f2 37% 100%), radial-gradient(circle at 55% 62%, #6fb0d2 0 24%, transparent 25%), linear-gradient(90deg, transparent 70%, #ea580c 71% 88%, transparent 89%); background-blend-mode: normal; }
+    .map-card .map-thumb.cave { background: radial-gradient(circle at 30% 55%, #34d3b0 0 7%, transparent 8%), radial-gradient(circle at 68% 40%, #7aa8ff 0 6%, transparent 7%), radial-gradient(ellipse at 50% 55%, #3a3a46 0 45%, transparent 46%), linear-gradient(180deg, #06090f, #0d1119); }
     .map-card .map-thumb.colony { background: linear-gradient(180deg, #232842 0 40%, #6b5a46 41% 100%), radial-gradient(circle at 70% 55%, #9a8f7a 0 22%, transparent 23%); background-blend-mode: normal; }
     .map-card b { display: block; font-size: 13px; color: #e5e7eb; }
     .map-card small { display: block; font-size: 11px; line-height: 1.35; margin-top: 2px; }
@@ -1081,9 +1082,9 @@
       #screen-hero .btn-tactical-ghost { padding: 4px 10px; font-size: 12px; }
       .single-col-hall { max-width: none; display: grid; grid-template-columns: 36% 1fr; grid-auto-rows: min-content; column-gap: 12px; row-gap: 3px; padding: 3px 10px; align-items: start; }
       .pick-h { font-size: 13px; margin: 0; }
-      #pickMapH { grid-column: 1; grid-row: 1; } #mapPickRow { grid-column: 1; grid-row: 2 / span 2; grid-template-columns: 1fr; gap: 3px; margin: 0; }
+      #pickMapH { grid-column: 1; grid-row: 1; } #mapPickRow { grid-column: 1; grid-row: 2 / span 2; grid-template-columns: 1fr 1fr; gap: 3px; margin: 0; }
       .map-card { padding: 3px 8px; gap: 8px; border-radius: 8px; } .map-card small { display: none; } .map-card b { font-size: 12.5px; }
-      .map-card .map-thumb { width: 30px; height: 22px; border-radius: 4px; flex-shrink: 0; }
+      .map-card .map-thumb { display: none; } .map-card { min-width: 0; } .map-card b { white-space: nowrap; font-size: 12px; }
       #btnLockHeroStart { grid-column: 1; grid-row: 5; padding: 9px !important; font-size: 14px !important; }
       #roomSyncInfo { display: none; }
       #pickHeroH { grid-column: 2; grid-row: 1; } .side-switch { grid-column: 2; grid-row: 2; gap: 4px; } .side-btn { padding: 4px 6px; font-size: 12px; }
@@ -1619,6 +1620,10 @@
             <span class="map-thumb polar"></span>
             <span><b id="mapPolarName">❄️ 極地科考站</b><small id="mapPolarDesc">冰湖與薄冰裂縫、橘紅貨櫃實驗室、極夜暴風雪</small></span>
           </button>
+          <button type="button" id="btnMapCave" class="map-card" data-map="cave">
+            <span class="map-thumb cave"></span>
+            <span><b id="mapCaveName">⛏️ 廢棄礦坑</b><small id="mapCaveDesc">礦坑入口墜機、迷宮隧道與礦燈、可駕駛的礦車、天坑垂降救援</small></span>
+          </button>
           <button type="button" id="btnMapArch" class="map-card" data-map="archipelago">
             <span class="map-thumb arch"></span>
             <span><b id="mapArchName">🏝️ 荒野群島</b><small id="mapArchDesc">分散的熱帶島嶼、火山、叢林與橋/石徑</small></span>
@@ -1883,7 +1888,7 @@
           <li><strong>道具</strong>：空投箱定時降落。靠近後<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選提示</span>拾取（限 1 件）。<span data-dev="pc">按 <strong>[1]</strong> 使用、<strong>[G]</strong> 丟棄。</span><span data-dev="touch">點選道具格使用。</span></li>
           <li><strong>救援隊友</strong>：隊友倒地時靠近<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「扶起」</span>，成功則救援時間縮短 10 秒（每人限一次）。自身倒地時<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「呼救」</span>，附近隊友的畫面邊緣將出現指向箭頭。</li>
           <li><strong>幽靈</strong>：遭淘汰後可穿牆飛行。靠近存活隊友<span data-dev="pc">按 <strong>[E]</strong></span><span data-dev="touch">點選「祝福」</span>，其頭上將出現水晶；逃犯接觸時水晶碎裂，該隊友免於倒地並加速 3 秒。每位幽靈、每位對象限一次。</li>
-          <li><strong>地圖特色</strong>：森林有馬、海島有摩托車、群島有椰子小貨車（倖存者與逃犯都能駕駛，只能走陸地與橋）、失落古城有羊駝。靠近後<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「騎乘」</span>（腳下有發光圈）。極地可拾取雪板，加速 10 秒。失落古城敲響教堂鐘可縮短救援時間，但逃犯將加速。</li>
+          <li><strong>地圖特色</strong>：森林有馬、海島有摩托車、群島有椰子小貨車（倖存者與逃犯都能駕駛，只能走陸地與橋）、廢棄礦坑有礦車（同樣雙方都能駕駛）、失落古城有羊駝。靠近後<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「騎乘」</span>（腳下有發光圈）。極地可拾取雪板，加速 10 秒。失落古城敲響教堂鐘可縮短救援時間，但逃犯將加速。</li>
           <li><strong>逃犯玩法</strong>：接觸倖存者即可擊倒。出現光束表示有人啟動 GPS，應前往阻止，並搜查躲藏點。<span data-dev="pc"><strong>[E]</strong> 技能、<strong>[R]</strong> 副技能、<strong>[Q]</strong> 瞬移（冷卻 60 秒）、<strong>[V]</strong> 隱身。</span><span data-dev="touch">點選右側按鈕施放技能、副技能、瞬移與隱身。</span>隱身持續 5 秒，期間呈半透明，無法接觸倖存者與施放技能，仍可被擊中；冷卻 45 秒。</li>
           <li><strong>操作方式</strong>：<span data-dev="pc"><strong>WASD</strong> 移動、<strong>[Shift]</strong> 衝刺、<strong>[C]</strong> 蹲下、<strong>[Tab]</strong> 切換觀戰對象。</span><span data-dev="touch">請橫向持握裝置。左側搖桿移動，推至邊緣即衝刺；右側按鈕可蹲下、施放技能、使用道具。</span></li>
           <li><strong>計分</strong>：滿分 100 分，依存活、救援、GPS、探索與脫逃表現計算。</li>
@@ -2128,7 +2133,7 @@
       ,
       tcm_doctor: {
         name: "Retired TCM Doctor", title: "Acupuncture & Cupping Support", skillName: "Acupuncture", rSkillName: "Cupping",
-        skillUsage: "[Skills] [E] Acupuncture (12s CD): You and teammates within 7m get +15% speed and faster stamina recovery for 6s. [R] Cupping (17s CD): On a teammate within 2.8m who was downed under 15s ago: revives them and resets their injuries."
+        skillUsage: "[Skills] [E] Acupuncture (11s CD): You and teammates within 8m get +20% speed and faster stamina recovery for 8s. [R] Cupping (17s CD): On a teammate within 2.8m who was downed under 15s ago: revives them and resets their injuries. If nobody is downed, it heals the nearest injured teammate within 2.8m instead."
       },
       wanted: {
         name: "Most Wanted", title: "Brute Smasher", skillName: "Charge", rSkillName: "Smash",
@@ -2141,7 +2146,8 @@
       copter: { name: "Flying Cap", shortDesc: "Wear it to fly above terrain for 3s, faster than sprinting" },
       supau: { name: "Speed Potion", shortDesc: "Boosts movement speed for 5s" },
       medkit: { name: "First-Aid Kit", shortDesc: "Heals you (or a hurt teammate nearby) + 1 shield; no effect if nobody is hurt" },
-      bagua: { name: "Bagua Mirror", shortDesc: "Auto-shines on the nearest fugitive within 9m, stunning for 2.6s" }
+      bagua: { name: "Bagua Mirror", shortDesc: "Auto-shines on the nearest fugitive within 9m, stunning for 2.6s" },
+      dynamite: { name: "Dynamite", shortDesc: "Thrown; blasts after ~0.6s and stuns fugitives within 3m for 1s (mine only)" }
     };
 
     const EN_GRAVE_LABELS = [
@@ -2216,7 +2222,7 @@
 <li><strong>Items</strong>: Airdrop crates fall on a timer. Get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap the prompt</span> to grab an item (max 1). <span data-dev="pc">Press <strong>[1]</strong> to use, <strong>[G]</strong> to drop.</span><span data-dev="touch">Tap the item slot to use it.</span></li>
 <li><strong>Rescue</strong>: When a teammate is down, get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Revive</span>; it cuts the rescue by 10 s (once per player). When you are down, <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Help!</span> — nearby teammates see an arrow pointing to you.</li>
 <li><strong>Ghost</strong>: Once eliminated you become a ghost and fly through walls. Near a living teammate, <span data-dev="pc">press <strong>[E]</strong></span><span data-dev="touch">tap Bless</span>: a crystal appears over his head; when the fugitive touches him it breaks, he is not downed, and gets a 3 s speed boost. Once per ghost, once per person.</li>
-<li><strong>Map features</strong>: Horses in the forest, motorbikes on the coastal island, coconut trucks in the archipelago (survivors and fugitives can both drive; land and bridges only), llamas in the Lost City — get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Ride</span> (look for the glowing ring). Polar: grab a snowboard for a 10 s boost. Lost City: the church bell cuts the rescue time but speeds up the fugitive.</li>
+<li><strong>Map features</strong>: Horses in the forest, motorbikes on the coastal island, coconut trucks in the archipelago (survivors and fugitives can both drive; land and bridges only), mine carts in the abandoned mine (both sides can drive), llamas in the Lost City — get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Ride</span> (look for the glowing ring). Polar: grab a snowboard for a 10 s boost. Lost City: the church bell cuts the rescue time but speeds up the fugitive.</li>
 <li><strong>Playing the fugitive</strong>: Touch a survivor to down them. A light beam means someone is activating GPS — go stop them — and check hiding spots. <span data-dev="pc"><strong>[E]</strong> skill, <strong>[R]</strong> 2nd skill, <strong>[Q]</strong> Blink (60 s cooldown), <strong>[V]</strong> Vanish.</span><span data-dev="touch">Tap the right-side buttons: skill, 2nd skill, Blink, Vanish.</span> Vanish lasts 5 s: you turn translucent and can't touch anyone or use skills, but you can still be hit; 45 s cooldown.</li>
 <li><strong>Controls</strong>: <span data-dev="pc"><strong>WASD</strong> move, <strong>[Shift]</strong> sprint, <strong>[C]</strong> crouch, <strong>[Tab]</strong> switch spectate target.</span><span data-dev="touch">Use landscape. Left joystick moves (push to the edge to sprint); right buttons crouch, cast skills and use items.</span></li>
 <li><strong>Scoring</strong>: Out of 100, based on survival, rescues, GPS, exploration and escape.</li>`;
@@ -2388,6 +2394,7 @@
       copter: `<svg viewBox="0 0 36 36" fill="none"><path d="M9 11.5C3.5 8.5 2 13.5 1.5 16.5C4.5 15 6.5 16 8.2 18.5Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M27 11.5C32.5 8.5 34 13.5 34.5 16.5C31.5 15 29.5 16 27.8 18.5Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 11.5L7.2 13.4M31 11.5L28.8 13.4M4 14.5L6.8 15.2M32 14.5L29.2 15.2" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round"/><path d="M8 22C8 13.5 12.5 8.5 18 8.5C23.5 8.5 28 13.5 28 22Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 23.5C5.5 21.8 7 21 9 21H27C29 21 30.5 21.8 30.5 23.5C30.5 25 29 25.5 27 25.5H9C7 25.5 5.5 25 5.5 23.5Z" fill="#0ea5e9" stroke="#075985" stroke-width="1.4"/><circle cx="18" cy="7.6" r="1.7" fill="#e0f2fe" stroke="#0369a1" stroke-width="1"/><path d="M13 14.5C14.5 12.8 16.5 12.2 18.8 12.4" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/></svg>`,
       supau: `<svg viewBox="0 0 36 36" fill="none"><rect x="12" y="10" width="12" height="19" rx="3" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/><path d="M14 18H22" stroke="#facc15" stroke-width="3"/></svg>`,
       bagua: `<svg viewBox="0 0 36 36" fill="none"><polygon points="18,5 27,9 31,18 27,27 18,31 9,27 5,18 9,9" fill="#451a03" stroke="#fbbf24" stroke-width="2.2"/><circle cx="18" cy="18" r="6.5" fill="#fef08a" stroke="#d97706" stroke-width="1.6"/></svg>`,
+      dynamite: `<svg viewBox="0 0 36 36" fill="none"><rect x="7" y="12" width="6" height="18" rx="2" fill="#dc2626" stroke="#fecaca" stroke-width="1.6"/><rect x="15" y="10" width="6" height="20" rx="2" fill="#ef4444" stroke="#fecaca" stroke-width="1.6"/><rect x="23" y="12" width="6" height="18" rx="2" fill="#dc2626" stroke="#fecaca" stroke-width="1.6"/><path d="M5 20H31" stroke="#fbbf24" stroke-width="2.4"/><path d="M18 10C18 6 21 5 23 3" stroke="#e5e7eb" stroke-width="1.6" fill="none"/><circle cx="24" cy="2.8" r="2" fill="#fbbf24"/></svg>`,
       sprint: `<svg viewBox="0 0 36 36" fill="none"><path d="M6 25H26L30 21L23 17L19 19L13 15L8 19L6 25Z" fill="#d97706" stroke="#fde68a" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
       medkit: `<svg viewBox="0 0 36 36" fill="none"><rect x="6" y="10" width="24" height="19" rx="3" fill="#991b1b" stroke="#fca5a5" stroke-width="2"/><path d="M18 14V25M12.5 19.5H23.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>`,
       smoke: `<svg viewBox="0 0 36 36" fill="none"><rect x="13" y="14" width="10" height="16" rx="2" fill="#4b5563" stroke="#d1d5db" stroke-width="2"/><path d="M12 8C10 5 14 3 18 5C22 3 26 6 23 9" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/></svg>`,
@@ -2411,7 +2418,8 @@
       copter: { id: "copter", name: "飛行帽", iconKey: "copter", shortDesc: "戴上後升空飛行 3 秒（越過地形，飛行速度比衝刺更快）" },
       supau: { id: "supau", name: "增速藥水", iconKey: "supau", shortDesc: "飲用後移速提升 5 秒" },
       medkit: { id: "medkit", name: "急救包", iconKey: "medkit", shortDesc: "先治自己，沒受傷才治附近隊友，並給一次護盾；都沒傷＝沒效果" },
-      bagua: { id: "bagua", name: "八卦鏡", iconKey: "bagua", shortDesc: "自動朝最近逃犯照出金光，9 公尺內定身 2.6 秒" }
+      bagua: { id: "bagua", name: "八卦鏡", iconKey: "bagua", shortDesc: "自動朝最近逃犯照出金光，9 公尺內定身 2.6 秒" },
+      dynamite: { id: "dynamite", name: "炸藥", iconKey: "dynamite", shortDesc: "丟出去約 0.6 秒後爆炸，3 公尺內的逃犯暈眩 1 秒（礦坑專屬）" }
     };
 
     // =========================================================================
@@ -3646,7 +3654,7 @@
       towerBoostSec: 6, towerBoostMult: 1.10,
       bell: { cutSec: 15, boost: 1.10, boostSec: 30, cd: 90, max: 3, range: 3.0 },
       smokeTrail: { sec: 3, life: 4, r: 3.0, every: 0.4, slowK: 0.7 },
-      acu: { sec: 6, mult: 1.15, r: 7.0, regen: 2.0 }, cup: { range: 2.8, cd: 17 },
+      acu: { sec: 8, mult: 1.2, r: 8.0, regen: 2.0 }, cup: { range: 2.8, cd: 17 },
       soul: { spd: 0.01, cdCut: 0.5, devourR: 4.5, drainR: 9, sealSec: 3, gainBase: 0, gainPer: 0.25 },
       wanted: { chargeDist: 5.5, chargeSec: 0.7, hitR: 1.6, knock: 2.6, stunSec: 0.5, smashR: 2.0 },
       aunt: { leapDist: 5.5, leapSec: 0.7, stunR: 4, stunSec: 0.5, slipR: 14, slipSpeed: 17, slowK: 0.6, slowSec: 1 },
@@ -3681,7 +3689,7 @@
       {
         id: "gunman", name: "槍擊要犯", title: "遠程狙擊型", iconKey: "rifle", skillName: "遠程精準射擊",
         rSkillName: "戰術閃光彈", rIconKey: "flashbang", rCd: 20.0,
-        side: "killer", walkSpeed: 108, runSpeed: 180, vision: 20, cd: 6.5,
+        side: "killer", walkSpeed: 104, runSpeed: 173, runFloor: 8.11, vision: 20, cd: 6.5,
         outfit: { roleStyle: "gunman", skin: "#c49a84", torso: "#1c1917", apron: null, pants: "#27272a", hair: "#18181b", prop: "rifle" },
         stats: { speed: 78, vision: 96, control: 92 },
         skillUsage: "【技能】[E] 精準射擊（6.5s）：第一槍使倖存者受傷跛行並僵直 1 秒，第二槍直接倒地。[R] 戰術閃光彈（20s）：向前 6.5 公尺投擲，5.5 公尺內的倖存者目眩減速 1 秒。"
@@ -3697,7 +3705,7 @@
       {
         id: "web_stalker", name: "灌漿王", title: "遠程束縛型", iconKey: "beartrap", skillName: "噴射水泥",
         rSkillName: "灌漿陷阱", rIconKey: "web_snare", rCd: 19.0,
-        side: "killer", walkSpeed: 108, runSpeed: 180, vision: 17, cd: 6.5,
+        side: "killer", walkSpeed: 104, runSpeed: 173, runFloor: 8.11, vision: 17, cd: 6.5,
         outfit: { roleStyle: "web_stalker", skin: "#b08d78", torso: "#ea580c", apron: null, pants: "#c2410c", hair: "#27272a", prop: "spraygun" },
         stats: { speed: 82, vision: 82, control: 94 },
         skillUsage: "【技能】[E] 噴射水泥（6.5s）：命中的倖存者被灌住雙腳 1.3 秒。[R] 灌漿陷阱（19s）：在腳下鋪一片半徑 2.1 公尺的水泥地（25 秒、最多 2 處），踩中者被灌住 0.5 秒。"
@@ -3814,10 +3822,10 @@
       {
         id: "tcm_doctor", name: "退休中醫", title: "針灸拔罐輔助型", iconKey: "acupuncture", skillName: "針灸",
         rSkillName: "拔罐", rIconKey: "cupping", rCd: 17.0,
-        side: "survivor", walkSpeed: 96, runSpeed: 165, vision: 15, cd: 12.0,
+        side: "survivor", walkSpeed: 96, runSpeed: 170, vision: 15, cd: 11.0,
         outfit: { roleStyle: "tcm", skin: "#d6b29c", torso: "#27405e", apron: null, pants: "#1f2937", hair: "#e5e7eb", prop: "cane" },
         stats: { speed: 40, vision: 70, control: 96 },
-        skillUsage: "【技能】[E] 針灸（12s）：自己與 7 公尺內的隊友移速 +15%、體力回復加快，持續 6 秒。[R] 拔罐（17s）：對倒地 15 秒內、2.8 公尺內的隊友使用，立刻救起並重置傷勢。"
+        skillUsage: "【技能】[E] 針灸（11s）：自己與 8 公尺內的隊友移速 +20%、體力回復加快，持續 8 秒。[R] 拔罐（17s）：對倒地 15 秒內、2.8 公尺內的隊友使用，立刻救起並重置傷勢；沒有人倒地時，改為治療 2.8 公尺內最近的受傷隊友。"
       },
       {
         id: "guilt_master", name: "情勒大師", title: "續航吸取型", iconKey: "soul", skillName: "愧疚",
@@ -4009,7 +4017,7 @@
     let selectedSide = "survivor";
     let selectedHeroId = "tai_handsome";
     let selectedMapId = "forest";
-    try { const sm = localStorage.getItem("mistyCrashMap"); if (sm === "forest" || sm === "archipelago" || sm === "colony" || sm === "kinmen" || sm === "polar") selectedMapId = sm; } catch (e) {}
+    try { const sm = localStorage.getItem("mistyCrashMap"); if (sm === "forest" || sm === "archipelago" || sm === "colony" || sm === "kinmen" || sm === "polar" || sm === "cave") selectedMapId = sm; } catch (e) {}
     let myReadyState = false;
     let mpChannel = null;
     const mpClientId = "P_" + Math.random().toString(36).slice(2, 8);
@@ -4205,6 +4213,10 @@
           else if (msg.k === "fx") mpPlayHeroFx(msg);
           else if (msg.k === "brk") smashSpotApply(msg.t, msg.x, msg.z);
           else if (msg.k === "bike") kmApplyBikeEvent(msg);
+          else if (msg.k === "lamp") caveSetSwitch(msg.i, !!msg.on, true);
+          else if (msg.k === "crawl") { const A = { dust: [] }; for (let q = 0; q < 4; q++) caveDust(A, msg.x + (Math.random() - 0.5), msg.z + (Math.random() - 0.5), 0.6, 0.6, 0.6, 0.8); CAVE.collAnim.push({ c: { x: msg.x, z: msg.z, R: 1 }, t: 99, rocks: [], dust: A.dust, a2: true, done: false, seed: 1 }); sound.fx(180, 90, 0.5, "sawtooth", 0.2 * dynVol(msg.x, msg.z)); }
+          else if (msg.k === "col") caveCollapse(msg.i, true);
+          else if (msg.k === "dyn") dynStart(msg.x0, msg.z0, msg.x1, msg.z1, null, false);
           else if (msg.k === "brd") polarApplyBoardEvent(msg);
           else if (msg.k === "snm") polarSnowmanVacate(POLAR.snowmen[msg.i], true);
           else if (msg.k === "lion") { const l = kmLions[msg.i]; if (l) { l.used = true; spawnGlowRingPulse(l.x, l.z, 0xffd36a, 3.4, 0.8); if (player && Math.hypot(l.x - player.x, l.z - player.z) < 30) sound.lionBless(); } }
@@ -7286,7 +7298,7 @@
     }
     function isNearImpassableRiver(x, z, margin = 0.45) {
       if (MAP.islands) return archIsWater(x, z, margin);
-      if (MAP.colony || MAP.kinmen || MAP.polar) return false;
+      if (MAP.colony || MAP.kinmen || MAP.polar || MAP.cave) return false;
       if (getBridgeWalkInfo(x, z, 3.5, 1.2) !== null) return false;
       return Math.abs(x - getRiverCenterX(z)) < getRiverHalfWidth(z) + margin;
     }
@@ -7403,6 +7415,7 @@
       if (isNearImpassableRiver(x, z, radius * 0.5)) return true;
       if (MAP.colony && !colonyInside(x, z, radius)) return true;
       if (isForestMap() && !forestInside(x, z, radius)) return true;
+      if (MAP.cave && !caveInside(x, z, radius + 0.1)) return true;
       if (MAP.kinmen && (!kinmenInside(x, z, radius) || (!kmIgnoreLake && kmInLake(x, z, radius)))) return true;
 
       for (const sp of stonePlatformColliders) {
@@ -11818,6 +11831,861 @@
         addCollider(-2.9, -0.3, 0.5, 1.3); addCollider(2.9, -0.3, 0.5, 1.3); addCollider(0, -1.0, 2.9, 0.35);
       }
     }
+    // ===================== 第六張地圖：廢棄礦坑（班機墜在被落石封死的洞口；救援從洞頂天井垂降）=====================
+    const CAVE = {
+      // 腔室（橢圓）與通道（線段，hw=半寬）。礦坑迷宮：小洞廳＋窄隧道＋死路
+      ch: [
+        { id: "A", cx: -84, cz: 4,   rx: 15, rz: 20, rot: 0,     s: 1 },
+        { id: "B", cx: -50, cz: -46, rx: 11, rz: 9,  rot: 0.3,   s: 2 },
+        { id: "C", cx: -48, cz: 44,  rx: 11, rz: 9,  rot: -0.2,  s: 3 },
+        { id: "D", cx: -4,  cz: 2,   rx: 16, rz: 12, rot: 0.15,  s: 4 },
+        { id: "E", cx: 40,  cz: -46, rx: 12, rz: 9,  rot: -0.25, s: 5 },
+        { id: "F", cx: 46,  cz: 32,  rx: 15, rz: 12, rot: 0.2,   s: 6 },
+        { id: "G", cx: 86,  cz: -8,  rx: 10, rz: 14, rot: 0,     s: 7 },
+        { id: "H", cx: -14, cz: -46, rx: 8,  rz: 6,  rot: 0,     s: 8 },
+        { id: "I", cx: -6,  cz: 50,  rx: 9,  rz: 6,  rot: 0,     s: 9 },
+        { id: "J", cx: -42, cz: 4,   rx: 7,  rz: 7,  rot: 0,     s: 10 },
+        { id: "K2", cx: 24, cz: 8,   rx: 6,  rz: 6,  rot: 0,     s: 11 },
+        { id: "K3", cx: 68, cz: -30, rx: 6,  rz: 6,  rot: 0,     s: 12 },
+        { id: "K4", cx: 70, cz: 14,  rx: 6,  rz: 6,  rot: 0,     s: 13 },
+        { id: "M1", cx: -34, cz: -22, rx: 5.5, rz: 5.5, rot: 0,   s: 14 },
+        { id: "M2", cx: -34, cz: 26, rx: 5.5, rz: 5.5, rot: 0,    s: 15 },
+        { id: "N1", cx: 12,  cz: -44, rx: 6,  rz: 6,  rot: 0,     s: 16 },
+        { id: "N2", cx: 2,   cz: 26,  rx: 6,  rz: 6,  rot: 0,     s: 17 },
+        { id: "X1", cx: -90, cz: -34, rx: 6,  rz: 6,  rot: 0,     s: 18 },
+        { id: "X2", cx: -20, cz: -64, rx: 6,  rz: 5.5, rot: 0,    s: 19 },
+        { id: "X3", cx: 92,  cz: -42, rx: 6,  rz: 6,  rot: 0,     s: 20 },
+        { id: "X4", cx: 36,  cz: 62,  rx: 6,  rz: 5.5, rot: 0,    s: 21 },
+        { id: "X5", cx: 82,  cz: 52,  rx: 6,  rz: 6,  rot: 0,     s: 22 }
+      ],
+      tun: [],
+      sky: [{ x: -50, z: -46 }, { x: 40, z: -46 }, { x: 46, z: 32 }],         // 3 個天坑（都在鐵軌正上方）
+      loop: [[-42, 4], [-4, 2], [24, 8], [46, 32], [70, 14], [86, -8], [68, -30], [40, -46], [12, -44], [-14, -46], [-50, -46], [-34, -22]], // 鐵軌主環（封閉）
+      branch: [[-42, 4], [-72, 4]],                                            // 支線：通往墜機洞口
+      side: [ // 非鐵軌的迷宮通道（含死路）
+        [-42, 4, -34, 26], [-34, 26, -48, 44], [-4, 2, 2, 26], [2, 26, -6, 50], [2, 26, 24, 8], [12, -44, 6, -20], [6, -20, -4, 2], [-48, 44, -6, 50],
+        [-84, -8, -90, -34], [-14, -46, -20, -64], [86, -8, 92, -42], [-6, 50, 36, 62], [46, 32, 82, 52]
+      ],
+      segs: [],
+      cols: [ // 可坍塌的 3 處岔道（都在有替代路線的迷宮側道上：封住後主環與各洞廳仍可繞通）
+        { x: -41, z: 35, ax: -34, az: 26, bx: -48, bz: 44, R: 4.6 }, { x: 13, z: 17, ax: 2, az: 26, bx: 24, bz: 8, R: 4.6 }, { x: 1, z: -9, ax: 6, az: -20, bx: -4, bz: 2, R: 4.6 }
+      ],
+      crawl: [ // 攀爬小通道：3 條，每條連接兩個不同洞廳（走到入口按 [F] 鑽過去，約 0.8 秒）
+        { a: "X1", b: "M1" }, { a: "C", b: "A" }, { a: "X5", b: "G" }
+      ],
+      carts: [],
+      lamps: [
+        { ax: -4, az: 2, th: -2.3 }, { ax: -48, az: 44, th: 0.4 }, { ax: 48, az: 30, th: 2.7 }, { ax: 85, az: -6, th: 3.1 },
+        { ax: 38, az: -44, th: 1.5 }, { ax: -52, az: -44, th: 2.2 }, { ax: -6, az: 50, th: -1.0 }
+      ],
+      grid: null, G: { x0: -116, z0: -86, s: 0.5, nx: 0, nz: 0 },
+      bats: null, fx: null
+    };
+    (function caveBuildGraph() {
+      const L = CAVE.loop;
+      for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length]; CAVE.segs.push([a[0], a[1], b[0], b[1]]); }
+      CAVE.segs.push([CAVE.branch[0][0], CAVE.branch[0][1], CAVE.branch[1][0], CAVE.branch[1][1]]);
+      for (const sg of CAVE.segs) CAVE.tun.push([sg[0], sg[1], sg[2], sg[3], 3.5]);
+      for (const sg of CAVE.side) CAVE.tun.push([sg[0], sg[1], sg[2], sg[3], 3.3]);
+      const at = (i, t) => { const sg = CAVE.segs[i]; return [sg[0] + (sg[2] - sg[0]) * t, sg[1] + (sg[3] - sg[1]) * t, Math.atan2(sg[2] - sg[0], sg[3] - sg[1])]; };
+      CAVE.carts = [at(CAVE.segs.length - 1, 0.45), at(1, 0.72), at(3, 0.7), at(9, 0.48)];
+    })();
+    function caveSdfRaw(x, z) {
+      let best = -99;
+      for (const c of CAVE.ch) {
+        const dx = x - c.cx, dz = z - c.cz;
+        if (Math.abs(dx) > c.rx * 1.3 || Math.abs(dz) > c.rz * 1.3) continue;
+        const cs = Math.cos(-c.rot), sn = Math.sin(-c.rot), lx = dx * cs - dz * sn, lz = dx * sn + dz * cs;
+        const u = lx / c.rx, v = lz / c.rz, d = Math.hypot(u, v), a = Math.atan2(v, u), s = c.s;
+        const e = 1 + 0.075 * Math.sin(2 * a + s * 1.7) + 0.06 * Math.sin(3 * a + s * 2.9) + 0.04 * Math.sin(5 * a + s * 0.9) + 0.025 * Math.sin(8 * a + s * 4.1);
+        const sd = (e - d) * Math.min(c.rx, c.rz);
+        if (sd > best) best = sd;
+      }
+      for (let i = 0; i < CAVE.tun.length; i++) {
+        const t = CAVE.tun[i], ax = t[0], az = t[1], bx = t[2], bz = t[3], vx = bx - ax, vz = bz - az, L2 = vx * vx + vz * vz;
+        let u = ((x - ax) * vx + (z - az) * vz) / L2; u = u < 0 ? 0 : u > 1 ? 1 : u;
+        const d = Math.hypot(x - (ax + vx * u), z - (az + vz * u));
+        const sd = t[4] * (1 + 0.1 * Math.sin(u * 9 + i * 2.3)) - d;
+        if (sd > best) best = sd;
+      }
+      return best;
+    }
+    function caveEnsureSdf() {
+      if (CAVE.grid) return;
+      const G = CAVE.G; G.nx = Math.round(232 / G.s) + 1; G.nz = Math.round(172 / G.s) + 1;
+      const g = new Float32Array(G.nx * G.nz);
+      for (let j = 0; j < G.nz; j++) for (let i = 0; i < G.nx; i++) g[j * G.nx + i] = caveSdfRaw(G.x0 + i * G.s, G.z0 + j * G.s);
+      CAVE.grid = g;
+    }
+    function caveSdf(x, z) {
+      if (!CAVE.grid) caveEnsureSdf();
+      const G = CAVE.G, fx = (x - G.x0) / G.s, fz = (z - G.z0) / G.s;
+      if (fx < 0 || fz < 0 || fx >= G.nx - 1 || fz >= G.nz - 1) return -99;
+      const i = fx | 0, j = fz | 0, tx = fx - i, tz = fz - j, g = CAVE.grid, k = j * G.nx + i;
+      return (g[k] * (1 - tx) + g[k + 1] * tx) * (1 - tz) + (g[k + G.nx] * (1 - tx) + g[k + G.nx + 1] * tx) * tz;
+    }
+    const caveInside = (x, z, m) => caveSdf(x, z) >= m;
+    function caveTunnelDist(x, z) { // 離最近通道中心線的距離（石筍、石柱不擋在通道上）
+      let b = 1e9;
+      for (const t of CAVE.tun) { const vx = t[2] - t[0], vz = t[3] - t[1], L2 = vx * vx + vz * vz; let u = ((x - t[0]) * vx + (z - t[1]) * vz) / L2; u = u < 0 ? 0 : u > 1 ? 1 : u; const d = Math.hypot(x - (t[0] + vx * u), z - (t[1] + vz * u)) - t[4]; if (d < b) b = d; }
+      return b;
+    }
+    function caveRailNearest(x, z) { // 鐵軌圖上最近的點：[px, pz, 距離]
+      let b = 1e9, bx = x, bz = z, bi = 0; const S = CAVE.segs;
+      for (let i = 0; i < S.length; i++) { const sg = S[i], vx = sg[2] - sg[0], vz = sg[3] - sg[1], L2 = vx * vx + vz * vz; let u = ((x - sg[0]) * vx + (z - sg[1]) * vz) / L2; u = u < 0 ? 0 : u > 1 ? 1 : u; const px = sg[0] + vx * u, pz = sg[1] + vz * u, d = Math.hypot(x - px, z - pz); if (d < b) { b = d; bx = px; bz = pz; bi = i; } }
+      return [bx, bz, b, bi];
+    }
+    const caveRailDist = (x, z) => caveRailNearest(x, z)[2];
+    function caveRailSnap(a) { // 礦車只能沿軌道前進／後退；車頭固定朝軌道方向，不跟著搖桿亂轉
+      const r = caveRailNearest(a.x, a.z), sg = CAVE.segs[r[3]]; let tx = sg[2] - sg[0], tz = sg[3] - sg[1]; const L = Math.hypot(tx, tz) || 1; tx /= L; tz /= L;
+      if (a.cartPx !== undefined) { const mv = (r[0] - a.cartPx) * tx + (r[1] - a.cartPz) * tz; if (Math.abs(mv) > 0.02) a.cartHead = mv > 0 ? Math.atan2(tx, tz) : Math.atan2(-tx, -tz); }
+      else if (a.cartHead === undefined || a.cartNew) a.cartHead = Math.atan2(tx, tz);
+      a.cartPx = r[0]; a.cartPz = r[1]; a.x = r[0]; a.z = r[1];
+      let d = a.cartHead - a.rotY; d = Math.atan2(Math.sin(d), Math.cos(d)); a.rotY += d * 0.3;
+    }
+    const caveNse = (x, z) => 0.55 * Math.sin(x * 0.37 + z * 0.21) + 0.4 * Math.sin(x * 0.13 - z * 0.33 + 1.7) + 0.28 * Math.sin(x * 0.71 + z * 0.63 + 0.4) + 0.2 * Math.sin(x * 1.3 - z * 1.1);
+    function caveHeightAt(x, z) {
+      const sd = caveSdf(x, z), n = caveNse(x, z); let t = Math.max(0, Math.min(1, (-sd + 0.1) / 2.4)); t = t * t * (3 - 2 * t);
+      return sd > 0.1 ? 0 : t * (6.4 + n * 1.5) + (sd < -2.6 ? n * 0.4 : 0);
+    }
+    // 依區域自動挑點：離岩壁、鐵軌、天坑夠遠；固定演算法，每台裝置結果一致
+    function cavePick(box, o, taken) {
+      o = o || {}; let best = null;
+      for (let relax = 0; relax < 4 && !best; relax++) {
+        const mSd = (o.sd || 4.6) - relax * 0.5, mRail = (o.rail === undefined ? 4.2 : o.rail) - relax * 0.2;
+        for (let x = box[0]; x <= box[1]; x += 1) for (let z = box[2]; z <= box[3]; z += 1) {
+          const sd = caveSdf(x, z); if (sd < mSd) continue;
+          if (caveRailNearest(x, z)[2] < mRail) continue;
+          if (CAVE.sky.some((k) => Math.hypot(k.x - x, k.z - z) < (o.sky || 9))) continue;
+          if (taken && taken.some((q) => Math.hypot(q[0] - x, q[1] - z) < 12)) continue;
+          const sc = sd + (o.bias ? o.bias(x, z) : 0); if (!best || sc > best[2]) best = [x, z, sc];
+        }
+      }
+      return best || [(box[0] + box[1]) / 2, (box[2] + box[3]) / 2, 0];
+    }
+    const _caveTaken = [];
+    const _caveGraves = [
+      ["cratepile", [-96, -84, -40, -28]], ["cratepile", [-26, -14, -70, -58]], ["cratepile", [86, 98, -48, -36]], ["cratepile", [76, 88, 46, 58]],
+      ["barrelring", [30, 42, 56, 68]], ["barrelring", [-56, -40, 38, 50]], ["barrelring", [-62, -42, -54, -38], { sky: 7 }],
+      ["minecart", [-14, 8, -12, -2]], ["minecart", [50, 62, 36, 44]]
+    ].map(([st, box, op], i) => {
+      const pk = cavePick(box, Object.assign({ sd: 4.8, rail: 4.4 }, op || {}), _caveTaken); _caveTaken.push(pk);
+      const lab = st === "cratepile" ? ["木箱堆", "Crate Stack"] : st === "barrelring" ? ["木桶堆", "Barrel Ring"] : ["廢棄礦車", "Abandoned Mine Cart"];
+      // 轉到「整個結構＋正前方出入口」都在洞內、離岩壁最遠的方向
+      let bestA = 0, bestS = -1e9;
+      for (let k = 0; k < 24; k++) {
+        const a = k * 0.2618, sa = Math.sin(a), ca = Math.cos(a), pt = (lx, lz) => caveSdf(pk[0] + lx * ca + lz * sa, pk[1] - lx * sa + lz * ca);
+        const sc = Math.min(pt(-4.1, 1.4), pt(4.1, 1.4), pt(-4.1, -2.2), pt(4.1, -2.2), pt(0, -2.2), pt(0, 2.6), pt(-1.5, 3.8), pt(1.5, 3.8));
+        if (sc > bestS) { bestS = sc; bestA = a; }
+      }
+      return { x: pk[0], z: pk[1], rotY: bestA, capacity: 2, style: st, label: lab[0], labelEn: lab[1] };
+    });
+    MAP_DEFS.cave = {
+      id: "cave",
+      cave: true,
+      river: { a1: 0, f1: 0.05, a2: 0, f2: 0.05, hw: 0, hwA: 0, hwF: 0.05, hwP: 0 },
+      bridges: [],
+      wreck: { x: -86, z: 6, rotY: -0.3 },
+      graves: _caveGraves,
+      crashSpots: [
+        { x: -78, z: -4 }, { x: -76, z: 12 }, { x: -90, z: 14 }, { x: -92, z: -2 }, { x: -86, z: 18 }, { x: -74, z: 6 }, { x: -80, z: -6 }
+      ],
+      homeSectors: [
+        { x: -56, z: -42 }, { x: -48, z: 44 }, { x: -4, z: -8 }, { x: 34, z: -42 }, { x: 56, z: 36 }, { x: 84, z: -2 }, { x: -14, z: -46 }, { x: -6, z: 50 }
+      ],
+      beaconZones: [
+        { xMin: -14, xMax: 8, zMin: -8, zMax: 10, fallbackX: -2, fallbackZ: -4, label: "大廳 GPS", labelEn: "Great Hall GPS" },
+        { xMin: -56, xMax: -40, zMin: 38, zMax: 50, fallbackX: -50, fallbackZ: 44, label: "水晶長廊 GPS", labelEn: "Crystal Gallery GPS" },
+        { xMin: 30, xMax: 50, zMin: -52, zMax: -40, fallbackX: 34, fallbackZ: -42, label: "蝙蝠洞 GPS", labelEn: "Bat Cavern GPS" },
+        { xMin: 52, xMax: 58, zMin: 26, zMax: 38, fallbackX: 55, fallbackZ: 36, label: "舊礦營地 GPS", labelEn: "Old Mine Camp GPS" },
+        { xMin: -62, xMax: -52, zMin: -52, zMax: -40, fallbackX: -58, fallbackZ: -44, label: "蘑菇洞 GPS", labelEn: "Mushroom Grotto GPS" }
+      ],
+      killerFallback: { x: -2, z: -4 },
+      sky: { 0x0c171d: 0x03060b, 0x0f1d24: 0x03060b, 0x1b2621: 0x050a10, 0x1f2c26: 0x050a10, 0x132019: 0x03060b, 0x15221b: 0x050a12 }
+    };
+    let _caveGlowTex = null;
+    function caveGlowTex() {
+      if (_caveGlowTex) return _caveGlowTex;
+      const c = document.createElement("canvas"); c.width = c.height = 64; const q = c.getContext("2d"), g = q.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.35, "rgba(255,255,255,0.35)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      q.fillStyle = g; q.fillRect(0, 0, 64, 64); _caveGlowTex = new THREE.CanvasTexture(c); return _caveGlowTex;
+    }
+    function caveGetMats() {
+      if (CAVE.mats) return CAVE.mats;
+      const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.95 }, o));
+      CAVE.mats = {
+        rock: std({ color: 0x4a4a52 }), rockD: std({ color: 0x2c2e36 }), wet: std({ color: 0x3a4650, roughness: 0.5 }),
+        wood: std({ color: 0x6b4a2b }), woodD: std({ color: 0x3f2c1a }), iron: std({ color: 0x55585e, metalness: 0.6, roughness: 0.5 }), rust: std({ color: 0x7a4326, metalness: 0.3 }),
+        fungus: std({ color: 0x1b6b5c, emissive: 0x2fe0b0, emissiveIntensity: 0.8 }), fungus2: std({ color: 0x3d5fa8, emissive: 0x5aa0ff, emissiveIntensity: 0.8 }),
+        crystal: std({ color: 0x6f4fd1, emissive: 0x8d6bff, emissiveIntensity: 1.0, roughness: 0.25 }), crystal2: std({ color: 0x4fb6d1, emissive: 0x4fe0ff, emissiveIntensity: 0.9, roughness: 0.25 }),
+        fern: std({ color: 0x2f6f3c, roughness: 0.9, side: THREE.DoubleSide }), bone: std({ color: 0xcfc6ae })
+      };
+      return CAVE.mats;
+    }
+    // 岩壁高度場：可走區域為平地，邊界外陡升成岩壁（暗霧蓋住遠處）
+    let _caveFernGeo = null;
+    function caveFernGeo() { // 蕨叢：6 片向外彎的細長葉片
+      if (_caveFernGeo) return _caveFernGeo; const P = [], N = [], I = []; let base = 0;
+      for (let k = 0; k < 6; k++) {
+        const pl = new THREE.PlaneGeometry(0.26, 1.5, 1, 5); pl.translate(0, 0.75, 0);
+        const pa = pl.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), w = pa.getX(i) * (1 - y / 1.7); pa.setX(i, w); pa.setZ(i, y * y * 0.32); }
+        pl.rotateX(-0.35 - (k % 2) * 0.25); pl.rotateY(k * 1.0472 + 0.3); pl.computeVertexNormals();
+        const pp = pl.attributes.position, ii = pl.index.array; for (let i = 0; i < pp.count; i++) P.push(pp.getX(i), pp.getY(i), pp.getZ(i)); for (let i = 0; i < ii.length; i++) I.push(ii[i] + base); base += pp.count;
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); _caveFernGeo = g; return g;
+    }
+    function caveBuildTerrain(worldGroup) {
+      const X0 = -116, X1 = 116, Z0 = -86, Z1 = 86, S = 1, nx = Math.round((X1 - X0) / S) + 1, nz = Math.round((Z1 - Z0) / S) + 1;
+      const pos = new Float32Array(nx * nz * 3), col = new Float32Array(nx * nz * 3), idx = new Uint32Array((nx - 1) * (nz - 1) * 6);
+      let p = 0;
+      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+        const x = X0 + i * S, z = Z0 + j * S, sd = caveSdf(x, z), n = caveNse(x, z), h = caveHeightAt(x, z);
+        pos[p] = x; pos[p + 1] = h; pos[p + 2] = z;
+        let r, g, b;
+        if (h <= 0.001) { const wet = Math.max(0, 1 - sd / 4); r = 0.2 + n * 0.03 - wet * 0.03; g = 0.19 + n * 0.03 - wet * 0.02; b = 0.2 + n * 0.035; }
+        else if (sd > -2.6) { const k = 0.85 + n * 0.12; r = 0.17 * k; g = 0.17 * k; b = 0.2 * k; }
+        else { r = 0.1 + n * 0.015; g = 0.105 + n * 0.015; b = 0.13 + n * 0.02; }
+        col[p] = r; col[p + 1] = g; col[p + 2] = b; p += 3;
+      }
+      let q = 0;
+      for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1; idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d; }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0.02 })); mesh.receiveShadow = true; worldGroup.add(mesh);
+    }
+    function buildCaveHideModel(gv, grp, addCollider) {
+      const M = caveGetMats(), st = gv.style;
+      const rock = (mat, sx, sy, sz, x, y, z, rx, ry, rz) => { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); m.castShadow = true; m.receiveShadow = true; grp.add(m); return m; };
+      const box = (mat, sx, sy, sz, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.position.set(x, y, z); m.rotation.y = ry || 0; m.castShadow = true; m.receiveShadow = true; grp.add(m); };
+      const crate = (x, y, z, sx, sy, sz, ry, mat) => box(mat || M.wood, sx, sy, sz, x, y, z, ry);
+      if (st === "cratepile") { // 木箱堆：左右兩疊＋後排木箱圍成 U 形，正面敞開（碰撞離站位 0.6 公尺以上，不會卡住）
+        for (const sx of [-1, 1]) { crate(sx * 2.3, 0.45, -0.1, 1.0, 0.9, 1.0, 0.08 * sx); crate(sx * 2.3, 1.3, -0.1, 0.9, 0.8, 0.9, -0.1 * sx, M.woodD); crate(sx * 2.3, 0.45, 0.9, 0.9, 0.9, 0.9, 0.2 * sx); }
+        for (const x of [-1.1, 0, 1.1]) crate(x, 0.5, -1.5, 1.0, 1.0, 1.0, 0.04 * x); crate(0.4, 1.4, -1.5, 0.9, 0.8, 0.9, 0.15, M.woodD);
+        box(M.iron, 0.05, 0.9, 1.02, -2.82, 0.45, -0.1); box(M.iron, 0.05, 0.9, 1.02, 2.82, 0.45, -0.1);
+        addCollider(-2.3, 0.4, 0.55, 1.4); addCollider(2.3, 0.4, 0.55, 1.4); addCollider(0, -1.5, 1.7, 0.55);
+      } else if (st === "barrelring") { // 木桶堆：一圈木桶圍住一小塊空地
+        const barrel = (x, z, h) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, h, 12), M.woodD); m.position.set(x, h / 2, z); m.castShadow = true; m.receiveShadow = true; grp.add(m); for (const y of [0.25 * h, 0.75 * h]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.53, 0.53, 0.06, 12), M.iron); r.position.set(x, y, z); grp.add(r); } };
+        for (const sx of [-1, 1]) { barrel(sx * 2.3, -0.5, 1.1); barrel(sx * 2.3, 0.6, 1.0); }
+        for (const x of [-1.1, 0, 1.1]) barrel(x, -1.5, x === 0 ? 1.3 : 1.05);
+        addCollider(-2.3, 0.05, 0.55, 1.15); addCollider(2.3, 0.05, 0.55, 1.15); addCollider(0, -1.5, 1.7, 0.55);
+      } else { // minecart：廢棄礦車翻倒在軌道旁，木樑撐住一側
+        box(M.woodD, 5.2, 0.18, 2.6, 0, 0.1, 0);
+        box(M.rust, 4.6, 1.3, 0.18, 0, 0.9, -1.35); box(M.rust, 0.18, 1.3, 2.6, -2.35, 0.9, 0); box(M.rust, 0.18, 1.3, 2.6, 2.35, 0.9, 0);
+        box(M.iron, 4.8, 0.14, 0.22, 0, 1.58, -1.35); box(M.iron, 0.22, 0.14, 2.7, -2.35, 1.58, 0); box(M.iron, 0.22, 0.14, 2.7, 2.35, 1.58, 0);
+        for (const sx of [-1.9, 1.9]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.16, 12), M.iron); w.rotation.z = Math.PI / 2; w.position.set(sx, 0.42, -1.55); grp.add(w); }
+        box(M.wood, 0.3, 2.6, 0.3, -2.9, 1.3, 0.9); box(M.wood, 0.3, 2.6, 0.3, 2.9, 1.3, 0.9); box(M.wood, 6.0, 0.28, 0.3, 0, 2.6, 0.9);
+        addCollider(-2.4, 0, 0.3, 1.4); addCollider(2.4, 0, 0.3, 1.4); addCollider(0, -1.4, 2.5, 0.3);
+      }
+    }
+    function kmMakeCartGroup(ci) {
+      const M = caveGetMats(), g = new THREE.Group();
+      const bx = (m, sx, sy, sz, x, y, z) => { const me = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); me.position.set(x, y, z); me.castShadow = true; g.add(me); };
+      bx(M.woodD, 1.5, 0.12, 2.3, 0, 0.42, -0.1); bx(M.rust, 1.56, 0.55, 0.1, 0, 0.78, -1.2); bx(M.rust, 0.1, 0.55, 2.2, -0.78, 0.78, -0.1); bx(M.rust, 0.1, 0.55, 2.2, 0.78, 0.78, -0.1);
+      bx(M.rust, 1.56, 0.5, 0.1, 0, 0.74, 1.0); bx(M.iron, 1.62, 0.07, 0.12, 0, 1.06, -1.2); bx(M.iron, 0.12, 0.07, 2.3, -0.8, 1.06, -0.1); bx(M.iron, 0.12, 0.07, 2.3, 0.8, 1.06, -0.1);
+      bx(M.wood, 0.7, 0.1, 0.5, 0, 0.55, -0.35);
+      for (const sx of [-0.62, 0.62]) for (const z of [-0.7, 0.7]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 10), M.iron); w.rotation.z = Math.PI / 2; w.position.set(sx, 0.22, z); g.add(w); }
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd98a })); lamp.position.set(0, 0.95, 1.08); g.add(lamp);
+      return g;
+    }
+    function caveBuildCarts(worldGroup) {
+      kmBikes = [];
+      CAVE.carts.forEach(([x, z, ry], i) => {
+        const grp = kmMakeCartGroup(i); grp.position.set(x, 0, z); grp.rotation.y = ry; worldGroup.add(grp);
+        kmBikes.push({ i, x, z, rot: ry, state: "parked", fuel: ARCH_TRUCK.fuelSec - 2, rider: null, grp, ci: i, kind: "truck", sub: "cart", speed: 16.5 });
+      });
+    }
+    function buildCaveWorld(env) {
+      const { worldGroup, obstacles } = env, M = caveGetMats(), R = kmRng(60606), rr = (a, b) => a + R() * (b - a);
+      if (CAVE.cols.some((c) => c.done)) CAVE.grid = null; CAVE.cols.forEach((c) => { c.done = false; }); CAVE.collAnim = []; CAVE.levers = []; CAVE.crawls = []; CAVE.holes = [];
+      caveEnsureSdf(); CAVE.bats = null;
+      caveBuildTerrain(worldGroup);
+      const circ = (x, z, r, kind) => obstacles.push({ shape: "circle", x, z, r, kind: kind || "cave_rock" });
+      const wk = MAP.wreck, graves = MAP.graves;
+      const free = (x, z, m, tunClear, extra) => {
+        if (!caveInside(x, z, m)) return false;
+        if (tunClear && caveTunnelDist(x, z) < tunClear) return false;
+        if (caveRailDist(x, z) < 3.2) return false;
+        if (CAVE.sky.some((s) => Math.hypot(s.x - x, s.z - z) < 8.5)) return false;
+        if (Math.hypot(x - wk.x, z - wk.z) < 14) return false;
+        if (graves.some((g) => Math.hypot(g.x - x, g.z - z) < 6.5)) return false;
+        if (MAP.crashSpots.some((c) => Math.hypot(c.x - x, c.z - z) < 4)) return false;
+        if (MAP.homeSectors.some((h) => Math.hypot(h.x - x, h.z - z) < 4.5)) return false;
+        return !(extra && extra(x, z));
+      };
+      // 洞口落石堆：把班機撞進來後塌下的岩石把出口封死
+      for (const [x, z, r] of [[-98.2, -2, 2.6], [-98.6, 3.2, 2.9], [-98.4, 8.6, 2.7], [-97.2, 13, 2.2], [-96.4, -7, 2.0]]) {
+        const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), M.rock); m.position.set(x, r * 0.8, z); m.scale.set(1, 1.15, 1.05); m.rotation.set(R() * 3, R() * 3, R() * 3); m.castShadow = true; worldGroup.add(m); circ(x, z, r * 0.8, "cave_rock");
+      }
+      // 石柱與大岩：當掩體，只放在腔室內、避開通道與關鍵點
+      let nPillar = 0, nTry = 0;
+      const pil = [];
+      while (nPillar < 14 && nTry++ < 1500) {
+        const x = rr(-98, 98), z = rr(-70, 70), r = rr(0.9, 1.8);
+        if (!free(x, z, r + 3.0, 6.0)) continue;
+        if (pil.some((p) => Math.hypot(p[0] - x, p[1] - z) < 7)) continue;
+        pil.push([x, z, r]); nPillar++;
+        const h = rr(3.2, 6.0), m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.72, r * 1.1, h, 7), R() < 0.5 ? M.rock : M.rockD); m.position.set(x, h / 2, z); m.rotation.y = R() * 6; m.castShadow = true; worldGroup.add(m);
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.72, h * 0.28, 7), M.rockD); cap.position.set(x, h + h * 0.12, z); worldGroup.add(cap);
+        circ(x, z, r * 0.95, "cave_pillar");
+      }
+      // 石筍（小）：一半有碰撞、一半只是裝飾
+      const stalG = new THREE.ConeGeometry(1, 1, 6), stalI = new THREE.InstancedMesh(stalG, M.rock, 70), o3 = new THREE.Object3D(); let ns = 0, st = 0;
+      while (ns < 70 && st++ < 2400) {
+        const x = rr(-100, 100), z = rr(-72, 72), solid = ns % 3 === 0;
+        if (!free(x, z, solid ? 3.0 : 1.2, solid ? 6.0 : 0)) continue;
+        const r = rr(0.35, 0.8), h = rr(0.9, 2.6);
+        o3.position.set(x, h / 2, z); o3.rotation.set(0, R() * 6, 0); o3.scale.set(r, h, r); o3.updateMatrix(); stalI.setMatrixAt(ns++, o3.matrix);
+        if (solid) circ(x, z, r * 0.9, "cave_stalag");
+      }
+      stalI.count = ns; stalI.instanceMatrix.needsUpdate = true; stalI.castShadow = true; worldGroup.add(stalI);
+      // 小石塊（地面質感）
+      const pebI = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), M.rockD, 420); let npb = 0, tp = 0;
+      while (npb < 420 && tp++ < 3000) { const x = rr(-100, 100), z = rr(-72, 72); if (!caveInside(x, z, 0.6)) continue; const s = rr(0.08, 0.3); o3.position.set(x, s * 0.4, z); o3.rotation.set(R() * 3, R() * 3, R() * 3); o3.scale.set(s * 1.4, s * 0.7, s); o3.updateMatrix(); pebI.setMatrixAt(npb++, o3.matrix); }
+      pebI.count = npb; pebI.instanceMatrix.needsUpdate = true; worldGroup.add(pebI);
+      // 發光菌：蘑菇洞（B）有一片大型發光蘑菇，其餘腔室邊緣散布小蘑菇
+      const capG = new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), stemG = new THREE.CylinderGeometry(0.14, 0.2, 1, 6);
+      const NF = 40, capI = new THREE.InstancedMesh(capG, M.fungus, NF), capI2 = new THREE.InstancedMesh(capG, M.fungus2, NF), stemI = new THREE.InstancedMesh(stemG, M.bone, NF * 2); let nf1 = 0, nf2 = 0, nst = 0, tf = 0;
+      const halos = [];
+      const addMush = (x, z, s, alt) => {
+        const im = alt ? capI2 : capI, k = alt ? nf2++ : nf1++;
+        o3.position.set(x, s * 0.9, z); o3.rotation.set(0, 0, 0); o3.scale.set(s * 0.75, s * 0.45, s * 0.75); o3.updateMatrix(); im.setMatrixAt(k, o3.matrix);
+        o3.position.set(x, s * 0.45, z); o3.scale.set(s, s * 0.9, s); o3.updateMatrix(); stemI.setMatrixAt(nst++, o3.matrix);
+      };
+      for (let c = 0, tc2 = 0; c < 9 && tc2++ < 3000;) { // 9 小叢，貼著岩壁角落（不是到處都是）
+        const cx = rr(-98, 98), cz = rr(-70, 70), sd = caveSdf(cx, cz);
+        if (sd < 1.2 || sd > 3.0 || caveRailDist(cx, cz) < 3.0 || graves.some((g) => Math.hypot(g.x - cx, g.z - cz) < 6) || CAVE.sky.some((s) => Math.hypot(s.x - cx, s.z - cz) < 7) || Math.hypot(cx - wk.x, cz - wk.z) < 14) continue; c++;
+        for (let k = 0; k < 4; k++) { const x = cx + rr(-0.9, 0.9), z = cz + rr(-0.9, 0.9); if (caveInside(x, z, 0.8)) addMush(x, z, rr(0.25, 0.6), R() < 0.3); }
+      }
+      capI.count = nf1; capI2.count = nf2; stemI.count = nst; for (const im of [capI, capI2, stemI]) { im.instanceMatrix.needsUpdate = true; worldGroup.add(im); }
+      // 巨大發光蘑菇（有碰撞，B 腔室）與光暈
+      let ng = 0, tg = 0; const cb = CAVE.ch[1];
+      while (ng < 4 && tg++ < 500) {
+        const x = cb.cx + rr(-9, 9), z = cb.cz + rr(-7, 7);
+        if (!free(x, z, 3.2, 5.0) || pil.some((p) => Math.hypot(p[0] - x, p[1] - z) < 5)) continue;
+        const s = rr(1.4, 2.2), stem = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * s, 0.4 * s, 2.2 * s, 8), M.bone); stem.position.set(x, 1.1 * s, z); worldGroup.add(stem);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(1.5 * s, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), ng % 2 ? M.fungus2 : M.fungus); cap.position.set(x, 2.1 * s, z); cap.scale.y = 0.55; worldGroup.add(cap);
+        circ(x, z, 0.5 * s, "cave_mush"); halos.push([x, 2.3 * s, z, ng % 2 ? 0x5aa0ff : 0x2fe0b0, 3.4 * s]); ng++;
+      }
+      // 水晶：水晶長廊（C）
+      const crG = new THREE.ConeGeometry(0.3, 1, 5), crI = new THREE.InstancedMesh(crG, M.crystal, 70), crI2 = new THREE.InstancedMesh(crG, M.crystal2, 70); let nc1 = 0, nc2 = 0, tc = 0; const cc = CAVE.ch[2];
+      while (nc1 + nc2 < 34 && tc++ < 3000) {
+        const x = cc.cx + rr(-9, 9), z = cc.cz + rr(-7, 7); if (!caveInside(x, z, 0.9) || caveSdf(x, z) > 6 || graves.some((g) => Math.hypot(g.x - x, g.z - z) < 4.5) || caveTunnelDist(x, z) < 1.5) continue;
+        const h = rr(0.5, 1.9), alt = R() < 0.45, im = alt ? crI2 : crI;
+        if ((alt ? nc2 : nc1) >= 70) continue; o3.position.set(x, h * 0.45, z); o3.rotation.set((R() - 0.5) * 0.5, R() * 6, (R() - 0.5) * 0.5); o3.scale.set(rr(0.7, 1.4), h, rr(0.7, 1.4)); o3.updateMatrix(); im.setMatrixAt(alt ? nc2++ : nc1++, o3.matrix);
+        if (R() < 0.08 && halos.length < 12) halos.push([x, h * 0.7, z, alt ? 0x4fe0ff : 0x8d6bff, 3.6]);
+      }
+      crI.count = nc1; crI2.count = nc2; for (const im of [crI, crI2]) { im.instanceMatrix.needsUpdate = true; worldGroup.add(im); }
+      // 光暈（精靈，共用貼圖）
+      const gt = caveGlowTex();
+      for (const [x, y, z, c, sc] of halos) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: c, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.set(x, y, z); sp.scale.set(sc, sc, 1); worldGroup.add(sp); }
+      // 軌道（雙軌＋枕木）：主環＋支線，全部連貫
+      {
+        const sl = [];
+        for (const sg of CAVE.segs) {
+          const ax = sg[0], az = sg[1], bx = sg[2], bz = sg[3], L = Math.hypot(bx - ax, bz - az), ang = Math.atan2(bx - ax, bz - az);
+          const cx = (ax + bx) / 2, cz = (az + bz) / 2;
+          for (const o of [-0.5, 0.5]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, L + 0.3), M.iron); m.position.set(cx + Math.cos(ang) * o, 0.12, cz - Math.sin(ang) * o); m.rotation.y = ang; worldGroup.add(m); }
+          for (let d = 0.4; d < L; d += 1.7) sl.push([ax + (bx - ax) * d / L, az + (bz - az) * d / L, ang]);
+        }
+        const slI = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.07, 0.22), M.woodD, sl.length);
+        sl.forEach(([x, z, a], k) => { o3.position.set(x, 0.05, z); o3.rotation.set(0, a, 0); o3.scale.set(1, 1, 1); o3.updateMatrix(); slI.setMatrixAt(k, o3.matrix); });
+        slI.instanceMatrix.needsUpdate = true; worldGroup.add(slI);
+      }
+      // 礦坑木支架：每隔一段在隧道兩側立柱＋橫樑（柱腳埋在岩壁坡腳，玩家碰不到，不擋路）
+      {
+        const posts = [], beams = [];
+        for (const t of CAVE.tun) {
+          const dx = t[2] - t[0], dz = t[3] - t[1], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, nx = -uz, nz = ux;
+          for (let d = 9; d < L - 6; d += 13) {
+            const cx = t[0] + ux * d, cz = t[1] + uz * d; if (!caveInside(cx, cz, 2.6) || caveTunnelDist(cx, cz) > 0.2 && caveSdf(cx, cz) < 3) continue;
+            const edge = (sgn) => { let k = 0; while (k < 8 && caveSdf(cx + nx * sgn * k, cz + nz * sgn * k) > 0.25) k += 0.1; return k; };
+            const kL = edge(1), kR = edge(-1); if (kL > 7 || kR > 7) continue;
+            posts.push([cx + nx * (kL - 0.15), cz + nz * (kL - 0.15)], [cx - nx * (kR - 0.15), cz - nz * (kR - 0.15)]);
+            beams.push([cx + nx * (kL - kR) / 2, cz + nz * (kL - kR) / 2, kL + kR, Math.atan2(nx, nz)]);
+          }
+        }
+        const pI = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 4.4, 0.3), M.wood, Math.max(1, posts.length)), bI = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.3, 0.34), M.woodD, Math.max(1, beams.length));
+        posts.forEach(([x, z], k) => { o3.position.set(x, 2.0, z); o3.rotation.set(0, 0, 0); o3.scale.set(1, 1, 1); o3.updateMatrix(); pI.setMatrixAt(k, o3.matrix); });
+        beams.forEach(([x, z, w, ang], k) => { o3.position.set(x, 3.9, z); o3.rotation.set(0, ang - Math.PI / 2, 0); o3.scale.set(w, 1, 1); o3.updateMatrix(); bI.setMatrixAt(k, o3.matrix); });
+        pI.count = posts.length; bI.count = beams.length; pI.castShadow = bI.castShadow = true; worldGroup.add(pI); worldGroup.add(bI);
+      }
+      // 木箱與木桶（礦坑雜物，可當掩體）
+      {
+        const crG = new THREE.BoxGeometry(1, 1, 1), crI = new THREE.InstancedMesh(crG, M.wood, 30); let nCr = 0, tCr = 0;
+        while (nCr < 26 && tCr++ < 2500) {
+          const x = rr(-98, 98), z = rr(-70, 70);
+          if (!free(x, z, 2.2, 0) || caveSdf(x, z) > 4.5 || caveRailNearest(x, z)[2] < 3.0) continue;
+          const sz = rr(0.9, 1.5); o3.position.set(x, sz / 2, z); o3.rotation.set(0, R() * 6, 0); o3.scale.set(sz, sz, sz); o3.updateMatrix(); crI.setMatrixAt(nCr++, o3.matrix);
+          circ(x, z, sz * 0.62, "cave_crate");
+        }
+        crI.count = nCr; crI.instanceMatrix.needsUpdate = true; crI.castShadow = true; worldGroup.add(crI);
+      }
+      // 天井（洞頂洞口）：月光柱＋地面光斑＋周圍蕨類藤蔓
+      CAVE.skyObjs = [];
+      CAVE.sky.forEach((s, i) => {
+        const beam = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 5.6, 22, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0x9fc4ff, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+        beam.position.set(s.x, 11, s.z); worldGroup.add(beam);
+        { const N = 70, pp = new Float32Array(N * 3); for (let k = 0; k < N; k++) { const a = R() * 6.283, d = Math.sqrt(R()) * 4.6; pp[k * 3] = s.x + Math.cos(a) * d; pp[k * 3 + 1] = 1 + R() * 20; pp[k * 3 + 2] = s.z + Math.sin(a) * d; } const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); worldGroup.add(new THREE.Points(pg, new THREE.PointsMaterial({ map: gt, color: 0xdfeaff, size: 0.45, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }))); }
+        const spot = new THREE.Mesh(new THREE.CircleGeometry(6.4, 32), new THREE.MeshBasicMaterial({ map: gt, color: 0xa9c8ff, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending }));
+        spot.rotation.x = -Math.PI / 2; spot.position.set(s.x, 0.06, s.z); worldGroup.add(spot);
+        CAVE.skyObjs.push({ beam, spot });
+        const fernI = new THREE.InstancedMesh(caveFernGeo(), M.fern, 12); let nfr = 0;
+        for (let c = 0, tr = 0; c < 3 && tr < 400; tr++) { // 3 小叢，貼著岩壁角落
+          const a = R() * 6.283, d = rr(4.5, 9), cx = s.x + Math.cos(a) * d, cz = s.z + Math.sin(a) * d, sd = caveSdf(cx, cz);
+          if (sd < 1.4 || sd > 3.2 || caveRailNearest(cx, cz)[2] < 3.0) continue; c++;
+          for (let k = 0; k < 4; k++) { const x = cx + rr(-0.8, 0.8), z = cz + rr(-0.8, 0.8); if (!caveInside(x, z, 0.8)) continue; const h = rr(0.7, 1.1); o3.position.set(x, 0, z); o3.rotation.set(0, R() * 6, 0); o3.scale.set(h, h, h); o3.updateMatrix(); fernI.setMatrixAt(nfr++, o3.matrix); }
+        }
+        fernI.count = nfr; fernI.instanceMatrix.needsUpdate = true; worldGroup.add(fernI);
+      });
+      // 洞頂螢火蟲幼蟲：只在蘑菇洞與水晶長廊（少量，其他地方保持黑暗）
+      {
+        const N = 80, pp = new Float32Array(N * 3); let n = 0, t2 = 0;
+        while (n < N && t2++ < 4000) { const c = CAVE.ch[n % 2 ? 1 : 2], x = c.cx + rr(-c.rx, c.rx), z = c.cz + rr(-c.rz, c.rz); if (!caveInside(x, z, 0.5)) continue; pp[n * 3] = x; pp[n * 3 + 1] = rr(3.2, 6.0); pp[n * 3 + 2] = z; n++; }
+        const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pp.subarray(0, n * 3), 3));
+        const pts = new THREE.Points(pg, new THREE.PointsMaterial({ map: gt, color: 0x7fd8ff, size: 0.5, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })); worldGroup.add(pts); CAVE.worms = pts;
+      }
+      caveBuildCarts(worldGroup);
+      caveBuildBats(worldGroup);
+      caveBuildLamps(worldGroup);
+    }
+    // ===== 蝙蝠：在洞頂盤旋；有人在附近奔跑會驚飛（只是視覺與聲音提示）=====
+    function caveBuildBats(worldGroup) {
+      const roosts = [{ x: 40, z: -46, n: 10 }, { x: -48, z: 44, n: 6 }, { x: -84, z: 4, n: 6 }];
+      const N = roosts.reduce((a, r) => a + r.n, 0), g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([-0.3, 0, 0, 0, 0, -0.18, 0, 0, 0.12, 0.3, 0, 0, 0, 0, 0.12, 0, 0, -0.18]), 3)); g.computeVertexNormals();
+      const im = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0x15161b, side: THREE.DoubleSide }), N); im.frustumCulled = false; worldGroup.add(im);
+      const bats = []; roosts.forEach((r, ri) => { for (let k = 0; k < r.n; k++) bats.push({ ri, a: Math.random() * 6.283, rad: 3 + Math.random() * 6, y: 3.8 + Math.random() * 2, sp: (0.7 + Math.random() * 0.7) * (Math.random() < 0.5 ? -1 : 1), ph: Math.random() * 6 }); });
+      CAVE.bats = { im, bats, roosts: roosts.map((r) => ({ x: r.x, z: r.z, flee: 0, cd: 0 })) };
+    }
+    function updateCaveBats(dt) {
+      const B = CAVE.bats; if (!B) return;
+      const o = (updateCaveBats._o = updateCaveBats._o || new THREE.Object3D());
+      B.roosts.forEach((r) => {
+        r.flee = Math.max(0, r.flee - dt); r.cd = Math.max(0, r.cd - dt);
+        if (r.flee <= 0 && r.cd <= 0) for (const a of actors) { if (a.isGhost || a.caught || a.hidingInGrave || (a.currentSpeed || 0) < 6.2) continue; if (Math.hypot(a.x - r.x, a.z - r.z) < 13) { r.flee = 4.5; r.cd = 14; if (player && Math.hypot(r.x - player.x, r.z - player.z) < 34) sound.fx(2600, 1500, 0.18, "sine", 0.05); break; } }
+      });
+      B.bats.forEach((b, i) => {
+        const R = B.roosts[b.ri], f = R.flee > 0 ? 1 : 0; b.a += dt * b.sp * (1 + f * 1.8); b.ph += dt * (14 + f * 8);
+        const rad = b.rad * (1 + f * 1.7), x = R.x + Math.cos(b.a) * rad, z = R.z + Math.sin(b.a) * rad * 0.8;
+        o.position.set(x, b.y + Math.sin(b.ph * 0.2) * 0.3 + f * 1.2, z); o.rotation.set(0, -b.a + (b.sp > 0 ? Math.PI : 0), 0); o.scale.set(1, 1, 1); o.updateMatrix();
+        // 拍翅：沿 x 軸縮放 y 方向由旋轉模擬
+        o.rotation.z = Math.sin(b.ph) * 0.7; o.updateMatrix(); B.im.setMatrixAt(i, o.matrix);
+      });
+      B.im.instanceMatrix.needsUpdate = true;
+    }
+
+
+    // ===== 炸藥（廢棄礦坑專屬道具）：丟出 → 落地引信約 0.6 秒 → 小爆炸，3 公尺內逃犯暈眩 1 秒 =====
+    const DYN = { fly: 0.5, fuse: 0.6, radius: 3.0, stun: 1.0, range: 8.0, aim: 11.0 };
+    let dynamites = [], dynFx = [], _dynGeo = null;
+    function caveSpawnDynamite() {
+      const ids = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "N1", "N2", "X1", "X2", "X3", "X4", "X5"], pts = [];
+      for (const id of ids) {
+        const c = CAVE.ch.find((q) => q.id === id); if (!c) continue;
+        for (let t = 0; t < 16; t++) {
+          const x = c.cx + (Math.random() * 2 - 1) * c.rx * 0.6, z = c.cz + (Math.random() * 2 - 1) * c.rz * 0.6;
+          if (caveSdf(x, z) < 2.8 || caveRailNearest(x, z)[2] < 2.4 || isWorldPointBlocked(x, z, 1.0)) continue;
+          if (MAP.graves.some((g) => Math.hypot(g.x - x, g.z - z) < 6.5) || Math.hypot(x - MAP.wreck.x, z - MAP.wreck.z) < 12) continue;
+          pts.push([x, z]); break;
+        }
+      }
+      for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
+      pts.slice(0, 5).forEach(([x, z]) => createGroundItemMesh("dynamite", x, z));
+    }
+    function dynLanding(a) { // 有視線的最近逃犯 → 直接丟到他腳邊；否則朝面向丟 8 公尺（遇牆停下）
+      let bk = null, bd = DYN.aim;
+      for (const k of actors) { if (k.side !== "killer" || k.caught || k.isGhost) continue; const d = Math.hypot(k.x - a.x, k.z - a.z); if (d < bd && d > 0.4 && hasLineOfSight(a.x, a.z, k.x, k.z, 0.3)) { bd = d; bk = k; } }
+      if (bk) { a.rotY = Math.atan2(bk.x - a.x, bk.z - a.z); return { x: bk.x, z: bk.z }; }
+      const dx = Math.sin(a.rotY), dz = Math.cos(a.rotY); let d = 0;
+      for (let st = 0.5; st <= DYN.range; st += 0.5) { if (isWorldPointBlocked(a.x + dx * st, a.z + dz * st, 0.3)) break; d = st; }
+      return { x: a.x + dx * d, z: a.z + dz * d };
+    }
+    function dynVol(x, z) { return player ? Math.max(0.15, 1 - Math.hypot(x - player.x, z - player.z) / 48) : 0.6; }
+    function dynStart(x0, z0, x1, z1, owner, authority) {
+      if (!_dynGeo) _dynGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.42, 8);
+      const g = new THREE.Group(), red = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.6, emissive: 0x000000 });
+      for (const [x, z] of [[-0.1, 0], [0.1, 0], [0, 0.12]]) { const c = new THREE.Mesh(_dynGeo, red); c.rotation.z = Math.PI / 2; c.position.set(x, z > 0 ? 0.1 : 0, z); g.add(c); }
+      const spark = new THREE.Sprite(new THREE.SpriteMaterial({ map: caveGlowTex(), color: 0xffc060, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); spark.scale.set(0.7, 0.7, 1); spark.position.set(0.25, 0.25, 0); g.add(spark);
+      g.position.set(x0, 1.2, z0); propFxGroup.add(g);
+      const d = { x0, z0, x1, z1, t: 0, fly: DYN.fly + Math.hypot(x1 - x0, z1 - z0) * 0.02, fuse: DYN.fuse, g, red, spark, owner, authority, landed: false, tick: 0 };
+      dynamites.push(d);
+      sound.fx(720, 260, 0.2, "triangle", 0.28 * dynVol(x0, z0)); // 丟出的破空聲
+      if (authority && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "dyn", x0: +x0.toFixed(2), z0: +z0.toFixed(2), x1: +x1.toFixed(2), z1: +z1.toFixed(2) });
+    }
+    function dynBoom(d) {
+      const x = d.x1, z = d.z1, v = dynVol(x, z);
+      const g = new THREE.Group(); g.position.set(x, 0, z); propFxGroup.add(g);
+      const gt = caveGlowTex(), mk = (c, o) => new THREE.SpriteMaterial({ map: gt, color: c, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending });
+      const flash = new THREE.Sprite(mk(0xfff2c0, 1)); flash.position.y = 0.9; flash.scale.set(7, 7, 1); g.add(flash);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshBasicMaterial({ color: 0xff8a1e, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending })); ball.position.y = 0.8; g.add(ball);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 36), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08; g.add(ring);
+      const debris = [], dm = new THREE.MeshStandardMaterial({ color: 0x55575d, roughness: 0.9 }), bg = new THREE.BoxGeometry(1, 1, 1);
+      for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(bg, dm), a = Math.random() * 6.283, sp = 3 + Math.random() * 4, s = 0.07 + Math.random() * 0.12; m.scale.set(s, s, s); m.position.y = 0.4; g.add(m); debris.push({ m, vx: Math.cos(a) * sp, vz: Math.sin(a) * sp, vy: 3 + Math.random() * 4 }); }
+      const smoke = []; for (let i = 0; i < 7; i++) { const sm = new THREE.SpriteMaterial({ map: gt, color: 0x2a2623, transparent: true, opacity: 0.55, depthWrite: false }); const sp = new THREE.Sprite(sm); const a = Math.random() * 6.283, r = Math.random() * 0.9; sp.position.set(Math.cos(a) * r, 0.6, Math.sin(a) * r); sp.scale.set(1.2, 1.2, 1); g.add(sp); smoke.push({ sp, sm, vy: 0.5 + Math.random() * 0.7 }); }
+      dynFx.push({ g, flash, ball, ring, debris, smoke, t: 0, life: 1.6, bg, dm });
+      spawnGlowRingPulse(x, z, 0xff9a3c, DYN.radius + 0.8, 0.5);
+      // 爆炸聲：低頻轟鳴＋中頻爆裂＋稍後的碎石劈啪聲
+      sound.fx(150, 36, 0.55, "sawtooth", 0.9 * v); sound.fx(70, 26, 0.85, "sine", 1.0 * v); sound.fx(950, 180, 0.28, "square", 0.45 * v);
+      setTimeout(() => { try { sound.fx(1300, 260, 0.22, "sawtooth", 0.28 * v); sound.fx(520, 120, 0.3, "triangle", 0.3 * v); } catch (e) {} }, 110);
+      if (player && Math.hypot(x - player.x, z - player.z) < 16) { FX.shakeAdd(0.45); FX.vib([80, 40, 120]); }
+      if (d.authority !== false && mpRole !== "client") { // 只有主機／單機判定暈眩（暈眩秒數隨快照同步給所有人）
+        let hit = 0;
+        for (const k of actors) {
+          if (k.side !== "killer" || k.caught || k.isGhost) continue;
+          if (Math.hypot(k.x - x, k.z - z) <= DYN.radius) {
+            k.stunTimer = Math.max(k.stunTimer || 0, DYN.stun); hit++;
+            spawnGlowRingPulse(k.x, k.z, 0xffd27a, 3.2, 0.6);
+            if (k.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "💥 Blasted by dynamite — stunned for 1s!" : "💥 被炸藥炸到！暈眩 1 秒！";
+          }
+        }
+        if (d.owner && d.owner.isPlayer) document.getElementById("battleTipBanner").textContent = hit > 0 ? (currentLang === "en" ? "💥 Dynamite hit! The fugitive is stunned for 1s!" : "💥 炸藥命中！逃犯暈眩 1 秒！") : (currentLang === "en" ? "💥 The blast missed—no fugitive within 3m." : "💥 爆炸了，但 3 公尺內沒有逃犯。");
+      }
+    }
+    function updateDynamites(dt) {
+      for (let i = dynamites.length - 1; i >= 0; i--) {
+        const d = dynamites[i]; d.t += dt;
+        if (!d.landed) {
+          const u = Math.min(1, d.t / d.fly), e = u;
+          d.g.position.set(d.x0 + (d.x1 - d.x0) * e, 0.15 + Math.sin(u * Math.PI) * 2.4 + (1 - u) * 1.0, d.z0 + (d.z1 - d.z0) * e); d.g.rotation.z += dt * 14; d.g.rotation.y += dt * 5;
+          if (u >= 1) { d.landed = true; d.t = 0; d.g.position.y = 0.15; d.g.rotation.set(0, d.g.rotation.y, 0); sound.fx(210, 120, 0.09, "triangle", 0.3 * dynVol(d.x1, d.z1)); }
+        } else {
+          d.tick -= dt; const k = d.t / d.fuse, blink = 0.5 + 0.5 * Math.sin(d.t * (18 + k * 30));
+          d.spark.material.opacity = 0.5 + blink * 0.5; d.spark.scale.setScalar(0.5 + blink * 0.5); d.red.emissive.setHex(blink > 0.5 ? 0x701010 : 0x000000);
+          if (d.tick <= 0) { d.tick = 0.1; sound.fx(2600 + Math.random() * 500, 1900, 0.05, "square", 0.05 * dynVol(d.x1, d.z1)); } // 引信嘶嘶聲
+          if (d.t >= d.fuse) { propFxGroup.remove(d.g); d.red.dispose(); d.spark.material.dispose(); dynBoom(d); dynamites.splice(i, 1); }
+        }
+      }
+      for (let i = dynFx.length - 1; i >= 0; i--) {
+        const f = dynFx[i]; f.t += dt; const u = f.t / f.life;
+        f.flash.material.opacity = Math.max(0, 1 - f.t / 0.22); f.flash.scale.setScalar(7 + f.t * 6);
+        const bs = 0.6 + Math.min(1, f.t / 0.3) * 2.4; f.ball.scale.setScalar(bs); f.ball.material.opacity = Math.max(0, 0.85 - f.t / 0.38);
+        const rs = 0.5 + Math.min(1, f.t / 0.35) * (DYN.radius + 0.4); f.ring.scale.set(rs, rs, 1); f.ring.material.opacity = Math.max(0, 0.9 - f.t / 0.5);
+        for (const p of f.debris) { p.vy -= 16 * dt; p.m.position.x += p.vx * dt; p.m.position.z += p.vz * dt; p.m.position.y = Math.max(0.05, p.m.position.y + p.vy * dt); if (p.m.position.y <= 0.05) { p.vx *= 0.6; p.vz *= 0.6; p.vy = 0; } p.m.rotation.x += dt * 9; p.m.rotation.z += dt * 7; }
+        for (const s of f.smoke) { s.sp.position.y += s.vy * dt; const k = 1.2 + f.t * 2.2; s.sp.scale.set(k, k, 1); s.sm.opacity = Math.max(0, 0.55 * (1 - Math.max(0, (f.t - 0.2)) / 1.4)); }
+        if (u >= 1) { propFxGroup.remove(f.g); f.flash.material.dispose(); f.ball.geometry.dispose(); f.ball.material.dispose(); f.ring.geometry.dispose(); f.ring.material.dispose(); f.bg.dispose(); f.dm.dispose(); f.smoke.forEach((s) => s.sm.dispose()); dynFx.splice(i, 1); }
+      }
+    }
+
+    // ===== 牆上古老閘刀開關＋礦燈（有電線沿牆連到燈泡；亮度低、偏暖黃）=====
+    let _caveSwTex = null;
+    function caveSwTex(on) {
+      _caveSwTex = _caveSwTex || {};
+      if (_caveSwTex[on ? 1 : 0]) return _caveSwTex[on ? 1 : 0];
+      const c = document.createElement("canvas"); c.width = c.height = 64; const q = c.getContext("2d");
+      q.fillStyle = on ? "rgba(70,52,14,0.85)" : "rgba(40,42,48,0.78)"; q.beginPath(); q.arc(32, 32, 28, 0, 6.283); q.fill();
+      q.lineWidth = 3; q.strokeStyle = on ? "#f5c14a" : "#9aa0a8"; q.stroke();
+      q.fillStyle = on ? "#ffd86b" : "#aeb4bd"; q.beginPath(); q.moveTo(36, 8); q.lineTo(18, 36); q.lineTo(30, 36); q.lineTo(26, 56); q.lineTo(46, 26); q.lineTo(33, 26); q.closePath(); q.fill();
+      const t = new THREE.CanvasTexture(c); _caveSwTex[on ? 1 : 0] = t; return t;
+    }
+    function caveWallPoint(ax, az, th, y) { // 從 (ax,az) 朝 th 方向找到岩壁坡面高度達 y 的位置，並回傳朝洞內的面向角
+      const dx = Math.cos(th), dz = Math.sin(th);
+      for (let d = 1; d < 40; d += 0.15) {
+        const x = ax + dx * d, z = az + dz * d;
+        if (caveHeightAt(x, z) >= y) {
+          const gx = caveSdf(x + 0.4, z) - caveSdf(x - 0.4, z), gz = caveSdf(x, z + 0.4) - caveSdf(x, z - 0.4), gl = Math.hypot(gx, gz) || 1;
+          return { x, z, ry: Math.atan2(gx / gl, gz / gl), nx: gx / gl, nz: gz / gl };
+        }
+      }
+      return null;
+    }
+    function caveSetSwitch(i, on, fromNet) {
+      const sw0 = CAVE.switches && CAVE.switches[i]; if (!sw0 || CAVE.allOn === on) return; CAVE.allOn = on;
+      for (const sw of CAVE.switches) { // 任何一個開關 = 整個洞穴的燈一起開／關
+        sw.on = on; sw.lever.rotation.x = on ? -0.9 : 0.9; sw.icon.material.map = caveSwTex(on); sw.icon.material.needsUpdate = true;
+        for (const l of sw.lamps) { l.bulb.material.color.setHex(on ? 0xfff0c0 : 0x3a3a3a); l.glow.visible = on; l.pool.visible = on; }
+      }
+      if (hemiLightRef) { hemiLightRef.intensity = on ? 1.15 : 0.36; hemiLightRef.color.setHex(on ? 0xb9a37c : 0x5c7fb0); hemiLightRef.groundColor.setHex(on ? 0x4a3d2c : 0x14161c); }
+      if (dirLight) { dirLight.intensity = on ? 0.55 : 0.14; dirLight.color.setHex(on ? 0xffd9a0 : 0x9fbfff); }
+      const sw = sw0; if (player && Math.hypot(sw.x - player.x, sw.z - player.z) < 40) sound.fx(on ? 900 : 520, 240, 0.09, "square", 0.1);
+      if (!fromNet && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "lamp", i, on: on ? 1 : 0 });
+    }
+    function caveNearSwitch(a) {
+      if (!MAP.cave || !CAVE.switches || !a) return null; let b = null, bd = 3.0;
+      for (const sw of CAVE.switches) { const d = Math.hypot(sw.x - a.x, sw.z - a.z); if (d < bd) { bd = d; b = sw; } }
+      if (a.crawling) return null;
+      for (const h of (CAVE.holes || [])) { const d = Math.hypot(h.x - a.x, h.z - a.z); if (d < bd) { bd = d; b = h; } }
+      for (const lv of (CAVE.levers || [])) { if (CAVE.cols[lv.site].done) continue; const d = Math.hypot(lv.x - a.x, lv.z - a.z) - 1.6; if (d < bd) { bd = d; b = lv; } }
+      return b;
+    }
+    function caveTrySwitch(a) { const sw = caveNearSwitch(a); if (!sw) return false; if (sw.crawl) caveCrawl(a, sw); else if (sw.col) caveCollapse(sw.site, false); else caveSetSwitch(sw.i, !sw.on, false); return true; }
+    let _caveColTex = null;
+    function caveColTex() {
+      if (_caveColTex) return _caveColTex;
+      const c = document.createElement("canvas"); c.width = c.height = 64; const q = c.getContext("2d");
+      q.fillStyle = "rgba(60,30,14,0.85)"; q.beginPath(); q.arc(32, 32, 28, 0, 6.283); q.fill(); q.lineWidth = 3; q.strokeStyle = "#e8873a"; q.stroke();
+      q.fillStyle = "#f3a15a"; q.beginPath(); q.moveTo(32, 12); q.lineTo(48, 44); q.lineTo(16, 44); q.closePath(); q.fill();
+      q.fillStyle = "#3a1d0c"; q.fillRect(30, 22, 4, 12); q.fillRect(30, 37, 4, 4);
+      return (_caveColTex = new THREE.CanvasTexture(c));
+    }
+    function caveBuildCrashSwitch(worldGroup, M, bulbGeo, gt) { // 墜機處：飛機旁的木柱開關＋提燈柱（出生點一帶開局就能點亮）
+      const free = (x, z) => caveSdf(x, z) > 3 && !isWorldPointBlocked(x, z, 1.4) && !CAVE.sky.some((k) => Math.hypot(k.x - x, k.z - z) < 8);
+      const pick = (list) => list.find((q) => free(q[0], q[1]));
+      const sp = pick([[-79, 10], [-79, 3], [-80, 14], [-78, 7], [-76, 11], [-76, 1]]); if (!sp) return;
+      const grp = new THREE.Group(); grp.position.set(sp[0], 0, sp[1]); grp.rotation.y = Math.PI / 2; worldGroup.add(grp);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.9, 0.28), M.woodD); post.position.y = 0.95; post.castShadow = true; grp.add(post);
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.14, 0.8), M.rock); foot.position.y = 0.07; grp.add(foot);
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.86, 0.1), M.woodD); plate.position.set(0, 1.45, 0.2); grp.add(plate);
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.14), M.iron); box.position.set(0, 1.17, 0.3); grp.add(box);
+      const lever = new THREE.Group(); lever.position.set(0, 1.45, 0.32); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.06), M.rust); arm.position.y = 0.26; lever.add(arm); const knob = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), M.iron); knob.position.y = 0.55; lever.add(knob); lever.rotation.x = 0.9; grp.add(lever);
+      const icon = new THREE.Sprite(new THREE.SpriteMaterial({ map: caveSwTex(false), transparent: true, depthTest: false, depthWrite: false })); icon.scale.set(0.95, 0.95, 1); icon.position.set(0, 2.4, 0.2); icon.renderOrder = 20; grp.add(icon);
+      const sw = { i: CAVE.switches.length, x: sp[0], z: sp[1], on: false, lever, icon, lamps: [] };
+      for (const q of [[-77, -4], [-73, 14], [-88, 17], [-90, -4]]) {
+        const lp = pick([q, [q[0] + 2, q[1]], [q[0], q[1] + 2], [q[0] - 2, q[1]], [q[0], q[1] - 2]]); if (!lp) continue;
+        const pg = new THREE.Group(); pg.position.set(lp[0], 0, lp[1]); worldGroup.add(pg);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 2.6, 6), M.woodD); pole.position.y = 1.3; pg.add(pole);
+        const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.06), M.iron); arm2.position.set(0.22, 2.55, 0); pg.add(arm2);
+        const bulb = new THREE.Mesh(bulbGeo, new THREE.MeshBasicMaterial({ color: 0x3a3a3a })); bulb.position.set(0.45, 2.42, 0); pg.add(bulb);
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: 0xffc46b, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.set(4.6, 4.6, 1); glow.position.set(0.45, 2.42, 0); glow.visible = false; pg.add(glow);
+        const pool = new THREE.Mesh(new THREE.CircleGeometry(7.5, 32), new THREE.MeshBasicMaterial({ map: gt, color: 0xffb85a, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
+        pool.rotation.x = -Math.PI / 2; pool.position.set(lp[0] + 0.4, 0.07, lp[1]); pool.visible = false; worldGroup.add(pool);
+        sw.lamps.push({ bulb, glow, pool });
+      }
+      CAVE.switches.push(sw);
+    }
+    function caveBuildCollapse(worldGroup, M) { // 每處塌方點兩側各一根「裂開的支撐柱」＋繩索拉桿，拉下去就會坍塌
+      CAVE.cols.forEach((c, i) => {
+        const L = Math.hypot(c.bx - c.ax, c.bz - c.az), ux = (c.bx - c.ax) / L, uz = (c.bz - c.az) / L, px = -uz, pz = ux;
+        for (const sgn of [-1, 1]) {
+          let best = null; const ox = c.x + ux * sgn * 6.4, oz = c.z + uz * sgn * 6.4;
+          for (const side of [1, -1]) { const w = caveWallPoint(ox, oz, Math.atan2(pz * side, px * side), 1.5); if (w) { const dd = Math.hypot(w.x - ox, w.z - oz); if (dd < 6 && (!best || dd < best.d)) best = Object.assign(w, { d: dd }); } }
+          if (!best) continue;
+          const g = new THREE.Group(); g.position.set(best.x + best.nx * 0.1, 1.5, best.z + best.nz * 0.1); g.rotation.y = best.ry; worldGroup.add(g);
+          const plate = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.0, 0.1), M.woodD); g.add(plate);
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.12), M.rust); bar.position.set(0, 0.5, 0.06); g.add(bar);
+          const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), new THREE.MeshStandardMaterial({ color: 0xb9a174, roughness: 1 })); rope.position.set(0, -0.05, 0.14); g.add(rope);
+          const hand = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 6, 12), M.iron); hand.position.set(0, -0.68, 0.14); g.add(hand);
+          const icon = new THREE.Sprite(new THREE.SpriteMaterial({ map: caveColTex(), transparent: true, depthTest: false, depthWrite: false })); icon.scale.set(0.95, 0.95, 1); icon.position.set(0, 0.95, 0.2); icon.renderOrder = 20; g.add(icon);
+          CAVE.levers.push({ col: true, site: i, x: best.x, z: best.z, grp: g, rope, hand });
+        }
+      });
+    }
+
+    let _caveHandTex = null;
+    function caveHandTex() {
+      if (_caveHandTex) return _caveHandTex;
+      const c = document.createElement("canvas"); c.width = c.height = 64; const q = c.getContext("2d");
+      q.fillStyle = "rgba(20,22,26,0.82)"; q.beginPath(); q.arc(32, 32, 28, 0, 6.283); q.fill(); q.lineWidth = 3; q.strokeStyle = "#9ca3af"; q.stroke();
+      q.font = "34px sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("✋", 32, 35);
+      return (_caveHandTex = new THREE.CanvasTexture(c));
+    }
+    function caveBuildCrawl(worldGroup, M) { // 小洞穴通道：牆邊黑洞＋木框＋小手圖示
+      const chOf = (id) => CAVE.ch.find((q) => q.id === id);
+      CAVE.crawl.forEach((t, ti) => {
+        const ends = [];
+        for (const [from, to] of [[t.a, t.b], [t.b, t.a]]) {
+          const A = chOf(from), B = chOf(to), ang = Math.atan2(B.cz - A.cz, B.cx - A.cx); let best = null;
+          for (let da = 0; da < 3.1 && !best; da += 0.35) for (const sg of [1, -1]) {
+            const th = ang + da * sg; let last = null;
+            for (let d = 0; d < 30; d += 0.25) { const x = A.cx + Math.cos(th) * d, z = A.cz + Math.sin(th) * d, sd = caveSdf(x, z); if (sd < 1.8) break; last = [x, z, sd]; }
+            if (last && last[2] < 3.4 && caveRailNearest(last[0], last[1])[2] > 3.0 && !CAVE.sky.some((k) => Math.hypot(k.x - last[0], k.z - last[1]) < 8) && !graveSites.some((g) => Math.hypot(g.x - last[0], g.z - last[1]) < 5)) { best = last; break; }
+          }
+          if (!best) best = [A.cx, A.cz, 3];
+          ends.push(best);
+        }
+        const hs = ends.map((e, k) => {
+          const gx = caveSdf(e[0] + 0.4, e[1]) - caveSdf(e[0] - 0.4, e[1]), gz = caveSdf(e[0], e[1] + 0.4) - caveSdf(e[0], e[1] - 0.4), gl = Math.hypot(gx, gz) || 1, nx = gx / gl, nz = gz / gl; // 指向洞內
+          const wx = e[0] - nx * (e[2] + 0.2), wz = e[1] - nz * (e[2] + 0.2);
+          const g = new THREE.Group(); g.position.set(wx, 0, wz); g.rotation.y = Math.atan2(nx, nz); worldGroup.add(g);
+          const hole = new THREE.Mesh(new THREE.CircleGeometry(0.95, 20, 0, Math.PI), new THREE.MeshBasicMaterial({ color: 0x050506 })); hole.position.set(0, 0.04, 0.05); g.add(hole);
+          const hole2 = new THREE.Mesh(new THREE.CircleGeometry(0.95, 20, Math.PI, Math.PI), new THREE.MeshBasicMaterial({ color: 0x050506 })); hole2.position.set(0, 0.04, 0.05); hole2.scale.y = 0.001; g.add(hole2);
+          for (const sx of [-1, 1]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.25, 0.2), M.wood); post.position.set(sx * 1.0, 0.62, 0.12); g.add(post); const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), M.rock); rk.position.set(sx * 1.25, 0.3, 0.0); g.add(rk); }
+          const lintel = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.16, 0.22), M.woodD); lintel.position.set(0, 1.28, 0.12); g.add(lintel);
+          const icon = new THREE.Sprite(new THREE.SpriteMaterial({ map: caveHandTex(), transparent: true, depthTest: false, depthWrite: false })); icon.scale.set(0.9, 0.9, 1); icon.position.set(0, 1.9, 0.5); icon.renderOrder = 6; g.add(icon);
+          return { crawl: true, x: e[0], z: e[1], ti, k, nx, nz, other: null };
+        });
+        hs[0].other = hs[1]; hs[1].other = hs[0]; CAVE.holes.push(hs[0], hs[1]);
+      });
+    }
+    function caveAiShortcut(a, target, dt) { // AI 逃犯：目標很遠、而小通道能省下 28 公尺以上時，改走小通道
+      if (!CAVE.holes || !CAVE.holes.length || a.isPlayer || a.crawling) return null;
+      a.crawlCd = (a.crawlCd || 0) - dt;
+      if (a.crawlGoal) {
+        const h = a.crawlGoal; a.crawlGoalT = (a.crawlGoalT || 0) - dt;
+        if (Math.hypot(h.x - a.x, h.z - a.z) < 1.6) { a.crawlGoal = null; a.crawlCd = 14; caveCrawl(a, h); return null; }
+        if (a.crawlGoalT <= 0) { a.crawlGoal = null; a.crawlCd = 10; return null; }
+        return { x: h.x, z: h.z };
+      }
+      if (!target || a.crawlCd > 0) return null;
+      const dk = Math.hypot(target.x - a.x, target.z - a.z); let best = null, bg = 28;
+      for (const h of CAVE.holes) {
+        const dh = Math.hypot(h.x - a.x, h.z - a.z); if (dh > 20) continue;
+        const gain = dk - (dh + Math.hypot(target.x - h.other.x, target.z - h.other.z)); if (gain > bg) { bg = gain; best = h; }
+      }
+      if (best) { a.crawlGoal = best; a.crawlGoalT = 9; return { x: best.x, z: best.z }; }
+      return null;
+    }
+    function caveCrawl(a, h) {
+      if (!a || a.crawling) return; a.crawling = true;
+      const to = h.other, v = dynVol(h.x, h.z);
+      CAVE.crawls.push({ a, h, to, t: 0, T: 0.8, vis: a.rig && a.rig.root ? a.rig.root.visible : true });
+      sound.fx(180, 90, 0.5, "sawtooth", 0.22 * v); setTimeout(() => { try { sound.fx(260, 110, 0.3, "triangle", 0.2 * v); } catch (e) {} }, 350);
+      { const A = { dust: [] }; for (let i = 0; i < 4; i++) caveDust(A, h.x - h.nx * 0.6 + (Math.random() - 0.5), h.z - h.nz * 0.6 + (Math.random() - 0.5), 0.6, 0.6, 0.6, 0.8); CAVE.collAnim.push({ c: { x: h.x, z: h.z, R: 1 }, t: 99, rocks: [], dust: A.dust, a2: true, done: false, seed: 1 }); }
+      if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "crawl", x: +h.x.toFixed(1), z: +h.z.toFixed(1) });
+    }
+    function updateCaveCrawl(dt) {
+      const L = CAVE.crawls; if (!L || !L.length) return;
+      for (let i = L.length - 1; i >= 0; i--) {
+        const c = L[i], a = c.a; c.t += dt;
+        if (!a || a.caught || a.isGhost) { if (a) { a.crawling = false; if (a.rig && a.rig.root) a.rig.root.visible = c.vis; } L.splice(i, 1); continue; }
+        a.x = c.h.x; a.z = c.h.z; if (a.rig && a.rig.root) a.rig.root.visible = false; // 鑽進洞裡：原地凍結並隱藏
+        if (c.t >= c.T) {
+          a.x = c.to.x + c.to.nx * 0.7; a.z = c.to.z + c.to.nz * 0.7; a.crawling = false; if (a.rig && a.rig.root) a.rig.root.visible = c.vis;
+          sound.fx(240, 120, 0.3, "triangle", 0.2 * dynVol(c.to.x, c.to.z));
+          const A = { dust: [] }; for (let q = 0; q < 4; q++) caveDust(A, c.to.x - c.to.nx * 0.6 + (Math.random() - 0.5), c.to.z - c.to.nz * 0.6 + (Math.random() - 0.5), 0.6, 0.6, 0.6, 0.8);
+          CAVE.collAnim.push({ c: { x: c.to.x, z: c.to.z, R: 1 }, t: 99, rocks: [], dust: A.dust, a2: true, done: false, seed: 1 });
+          L.splice(i, 1);
+        }
+      }
+    }
+    function caveCollapse(i, fromNet) {
+      const c = CAVE.cols[i]; if (!c || c.done) return; c.done = true;
+      for (const lv of CAVE.levers) if (lv.site === i) { lv.rope.scale.y = 0.6; lv.rope.position.y = 0.1; lv.hand.position.y = -0.35; lv.grp.children.forEach((m) => { if (m.isSprite) m.visible = false; }); }
+      const v = dynVol(c.x, c.z);
+      sound.fx(48, 28, 1.1, "sawtooth", 0.5 * v); sound.fx(90, 40, 0.9, "square", 0.25 * v); // 先隆隆作響
+      setTimeout(() => { try { sound.fx(70, 24, 0.8, "sawtooth", 0.7 * v); sound.fx(1400, 200, 0.3, "square", 0.25 * v); } catch (e) {} }, 800);
+      CAVE.collAnim.push({ c, t: 0, sealed: false, rocks: null, dust: [], seed: i * 7 + 3 });
+      if (!fromNet && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "col", i });
+    }
+    function caveSealGrid(c) { // 把塌方範圍改成實心岩石（走路、AI 路徑、碰撞都吃這張網格）
+      const G = CAVE.G, g = CAVE.grid, R = c.R, i0 = Math.max(0, Math.floor((c.x - R - 2 - G.x0) / G.s)), i1 = Math.min(G.nx - 1, Math.ceil((c.x + R + 2 - G.x0) / G.s)), j0 = Math.max(0, Math.floor((c.z - R - 2 - G.z0) / G.s)), j1 = Math.min(G.nz - 1, Math.ceil((c.z + R + 2 - G.z0) / G.s));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot(G.x0 + i * G.s - c.x, G.z0 + j * G.s - c.z); const v = d - R - 0.3; const k = j * G.nx + i; if (v < g[k]) g[k] = v; }
+    }
+    function updateCaveCollapse(dt) {
+      const A = CAVE.collAnim; if (!A || !A.length) return;
+      for (let n = A.length - 1; n >= 0; n--) {
+        const a = A[n], c = a.c; a.t += dt; const v = dynVol(c.x, c.z);
+        if (a.t < 0.9) { // 預兆：天花板落灰、輕微震動
+          if (Math.random() < dt * 40) caveDust(a, c.x + (Math.random() * 2 - 1) * c.R, c.z + (Math.random() * 2 - 1) * c.R, 5.5, -2.2, 0.35, 0.5);
+          if (player && Math.hypot(c.x - player.x, c.z - player.z) < 18) FX.shakeAdd(0.04);
+        } else if (!a.rocks) {
+          a.sealed = true; caveSealGrid(c); a.rocks = [];
+          const mat = new THREE.MeshStandardMaterial({ color: 0x5b5852, roughness: 1, flatShading: true }), matD = new THREE.MeshStandardMaterial({ color: 0x3a3833, roughness: 1, flatShading: true });
+          let sd = a.seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+          for (let k = 0; k < 26; k++) {
+            const ang = rnd() * 6.283, d = Math.sqrt(rnd()) * c.R * 0.92, r = 0.55 + rnd() * 0.85, x = c.x + Math.cos(ang) * d, z = c.z + Math.sin(ang) * d;
+            const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), k % 3 ? mat : matD); m.scale.set(1 + rnd() * 0.5, 0.8 + rnd() * 0.5, 1 + rnd() * 0.4); m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); m.castShadow = true;
+            const yEnd = Math.max(0.3, (1 - d / c.R) * 2.6 + r * 0.45); m.position.set(x, 7 + rnd() * 3, z); propFxGroup.add(m);
+            a.rocks.push({ m, yEnd, vy: 0, delay: rnd() * 0.5, landed: false, x, z, r });
+          }
+          a.mats = [mat, matD];
+        }
+        if (a.rocks) {
+          let all = true;
+          for (const r of a.rocks) {
+            if (r.landed) continue; all = false;
+            if (a.t - 0.9 < r.delay) continue;
+            r.vy -= 22 * dt; r.m.position.y += r.vy * dt;
+            if (r.m.position.y <= r.yEnd) { r.m.position.y = r.yEnd; r.landed = true; caveDust(a, r.x, r.z, r.yEnd, 1.2, 1.1 + r.r, 1.2); if (Math.random() < 0.55) sound.fx(110 + Math.random() * 60, 40, 0.18, "sine", 0.45 * v); if (player && Math.hypot(c.x - player.x, c.z - player.z) < 16) FX.shakeAdd(0.08); }
+          }
+          if (all && a.t > 3.2 && a.dust.length === 0) { a.done = true; }
+        }
+        for (let q = a.dust.length - 1; q >= 0; q--) { const d = a.dust[q]; d.t += dt; d.sp.position.y += d.vy * dt; const k = d.s0 + d.t * 1.4; d.sp.scale.set(k, k, 1); d.sm.opacity = Math.max(0, d.o * (1 - d.t / d.life)); if (d.t >= d.life) { propFxGroup.remove(d.sp); d.sm.dispose(); a.dust.splice(q, 1); } }
+        if (a.done) A.splice(n, 1);
+      }
+    }
+    function caveDust(a, x, z, y, vy, s0, life) {
+      const sm = new THREE.SpriteMaterial({ map: caveGlowTex(), color: 0x8a8378, transparent: true, opacity: 0.5, depthWrite: false }), sp = new THREE.Sprite(sm);
+      sp.position.set(x, Math.max(0.3, y), z); sp.scale.set(s0, s0, 1); propFxGroup.add(sp); a.dust.push({ sp, sm, t: 0, vy: vy > 0 ? vy * 0.3 : vy, s0, life: life + Math.random() * 0.5, o: 0.5 });
+    }
+    function caveBuildLamps(worldGroup) {
+      const M = caveGetMats(), gt = caveGlowTex(); CAVE.switches = [];
+      CAVE.allOn = false; const bulbGeo = new THREE.SphereGeometry(0.17, 10, 8), wireMat = new THREE.MeshStandardMaterial({ color: 0x2a1d12, roughness: 0.9 });
+      const wire = (p, q, y0, y1) => {
+        const dx = q[0] - p[0], dz = q[1] - p[1], dy = y1 - y0, L = Math.hypot(dx, dy, dz); if (L < 0.01) return;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, L), wireMat); m.position.set((p[0] + q[0]) / 2, (y0 + y1) / 2, (p[1] + q[1]) / 2); m.lookAt(q[0], y1, q[1]); worldGroup.add(m);
+      };
+      CAVE.lamps.forEach((g, gi) => {
+        const sp = caveWallPoint(g.ax, g.az, g.th, 1.5); if (!sp) return;
+        const grp = new THREE.Group(); grp.position.set(sp.x + sp.nx * 0.1, 1.5, sp.z + sp.nz * 0.1); grp.rotation.y = sp.ry; worldGroup.add(grp);
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.86, 0.1), M.woodD); grp.add(plate);
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.14), M.iron); box.position.set(0, -0.28, 0.1); grp.add(box);
+        const lever = new THREE.Group(); lever.position.set(0, 0, 0.12); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.56, 0.06), M.rust); arm.position.y = 0.26; lever.add(arm); const knob = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), M.iron); knob.position.y = 0.55; lever.add(knob); lever.rotation.x = 0.9; grp.add(lever);
+        const icon = new THREE.Sprite(new THREE.SpriteMaterial({ map: caveSwTex(false), transparent: true, depthTest: false, depthWrite: false })); icon.scale.set(0.95, 0.95, 1); icon.position.set(0, 0.95, 0.2); icon.renderOrder = 20; grp.add(icon);
+        const sw = { i: CAVE.switches.length, x: sp.x, z: sp.z, on: false, lever, icon, lamps: [] };
+        let prev = [sp.x, sp.z], prevY = 1.5;
+        for (const da of [0.55, -0.6, 1.2]) {
+          const bp = caveWallPoint(g.ax, g.az, g.th + da, 3.0); if (!bp) continue;
+          // 電線：沿牆（高 2.4）一路連過去，再接到燈泡
+          const steps = Math.max(2, Math.round(Math.abs(da) / 0.12));
+          for (let k = 1; k <= steps; k++) { const w = caveWallPoint(g.ax, g.az, g.th + da * k / steps, 2.4); if (!w) break; const cur = [w.x + w.nx * 0.08, w.z + w.nz * 0.08]; wire(prev, cur, k === 1 ? prevY : 2.4, 2.4); prev = cur; prevY = 2.4; }
+          const bx = bp.x + bp.nx * 0.18, bz = bp.z + bp.nz * 0.18; wire(prev, [bx, bz], 2.4, 3.0);
+          const lg = new THREE.Group(); lg.position.set(bx, 3.0, bz); lg.rotation.y = bp.ry; worldGroup.add(lg);
+          const br = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.16), M.iron); br.position.set(0, 0, -0.08); lg.add(br);
+          const bulb = new THREE.Mesh(bulbGeo, new THREE.MeshBasicMaterial({ color: 0x3a3a3a })); bulb.position.set(0, -0.08, 0.12); lg.add(bulb);
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: 0xffc46b, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.set(4.6, 4.6, 1); glow.position.set(0, -0.08, 0.2); glow.visible = false; lg.add(glow);
+          const pool = new THREE.Mesh(new THREE.CircleGeometry(7.5, 32), new THREE.MeshBasicMaterial({ map: gt, color: 0xffb85a, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+          pool.rotation.x = -Math.PI / 2; pool.position.set(bx + bp.nx * 2.6, 0.07, bz + bp.nz * 2.6); pool.visible = false; worldGroup.add(pool);
+          sw.lamps.push({ bulb, glow, pool });
+          prev = [bx, bz]; prevY = 3.0; break; // 每條電線接一顆燈；下一顆從開關重新拉
+        }
+        // 另外兩顆燈各自拉線（同樣從開關出發）
+        for (const da of [-0.7, 1.15]) {
+          const bp = caveWallPoint(g.ax, g.az, g.th + da, 3.0); if (!bp) continue;
+          let pv = [sp.x, sp.z], pY = 1.5; const steps = Math.max(2, Math.round(Math.abs(da) / 0.12));
+          for (let k = 1; k <= steps; k++) { const w = caveWallPoint(g.ax, g.az, g.th + da * k / steps, 2.4); if (!w) break; const cur = [w.x + w.nx * 0.08, w.z + w.nz * 0.08]; wire(pv, cur, pY, 2.4); pv = cur; pY = 2.4; }
+          const bx = bp.x + bp.nx * 0.18, bz = bp.z + bp.nz * 0.18; wire(pv, [bx, bz], 2.4, 3.0);
+          const lg = new THREE.Group(); lg.position.set(bx, 3.0, bz); lg.rotation.y = bp.ry; worldGroup.add(lg);
+          const br = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.16), M.iron); br.position.set(0, 0, -0.08); lg.add(br);
+          const bulb = new THREE.Mesh(bulbGeo, new THREE.MeshBasicMaterial({ color: 0x3a3a3a })); bulb.position.set(0, -0.08, 0.12); lg.add(bulb);
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: 0xffc46b, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.set(4.6, 4.6, 1); glow.position.set(0, -0.08, 0.2); glow.visible = false; lg.add(glow);
+          const pool = new THREE.Mesh(new THREE.CircleGeometry(7.5, 32), new THREE.MeshBasicMaterial({ map: gt, color: 0xffb85a, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+          pool.rotation.x = -Math.PI / 2; pool.position.set(bx + bp.nx * 2.6, 0.07, bz + bp.nz * 2.6); pool.visible = false; worldGroup.add(pool);
+          sw.lamps.push({ bulb, glow, pool });
+        }
+        CAVE.switches.push(sw);
+      });
+      caveBuildCrashSwitch(worldGroup, M, bulbGeo, gt);
+      caveBuildCollapse(worldGroup, M); caveBuildCrawl(worldGroup, M);
+      // 隧道壁燈：沿鐵軌主環每隔約 16 公尺一顆，左右交替貼牆，相鄰燈之間拉一條電線；和開關同開同關
+      CAVE.tunLamps = [];
+      let side = 1;
+      for (const sg of CAVE.segs) {
+        const dx = sg[2] - sg[0], dz = sg[3] - sg[1], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L; let prevP = null;
+        for (let d = 8; d < L - 5; d += 16) {
+          const cx = sg[0] + ux * d, cz = sg[1] + uz * d, th = Math.atan2(uz * side, -ux * side) ; side = -side;
+          const bp = caveWallPoint(cx, cz, th, 3.0); if (!bp) continue;
+          const bx = bp.x + bp.nx * 0.18, bz = bp.z + bp.nz * 0.18;
+          const lg = new THREE.Group(); lg.position.set(bx, 3.0, bz); lg.rotation.y = bp.ry; worldGroup.add(lg);
+          const br = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.16), M.iron); br.position.set(0, 0, -0.08); lg.add(br);
+          const bulb = new THREE.Mesh(bulbGeo, new THREE.MeshBasicMaterial({ color: 0x3a3a3a })); bulb.position.set(0, -0.08, 0.12); lg.add(bulb);
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: 0xffc46b, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.set(4.6, 4.6, 1); glow.position.set(0, -0.08, 0.2); glow.visible = false; lg.add(glow);
+          const pool = new THREE.Mesh(new THREE.CircleGeometry(7.5, 32), new THREE.MeshBasicMaterial({ map: gt, color: 0xffb85a, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
+          pool.rotation.x = -Math.PI / 2; pool.position.set(bx + bp.nx * 3.0, 0.07, bz + bp.nz * 3.0); pool.visible = false; worldGroup.add(pool);
+          if (prevP && Math.hypot(prevP[0] - bx, prevP[1] - bz) < 20) wire(prevP, [bx, bz], 3.0, 3.0);
+          prevP = [bx, bz];
+          CAVE.switches[0] && CAVE.switches[0].lamps.push({ bulb, glow, pool });
+        }
+      }
+    }
+    // ===== 礦車行駛音效：鐵輪壓過軌道接縫的喀噠聲＋低沉隆隆聲，速度越快越密，只有附近聽得到 =====
+    function updateCaveCartSound(dt) {
+      if (!player) return; CAVE.cs = CAVE.cs || {};
+      for (const b of kmBikes) {
+        if (b.sub !== "cart" || b.state !== "ridden") continue;
+        const a = actors.find((x) => x.bikeIdx === b.i); if (!a) continue;
+        const sp = a.currentSpeed || 0, d = Math.hypot(a.x - player.x, a.z - player.z); if (sp < 1.2 || d > 48) continue;
+        const st = CAVE.cs[b.i] || (CAVE.cs[b.i] = { dist: 0, rum: 0 }); st.dist += sp * dt; st.rum -= dt;
+        const vol = Math.min(1, 1.25 - d / 40) * (a === player ? 0.9 : 1);
+        if (st.dist >= 3.4) { st.dist = 0; sound.fx(380 + Math.random() * 90, 150, 0.06, "square", 0.075 * vol); }
+        if (st.rum <= 0) { st.rum = 0.2; sound.fx(70 + sp * 2.5, 52, 0.26, "sawtooth", 0.05 * vol); }
+      }
+    }
+    let _caveMini = {};
+    function caveMiniFloor(W, H) { // 小地圖用：洞穴可走區域（依大小快取）
+      const key = W + "x" + H; if (_caveMini[key]) return _caveMini[key];
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const q = c.getContext("2d"), im = q.createImageData(W, H), d = im.data;
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+        const x = -WORLD_HALF_W + (i + 0.5) / W * 2 * WORLD_HALF_W, z = -WORLD_HALF_H + (j + 0.5) / H * 2 * WORLD_HALF_H, sd = caveSdf(x, z), k = (j * W + i) * 4;
+        if (sd > 0.6) { const e = sd < 2 ? 1 : 0; d[k] = 46 + e * 22; d[k + 1] = 58 + e * 22; d[k + 2] = 72 + e * 22; d[k + 3] = 255; } else { d[k] = 8; d[k + 1] = 11; d[k + 2] = 16; d[k + 3] = 255; }
+      }
+      q.putImageData(im, 0, 0); _caveMini[key] = c; return c;
+    }
+    let _caveDripT = 3;
+    function updateCaveAmbience(dt) {
+      _caveDripT -= dt; if (_caveDripT > 0) return; _caveDripT = 3.5 + Math.random() * 5;
+      if (player) sound.fx(1500 + Math.random() * 500, 640, 0.14, "sine", 0.03);
+    }
+
     let KM_STONE = { lanes: [], yards: [] };
     function kmInStone(x, z, m) { // 石板巷、院落地面：樹不長在這些地上
       for (const l of KM_STONE.lanes) { const dx = l[2] - l[0], dz = l[3] - l[1], L2 = dx * dx + dz * dz || 1; let t = ((x - l[0]) * dx + (z - l[1]) * dz) / L2; t = Math.max(0, Math.min(1, t)); if (Math.hypot(x - (l[0] + dx * t), z - (l[1] + dz * t)) < l[4] / 2 + m) return true; }
@@ -12598,7 +13466,7 @@
     // ===== 森林的馬（可騎；只有倖存者能騎；沒有油量；比逃犯跑得快，逃犯只能靠技能）=====
     const HORSE = { speed: 10.8, mountR: 2.9, count: 5, rideSec: 20, restSec: 20 };
     const HORSE_COATS = [0x6b4423, 0x8a4b22, 0x2a2420, 0xcfcac0, 0xc9a063];
-    function isRideMap() { return !!MAP && (MAP.kinmen || MAP.id === "forest" || MAP.colony || MAP.islands); }
+    function isRideMap() { return !!MAP && (MAP.kinmen || MAP.id === "forest" || MAP.colony || MAP.islands || MAP.cave); }
     function isMountMap() { return !!MAP && (MAP.id === "forest" || !!MAP.colony); }
 
     // ===== 群島的椰子採集小貨車（4 台；倖存者與逃犯都能開；有油量；只能在陸地／橋上走）=====
@@ -12816,6 +13684,7 @@
     function kmBikeMount(a, b, silent) {
       if (!a || !b || b.state !== "parked" || a.bikeIdx >= 0) return false;
       a.isCrouching = false; a.isRunning = false;
+      if (MAP.cave && b.sub === "cart") { a.cartPx = undefined; a.cartHead = undefined; caveRailSnap(a); a.rotY = a.cartHead; }
       kmAttachBikeVisual(a, b);
       if (!silent) { if (b.kind !== "horse" && (a.isPlayer || (player && Math.hypot(a.x - player.x, a.z - player.z) < 30))) sound.bikeStart(); spawnGlowRingPulse(a.x, a.z, 0xfbbf24, 2.4, 0.4); }
       if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bike", n: a.netId, b: b.i, on: 1 });
@@ -12842,7 +13711,7 @@
       if (isH && (why === "fuel" || b.fuel <= 0.05)) { b.rest = HORSE.restSec; b.fuel = HORSE.rideSec; if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? `${b.species === "llama" ? "🦙 The llama" : "🐎 The horse"} is out of breath — it needs 20s to rest.` : `${b.species === "llama" ? "🦙 羊駝" : "🐎 馬"}喘不過氣了，要歇 20 秒才能再騎。`; } }
       kmDetachBikeVisual(a, b, dead);
       if (isH) colonyParkLlama(b);
-      if (dead) { if (player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? (b.kind === "truck" ? "⛽ Out of fuel! The truck is dead — you're on foot." : "⛽ Out of fuel! The bike is dead — you're on foot.") : (b.kind === "truck" ? "⛽ 沒油了！小貨車熄火，只能下車步行。" : "⛽ 沒油了！摩托車熄火報廢，只能下車步行。"); } }
+      if (dead) { if (player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? (b.kind === "truck" ? (b.sub === "cart" ? "⛽ Out of fuel! The cart has stopped — you're on foot." : "⛽ Out of fuel! The truck is dead — you're on foot.") : "⛽ Out of fuel! The bike is dead — you're on foot.") : (b.kind === "truck" ? (b.sub === "cart" ? "⛽ 沒油了！礦車停下，只能下車步行。" : (b.sub === "cart" ? "⛽ 沒油了！礦車停下，只能下車步行。" : "⛽ 沒油了！小貨車熄火，只能下車步行。")) : "⛽ 沒油了！摩托車熄火報廢，只能下車步行。"); } }
       if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bike", n: a.netId, b: b.i, on: 0, dead: dead ? 1 : 0, rest: (isH && b.rest > 0) ? 1 : 0, x: +a.x.toFixed(2), z: +a.z.toFixed(2), r: +a.rotY.toFixed(2) });
     }
     function kmBikeSpeed(a) {
@@ -13410,6 +14279,7 @@
       const isColony = currentMapId === "colony";
       const isKinmen = currentMapId === "kinmen";
       const isPolar = currentMapId === "polar";
+      const isCave = currentMapId === "cave";
       const { turfTex, turfBumpTex, barkTex, stoneTex } = createTerrainAndBarkTextures(isArch);
 
       const isForestNew = isForestMap();
@@ -13430,7 +14300,7 @@
       });
       const floorMesh = new THREE.Mesh(floorGeo, floorMat);
       floorMesh.receiveShadow = true;
-      if (!isArch && !isKinmen) worldGroup.add(floorMesh);
+      if (!isArch && !isKinmen && !isCave) worldGroup.add(floorMesh);
 
       const cliffMat = new THREE.MeshStandardMaterial({ color: isPolar ? 0xcfdbe6 : (isArch ? 0x8a7d66 : 0x374151), roughness: 0.94 });
       if (isColony) {
@@ -13488,7 +14358,7 @@
         }
       }
       if (isArch) buildArchipelagoSea(barkTex);
-      for (let x = -WORLD_HALF_W; x <= WORLD_HALF_W && !isArch && !isColony && !isKinmen && !isForestNew; x += 6.5) {
+      for (let x = -WORLD_HALF_W; x <= WORLD_HALF_W && !isArch && !isColony && !isKinmen && !isForestNew && !isCave; x += 6.5) {
         [-WORLD_HALF_H - 0.8, WORLD_HALF_H + 0.8].forEach((cz) => {
           const cRock = new THREE.Mesh(new THREE.DodecahedronGeometry(3.4 + (Math.abs(x) % 3) * 0.6, 0), cliffMat);
           cRock.position.set(x, 1.8, cz);
@@ -13496,7 +14366,7 @@
           worldGroup.add(cRock);
         });
       }
-      for (let z = -WORLD_HALF_H; z <= WORLD_HALF_H && !isArch && !isColony && !isKinmen && !isForestNew; z += 6.5) {
+      for (let z = -WORLD_HALF_H; z <= WORLD_HALF_H && !isArch && !isColony && !isKinmen && !isForestNew && !isCave; z += 6.5) {
         [-WORLD_HALF_W - 0.8, WORLD_HALF_W + 0.8].forEach((cx) => {
           const cRock = new THREE.Mesh(new THREE.DodecahedronGeometry(3.4 + (Math.abs(z) % 3) * 0.6, 0), cliffMat);
           cRock.position.set(cx, 1.8, z);
@@ -13533,7 +14403,7 @@
       bankGeo.computeVertexNormals();
       const bankMesh = new THREE.Mesh(bankGeo, new THREE.MeshStandardMaterial({ color: isArch ? 0xd8c690 : 0x3b2c1d, roughness: 0.95, side: THREE.DoubleSide }));
       bankMesh.receiveShadow = true;
-      if (!isArch && !isColony && !isKinmen && !isPolar) worldGroup.add(bankMesh);
+      if (!isArch && !isColony && !isKinmen && !isPolar && !isCave) worldGroup.add(bankMesh);
 
       const wCan = document.createElement("canvas");
       wCan.width = 128; wCan.height = 128;
@@ -13564,7 +14434,7 @@
       });
       const riverMesh = new THREE.Mesh(waterGeo, riverWaterMat);
       riverMesh.receiveShadow = true;
-      if (!isArch && !isColony && !isKinmen && !isPolar) worldGroup.add(riverMesh);
+      if (!isArch && !isColony && !isKinmen && !isPolar && !isCave) worldGroup.add(riverMesh);
       if (isArch && archSeaMat) riverWaterMat = archSeaMat;
 
       const landCausewayMat = new THREE.MeshStandardMaterial({
@@ -13645,6 +14515,7 @@
 
       if (isColony) buildColonyWorld({ worldGroup, obstacles, stoneTex });
       if (isPolar) buildPolarWorld({ worldGroup, obstacles });
+      if (isCave) buildCaveWorld({ worldGroup, obstacles });
       if (isKinmen) buildKinmenWorld({ worldGroup, obstacles, stoneTex, bushes, forestFoliageSwayList, foliageAssets });
       graveSites = [];
       const graveStoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x4b5563, roughness: 0.94 });
@@ -13659,11 +14530,11 @@
         graveGrp.rotation.y = gv.rotY;
         if (gv.style) {
           const cR = Math.cos(gv.rotY), sR = Math.sin(gv.rotY);
-          (MAP.polar ? buildPolarHideModel : (MAP.kinmen ? buildKinmenHideModel : buildColonyHideModel))(gv, graveGrp, (lx, lz, hx, hz) => obstacles.push({ shape: "box", x: gv.x + lx * cR + lz * sR, z: gv.z - lx * sR + lz * cR, hx, hz, rotY: gv.rotY, kind: "hide_obj" }));
+          (MAP.cave ? buildCaveHideModel : (MAP.polar ? buildPolarHideModel : (MAP.kinmen ? buildKinmenHideModel : buildColonyHideModel)))(gv, graveGrp, (lx, lz, hx, hz) => obstacles.push({ shape: "box", x: gv.x + lx * cR + lz * sR, z: gv.z - lx * sR + lz * cR, hx, hz, rotY: gv.rotY, kind: "hide_obj" }));
           const slotsC = [];
           (gv.single ? [0] : [-1.15, 1.15]).forEach((sxLocal, sIdx) => slotsC.push({ slotIndex: sIdx, x: gv.x + sxLocal * cR + 0.15 * sR, z: gv.z - sxLocal * sR + 0.15 * cR, rotY: gv.rotY, occupant: null }));
           worldGroup.add(graveGrp);
-          graveSites.push({ id: `grave_${idx}`, label: gv.label, labelEn: gv.labelEn, x: gv.x, z: gv.z, rotY: gv.rotY, radius: 3.4, slots: slotsC, grp: graveGrp });
+          graveSites.push({ id: `grave_${idx}`, label: gv.label, labelEn: gv.labelEn, style: gv.style, x: gv.x, z: gv.z, rotY: gv.rotY, radius: 3.4, slots: slotsC, grp: graveGrp });
           return;
         }
 
@@ -14301,7 +15172,7 @@
       };
 
       let placedTrees = 0, attempts = 0;
-      const treeTarget = (isArch || isColony || isKinmen || isForestNew || isPolar) ? 0 : 265;
+      const treeTarget = (isArch || isColony || isKinmen || isForestNew || isPolar || isCave) ? 0 : 265;
       while (placedTrees < treeTarget && attempts < 1900) {
         attempts++;
         const tx = -WORLD_HALF_W + 4.5 + Math.random() * (WORLD_HALF_W * 2 - 9);
@@ -14358,7 +15229,7 @@
       if (isForestNew) { buildForestNature({ worldGroup, obstacles, barkTex, stoneTex, bushes, forestFoliageSwayList }); forestBuildHorses({ worldGroup }); }
       if (MAP.islands) archBuildTrucks({ worldGroup });
       if (isColony) { buildColonyJungle({ worldGroup, obstacles, barkTex, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); buildColonyNightLife({ worldGroup }); colonyBuildLlamas({ worldGroup }); }
-      const grassCount = (isPolar || isForestNew) ? 1 : (isKinmen ? 700 : (isColony ? 350 : 1400));
+      const grassCount = (isPolar || isForestNew || isCave) ? 1 : (isKinmen ? 700 : (isColony ? 350 : 1400));
       const grassInst = new THREE.InstancedMesh(foliageAssets.crossedGrassGeo, foliageAssets.crossedGrassMat, grassCount);
       grassInst.receiveShadow = true;
       registerDecorInst(grassInst);
@@ -14388,10 +15259,10 @@
       grassInst.count = placedGrass;
       grassInst.instanceMatrix.needsUpdate = true;
       if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
-      if (!isArch && !isPolar && !isForestNew) worldGroup.add(grassInst);
+      if (!isArch && !isPolar && !isForestNew && !isCave) worldGroup.add(grassInst);
 
       let placedBushes = 0, bTries = 0;
-      while (placedBushes < ((isArch || isColony || isKinmen || isForestNew || isPolar) ? 0 : 95) && bTries < 1300) {
+      while (placedBushes < ((isArch || isColony || isKinmen || isForestNew || isPolar || isCave) ? 0 : 95) && bTries < 1300) {
         bTries++;
         const bx = -WORLD_HALF_W + 4.5 + Math.random() * (WORLD_HALF_W * 2 - 9);
         const bz = -WORLD_HALF_H + 4.5 + Math.random() * (WORLD_HALF_H * 2 - 9);
@@ -14419,7 +15290,7 @@
         placedBushes++;
       }
 
-      const animalSpecs = (isArch || isColony || isKinmen || isPolar) ? [] : ["rabbit", "bird", "squirrel", "deer", "fox", "rabbit", "bird"];
+      const animalSpecs = (isArch || isColony || isKinmen || isPolar || isCave) ? [] : ["rabbit", "bird", "squirrel", "deer", "fox", "rabbit", "bird"];
       animalSpecs.forEach((kind, idx) => {
         let ax = -74 + ((idx * 29) % 148);
         let az = -52 + ((idx * 31) % 104);
@@ -14471,8 +15342,16 @@
     function createGroundItemMesh(itemId, gx, gz) {
       const grp = new THREE.Group();
       grp.position.set(gx, MAP.colony ? getTerrainElevationAt(gx, gz, 0) : 0, gz);
+      if (itemId === "dynamite") { // 炸藥：三根紅色藥管綁在一起，上面拖著一條引信
+        const red = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.6 }), tan = new THREE.MeshStandardMaterial({ color: 0xc9a66b, roughness: 0.9 });
+        for (const [x, z] of [[-0.12, 0], [0.12, 0], [0, 0.14]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.42, 10), red); c.rotation.z = Math.PI / 2; c.position.set(x * 0.6, 0.1 + (z > 0 ? 0.12 : 0), z * 0.8); c.castShadow = true; grp.add(c); }
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 10), tan); band.rotation.z = Math.PI / 2; band.position.set(0, 0.17, 0.05); grp.add(band);
+        const propMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.26, 8), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.7 }));
+        propMesh.position.y = 0.78; grp.add(propMesh);
+        propFxGroup.add(grp); groundItems.push({ id: itemId, x: gx, z: gz, collected: false, grp, propMesh }); return;
+      }
       const woodM = new THREE.MeshStandardMaterial({ color: 0x8a6a3c, roughness: 0.9 }), darkM = new THREE.MeshStandardMaterial({ color: 0x4a3a22, roughness: 0.9 }), metalM = new THREE.MeshStandardMaterial({ color: 0x6b7280, metalness: 0.6, roughness: 0.5 });
-      const colorMap = { cloak: 0x38bdf8, copter: 0xfbbf24, supau: 0x0284c7, medkit: 0xdc2626, bagua: 0xfef08a };
+      const colorMap = { dynamite: 0xef4444, cloak: 0x38bdf8, copter: 0xfbbf24, supau: 0x0284c7, medkit: 0xdc2626, bagua: 0xfef08a };
       const part = (m, sx, sy, sz, x, y, z, ry) => { const o = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; o.castShadow = true; grp.add(o); return o; };
       part(woodM, 0.74, 0.46, 0.52, 0, 0.23, 0);                        // 木箱本體
       for (const sx of [-1, 1]) { part(darkM, 0.06, 0.48, 0.54, sx * 0.3, 0.23, 0); part(metalM, 0.07, 0.5, 0.56, sx * 0.35, 0.23, 0); }  // 兩側木框與鐵箍
@@ -14677,6 +15556,7 @@
       ];
       if (MAP.colony) candidates.splice(0, candidates.length, { x: -38, z: -6 }, { x: 36, z: 4 }, { x: -28, z: 44 }, { x: 30, z: -26 }, { x: -56, z: 14 }, { x: 14, z: 46 });
       if (MAP.polar) candidates.splice(0, candidates.length, { x: -40, z: -4 }, { x: 40, z: 6 }, { x: -10, z: 30 }, { x: 14, z: -34 }, { x: 64, z: -8 }, { x: -50, z: 24 });
+      if (MAP.cave) candidates.splice(0, candidates.length, { x: -10, z: 6 }, { x: 22, z: 8 }, { x: -46, z: -38 }, { x: -44, z: 40 }, { x: 48, z: 36 }, { x: 36, z: -38 }, { x: -74, z: 8 }, { x: 84, z: -6 });
       if (MAP.kinmen) candidates.splice(0, candidates.length, { x: -66, z: -10 }, { x: 14, z: 4 }, { x: 46, z: -16 }, { x: -20, z: 30 }, { x: 60, z: 4 }, { x: -86, z: -6 });
       let spot = candidates[Math.floor(Math.random() * candidates.length)];
       if (MAP.islands) {
@@ -14880,7 +15760,12 @@
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       }
 
-      if (MAP.islands) {
+      if (MAP.cave) {
+        ctx.drawImage(caveMiniFloor(w, h), 0, 0);
+        ctx.strokeStyle = "#a16207"; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]); ctx.beginPath();
+        CAVE.segs.forEach((q) => { ctx.moveTo(toMapX(q[0]), toMapY(q[1])); ctx.lineTo(toMapX(q[2]), toMapY(q[3])); }); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(160,200,255,0.9)"; for (const sk of CAVE.sky) { ctx.beginPath(); ctx.arc(toMapX(sk.x), toMapY(sk.z), 3, 0, 6.283); ctx.fill(); }
+      } else if (MAP.islands) {
         ctx.fillStyle = "#0b3b48";
         ctx.fillRect(0, 0, w, h);
         for (const isl of ARCH_ISLANDS) {
@@ -15278,6 +16163,7 @@
     }
 
     function handleKillerStrikeSurvivor(k, s) {
+      if (s && s.crawling) return; // 鑽小通道時無法被抓
       if (k && (k.vanishT || 0) > 0) return; // 隱身中不能碰人
       if (!s || s.side !== "survivor" || s.isGhost || s.climbing || s.boarded) return;
       if ((s.graceT || 0) > 0) return; // 被打傷後的 1 秒保護
@@ -15442,12 +16328,11 @@
       if (actor.graveSlot && actor.graveSlot.occupant === actor) {
         actor.graveSlot.occupant = null;
       }
-      const exitDist = 1.65;
-      const candX = actor.x + Math.sin(gv.rotY) * exitDist;
-      const candZ = actor.z + Math.cos(gv.rotY) * exitDist;
-      if (!isWorldPointBlocked(candX, candZ, 0.45)) {
-        actor.x = candX;
-        actor.z = candZ;
+      {
+        const sr = Math.sin(gv.rotY), cr = Math.cos(gv.rotY); let done = false;
+        const tryAt = (x, z) => { if (done || isWorldPointBlocked(x, z, 0.5)) return; actor.x = x; actor.z = z; done = true; };
+        for (const d of [1.65, 2.4, 3.2]) tryAt(actor.x + sr * d, actor.z + cr * d);
+        for (let r = 3.0; r <= 6.5 && !done; r += 1.0) for (let k = 0; k < 16 && !done; k++) { const a = k * 0.3927; tryAt(gv.x + Math.cos(a) * r, gv.z + Math.sin(a) * r); }
       }
       actor.hidingInGrave = null;
       actor.graveSlot = null;
@@ -15810,6 +16695,11 @@
     const EVAC_RING = 2.5, CLIMB_SEC = 3.0, HELI_Y = 6.8;
     let evac = null;
     function pickEvacSpot() {
+      if (MAP.cave) { // 洞穴：救援從隨機一個天井垂降（盡量避開逃犯就在旁邊的天井）
+        const ks = actors.filter((a) => a.side === "killer" && !a.caught);
+        const far = CAVE.sky.filter((q) => ks.every((k) => Math.hypot(k.x - q.x, k.z - q.z) > 22)), pool = far.length ? far : CAVE.sky;
+        const q = pool[Math.floor(Math.random() * pool.length)]; return { x: q.x, z: q.z };
+      }
       const killers = actors.filter((a) => a.side === "killer" && !a.caught);
       const surv = actors.find((a) => a.side === "survivor" && !a.caught && !a.isGhost);
       for (let pass = 0; pass < 3; pass++) {
@@ -15928,8 +16818,8 @@
       if (announce) {
         const killerView = player && player.side === "killer";
         showRescueBanner(currentLang === "en"
-          ? (killerView ? "The rescue helicopter is landing! Stop the survivors from boarding! Your speed is up 10%!" : "Rescue helicopter has arrived! Head to the landing zone and climb the rope ladder!")
-          : (killerView ? "救援直升機降落中，阻止倖存者登機！你的速度提升 10%！" : "救援直升機已抵達！請倖存者盡快前往降落點，攀爬繩梯登機！"), 8000);
+          ? (killerView ? "The rescue helicopter is landing! Stop the survivors from boarding! Your speed is up 10%!" : (MAP.cave ? "The rescue helicopter is above the sinkhole! Head to the lit sinkhole and climb the rope ladder!" : "Rescue helicopter has arrived! Head to the landing zone and climb the rope ladder!"))
+          : (killerView ? "救援直升機降落中，阻止倖存者登機！你的速度提升 10%！" : (MAP.cave ? "救援直升機已飛到天坑上方！請倖存者前往亮光的天坑，攀爬繩梯登機！" : "救援直升機已抵達！請倖存者盡快前往降落點，攀爬繩梯登機！")), 8000);
         sound.playRadioBroadcast();
       }
       if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "ev", x: +spot.x.toFixed(2), z: +spot.z.toFixed(2) });
@@ -16093,7 +16983,7 @@
       for (const b of kmBikes) {
         let r = b._hr;
         if (!r) { r = b._hr = new THREE.Mesh(W.ringGeo, W.mRide); r.rotation.x = -Math.PI / 2; r.renderOrder = 19; r.visible = false; scene.add(r); W.objs.push(r); }
-        const ok = pl && running && !pl.isGhost && !pl.caught && b.state === "parked" && b.fuel >= 1 && (b.rest || 0) <= 0 && (b.kind !== "horse" || pl.side === "survivor") && pl.bikeIdx < 0;
+        const ok = pl && running && !pl.isGhost && !pl.caught && b.state === "parked" && b.fuel >= 1 && (b.rest || 0) <= 0 && (b.kind !== "horse" || pl.side === "survivor") && !(pl.bikeIdx >= 0);
         const on = ok && Math.hypot(b.x - pl.x, b.z - pl.z) < 30;
         r.visible = on; if (on) { r.position.set(b.x, (b.grp ? b.grp.position.y : 0) + 0.07, b.z); const sc = 1.7 * pulse; r.scale.set(sc, sc, 1); }
       }
@@ -16317,8 +17207,9 @@
         } else document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "✊ Tap [F] once more to break free!" : "✊ 再按一次 [F] 掙脫洗腦！";
         return;
       }
+      if (MAP.cave && !_rescueMate && player && !player.isGhost && !player.caught && !player.hidingInGrave && !(player.bikeIdx >= 0) && caveTrySwitch(player)) return;
       if (!_rescueMate && isMountMap() && player && !player.isGhost && !player.caught && !(player.hidingInGrave)) { if (kmTryBikeInteract(player)) return; }
-      if (!_rescueMate && (MAP.kinmen || MAP.islands) && player && !player.isGhost && !player.caught && !(player.hidingInGrave)) {
+      if (!_rescueMate && (MAP.kinmen || MAP.islands || MAP.cave) && player && !player.isGhost && !player.caught && !(player.hidingInGrave)) {
         if (kmTryBikeInteract(player)) return;
         if (player.side === "survivor") { const ln = kmNearLion(player); if (ln) { kmLionBless(player, ln); return; } }
       }
@@ -16477,6 +17368,11 @@
         } else if (tgt.isPlayer) {
           document.getElementById("battleTipBanner").textContent = isEn ? `🩹 ${actor.name} patched you up—healed and 1 shield!` : `🩹 【${actor.name}】幫你包紮：治療並獲得一次護盾！`;
         }
+      } else if (itemId === "dynamite") {
+        actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.45; actor.isCrouching = false;
+        const tp = dynLanding(actor);
+        dynStart(actor.x, actor.z, tp.x, tp.z, actor, true);
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = isEn ? "💥 Dynamite thrown! Blast in ~0.6s after it lands—get the fugitive near it!" : "💥 炸藥丟出去了！落地約 0.6 秒後爆炸，讓逃犯靠近它！";
       } else if (itemId === "bagua") {
         actor.rig.actionType = "bagua_beam";
         actor.rig.actionTimer = 0.85;
@@ -16846,6 +17742,18 @@
       if (t.isPlayer) banner.textContent = isEn ? "🏺 The old doctor cupped you! Fully recovered — as if never hit!" : "🏺 退休中醫為你拔罐！傷勢全數復原，視同沒被打過！";
       else if (doc.isPlayer) banner.textContent = isEn ? `🏺 Cupping on [${t.name}]! Revived and fully reset${cutSec > 0 ? `, rescue countdown -${cutSec}s` : ""}!` : `🏺 對【${t.name}】拔罐成功！救起並重置傷勢${cutSec > 0 ? `，救援倒數縮短 ${cutSec} 秒` : ""}！`;
     }
+    function tcmHealInjured(doc, t) { // 拔罐的治療用法：清掉受傷狀態（不算救援）
+      const isEn = currentLang === "en";
+      t.injuredCount = 0; t.hasteTimer = Math.max(t.hasteTimer || 0, 1.5);
+      doc.trapCd = doc.hero.rCd || BAL.cup.cd;
+      doc.rig.actionType = "use_item"; doc.rig.actionTimer = 0.6;
+      fxMsg("tcm_doctor", "R", t.x, t.z, 0);
+      cupRebirthFx(t.x, t.z);
+      sound.playHeroSkillSound("tcm_doctor", "R", t.x, t.z, player ? player.x : t.x, player ? player.z : t.z);
+      const banner = document.getElementById("battleTipBanner");
+      if (t.isPlayer) banner.textContent = isEn ? "🏺 The old doctor cupped you — your injury is healed!" : "🏺 退休中醫為你拔罐，傷勢痊癒了！";
+      else if (doc.isPlayer) banner.textContent = isEn ? `🏺 Healed [${t.name}]'s injury!` : `🏺 治好了【${t.name}】的傷勢！`;
+    }
     function activateTcmCupping(a) {
       if (!a || !a.hero || a.hero.id !== "tcm_doctor" || a.caught || a.isGhost || a.hidingInGrave) return;
       if ((a.trapCd || 0) > 0) return;
@@ -16855,12 +17763,17 @@
         const d = Math.hypot(m.x - a.x, m.z - a.z);
         if (d < bd) { bd = d; t = m; }
       }
-      if (!t) {
-        if (a.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🏺 Cupping only works on a teammate downed within 15s and within 2.8m!" : "🏺 拔罐只能對「倒地 15 秒內、2.8 公尺內」的隊友使用！";
+      let hl = null;
+      if (!t) { // 沒有人倒地：改為治療 2.8 公尺內最近的受傷隊友
+        let hd = BAL.cup.range;
+        for (const m of actors) { if (m === a || m.side !== "survivor" || m.isGhost || m.caught || !((m.injuredCount || 0) > 0)) continue; const d = Math.hypot(m.x - a.x, m.z - a.z); if (d < hd) { hd = d; hl = m; } }
+      }
+      if (!t && !hl) {
+        if (a.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🏺 Cupping needs a teammate within 2.8m who is downed (under 15s) or injured!" : "🏺 拔罐要對 2.8 公尺內「倒地 15 秒內」或「受傷」的隊友使用！";
         return;
       }
       if (mpRole === "client" && a === player && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "R" }); a.trapCd = cdOf(a, a.hero.rCd); return; }
-      tcmCupTarget(a, t);
+      if (t) tcmCupTarget(a, t); else tcmHealInjured(a, hl);
     }
 
 
@@ -18059,10 +18972,10 @@
     function applyCharacterVisionAndFog(activeHeroObj) {
       if (!scene || !playerFlashSpot || !activeHeroObj) return;
       const v = activeHeroObj.vision || 15;
-      baseFogDensity = Math.max(0.0085, 0.022 - v * 0.00052) * (currentMapId === "archipelago" ? 0.8 : 1);
+      baseFogDensity = Math.max(0.0085, 0.022 - v * 0.00052) * (currentMapId === "archipelago" ? 0.8 : (MAP.cave ? 1.5 : 1));
       scene.fog.density = baseFogDensity;
       playerFlashSpot.distance = 14 + v * 0.85;
-      flashBaseIntensity = (1.35 + (v - 14) * 0.06) * (currentMapId === "archipelago" ? 1.35 : 1);
+      flashBaseIntensity = (1.35 + (v - 14) * 0.06) * (currentMapId === "archipelago" ? 1.35 : (MAP.cave ? 1.5 : 1));
       playerFlashSpot.intensity = flashBaseIntensity;
     }
 
@@ -18072,6 +18985,11 @@
       const colo = currentMapId === "colony" || currentMapId === "kinmen" || currentMapId === "polar";
       scene.background.setHex(mapSky(0x132019));
       scene.fog.color.setHex(mapSky(0x15221b));
+      if (MAP.cave) {
+        if (hemiLightRef) { hemiLightRef.color.setHex(0x5c7fb0); hemiLightRef.groundColor.setHex(0x14161c); hemiLightRef.intensity = 0.36; }
+        if (dirLight) { dirLight.color.setHex(0x9fbfff); dirLight.intensity = 0.14; }
+        return;
+      }
       if (hemiLightRef) {
         hemiLightRef.color.setHex(currentMapId === "polar" ? 0x6f8fc4 : (colo ? 0x7580b0 : (arch ? 0x5f86b8 : 0x98c2a6)));
         hemiLightRef.groundColor.setHex(colo ? 0x2a2630 : (arch ? 0x1c2128 : 0x263829));
@@ -18084,6 +19002,12 @@
       const isEn = currentLang === "en";
       const f = document.getElementById("btnMapForest"), a = document.getElementById("btnMapArch"), co = document.getElementById("btnMapColony"), kn = document.getElementById("btnMapKinmen");
       if (!f || !a || !co || !kn) return;
+      const cv = document.getElementById("btnMapCave");
+      if (cv) {
+        cv.classList.toggle("on", selectedMapId === "cave");
+        document.getElementById("mapCaveName").textContent = isEn ? "⛏️ Abandoned Mine" : "⛏️ 廢棄礦坑";
+        document.getElementById("mapCaveDesc").textContent = isEn ? "Crash at a sealed mine entrance · maze tunnels & lamps · drivable mine carts · rescue via sinkholes" : "礦坑入口墜機 · 迷宮隧道與礦燈 · 可駕駛的礦車 · 天坑垂降救援";
+      }
       const po = document.getElementById("btnMapPolar");
       if (po) {
         po.classList.toggle("on", selectedMapId === "polar");
@@ -18119,7 +19043,7 @@
       stepBarRender();
     })();
     (function setupMapPicker() {
-      ["btnMapForest", "btnMapArch", "btnMapColony", "btnMapKinmen", "btnMapPolar"].forEach((id) => {
+      ["btnMapForest", "btnMapArch", "btnMapColony", "btnMapKinmen", "btnMapPolar", "btnMapCave"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("click", () => {
@@ -18132,6 +19056,15 @@
     })();
 
     function setRandomWeather(forcedWeather = null, announce = true) {
+      if (MAP.cave) { // 洞穴沒有天氣：固定「clear」，暗霧與光照由地圖主題決定
+        currentWeather = "clear"; weatherChangeTimer = 9999;
+        if (rainParticleSystem) rainParticleSystem.visible = false;
+        if (scene) { scene.background.setHex(0x03060b); scene.fog.color.setHex(0x050a12); }
+        applyMapTheme();
+        const b0 = document.getElementById("weatherBadge");
+        if (b0) { b0.textContent = currentLang === "en" ? "⛏️ Abandoned Mine" : "⛏️ 廢棄礦坑"; b0.style.background = "rgba(30, 58, 138, 0.32)"; b0.style.color = "#93c5fd"; b0.style.borderColor = "rgba(59, 130, 246, 0.65)"; }
+        return;
+      }
       const modes = ["clear", "rain", "heavy_fog"];
       let next = forcedWeather;
       if (!next) {
@@ -18291,8 +19224,8 @@
       const en = currentLang === "en", touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
       const f = touch ? (en ? "tap the prompt" : "點提示") : (en ? "press [F]" : "按 [F]");
       const rideZh = touch ? "點「騎乘」" : "按 [F] 騎乘", rideEn = touch ? "tap Ride" : "press [F] to ride";
-      const mapLineZh = ({ forest: `⑤ 本圖有馬：靠近後${rideZh}`, kinmen: `⑤ 本圖有摩托車：靠近後${rideZh}`, archipelago: `⑤ 本圖有 4 台小貨車：靠近後${rideZh}（逃犯也能開）`, colony: `⑤ 本圖有羊駝：靠近後${rideZh}；敲鐘可縮短救援`, polar: "⑤ 本圖有雪板：撿到加速 10 秒（+50%）" })[currentMapId] || "";
-      const mapLineEn = ({ forest: `⑤ Horses here: go near and ${rideEn}`, kinmen: `⑤ Motorbikes here: go near and ${rideEn}`, archipelago: `⑤ 4 trucks here: go near and ${rideEn} (fugitives can drive too)`, colony: `⑤ Llamas here: go near and ${rideEn}; ring the bell to cut the rescue time`, polar: "⑤ Snowboards here: grab one for a 10 s speed boost" })[currentMapId] || "";
+      const mapLineZh = ({ forest: `⑤ 本圖有馬：靠近後${rideZh}`, kinmen: `⑤ 本圖有摩托車：靠近後${rideZh}`, cave: `⑤ 有礦車：靠近後${rideZh}；最後 60 秒到亮光天坑`, archipelago: `⑤ 本圖有 4 台小貨車：靠近後${rideZh}（逃犯也能開）`, colony: `⑤ 本圖有羊駝：靠近後${rideZh}；敲鐘可縮短救援`, polar: "⑤ 本圖有雪板：撿到加速 10 秒（+50%）" })[currentMapId] || "";
+      const mapLineEn = ({ forest: `⑤ Horses here: go near and ${rideEn}`, kinmen: `⑤ Motorbikes here: go near and ${rideEn}`, cave: `⑤ Mine carts: go near and ${rideEn}; last 60 s: lit sinkhole`, archipelago: `⑤ 4 trucks here: go near and ${rideEn} (fugitives can drive too)`, colony: `⑤ Llamas here: go near and ${rideEn}; ring the bell to cut the rescue time`, polar: "⑤ Snowboards here: grab one for a 10 s speed boost" })[currentMapId] || "";
       const L = selectedSide === "killer"
         ? (en ? ["How to play", "① Down every survivor before rescue arrives (8 min)", "② Check hiding spots", "③ Use your skills well", "④ A light beam = someone is activating GPS — go stop them"]
               : ["怎麼玩", "① 救援到達前（8 分鐘內）擊倒所有倖存者", "② 搜查躲藏點", "③ 善用技能", "④ 光束亮起＝有人在啟動 GPS，去阻止"])
@@ -18343,6 +19276,7 @@
           disposeGroupChildren(propFxGroup);
 
           spawnWorldItems();
+          if (MAP.cave && mpRole !== "client") caveSpawnDynamite();
           spawnRadioBeacons();
           if (MAP.polar) crowFlocks = []; else spawnCrowFlocks(); // 極地沒有烏鴉
           applyQuality();
@@ -18724,7 +19658,7 @@
     }
 
     function buildCrossRiverWaypoints(sx, sz, tx, tz) {
-      if (MAP.colony || MAP.kinmen || MAP.polar) return null;
+      if (MAP.colony || MAP.kinmen || MAP.polar || MAP.cave) return null;
       if (MAP.islands) {
         const mids = archRouteMids(sx, sz, tx, tz);
         if (!mids) return null;
@@ -19440,12 +20374,12 @@
 
         if (a.inventory.length > 0) {
           const held = a.inventory[0];
-          if ((held === "bagua" && bestD < 8.5 && los) ||
+          if (((held === "bagua" || held === "dynamite") && bestD < 8.5 && los) ||
               (held === "cloak" && bestD < 9.5) ||
               (held === "copter" && bestD < 7.0) ||
               (held === "supau" && bestD < 12.5) ||
               (held === "medkit" && (a.injuredCount || 0) > 0)) {
-            if (held === "bagua") {
+            if (held === "bagua" || held === "dynamite") {
               a.rotY = Math.atan2(nearK.x - a.x, nearK.z - a.z);
             }
             activateSurvivorItem(a, 0);
@@ -19765,6 +20699,21 @@
       if (a.flyTimer <= 0 && (MAP.kinmen || MAP.id === "forest")) { // 輪廓／海岸／池塘：不可走出去（依上一步位置滑動回來）
         const rr = a.r * 0.5, bad = (x, z) => MAP.kinmen ? (!kinmenInside(x, z, rr) || kmInLake(x, z, rr)) : !forestInside(x, z, rr);
         if (bad(a.x, a.z)) { if (!bad(prevX, a.z)) a.x = prevX; else if (!bad(a.x, prevZ)) a.z = prevZ; else if (!bad(prevX, prevZ)) { a.x = prevX; a.z = prevZ; } }
+      }
+      if (MAP.cave) { // 洞穴：不可穿過岩壁（先沿軸滑動，仍卡進去就沿岩壁法線推回）
+        const mC = a.r + 0.1;
+        if (!caveInside(a.x, a.z, mC)) {
+          if (caveInside(prevX, a.z, mC)) a.x = prevX; else if (caveInside(a.x, prevZ, mC)) a.z = prevZ;
+          for (let k = 0; k < 10 && !caveInside(a.x, a.z, mC); k++) {
+            const gx = caveSdf(a.x + 0.3, a.z) - caveSdf(a.x - 0.3, a.z), gz = caveSdf(a.x, a.z + 0.3) - caveSdf(a.x, a.z - 0.3), gl = Math.hypot(gx, gz);
+            if (gl < 1e-4) { a.x = prevX; a.z = prevZ; break; }
+            const need = mC - caveSdf(a.x, a.z) + 0.05; a.x += gx / gl * Math.min(need, 3); a.z += gz / gl * Math.min(need, 3);
+          }
+          if (!caveInside(a.x, a.z, mC)) {
+            if (caveInside(prevX, prevZ, mC)) { a.x = prevX; a.z = prevZ; }
+            else { const ox = a.x, oz = a.z; let ok = false; for (let r = 1; r < 60 && !ok; r += 1.5) for (let k = 0; k < 16; k++) { const q = k * 0.3927, x = ox + Math.cos(q) * r, z = oz + Math.sin(q) * r; if (caveInside(x, z, mC + 0.3)) { a.x = x; a.z = z; ok = true; break; } } }
+          }
+        }
       }
       for (let iter = 0; iter < 2; iter++) {
         for (const ob of obstacles) {
@@ -20215,16 +21164,19 @@
       } else if (isRideMap() && player && player.bikeIdx >= 0 && !player.caught && !player.isGhost && kmBikes[player.bikeIdx] && kmBikes[player.bikeIdx].kind === "horse") {
         promptEl.style.display = "block";
         { const hb = kmBikes[player.bikeIdx]; const lf = Math.max(0, Math.ceil(hb ? hb.fuel : 0)); const ll = hb && hb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙" : "🐎"} [F] / Tap: Dismount (≈${lf}s of stamina)` : `${ll ? "🦙" : "🐎"} 按 [F] 或點擊：下${ll ? "羊駝" : "馬"}（體力約剩 ${lf} 秒）`; }
-      } else if ((MAP.kinmen || MAP.islands) && player && player.bikeIdx >= 0 && !player.caught && !player.isGhost) {
-        const bb = kmBikes[player.bikeIdx], tk = bb && bb.kind === "truck";
+      } else if ((MAP.kinmen || MAP.islands || MAP.cave) && player && player.bikeIdx >= 0 && !player.caught && !player.isGhost) {
+        const bb = kmBikes[player.bikeIdx], tk = bb && bb.kind === "truck", ic0 = tk ? (bb.sub === "cart" ? "🚃" : "🛻") : "🏍️";
         promptEl.style.display = "block";
-        promptEl.textContent = isEn ? `${tk ? "🛻" : "🏍️"} [F] / Tap: Get off (fuel ≈ ${Math.ceil(bb ? bb.fuel : 0)}s)` : `${tk ? "🛻" : "🏍️"} 按 [F] 或點擊：下車（油量約剩 ${Math.ceil(bb ? bb.fuel : 0)} 秒）`;
+        promptEl.textContent = isEn ? `${ic0} [F] / Tap: Get off (fuel ≈ ${Math.ceil(bb ? bb.fuel : 0)}s)` : `${ic0} 按 [F] 或點擊：下車（油量約剩 ${Math.ceil(bb ? bb.fuel : 0)} 秒）`;
       } else if (isMountMap() && player && player.side === "survivor" && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
         { const mb = kmBikeAtMount(player), ll = mb && mb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙 [F] / Tap: Ride the llama" : "🐎 [F] / Tap: Ride the horse"} (${HORSE.rideSec}s max, faster than the killer)` : `${ll ? "🦙 按 [F] 或點擊：騎乘羊駝" : "🐎 按 [F] 或點擊：騎乘馬"}（最多 ${HORSE.rideSec} 秒，比逃犯跑得快）`; }
-      } else if (MAP.islands && player && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
+      } else if (MAP.cave && player && !(player.bikeIdx >= 0) && !player.caught && !player.isGhost && !nearestTrappedMate && caveNearSwitch(player)) {
         promptEl.style.display = "block";
-        promptEl.textContent = isEn ? `🛻 [F] / Tap: Drive the coconut truck (~${ARCH_TRUCK.fuelSec}s of fuel, land and bridges only)` : `🛻 按 [F] 或點擊：駕駛椰子小貨車（約 ${ARCH_TRUCK.fuelSec} 秒油量，只能走陸地與橋）`;
+        { const sw = caveNearSwitch(player); if (sw.crawl) promptEl.textContent = isEn ? "✋ [F] / Tap: Crawl through the small tunnel" : "✋ 按 [F] 或點擊：鑽過小通道"; else if (sw.col) promptEl.textContent = isEn ? "⛏ [F] / Tap: Pull the support — collapse this tunnel" : "⛏ 按 [F] 或點擊：拉倒支撐柱，讓這條通道坍塌"; else promptEl.textContent = isEn ? `💡 [F] / Tap: ${sw.on ? "Turn all mine lamps off" : "Turn all mine lamps on"}` : `💡 按 [F] 或點擊：${sw.on ? "關閉全部礦燈" : "打開全部礦燈"}`; }
+      } else if ((MAP.islands || MAP.cave) && player && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
+        promptEl.style.display = "block";
+        { const cm = MAP.cave; promptEl.textContent = isEn ? (cm ? `🚃 [F] / Tap: Drive the mine cart (~${ARCH_TRUCK.fuelSec - 2}s of fuel)` : `🛻 [F] / Tap: Drive the coconut truck (~${ARCH_TRUCK.fuelSec}s of fuel, land and bridges only)`) : (cm ? `🚃 按 [F] 或點擊：駕駛礦車（約 ${ARCH_TRUCK.fuelSec - 2} 秒油量）` : `🛻 按 [F] 或點擊：駕駛椰子小貨車（約 ${ARCH_TRUCK.fuelSec} 秒油量，只能走陸地與橋）`); }
       } else if (MAP.kinmen && player && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn ? `🏍️ [F] / Tap: Ride the motorbike (~${KM_BIKE.fuelSec}s of fuel, fastest on roads)` : `🏍️ 按 [F] 或點擊：騎乘摩托車（約 ${KM_BIKE.fuelSec} 秒油量，馬路上最快）`;
@@ -20277,8 +21229,9 @@
         else if ((player.pullT || 0) > 0) o = player;
         else if (player.climbing || canClimb(player)) o = (typeof evac !== "undefined" && evac && evac.x !== undefined) ? evac : player;
         else if (MAP.kinmen && player && kmNearLion(player) && !nearestTrappedMate) o = kmNearLion(player);
+        else if (MAP.cave && !nearestTrappedMate && caveNearSwitch(player)) { o = caveNearSwitch(player); tag = o.crawl ? "crawl" : o.col ? "col" : "switch"; }
         else if (isMountMap() && !nearestTrappedMate && kmBikeAtMount(player)) { o = kmBikeAtMount(player); tag = "ride"; }
-        else if ((MAP.kinmen || MAP.islands) && !nearestTrappedMate && kmBikeAtMount(player)) { o = kmBikeAtMount(player); tag = "ride"; }
+        else if ((MAP.kinmen || MAP.islands || MAP.cave) && !nearestTrappedMate && kmBikeAtMount(player)) { o = kmBikeAtMount(player); tag = "ride"; }
         else if (player && nearBell(player) && !nearestTrappedMate) o = COLONY.bell;
         else if (!nearestTrappedMate && !nearestBeacon && nearestGrave) { o = nearestGrave; tag = "hide"; }
         else if (!nearestTrappedMate && !nearestBeacon && nearestGroundItem && player.inventory.length < 1) { o = nearestGroundItem; tag = "item"; }
@@ -20287,12 +21240,12 @@
         if (ox === undefined && o.grp) { ox = o.grp.position.x; oz = o.grp.position.z; }
         if (ox === undefined) { ox = player.x; oz = player.z; }
         // 單純的「躲藏／撿道具／騎乘／下車」改成只顯示圖示按鈕，點它就等於按 [F]（不再顯示文字）
-        const ICON = { exit: "\u21A9", dismount: "\u2B07", ride: "\u2191", hide: "\u270B", item: "\u270B" };
-        const TONE = { exit: "#9ca3af", hide: "#9ca3af", item: "#facc15", ride: "#22d3ee", dismount: "#22d3ee" };
+        const ICON = { crawl: "\u270B", col: "\u26CF", switch: "\uD83D\uDCA1", exit: "\u21A9", dismount: "\u2B07", ride: "\u2191", hide: "\u270B", item: "\u270B" };
+        const TONE = { crawl: "#9ca3af", col: "#f97316", switch: "#fbbf24", exit: "#9ca3af", hide: "#9ca3af", item: "#facc15", ride: "#22d3ee", dismount: "#22d3ee" };
         if (tag) {
           let ic = ICON[tag];
-          if (tag === "ride") { const mb = kmBikeAtMount(player); ic = (mb && mb.species === "llama") ? "\uD83E\uDD99" : (mb && mb.kind === "horse") ? "\uD83D\uDC0E" : (mb && mb.kind === "truck") ? "\uD83D\uDEFB" : "\uD83C\uDFCD\uFE0F"; }
-          if (tag === "dismount") { const bk = kmBikes[player.bikeIdx]; ic = (bk && bk.species === "llama") ? "\uD83E\uDD99" : (bk && bk.kind === "horse") ? "\uD83D\uDC0E" : (bk && bk.kind === "truck") ? "\uD83D\uDEFB" : "\uD83C\uDFCD\uFE0F"; }
+          if (tag === "ride") { const mb = kmBikeAtMount(player); ic = (mb && mb.species === "llama") ? "\uD83E\uDD99" : (mb && mb.kind === "horse") ? "\uD83D\uDC0E" : (mb && mb.kind === "truck") ? (mb.sub === "cart" ? "\uD83D\uDE83" : "\uD83D\uDEFB") : "\uD83C\uDFCD\uFE0F"; }
+          if (tag === "dismount") { const bk = kmBikes[player.bikeIdx]; ic = (bk && bk.species === "llama") ? "\uD83E\uDD99" : (bk && bk.kind === "horse") ? "\uD83D\uDC0E" : (bk && bk.kind === "truck") ? (bk.sub === "cart" ? "\uD83D\uDE83" : "\uD83D\uDEFB") : "\uD83C\uDFCD\uFE0F"; }
           if (promptEl.textContent !== ic) promptEl.textContent = ic;
           promptEl.style.setProperty("border-color", TONE[tag], "important");
         }
@@ -20339,9 +21292,13 @@
       if (MAP.colony && mpRole !== "client" && bellState.cd <= 0 && bellState.rings < BAL.bell.max) { for (const a of actors) { if (a.side === "survivor" && !a.isPlayer && !a.remote && nearBell(a) && Math.random() < dt * 0.12) { ringBell(a); break; } } }
       if (MAP.colony) updateColonyLife(dt, nowMs * 0.001);
       if (MAP.polar) { updatePolarThinIce(dt); updatePolarFx(dt); }
+      if (MAP.cave) { updateCaveBats(dt); updateCaveAmbience(dt); updateCaveCartSound(dt); }
+      if (dynamites.length || dynFx.length) updateDynamites(dt);
+      if (MAP.cave && CAVE.collAnim && CAVE.collAnim.length) updateCaveCollapse(dt);
+      if (MAP.cave && CAVE.crawls && CAVE.crawls.length) updateCaveCrawl(dt);
       if (MAP.kinmen) updateKinmenLife(dt, nowMs * 0.001);
       if (isMountMap()) forestUpdateHorses(dt);
-      else if (MAP.islands) archUpdateTrucks(dt);
+      else if (MAP.islands || MAP.cave) archUpdateTrucks(dt);
       ghostGuardUpdate(dt);
       updateCryArrows(dt);
       try { updateWorldCues(nowMs * 0.001); } catch (e) {}
@@ -20512,7 +21469,8 @@
           } else if (!a.isGhost) {
             a.aiTimer -= dt;
             if (a.side === "killer") {
-              const target = evaluateKillerTacticalAction(a, dt, fugitives);
+              let target = evaluateKillerTacticalAction(a, dt, fugitives);
+              if (MAP.cave) target = caveAiShortcut(a, target, dt) || target;
               if (target) {
                 const targetDist = Math.hypot(target.x - a.x, target.z - a.z);
                 const isGraveTarget = Boolean(target.key && target.key.startsWith("grave_")) || graveSites.some((gv) => Math.hypot(target.x - gv.x, target.z - gv.z) < 1.5);
@@ -20701,7 +21659,7 @@
               ? a.walkSpeed * 0.58
               : ((a.injuredCount || 0) > 0 && a.side === "survivor"
                 ? (a.isRunning ? a.runSpeed * BAL.injuredMult : a.walkSpeed * BAL.injuredMult)
-                : ((a.staggerTimer || 0) > 0 ? a.walkSpeed * 0.52 : (a.isRunning ? (a.side === "killer" ? Math.max(a.runSpeed, 8.45) : a.runSpeed) : a.walkSpeed)));
+                : ((a.staggerTimer || 0) > 0 ? a.walkSpeed * 0.52 : (a.isRunning ? (a.side === "killer" ? Math.max(a.runSpeed, (a.hero && a.hero.runFloor) || 8.45) : a.runSpeed) : a.walkSpeed)));
             const maxBonus = a.side === "killer" ? 0.05 : (((a.skateTimer || 0) > 0 && a.boardMode) ? 0.5 : (((a.skateTimer || 0) > 0 || a.hero.id === "skater") ? 0.34 : 0.24));
             const barbieWardMult = (a.side === "survivor" && (a.barbieWardTimer || 0) > 0) ? 1.25 : 1.0;
             const wolfTrailMult = (a.side === "killer" && a.hero.id === "hunter" && (a.wolfTrailBoostTimer || 0) > 0) ? BAL.wolfBoost : 1.0;
@@ -20724,6 +21682,7 @@
           const stepDist = a.currentSpeed * dt;
           a.x += vx * stepDist;
           a.z += vz * stepDist;
+          if (MAP.cave && a.bikeIdx >= 0) { const hb = kmBikes[a.bikeIdx]; if (hb && hb.sub === "cart") caveRailSnap(a); }
           resolveWorldCollision(a, prevX, prevZ);
 
           if (!a.isPlayer && !a.remote && !a.isGhost && !a.caught && !(a.inspectTimer > 0) && !a.hidingInGrave) {
@@ -21577,7 +22536,7 @@
       if (gamePhase === "active_hunt" && endNow) {
         running = false;
         const isEn = currentLang === "en";
-        const place = MAP.polar ? (isEn ? "the research station" : "科考站") : MAP.kinmen ? (isEn ? "the island" : "小島") : MAP.colony ? (isEn ? "the old town" : "古城") : MAP.islands ? (isEn ? "the islands" : "群島") : (isEn ? "the forest" : "森林");
+        const place = MAP.cave ? (isEn ? "the mine" : "礦坑") : MAP.polar ? (isEn ? "the research station" : "科考站") : MAP.kinmen ? (isEn ? "the island" : "小島") : MAP.colony ? (isEn ? "the old town" : "古城") : MAP.islands ? (isEn ? "the islands" : "群島") : (isEn ? "the forest" : "森林");
         const stuck = aliveCount;
         document.getElementById("resultHeading").textContent = boardedCount > 0
           ? (isEn ? "Evacuation Complete" : "撤離結束")
@@ -21599,9 +22558,10 @@
       const HW = WORLD_HALF_W, HH = WORLD_HALF_H, X = (x) => (x + HW) / (2 * HW) * W, Z = (z) => (z + HH) / (2 * HH) * H;
       q.fillStyle = "#0b1317"; q.fillRect(0, 0, W, H);
       q.fillStyle = "#16222a"; q.fillRect(X(-PLAYABLE_MAX_X), Z(-PLAYABLE_MAX_Z), X(PLAYABLE_MAX_X) - X(-PLAYABLE_MAX_X), Z(PLAYABLE_MAX_Z) - Z(-PLAYABLE_MAX_Z));
+      if (MAP.cave) q.drawImage(caveMiniFloor(W, H), 0, 0);
       if (MAP.polar) { const L = POLAR.lake; q.fillStyle = "#1d3a4d"; q.beginPath(); q.ellipse(X(L.x), Z(L.z), L.rx / (2 * HW) * W, L.rz / (2 * HH) * H, 0, 0, 6.283); q.fill(); q.fillStyle = "#2b4252"; POLAR.hills.forEach((h) => { q.beginPath(); q.ellipse(X(h.x), Z(h.z), h.rx / (2 * HW) * W, h.rz / (2 * HH) * H, h.rot, 0, 6.283); q.fill(); }); }
       for (const ob of obstacles) {
-        if (ob.kind === "boundary_cliff" || ob.kind === "polar_prop") continue;
+        if (ob.kind === "boundary_cliff" || ob.kind === "polar_prop" || (MAP.cave && ob.kind && ob.kind.indexOf("cave_") === 0)) continue;
         const tree = ob.kind === "tree" || ob.kind === "palm";
         q.fillStyle = tree ? "#1f3b2c" : "#46535e";
         if (ob.shape === "circle") { q.beginPath(); q.arc(X(ob.x), Z(ob.z), Math.max(0.9, ob.r / (2 * HW) * W), 0, 6.283); q.fill(); }
@@ -21737,8 +22697,8 @@
 
       const alive = actors.filter((a) => a.side === "survivor" && !a.caught && !a.isGhost).length;
       document.getElementById("battleStatusText").textContent = isEn
-        ? `Survivors Alive: ${alive} · ${currentMapId === "archipelago" ? "Wild Archipelago" : (currentMapId === "colony" ? "Lost City" : (currentMapId === "kinmen" ? "Quemoy Isle" : (currentMapId === "polar" ? "Polar Research Station" : "Misty Forest")))}`
-        : `存活倖存者 ${alive} 人 · ${currentMapId === "archipelago" ? "荒野群島" : (currentMapId === "colony" ? "失落古城" : (currentMapId === "kinmen" ? "魁莫伊小島" : (currentMapId === "polar" ? "極地科考站" : "生態森林")))}`;
+        ? `Survivors Alive: ${alive} · ${currentMapId === "archipelago" ? "Wild Archipelago" : (currentMapId === "colony" ? "Lost City" : (currentMapId === "kinmen" ? "Quemoy Isle" : (currentMapId === "polar" ? "Polar Research Station" : (currentMapId === "cave" ? "Abandoned Mine" : "Misty Forest"))))}`
+        : `存活倖存者 ${alive} 人 · ${currentMapId === "archipelago" ? "荒野群島" : (currentMapId === "colony" ? "失落古城" : (currentMapId === "kinmen" ? "魁莫伊小島" : (currentMapId === "polar" ? "極地科考站" : (currentMapId === "cave" ? "廢棄礦坑" : "生態森林"))))}`;
 
       if (!player) return;
       const cov = getCoverStatus(player);
@@ -22010,7 +22970,7 @@
           player && player.side === "killer" && !hasLineOfSight(player.x, player.z, a.x, a.z, 0.35);
 
         const hiddenByPrep = a.side === "survivor" && isPrepKillerView();
-        a.rig.root.visible = !(hiddenByCloak || hiddenByBushForKiller || hiddenByGraveForKiller || hiddenByPrep);
+        a.rig.root.visible = !(hiddenByCloak || hiddenByBushForKiller || hiddenByGraveForKiller || hiddenByPrep || a.crawling);
         if (hiddenByPrep || hiddenByCloak || hiddenByMimic || hiddenByAnimalForKiller || hiddenByBushForKiller || hiddenByGraveForKiller || blockedByWall) continue;
 
         const worldPos = new THREE.Vector3(a.x, ((a.caught && !a.isGhost) || isGraveHidden || isAnimalMimic ? 1.15 : (a.side === "killer" ? 3.05 : 2.6)) + (a.flyTimer > 0 ? 2.4 : 0) + ((MAP.colony || MAP.polar) ? getTerrainElevationAt(a.x, a.z, 0) : 0), a.z);
@@ -22064,7 +23024,7 @@
     }
 
     // ===== 遮擋透明：擋在鏡頭與自己角色之間的樹冠／屋頂／高處物件，在「自己的畫面」以點陣方式淡出（不影響別人、不影響遊戲規則）=====
-    const occU = { uOccOn: { value: 0 }, uOccPx: { value: new THREE.Vector2(0, 0) }, uOccR: { value: 100 }, uOccDepth: { value: 12 }, uOccMinY: { value: 1.3 }, uOccCam: { value: new THREE.Matrix4() } };
+    const occU = { uOccA2C: { value: 0 }, uOccOn: { value: 0 }, uOccPx: { value: new THREE.Vector2(0, 0) }, uOccR: { value: 100 }, uOccDepth: { value: 12 }, uOccMinY: { value: 1.3 }, uOccCam: { value: new THREE.Matrix4() } };
     const occPatched = new WeakSet();
     function occPatchMaterial(m) {
       if (!m || occPatched.has(m) || m.transparent || !(m.isMeshStandardMaterial || m.isMeshPhongMaterial)) return;
@@ -22074,23 +23034,25 @@
         if (prev) prev.call(this, sh, rd);
         if (sh.fragmentShader.indexOf("vViewPosition") < 0) return;
         Object.assign(sh.uniforms, occU);
-        sh.fragmentShader = "uniform float uOccOn; uniform vec2 uOccPx; uniform float uOccR; uniform float uOccDepth; uniform float uOccMinY; uniform mat4 uOccCam;\n" + sh.fragmentShader.replace("#include <clipping_planes_fragment>",
+        sh.fragmentShader = "uniform float uOccA2C; uniform float uOccOn; uniform vec2 uOccPx; uniform float uOccR; uniform float uOccDepth; uniform float uOccMinY; uniform mat4 uOccCam;\n" + sh.fragmentShader.replace("#include <clipping_planes_fragment>",
           `#include <clipping_planes_fragment>
+          float occA = 1.0;
           if (uOccOn > 0.5 && vViewPosition.z < uOccDepth - 0.7) {
             float oy = (uOccCam * vec4(-vViewPosition, 1.0)).y;
             if (oy > uOccMinY) {
               float od = length(gl_FragCoord.xy - uOccPx);
-              float of = 1.0 - smoothstep(uOccR * 0.55, uOccR, od);
+              float of = 1.0 - smoothstep(uOccR * 0.35, uOccR, od);
               if (of > 0.0) {
-                vec2 q = mod(floor(gl_FragCoord.xy), 4.0);
-                float bx = mod(q.x * 4.0 + q.y * 7.0 + mod(q.x * q.y, 3.0) * 5.0, 16.0) / 16.0;
-                if (bx < of * 0.78) discard;
+                float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+                if (uOccA2C > 0.5) occA = clamp(1.0 - of * 0.86 + (ign - 0.5) * 0.22, 0.0, 1.0);
+                else if (ign < of * 0.86) discard;
               }
             }
-          }`);
+          }`).replace("#include <dithering_fragment>", "#include <dithering_fragment>\n          if (uOccA2C > 0.5) gl_FragColor.a = occA;");
       };
       const k = m.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : null;
       m.customProgramCacheKey = function () { return (k ? k() : "") + "|occ"; };
+      m.alphaToCoverage = true;
       m.needsUpdate = true;
     }
     function occPatchWorld() { if (!worldGroup) return; worldGroup.traverse((o) => { if (!o.isMesh || o.isSkinnedMesh) return; if (Array.isArray(o.material)) o.material.forEach(occPatchMaterial); else occPatchMaterial(o.material); }); }
@@ -22105,7 +23067,8 @@
       const sz = renderer.getDrawingBufferSize(_occSz);
       occU.uOccPx.value.set((_occV.x * 0.5 + 0.5) * sz.x, (_occV.y * 0.5 + 0.5) * sz.y);
       const pxPerM = (sz.y * 0.5) / (Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * Math.max(1, dist));
-      occU.uOccR.value = 2.3 * pxPerM; occU.uOccDepth.value = dist; occU.uOccMinY.value = camFocus.y + 2.2; occU.uOccOn.value = 1;
+      occU.uOccR.value = 4.2 * pxPerM; occU.uOccDepth.value = dist; occU.uOccMinY.value = camFocus.y + 2.2; occU.uOccOn.value = 1;
+      if (occU._s === undefined) { try { const gl = renderer.getContext(); occU._s = (gl.getParameter(gl.SAMPLES) || 0) >= 4 ? 1 : 0; } catch (e) { occU._s = 0; } occU.uOccA2C.value = occU._s; }
     }
 
     // ===== 自動降載：幀時間太長就逐步降低解析度（最低 0.8），穩定後再慢慢回升；仍很卡才關陰影。只影響畫質，不影響玩法 =====
