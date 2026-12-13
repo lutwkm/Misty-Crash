@@ -123,6 +123,7 @@
     }
 
     /* 主畫面 */
+    #verTag { position: absolute; left: calc(10px + env(safe-area-inset-left, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 6; font: 600 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; color: rgba(226, 232, 240, 0.62); text-shadow: 0 1px 3px rgba(0,0,0,0.85); pointer-events: none; user-select: none; }
     #screen-title {
       flex-direction: column;
       justify-content: space-between;
@@ -1442,6 +1443,7 @@
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
+      <div id="verTag" aria-hidden="true">v181</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -4285,6 +4287,8 @@
           else if (msg.k === "tps") altarBeam(msg.x, msg.z, ALT.chan, true);
           else if (msg.k === "tp") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; ac.tpCd = ALT.cd; ac.tpT = 0; } altarBeam(msg.sx, msg.sz, 0.9, false); spawnGlowRingPulse(msg.x, msg.z, 0x8ff3e4, 3.0, 0.6); sound.fx(900, 260, 0.35, "triangle", 0.4 * dynVol(msg.x, msg.z)); }
           else if (msg.k === "tz") { toxSpawn(msg.x, msg.z, msg.kd, msg.r, msg.t); }
+          else if (msg.k === "end") { for (const e of msg.st || []) { const ac = actors.find((q) => q.netId === e[0]); if (!ac) continue; ac.boarded = !!e[1]; ac.caught = !!e[2]; ac.isGhost = !!e[3]; if (e[4]) scApply(ac, e[4]); } concludeMatch(msg.ac, msg.bc); }
+          else if (msg.k === "cw") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; if (ac === player) pointerTarget = null; } }
           else if (msg.k === "mm") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; } spawnGlowRingPulse(msg.ox, msg.oz, 0x818cf8, 3.4, 0.6); spawnGlowRingPulse(msg.x, msg.z, 0xfacc15, 3.6, 0.65); sound.fx(880, 330, 0.28, "triangle", 0.45 * dynVol(msg.x, msg.z)); }
           else if (msg.k === "tree") forestFell(msg.i, null, msg.a, true);
           else if (msg.k === "coco") cocoStart(msg.x0, msg.z0, msg.x1, msg.z1, null, false, null);
@@ -4571,7 +4575,7 @@
       if (a.side === "killer") { a.vanishT = e.vn ? 1 : 0; return; }
       if (a.side !== "survivor") return;
       if (e.cl !== undefined) {
-        a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.barbieWardTimer = e.bw;
+        a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.boardMode = !!e.bm && e.sk > 0; a.barbieWardTimer = e.bw;
         a.towerBoostTimer = e.tb || 0; a.acuTimer = e.ac || 0; a.treeMimicTimer = e.tm; a.animalMimicTimer = e.am; a.mimicAnimalKind = e.ak || null;
       }
       if (e.hg !== undefined && e.hg !== a._lastHg) {
@@ -4669,7 +4673,7 @@
           ...(a.guardUsed ? { gu: 1 } : {}), ...(a.soulTaken ? { gx: 1 } : {}), ...(a.blessed ? { bl: 1 } : {}), ...(a.blessedEver ? { be: 1 } : {}), ...((a.vanishT || 0) > 0 ? { vn: 1 } : {}),
           ...((a.slowT || 0) > 0 ? { sl: +a.slowT.toFixed(1), slk: a.slowK } : {}), ...((a.pullT || 0) > 0 ? { pl: [+a.pullX.toFixed(1), +a.pullZ.toFixed(1), +a.pullT.toFixed(1)] } : {}),
           ...(slowTick ? {
-            cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1),
+            cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1), bm: a.boardMode ? 1 : 0,
             bw: +(a.barbieWardTimer || 0).toFixed(1), tb: +(a.towerBoostTimer || 0).toFixed(1), ac: +(a.acuTimer || 0).toFixed(1), tm: +(a.treeMimicTimer || 0).toFixed(1), am: +(a.animalMimicTimer || 0).toFixed(1), ak: a.mimicAnimalKind || null,
             hg: a.hidingInGrave ? graveSites.indexOf(a.hidingInGrave) : -1, inv: a.inventory || [], sc: scPack(a), bk: (a.bikeIdx >= 0 ? a.bikeIdx + 1 : 0)
           } : {})
@@ -4708,7 +4712,7 @@
         type: "presence", id: mpClientId, code, name,
         side: selectedSide, heroId: selectedHeroId, ready: myReadyState, ts: Date.now(),
         t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value,
-        af: document.getElementById("chkAiFill").checked ? 1 : 0, lk: mpRoomLocked ? 1 : 0
+        af: document.getElementById("chkAiFill").checked ? 1 : 0, lk: mpRoomLocked ? 1 : 0, map: selectedMapId
       };
       mpPeers[mpClientId] = payload;
       mpSend(payload);
@@ -4774,7 +4778,7 @@
       mpPeers[mpClientId] = {
         id: mpClientId, code, name, side: selectedSide, heroId: selectedHeroId, ready: myReadyState, ts: Date.now(),
         t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value,
-        af: document.getElementById("chkAiFill").checked ? 1 : 0, lk: mpRoomLocked ? 1 : 0
+        af: document.getElementById("chkAiFill").checked ? 1 : 0, lk: mpRoomLocked ? 1 : 0, map: selectedMapId
       };
       const now = Date.now();
       const activeList = Object.values(mpPeers).filter((p) => p.code === code && now - (p.ts || 0) < 12000);
@@ -4784,7 +4788,9 @@
       if (!iAmOwner) {
         if (ownerP.diff && dSel.value !== ownerP.diff) dSel.value = ownerP.diff;
         if (ownerP.kc && kSel.value !== ownerP.kc) kSel.value = ownerP.kc;
+        if (ownerP.map && ownerP.map !== selectedMapId) { selectedMapId = ownerP.map; try { refreshMapPickerUI(); } catch (e) {} } // 跟著房主選的地圖
       }
+      { const mr = document.getElementById("mapPickRow"); if (mr) { mr.style.pointerEvents = iAmOwner ? "" : "none"; mr.style.opacity = iAmOwner ? "" : "0.85"; } } // 只有房主能換地圖
       dSel.disabled = !iAmOwner; kSel.disabled = !iAmOwner;
       { const lb = document.getElementById("btnRoomLock");
         lb.style.display = (iAmOwner && !mpIsMatched) ? "" : "none";
@@ -13052,7 +13058,7 @@
       if (!MAP.cave || !CAVE.switches || !a) return null; let b = null, bd = 3.0;
       for (const sw of CAVE.switches) { const d = Math.hypot(sw.x - a.x, sw.z - a.z); if (d < bd) { bd = d; b = sw; } }
       if (a.crawling) return null;
-      for (const h of (CAVE.holes || [])) { const d = Math.hypot(h.x - a.x, h.z - a.z); if (d < bd) { bd = d; b = h; } }
+      for (const h of (CAVE.holes || [])) { const d = Math.hypot(h.x - a.x, h.z - a.z); if (d < 0.9 && d < bd) { bd = d; b = h; } }
       for (const lv of (CAVE.levers || [])) { if (CAVE.cols[lv.site].done) continue; const d = Math.hypot(lv.x - a.x, lv.z - a.z) - 1.6; if (d < bd) { bd = d; b = lv; } }
       return b;
     }
@@ -13131,7 +13137,7 @@
           for (const sx of [-1, 1]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.25, 0.2), M.wood); post.position.set(sx * 1.0, 0.62, 0.12); g.add(post); const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), M.rock); rk.position.set(sx * 1.25, 0.3, 0.0); g.add(rk); }
           const lintel = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.16, 0.22), M.woodD); lintel.position.set(0, 1.28, 0.12); g.add(lintel);
           const icon = new THREE.Sprite(new THREE.SpriteMaterial({ map: caveHandTex(), transparent: true, depthTest: false, depthWrite: false })); icon.scale.set(0.9, 0.9, 1); icon.position.set(0, 1.9, 0.5); icon.renderOrder = 6; g.add(icon);
-          return { crawl: true, x: e[0], z: e[1], ti, k, nx, nz, other: null };
+          return { crawl: true, x: wx + nx * 0.6, z: wz + nz * 0.6, wx, wz, ti, k, nx, nz, other: null }; // 觸發點在洞口前 0.6 公尺：要走到洞口才能進
         });
         hs[0].other = hs[1]; hs[1].other = hs[0]; CAVE.holes.push(hs[0], hs[1]);
       });
@@ -13141,7 +13147,7 @@
       a.crawlCd = (a.crawlCd || 0) - dt;
       if (a.crawlGoal) {
         const h = a.crawlGoal; a.crawlGoalT = (a.crawlGoalT || 0) - dt;
-        if (Math.hypot(h.x - a.x, h.z - a.z) < 1.6) { a.crawlGoal = null; a.crawlCd = 14; caveCrawl(a, h); return null; }
+        if (Math.hypot(h.x - a.x, h.z - a.z) < 0.9) { a.crawlGoal = null; a.crawlCd = 14; caveCrawl(a, h); return null; }
         if (a.crawlGoalT <= 0) { a.crawlGoal = null; a.crawlCd = 10; return null; }
         return { x: h.x, z: h.z };
       }
@@ -13156,6 +13162,7 @@
     }
     function caveCrawl(a, h) {
       if (!a || a.crawling) return; a.crawling = true;
+      if (a.peerId) a.tpHold = performance.now() + 400;
       const to = h.other, v = dynVol(h.x, h.z);
       CAVE.crawls.push({ a, h, to, t: 0, T: 0.12, vis: a.rig && a.rig.root ? a.rig.root.visible : true });
       sound.fx(180, 90, 0.5, "sawtooth", 0.22 * v); setTimeout(() => { try { sound.fx(260, 110, 0.3, "triangle", 0.2 * v); } catch (e) {} }, 350);
@@ -13169,7 +13176,9 @@
         if (!a || a.caught || a.isGhost) { if (a) { a.crawling = false; if (a.rig && a.rig.root) a.rig.root.visible = c.vis; } L.splice(i, 1); continue; }
         a.x = c.h.x; a.z = c.h.z; if (a.rig && a.rig.root) a.rig.root.visible = false; // 鑽進洞裡：原地凍結並隱藏
         if (c.t >= c.T) {
-          a.x = c.to.x + c.to.nx * 0.7; a.z = c.to.z + c.to.nz * 0.7; a.crawling = false; if (a.rig && a.rig.root) a.rig.root.visible = c.vis;
+          a.x = c.to.x + c.to.nx * 2.1; a.z = c.to.z + c.to.nz * 2.1; a.crawling = false; if (a.rig && a.rig.root) a.rig.root.visible = c.vis;
+          if (a.peerId) { a.tpHold = performance.now() + 600; a.netHist = []; a.netT = { x: a.x, z: a.z, rot: a.rotY || 0, mv: 0, run: 0, cr: 0, ts: performance.now() }; } // 連線玩家：以主機算出的出口位置為準，不被客戶端舊座標拉回
+          if (mpRole === "host" && a.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "cw", n: a.netId, x: +a.x.toFixed(2), z: +a.z.toFixed(2) });
           sound.fx(240, 120, 0.3, "triangle", 0.2 * dynVol(c.to.x, c.to.z));
           const A = { dust: [] }; for (let q = 0; q < 4; q++) caveDust(A, c.to.x - c.to.nx * 0.6 + (Math.random() - 0.5), c.to.z - c.to.nz * 0.6 + (Math.random() - 0.5), 0.6, 0.6, 0.6, 0.8);
           CAVE.collAnim.push({ c: { x: c.to.x, z: c.to.z, R: 1 }, t: 99, rocks: [], dust: A.dust, a2: true, done: false, seed: 1 });
@@ -17154,6 +17163,7 @@
 
     function handleKillerStrikeSurvivor(k, s) {
       if (s && s.crawling) return; // 鑽小通道時無法被抓
+      if (s && s.caught && !s.isGhost && (s.downedTimer || 0) > 0) return; // 倒地倒數中不可再被攻擊，只能等隊友救或自己倒數結束
       if (k && (k.vanishT || 0) > 0) return; // 隱身中不能碰人
       if (!s || s.side !== "survivor" || s.isGhost || s.climbing || s.boarded) return;
       if ((s.graceT || 0) > 0) return; // 被打傷後的 1 秒保護
@@ -17696,7 +17706,7 @@
       let best = null, bd = 1e9;
       for (const h of CAVE.holes) { const d = Math.hypot(h.x - a.x, h.z - a.z); if (d < bd) { bd = d; best = h; } }
       if (!best || bd > 15 || (a.crawlRunT <= 0 && Math.hypot(best.x - nearK.x, best.z - nearK.z) < bd + 3)) return null;
-      if (bd < 1.6) { a.crawlRunT = 0; a.crawlCd = 12; caveCrawl(a, best); a.aiStateLabel = "鑽小通道脫身"; return { vx: 0, vz: 0 }; }
+      if (bd < 0.9) { a.crawlRunT = 0; a.crawlCd = 12; caveCrawl(a, best); a.aiStateLabel = "鑽小通道脫身"; return { vx: 0, vz: 0 }; }
       if (a.crawlRunT <= 0) a.crawlRunT = 5; a.aiStateLabel = "衝向小通道脫身"; a.isRunning = true; a.isCrouching = false;
       return steerSurvivorViaAStar(a, best.x, best.z, dt);
     }
@@ -18295,9 +18305,7 @@
           completeRadioBeaconCalibration(nearestBeacon, player);
         } else {
           const pct = Math.round((nearestBeacon.progress / nearestBeacon.maxProgress) * 100);
-          document.getElementById("battleTipBanner").textContent = currentLang === "en"
-            ? `📡 GPS activating ${pct}%`
-            : `📡 GPS 啟動中 ${pct}%`;
+          void pct;
         }
         return;
       }
@@ -20057,6 +20065,7 @@
 
     function refreshMapPickerUI() {
       const isEn = currentLang === "en";
+      if (!(gameMode === "multi" && mpInRoom)) { const mr0 = document.getElementById("mapPickRow"); if (mr0) { mr0.style.pointerEvents = ""; mr0.style.opacity = ""; } }
       const f = document.getElementById("btnMapForest"), a = document.getElementById("btnMapArch"), co = document.getElementById("btnMapColony"), kn = document.getElementById("btnMapKinmen");
       if (!f || !a || !co || !kn) return;
       const cv = document.getElementById("btnMapCave");
@@ -20107,6 +20116,7 @@
           selectedMapId = el.dataset.map; stepFlags.map = true; stepBarRender();
           try { localStorage.setItem("mistyCrashMap", selectedMapId); } catch (e) {}
           refreshMapPickerUI();
+          try { if (gameMode === "multi" && mpInRoom) broadcastPresence(); } catch (e) {} // 房主換地圖：立刻通知其他玩家
         });
       });
       refreshMapPickerUI();
@@ -20334,12 +20344,13 @@
           dynamites = []; dynFx = []; cocos = []; cocoFx = [];
 
           spawnWorldItems();
-          if (MAP.cave && mpRole !== "client") caveSpawnDynamite();
-          if (MAP.islands && mpRole !== "client") archSpawnCoconuts();
           if (!MAP.islands) ARCH_PALMS = [];
           if (MAP.colony || MAP.islands || MAP.id === "forest") colonyMergeStart(); else COLMERGE.t = -1;
           spawnRadioBeacons();
           if (MAP.polar) crowFlocks = []; else spawnCrowFlocks(); // 極地沒有烏鴉
+          // 只有主機才生成的東西要放在所有「兩邊都要一致」的隨機生成之後，否則會讓兩邊的亂數序列錯開（塔位置不同步）
+          if (MAP.cave && mpRole !== "client") caveSpawnDynamite();
+          if (MAP.islands && mpRole !== "client") archSpawnCoconuts();
           applyQuality();
         });
 
@@ -20847,9 +20858,7 @@
             k.inspectTimer = 0;
             k.rotY = Math.atan2(victim.x - k.x, victim.z - k.z);
             k.aiAngle = k.rotY;
-            if ((k.attackRecoveryTimer || 0) <= 0 && k.stunTimer <= 0) {
-              handleKillerStrikeSurvivor(k, victim);
-            }
+            victim.graceT = Math.max(victim.graceT || 0, 0.9); // 只讓人現形；現形後再碰到才算擊中
             k.chaseTarget = victim;
             k.aiStateLabel = `揪出藏在【${victim.hidingInGrave ? tGraveLabel(victim.hidingInGrave) : "藏身處"}】的【${victim.name}】！`;
             return victim;
@@ -22083,7 +22092,7 @@
             if (tip && player) {
               tip.textContent = player.side === "killer"
                 ? (isEnB ? "📡 GPS signal detected" : "📡 偵測到 GPS 訊號")
-                : (isEnB ? "📡 GPS activating 0%" : "📡 GPS 啟動中 0%");
+                : "";
             }
           }
         }
@@ -22093,7 +22102,6 @@
             if (mpRole !== "client" && Math.hypot(player.x - bc.x, player.z - bc.z) <= 3.6) {
               bc.signalT = 0.6;
               bc.progress = Math.min(bc.maxProgress, bc.progress + dt * 1.0);
-              { const pc = Math.round((bc.progress / bc.maxProgress) * 100), tp = document.getElementById("battleTipBanner"); if (tp && pc < 100 && bc._pc !== pc) { bc._pc = pc; tp.textContent = currentLang === "en" ? `📡 GPS activating ${pc}%` : `📡 GPS 啟動中 ${pc}%`; } }
               if (bc.progress >= bc.maxProgress) {
                 completeRadioBeaconCalibration(bc, player);
               }
@@ -22172,6 +22180,7 @@
                   Math.hypot(s.x - fl.x, s.z - fl.z) < 4.2) {
                 fl.alertTimer = 3.0;
                 fl.cooldown = 16.0;
+                s.crowRevealUntil = performance.now() + 2000; // 逃犯小地圖顯示這位倖存者 2 秒
                 spawnGlowRingPulse(fl.x, fl.z, 0xef4444, 5.5, 0.85);
                 sound.fx(920, 640, 0.25, "sawtooth", 0.55);
                 if (player && player.side === "killer") {
@@ -22301,8 +22310,8 @@
         const pct = Math.round((nearestBeacon.progress / nearestBeacon.maxProgress) * 100);
         promptEl.style.display = "block";
         promptEl.textContent = isEn
-          ? `📡 Stay near [${nearestBeacon.labelEn}] (${pct}%) · Cuts 30s · ⚠ Signal attracts the Fugitive`
-          : `📡 停留在【${nearestBeacon.label}】旁發射信號（${pct}%）· 完成縮短 30 秒 · ⚠ 會吸引逃犯`;
+          ? `📡 GPS activating ${pct}%`
+          : `📡 GPS 啟動中 ${pct}%`;
       } else if (nearestGrave) {
         const occCount = nearestGrave.slots.filter((sl) => sl.occupant && !sl.occupant.caught && !sl.occupant.isGhost && sl.occupant.hidingInGrave === nearestGrave).length;
         promptEl.style.display = "block";
@@ -22898,10 +22907,10 @@
               const sl = gv.slots.find((q) => q.occupant && q.occupant.side === "survivor" && !q.occupant.caught && !q.occupant.isGhost && q.occupant.hidingInGrave === gv);
               if (sl) { found = sl.occupant; break; }
             }
-            if (found) { scSpot(k, found); exitGraveHiding(found, true); found.isCrouching = false; handleKillerStrikeSurvivor(k, found); continue; } }
+            if (found) { scSpot(k, found); exitGraveHiding(found, true); found.isCrouching = false; found.graceT = Math.max(found.graceT || 0, 0.9); continue; } } // 逃犯走進藏身處只會讓人現形；現形後再碰到才算擊中
           for (const s of actors) {
             if (s.side !== "survivor" || s.isGhost || s.flyTimer > 0 || s.hidingInGrave || s.climbing) continue;
-            if (s.caught && (s.downedTimer || 0) > 18.0) continue;
+            if (s.caught) continue; // 倒地中的倖存者不會被碰到攻擊
             const d = Math.hypot(k.x - s.x, k.z - s.z);
             if (d <= k.r + s.r + 0.25 && hasLineOfSight(k.x, k.z, s.x, s.z, 0.25)) {
               handleKillerStrikeSurvivor(k, s);
@@ -23662,6 +23671,17 @@
       const liftDone = evac && evac.liftT > 2.4;
       const endNow = timeLeft <= 0 || (aliveCount === 0 && boardedCount === 0) || liftDone || (mpRole === "client" && aliveCount === 0 && boardedCount > 0 && !evac);
       if (gamePhase === "active_hunt" && endNow) {
+        if (mpRole === "client") { // 客戶端：優先等主機的結算通知（含全員最終狀態與分數）；2.5 秒沒收到才自行結算
+          _cliEndT = (_cliEndT || 0) + dt;
+          if (_cliEndT > 2.5) concludeMatch(aliveCount, boardedCount);
+        } else concludeMatch(aliveCount, boardedCount);
+      } else _cliEndT = 0;
+    }
+
+    let _cliEndT = 0;
+    // 結算：主機判定結束後立刻通知所有玩家（附每人最終狀態與分數），確保大家同時結束、積分板內容一致、不缺人
+    function concludeMatch(aliveCount, boardedCount) {
+      if (!running) return;
         running = false;
         const isEn = currentLang === "en";
         const place = MAP.cave ? (isEn ? "the mine" : "礦坑") : MAP.polar ? (isEn ? "the research station" : "科考站") : MAP.kinmen ? (isEn ? "the town" : "小鎮") : MAP.colony ? (isEn ? "the old town" : "古城") : MAP.islands ? (isEn ? "the islands" : "群島") : (isEn ? "the forest" : "森林");
@@ -23676,6 +23696,9 @@
             : (isEn ? `All survivors were eliminated. Silence returns to ${place}.` : `所有倖存者都已淘汰，${place}重歸寂靜。`));
         showScoreBoard(boardedCount > 0, aliveCount === 0 && boardedCount === 0);
         document.getElementById("modalResult").style.display = "flex";
+      if (mpRole === "host") {
+        const st = actors.map((a) => [a.netId, a.boarded ? 1 : 0, a.caught ? 1 : 0, a.isGhost ? 1 : 0, scPack(a)]);
+        mpSend({ type: "evt", id: mpClientId, k: "end", ac: aliveCount, bc: boardedCount, st });
       }
     }
 
@@ -23708,7 +23731,7 @@
       const X = (x) => (x + HW) / (2 * HW) * W, Z = (z) => (z + HH) / (2 * HH) * H, tt = performance.now() * 0.001;
       q.drawImage(_smStatic, 0, 0);
       const isEn = currentLang === "en";
-      if (evac && !isK) { // 直升機：黃色脈動圈＋H
+      if (evac) { // 直升機：黃色脈動圈＋H（倖存者與逃犯都看得到）
         const x = X(evac.x), z = Z(evac.z), pr = 9 + 5 * Math.sin(tt * 5);
         q.strokeStyle = "rgba(250,204,21,0.85)"; q.lineWidth = 2; q.beginPath(); q.arc(x, z, pr, 0, 6.283); q.stroke();
         q.fillStyle = "#facc15"; q.beginPath(); q.arc(x, z, 7, 0, 6.283); q.fill(); q.fillStyle = "#1f2937"; q.font = "bold 10px sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("H", x, z + 0.5);
@@ -23724,6 +23747,15 @@
           q.fillStyle = "rgba(251,146,60,0.2)"; q.beginPath(); q.arc(x, z, pr, 0, 6.283); q.fill();
           q.strokeStyle = "rgba(251,146,60,0.95)"; q.lineWidth = 1.6; q.setLineDash([4, 3]); q.beginPath(); q.arc(x, z, pr, 0, 6.283); q.stroke(); q.setLineDash([]);
           q.fillStyle = "#fed7aa"; q.font = "bold 11px sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("?", x, z + 0.5);
+        }
+      }
+      if (isK) { // 驚動烏鴉的倖存者：位置在逃犯小地圖上顯示 2 秒（紅色脈動圈）
+        const nowT = performance.now();
+        for (const a of actors) {
+          if (a.side !== "survivor" || a.caught || a.isGhost || !(a.crowRevealUntil > nowT)) continue;
+          const x = X(a.x), z = Z(a.z), pr = 7 + 8 * ((tt * 2.5) % 1);
+          q.strokeStyle = `rgba(239,68,68,${1 - ((tt * 2.5) % 1)})`; q.lineWidth = 2; q.beginPath(); q.arc(x, z, pr, 0, 6.283); q.stroke();
+          q.fillStyle = "#ef4444"; q.beginPath(); q.arc(x, z, 5, 0, 6.283); q.fill(); q.strokeStyle = "#fff"; q.lineWidth = 1; q.stroke();
         }
       }
       { // GPS 三座塔：固定顯示（已啟動亮綠、未啟動琥珀色），倖存者與逃犯都看得到
@@ -23763,7 +23795,7 @@
       // 自己：白色箭頭（朝向）
       if (!pl.isGhost) { const x = X(pl.x), z = Z(pl.z), r = pl.rotY || 0; q.save(); q.translate(x, z); q.rotate(Math.PI - r); q.fillStyle = "#fff"; q.strokeStyle = "#0ea5e9"; q.lineWidth = 1.5; q.beginPath(); q.moveTo(0, -7); q.lineTo(5, 5); q.lineTo(0, 2); q.lineTo(-5, 5); q.closePath(); q.fill(); q.stroke(); q.restore(); }
       q.fillStyle = "rgba(226,232,240,0.75)"; q.font = "9px sans-serif"; q.textAlign = "left"; q.textBaseline = "bottom";
-      q.fillText(isK ? (isEn ? "? hiding 10s+  ● fugitive  G GPS" : "? 躲藏超過 10 秒  ● 逃犯  G GPS") : (isEn ? "● mate  ✚ down  H heli  G GPS" : "● 隊友  ✚ 倒地  H 直升機  G GPS"), 4, H - 3);
+      q.fillText(isK ? (isEn ? "? hiding 10s+  ● fugitive  H heli  G GPS" : "? 躲藏超過 10 秒  ● 逃犯  H 直升機  G GPS") : (isEn ? "● mate  ✚ down  H heli  G GPS" : "● 隊友  ✚ 倒地  H 直升機  G GPS"), 4, H - 3);
     }
     function updateBattleHud() {
       const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
@@ -23881,6 +23913,13 @@
       else if (player.cloakTimer > 0) statusLine = isEn ? `👻 Invisibility Cloak (${player.cloakTimer.toFixed(1)}s)` : `👻 隱形斗篷生效中 (${player.cloakTimer.toFixed(1)}s)`;
       else if (player.flyTimer > 0) statusLine = isEn ? `🎩 Flying Cap (${player.flyTimer.toFixed(1)}s)` : `🎩 飛行帽飛行中 (${player.flyTimer.toFixed(1)}s)`;
       else if ((player.acuTimer || 0) > 0) statusLine = isEn ? `🪡 Acupuncture +${Math.round((BAL.acu.mult - 1) * 100)}% (${player.acuTimer.toFixed(1)}s)` : `🪡 針灸強化 +${Math.round((BAL.acu.mult - 1) * 100)}%（${player.acuTimer.toFixed(1)} 秒）`;
+      else if (player.bikeIdx >= 0 && kmBikes[player.bikeIdx]) { // 騎乘中：顯示剩餘時間（馬／羊駝／摩托車／小貨車／礦車）
+        const rb = kmBikes[player.bikeIdx], rl = Math.max(0, Math.ceil(rb.fuel || 0));
+        const nmZh = rb.species === "llama" ? "🦙 羊駝" : rb.kind === "horse" ? "🐎 馬" : rb.kind === "truck" ? (rb.sub === "cart" ? "🚃 礦車" : "🛻 小貨車") : "🏍️ 摩托車";
+        const nmEn = rb.species === "llama" ? "🦙 Llama" : rb.kind === "horse" ? "🐎 Horse" : rb.kind === "truck" ? (rb.sub === "cart" ? "🚃 Mine cart" : "🛻 Truck") : "🏍️ Motorbike";
+        statusLine = isEn ? `${nmEn} · ${rl}s left` : `${nmZh}・剩餘 ${rl} 秒`;
+      }
+      else if ((player.skateTimer || 0) > 0 && player.boardMode) statusLine = isEn ? `🏂 Snowboard Boost (${player.skateTimer.toFixed(1)}s left)` : `🏂 雪板加速中（剩餘 ${player.skateTimer.toFixed(1)} 秒）`;
       else if ((player.towerBoostTimer || 0) > 0) statusLine = isEn ? `⚡ GPS Boost +${Math.round((BAL.towerBoostMult - 1) * 100)}% (${player.towerBoostTimer.toFixed(1)}s)` : `⚡ GPS 加速 +${Math.round((BAL.towerBoostMult - 1) * 100)}%（${player.towerBoostTimer.toFixed(1)} 秒）`;
       else if (player.sodaTimer > 0) statusLine = isEn ? `🧪 Speed Potion Boost (${player.sodaTimer.toFixed(1)}s)` : `🧪 增速藥水加速中 (${player.sodaTimer.toFixed(1)}s)`;
       else if (player.shield > 0) statusLine += isEn ? " (Medkit Shield)" : "（急救護盾）";
