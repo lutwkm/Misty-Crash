@@ -1443,7 +1443,7 @@
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v181</div>
+      <div id="verTag" aria-hidden="true">v187</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -1668,7 +1668,7 @@
           </div>
 
           <div id="infoHeroBio" style="font-size:12.5px; color:#cbd5e1; line-height:1.55; background:rgba(30,41,59,0.55); border-left:3px solid #fbbf24; border-radius:6px; padding:7px 11px; margin-bottom:8px;"></div>
-          <div id="infoSkillUsage" style="font-size:13px; color:#e5e7eb; line-height:1.6; background:rgba(17,24,21,0.85); border:1px solid #2d3733; border-radius:8px; padding:9px 12px;"></div>
+          <div id="infoSkillUsage" style="white-space:pre-line; font-size:13px; color:#e5e7eb; line-height:1.6; background:rgba(17,24,21,0.85); border:1px solid #2d3733; border-radius:8px; padding:9px 12px;"></div>
 
           <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
             <div class="stat-line">
@@ -2122,7 +2122,7 @@
       },
       betrayer: {
         name: "Scheming Betrayer", title: "Ally Shove", skillName: "Scapegoat Shove",
-        skillUsage: "[Skills] [E] Shove (7s CD): With a teammate within 4.8m, shove them toward the nearest fugitive and sprint away the opposite way."
+        skillUsage: "[Skills] [E] Shove (7s CD): Shoves the teammate within 6m who is closest to a fugitive toward it, then you sprint the other way. With no teammate in range you still get a short sprint (half cooldown)."
       },
       gardener: {
         name: "Forest Maiden", title: "Nature Mimic", skillName: "Bush Disguise",
@@ -2147,7 +2147,7 @@
       ,
       tcm_doctor: {
         name: "Retired TCM Doctor", title: "Acupuncture & Cupping Support", skillName: "Acupuncture", rSkillName: "Cupping",
-        skillUsage: "[Skills] [E] Acupuncture (11s CD): You and teammates within 8m get +20% speed and faster stamina recovery for 8s. [R] Cupping (17s CD): On a teammate within 2.8m who was downed under 15s ago: revives them and resets their injuries. If nobody is downed, it heals the nearest injured teammate within 2.8m instead."
+        skillUsage: "[Skills] [E] Acupuncture (11s CD): You and teammates within 8m get +20% speed, stamina recovers rapidly (4x rate), even while sprinting, for 8s. [R] Cupping (17s CD): On a teammate within 2.8m who was downed under 15s ago: revives them and resets their injuries. If nobody is downed, it heals the nearest injured teammate within 2.8m instead."
       },
       wanted: {
         name: "Most Wanted", title: "Brute Smasher", skillName: "Charge", rSkillName: "Smash",
@@ -2170,6 +2170,8 @@
       medkit: { name: "First-Aid Kit", shortDesc: "Heals you (or a hurt teammate nearby) + 1 shield; no effect if nobody is hurt" },
       bagua: { name: "Bagua Mirror", shortDesc: "Auto-shines on the nearest fugitive within 9m, stunning for 2.6s" },
       dynamite: { name: "Dynamite", shortDesc: "Thrown; blasts on landing and stuns fugitives within 3m for 1s (mine only)" },
+      lioncharm: { name: "Wind Lion Charm", shortDesc: "Become a still lion statue; moving breaks it. Reusable (Kinmen only)" },
+      snowball: { name: "Snowball", shortDesc: "Thrown at the nearest fugitive in sight; a hit stuns for 0.5s (polar only)" },
       coconut: { name: "Coconut", shortDesc: "Thrown at the nearest fugitive in sight; a hit stuns for 0.5s (archipelago only)" }
     };
 
@@ -2425,6 +2427,8 @@
       copter: `<svg viewBox="0 0 36 36" fill="none"><path d="M9 11.5C3.5 8.5 2 13.5 1.5 16.5C4.5 15 6.5 16 8.2 18.5Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M27 11.5C32.5 8.5 34 13.5 34.5 16.5C31.5 15 29.5 16 27.8 18.5Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 11.5L7.2 13.4M31 11.5L28.8 13.4M4 14.5L6.8 15.2M32 14.5L29.2 15.2" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round"/><path d="M8 22C8 13.5 12.5 8.5 18 8.5C23.5 8.5 28 13.5 28 22Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 23.5C5.5 21.8 7 21 9 21H27C29 21 30.5 21.8 30.5 23.5C30.5 25 29 25.5 27 25.5H9C7 25.5 5.5 25 5.5 23.5Z" fill="#0ea5e9" stroke="#075985" stroke-width="1.4"/><circle cx="18" cy="7.6" r="1.7" fill="#e0f2fe" stroke="#0369a1" stroke-width="1"/><path d="M13 14.5C14.5 12.8 16.5 12.2 18.8 12.4" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/></svg>`,
       supau: `<svg viewBox="0 0 36 36" fill="none"><rect x="12" y="10" width="12" height="19" rx="3" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/><path d="M14 18H22" stroke="#facc15" stroke-width="3"/></svg>`,
       bagua: `<svg viewBox="0 0 36 36" fill="none"><polygon points="18,5 27,9 31,18 27,27 18,31 9,27 5,18 9,9" fill="#451a03" stroke="#fbbf24" stroke-width="2.2"/><circle cx="18" cy="18" r="6.5" fill="#fef08a" stroke="#d97706" stroke-width="1.6"/></svg>`,
+      lioncharm: `<svg viewBox="0 0 36 36" fill="none"><rect x="9" y="27" width="18" height="4" rx="1" fill="#9aa0a6"/><rect x="13" y="16" width="10" height="11" rx="2" fill="#f1d98c" stroke="#7a5a14" stroke-width="1"/><ellipse cx="18" cy="13" rx="8" ry="7" fill="#f1d98c" stroke="#7a5a14" stroke-width="1.2"/><circle cx="14.5" cy="12" r="1.4" fill="#15161a"/><circle cx="21.5" cy="12" r="1.4" fill="#15161a"/><circle cx="18" cy="15" r="1.3" fill="#e4563a"/><path d="M15 17.5h6" stroke="#15161a" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+      snowball: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="19" r="11" fill="#e8f4ff" stroke="#93c5fd" stroke-width="1.6"/><path d="M11 16C13 12 18 11 22 13M13 24C16 26 21 26 24 23" stroke="#bfdbfe" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="15" r="1.3" fill="#fff"/></svg>`,
       coconut: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="19" r="11" fill="#7a4a24" stroke="#e7c9a0" stroke-width="1.6"/><path d="M10 14C13 10 23 10 26 14" stroke="#a9743f" stroke-width="1.6" fill="none"/><circle cx="14.5" cy="19" r="1.7" fill="#2b1a0e"/><circle cx="21.5" cy="19" r="1.7" fill="#2b1a0e"/><circle cx="18" cy="24" r="1.7" fill="#2b1a0e"/></svg>`,
       dynamite: `<svg viewBox="0 0 36 36" fill="none"><rect x="7" y="12" width="6" height="18" rx="2" fill="#dc2626" stroke="#fecaca" stroke-width="1.6"/><rect x="15" y="10" width="6" height="20" rx="2" fill="#ef4444" stroke="#fecaca" stroke-width="1.6"/><rect x="23" y="12" width="6" height="18" rx="2" fill="#dc2626" stroke="#fecaca" stroke-width="1.6"/><path d="M5 20H31" stroke="#fbbf24" stroke-width="2.4"/><path d="M18 10C18 6 21 5 23 3" stroke="#e5e7eb" stroke-width="1.6" fill="none"/><circle cx="24" cy="2.8" r="2" fill="#fbbf24"/></svg>`,
       sprint: `<svg viewBox="0 0 36 36" fill="none"><path d="M6 25H26L30 21L23 17L19 19L13 15L8 19L6 25Z" fill="#d97706" stroke="#fde68a" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
@@ -2452,6 +2456,8 @@
       medkit: { id: "medkit", name: "急救包", iconKey: "medkit", shortDesc: "先治自己，沒受傷才治附近隊友，並給一次護盾；都沒傷＝沒效果" },
       bagua: { id: "bagua", name: "八卦鏡", iconKey: "bagua", shortDesc: "自動朝最近逃犯照出金光，9 公尺內定身 2.6 秒" },
       dynamite: { id: "dynamite", name: "炸藥", iconKey: "dynamite", shortDesc: "丟出落地即爆炸，3 公尺內的逃犯暈眩 1 秒（礦坑專屬）" },
+      lioncharm: { id: "lioncharm", name: "風獅爺吊飾", iconKey: "lioncharm", shortDesc: "變成不能動的風獅爺，一動就解除，可反覆使用（偏鄉小鎮專屬）" },
+      snowball: { id: "snowball", name: "雪球", iconKey: "snowball", shortDesc: "朝視線內最近的逃犯丟出，命中暈眩 0.5 秒（極地專屬）" },
       coconut: { id: "coconut", name: "椰子", iconKey: "coconut", shortDesc: "朝視線內最近的逃犯丟出，命中暈眩 0.5 秒（群島專屬）" }
     };
 
@@ -2851,6 +2857,28 @@
           }
         } catch (e) {}
       }
+      // 真實槍聲（合成）：尖銳爆裂聲＋寬頻爆炸本體＋低頻震波＋戶外迴響尾音
+      _gunshot(dest, t, atten) {
+        const c = this.ctx, sr = c.sampleRate;
+        const nbuf = (dur, curve) => { const n = Math.max(1, Math.floor(sr * dur)), b = c.createBuffer(1, n, sr), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.pow(1 - i / n, curve) * (Math.random() * 2 - 1); return b; };
+        const layer = (delay, dur, curve, ftype, f0, f1, q, vol, rev) => {
+          const src = c.createBufferSource(); src.buffer = nbuf(dur, curve);
+          const f = c.createBiquadFilter(); f.type = ftype; f.Q.value = q;
+          f.frequency.setValueAtTime(f0, t + delay); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + delay + dur);
+          const g = c.createGain(); g.gain.setValueAtTime(0.0001, t + delay); g.gain.linearRampToValueAtTime(vol * atten, t + delay + 0.002); g.gain.exponentialRampToValueAtTime(0.0008, t + delay + dur);
+          src.connect(f); f.connect(g); g.connect(dest); if (rev && this.reverbNode) g.connect(this.reverbNode);
+          src.start(t + delay); src.stop(t + delay + dur + 0.02);
+        };
+        layer(0, 0.06, 2.2, "highpass", 2200, 2200, 0.7, 0.55, false);      // 彈頭音爆「啪」
+        layer(0, 0.38, 1.6, "lowpass", 8000, 450, 0.8, 0.5, true);        // 槍口爆炸本體
+        layer(0.01, 0.22, 1.2, "bandpass", 1400, 600, 0.9, 0.28, false);    // 中頻厚度
+        const o = c.createOscillator(), og = c.createGain(); o.type = "sine";
+        o.frequency.setValueAtTime(155, t); o.frequency.exponentialRampToValueAtTime(36, t + 0.3);
+        og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.55 * atten, t + 0.004); og.gain.exponentialRampToValueAtTime(0.0008, t + 0.32);
+        o.connect(og); og.connect(dest); o.start(t); o.stop(t + 0.34);                  // 低頻震波
+        layer(0.14, 0.9, 1.4, "lowpass", 1100, 180, 0.6, 0.36, true);       // 戶外迴響尾音
+        layer(0.31, 0.6, 1.6, "lowpass", 700, 160, 0.6, 0.18, true);        // 遠處回聲
+      }
       // 16 位全角色專屬技能音效
       playHeroSkillSound(heroId, slotType = "E", sourceX = 0, sourceZ = 0, listenerX = 0, listenerZ = 0) {
         try {
@@ -2921,9 +2949,7 @@
               noiseBurst("lowpass", 650, 1.0, 0, 0.28, 0.72);
               tone("sine", 2650, 2400, 0.04, 0.45, 0.38, true);
             } else {
-              noiseBurst("bandpass", 1250, 1.4, 0, 0.16, 0.75);
-              tone("sawtooth", 580, 75, 0, 0.20, 0.70);
-              tone("triangle", 1900, 950, 0.04, 0.12, 0.28);
+              this._gunshot(dest, t, atten);
             }
           } else if (heroId === "hunter") {
             if (slotType === "R") { // 鷹鳴：高亢尖銳、先升後降的「咿—嘎」，帶氣音
@@ -3693,7 +3719,7 @@
       humanSurvScale: 1.0, aiSurvScale: 1.0,
       humanKillerScale: 1.0, aiKillerScale: 1.0,
       hasteSec: 2.5, hasteMult: 1.15, flyMult: 1.15, injuredMult: 0.8,
-      sprintSec: 5.0, sprintRegenSec: 7.0, sprintRegenDelay: 0.8, sprintResume: 0.3,
+      sprintSec: 5.0, sprintRegenSec: 3.2, sprintRegenDelay: 0.3, sprintResume: 0.2,
       killerMinSpawnDist: 88, detectScale: 0.72,
       aiCd: { butcher: 1.1, gunman: 2.0, hunter: 1.0, web_stalker: 1.2, yandere: 2.2, mamas_boy: 2.0, auntie: 1.0, cult_leader: 1.0, wanted: 1.3, guilt_master: 1.2, narcissist: 1.2, toxic_boss: 1.2 },
       wolfBoost: 1.06, falconBoost: 1.06, frenzyBoost: 1.10, towerKillerSpd: 1.05, towerKillerStam: 1.15, towerKillerRegen: 1.10,
@@ -3701,7 +3727,7 @@
       towerBoostSec: 6, towerBoostMult: 1.10,
       bell: { cutSec: 15, boost: 1.10, boostSec: 30, cd: 90, max: 3, range: 3.0 },
       smokeTrail: { sec: 3, life: 4, r: 3.0, every: 0.4, slowK: 0.7 },
-      acu: { sec: 8, mult: 1.2, r: 8.0, regen: 2.0 }, cup: { range: 2.8, cd: 17 },
+      acu: { sec: 8, mult: 1.2, r: 8.0, regen: 4.0, drain: 0.3 }, cup: { range: 2.8, cd: 17 },
       soul: { spd: 0.01, cdCut: 0.5, devourR: 4.5, drainR: 9, sealSec: 3, gainBase: 0, gainPer: 0.25 },
       wanted: { chargeDist: 5.5, chargeSec: 0.7, hitR: 1.6, knock: 2.6, stunSec: 0.5, smashR: 2.0 },
       tox: { gasR: 3.5, gasSec: 5.0, gasSlow: 0.75, gasDist: 5.0, sludgeR: 3.0, sludgeSec: 8.0, sludgeSlow: 0.70 },
@@ -3725,7 +3751,107 @@
       little_fu: 35, tai_handsome: 55, mystic_master: 40, painter: 62, counselor: 60, veterinarian: 65,
       betrayer: 70, gardener: 50, skater: 80, guilt_master: 65, engineer: 75, camper: 85, tcm_doctor: 45, wanted: 95, narcissist: 80, toxic_boss: 78
     };
-    const sprintSecOf = (a) => (3.5 + 3.0 * ((HERO_STAMINA[a.hero.id] || 60) / 100)) * 2.25; // v125：體力再 +50%（原 ×1.5 → ×2.25；倖存者與逃犯相同，各角色依體力值略有差異）
+    // ===== v182 倖存者天賦被動：自己一份、8 公尺內隊友共享一份（同種效果取最強、不疊加）=====
+    const TAL0 = {};
+    const TALENT_R = 8.0;
+    const TALENT = {
+      little_fu:     { icon: "🎎", self: { limp: 0.5 }, share: { limp: 0.75 } },
+      tai_handsome:  { icon: "📸", self: { tower: 1.10 }, share: { tower: 1.10 } },
+      mystic_master: { icon: "🔮", self: { cd: 0.85 }, share: { cd: 0.92 } },
+      painter:       { icon: "🎨", self: { cd: 0.85 }, share: { tower: 1.08 } },
+      counselor:     { icon: "💬", self: { cc: 0.75 }, share: { downedAdd: 3 } },
+      veterinarian:  { icon: "🐾", self: { warn: 25 }, share: { warn: 25 } },
+      betrayer:      { icon: "🗡️", self: { lone: 1.06 }, share: null },
+      gardener:      { icon: "🍃", self: { noPrint: 1 }, share: { noPrint: 1 } },
+      skater:        { icon: "🛹", self: { spd: 1.05 }, share: { spd: 1.04 } },
+      engineer:      { icon: "⚡", self: { tower: 1.15 }, share: { tower: 1.10 } },
+      camper:        { icon: "⛰️", self: { stamCap: 1.25 }, share: { regen: 1.15 } },
+      tcm_doctor:    { icon: "🪡", self: { heal: 15 }, share: { heal: 30 } },
+    };
+    const TALENT_TXT = {
+      little_fu: ["受傷後的減速減半；8 公尺內隊友受傷減速 −25%", "Injury slow is halved; teammates within 8m get -25% injury slow"],
+      tai_handsome: ["開塔速度 +10%；8 公尺內隊友開塔 +10%", "+10% GPS speed; teammates within 8m +10%"],
+      mystic_master: ["技能冷卻 −15%；8 公尺內隊友冷卻 −8%", "-15% skill cooldown; teammates within 8m -8%"],
+      painter: ["技能冷卻 −15%；8 公尺內隊友開塔 +8%", "-15% skill cooldown; teammates within 8m +8% GPS speed"],
+      counselor: ["被定身、暈眩時間 −25%；8 公尺內隊友倒地倒數 +3 秒", "-25% stun time; downed teammates within 8m get +3s countdown"],
+      veterinarian: ["逃犯進入 25 公尺時，畫面邊緣出現紅色方向箭頭；8 公尺內隊友同樣看得到", "Red edge arrow when a fugitive is within 25m; teammates within 8m see it too"],
+      betrayer: ["身邊 12 公尺內沒有隊友時，移速 +6%", "+6% speed while no teammate is within 12m"],
+      gardener: ["移動時不留腳印，在灌木裡走也不沙沙作響；8 公尺內隊友也不留腳印", "Leaves no footprints and no bush rustle; teammates within 8m leave none either"],
+      skater: ["移速 +5%；8 公尺內隊友 +4%", "+5% speed; teammates within 8m +4%"],
+      engineer: ["開塔速度 +15%；8 公尺內隊友 +10%", "+15% GPS speed; teammates within 8m +10%"],
+      camper: ["衝刺時間 +25%；8 公尺內隊友體力回復 +15%", "+25% sprint time; teammates within 8m +15% stamina regen"],
+      tcm_doctor: ["受傷後 15 秒自動恢復；8 公尺內隊友 30 秒", "Injury heals by itself after 15s; teammates within 8m after 30s"],
+    };
+    const talentLine = (id) => TALENT_TXT[id] ? "\n" + (currentLang === "en" ? "[Talent] " + TALENT_TXT[id][1] : "【天賦】" + TALENT_TXT[id][0]) : "";
+    const TAL = { t: 0, links: [], lines: [], pid: null, badge: null, warnEl: null };
+    function talentInitDom() {
+      if (!TAL.badge) {
+        const nm = document.getElementById("dockHeroName");
+        if (nm && nm.parentNode) { const b = document.createElement("span"); b.id = "talBadge"; b.style.cssText = "margin-left:6px;font-size:13px;line-height:1;padding:2px 5px;border-radius:9px;border:1px solid transparent;background:rgba(15,23,42,.55);pointer-events:auto;cursor:pointer;"; nm.parentNode.insertBefore(b, nm.nextSibling); TAL.badge = b;
+          const tip = document.createElement("div"); tip.id = "talTip"; tip.style.cssText = "position:fixed;display:none;z-index:60;max-width:240px;padding:7px 10px;border-radius:8px;background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.5);color:#f1f5f9;font-size:12px;line-height:1.45;pointer-events:none;"; document.body.appendChild(tip); TAL.tip = tip;
+          const show = (ev) => { ev.preventDefault(); ev.stopPropagation(); const id = player.hero && player.hero.id; if (!TALENT_TXT[id]) return; tip.textContent = (TALENT[id].icon) + " " + (currentLang === "en" ? TALENT_TXT[id][1] : TALENT_TXT[id][0]); tip.style.display = "block"; const r = b.getBoundingClientRect(); tip.style.left = Math.max(6, Math.min(innerWidth - 250, r.left - 20)) + "px"; tip.style.bottom = (innerHeight - r.top + 40) + "px"; clearTimeout(TAL.tipT); TAL.tipT = setTimeout(() => { tip.style.display = "none"; }, 4000); };
+          b.addEventListener("pointerdown", show); }
+      }
+      if (!TAL.warnEl) {
+        const w = document.createElement("div"); w.id = "talWarn"; w.textContent = "▲"; w.style.cssText = "position:fixed;left:50%;top:50%;z-index:9;font-size:26px;color:#ef4444;text-shadow:0 0 8px rgba(239,68,68,.9);pointer-events:none;display:none;will-change:transform;";
+        document.body.appendChild(w); TAL.warnEl = w;
+      }
+      while (TAL.lines.length < 10) {
+        const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+        const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xa5b4fc, transparent: true, opacity: 0.6, depthWrite: false }));
+        l.visible = false; l.frustumCulled = false; scene.add(l); TAL.lines.push(l);
+      }
+    }
+    function talentTick(dt) {
+      if (!player || !actors || !scene) return;
+      if (TAL.pid !== player) { TAL.pid = player; TAL.t = 0; TAL.shown = false; talentInitDom(); }
+      // 連線線：每幀更新端點（最多 10 條）
+      for (let i = 0; i < TAL.lines.length; i++) {
+        const l = TAL.lines[i], p = TAL.links[i];
+        if (!p) { if (l.visible) l.visible = false; continue; }
+        const pos = l.geometry.attributes.position; pos.setXYZ(0, p[0].x, 0.07, p[0].z); pos.setXYZ(1, p[1].x, 0.07, p[1].z); pos.needsUpdate = true; l.visible = true;
+      }
+      TAL.t -= dt; if (TAL.t > 0) return; const step = 0.25; TAL.t = step;
+      TAL.links.length = 0;
+      const sv = actors.filter((a) => a.side === "survivor" && a.hero && !a.isGhost && !a.boarded);
+      for (const a of sv) {
+        const t = {}, own = TALENT[a.hero.id]; let shared = false, nearMate = false;
+        const put = (src) => { if (!src) return; for (const k in src) { if (k === "lone") continue; const v = src[k]; if (k === "cd" || k === "cc" || k === "limp" || k === "heal") t[k] = t[k] === undefined ? v : Math.min(t[k], v); else t[k] = t[k] === undefined ? v : Math.max(t[k], v); } };
+        put(own && own.self);
+        for (const m of sv) {
+          if (m === a) continue; const d = Math.hypot(m.x - a.x, m.z - a.z);
+          if (d < 12) nearMate = true;
+          if (d <= TALENT_R) { const mt = TALENT[m.hero.id]; if (mt && mt.share) { put(mt.share); shared = true;  } }
+        }
+        if (own && own.self && own.self.lone && !nearMate) t.spd = Math.max(t.spd || 1, own.self.lone);
+        a.tal = t; a.talShared = shared;
+        if (mpRole !== "client" && t.heal && (a.injuredCount || 0) > 0 && !a.caught) { a.healT = (a.healT || 0) + step; if (a.healT >= t.heal) { a.injuredCount = 0; a.healT = 0; spawnGlowRingPulse(a.x, a.z, 0x86efac, 2.4, 0.5); } } else a.healT = 0;
+      }
+      for (const a of actors) if (a.side !== "survivor" || !a.hero) a.tal = TAL0;
+      // 玩家 HUD：圖示（自己的天賦＋共享光圈）
+      const pt = TALENT[player.hero && player.hero.id];
+      if (TAL.badge) {
+        TAL.badge.textContent = pt && player.side === "survivor" ? pt.icon : "";
+        TAL.badge.style.borderColor = "transparent";
+        TAL.badge.style.boxShadow = "none"; TAL.badge.style.opacity = player.talShared ? "1" : "0.7";
+      }
+      // 獸醫：逃犯接近時的邊緣箭頭
+      const wr = (player.tal && player.tal.warn) || 0;
+      if (TAL.warnEl) {
+        let tk = null, td = 1e9;
+        if (wr && player.side === "survivor" && !player.isGhost) for (const k of actors) { if (k.side !== "killer" || k.isGhost) continue; const d = Math.hypot(k.x - player.x, k.z - player.z); if (d < wr && d < td) { td = d; tk = k; } }
+        TAL.warnTarget = tk; if (!tk) TAL.warnEl.style.display = "none";
+      }
+    }
+    function talentWarnFrame() { // 每幀只更新箭頭角度（有目標才算）
+      const k = TAL.warnTarget; if (!k || !TAL.warnEl) return;
+      const v = new THREE.Vector3(k.x, 1.2, k.z).project(camera); let x = v.x, y = v.y; if (v.z > 1) { x = -x; y = -y; }
+      const ang = Math.atan2(-y, x), W = innerWidth, H = innerHeight; const onScreen = v.z < 1 && Math.abs(x) < 0.85 && Math.abs(y) < 0.8;
+      if (onScreen) { TAL.warnEl.style.display = "none"; return; }
+      const r = Math.min(W, H) * 0.38; TAL.warnEl.style.display = "block";
+      TAL.warnEl.style.transform = `translate(${Math.cos(ang) * r - 10}px, ${Math.sin(ang) * r - 14}px) rotate(${ang + Math.PI / 2}rad)`;
+    }
+    const sprintSecOf = (a) => (3.5 + 3.0 * ((HERO_STAMINA[a.hero.id] || 60) / 100)) * 3.0 * ((a.tal && a.tal.stamCap) || 1); // v182：再 +33%（原 ×2.25；v125：體力再 +50%：體力再 +50%（原 ×1.5 → ×2.25；倖存者與逃犯相同，各角色依體力值略有差異）
     const HEROES = [
       {
         id: "butcher", name: "快刀手", title: "迅捷突襲型", iconKey: "cleaver", skillName: "疾刃突進",
@@ -3838,7 +3964,7 @@
         side: "survivor", walkSpeed: 112, runSpeed: 182, vision: 14.5, cd: 7.0,
         outfit: { roleStyle: "betrayer", skin: "#d9b098", torso: "#4c1d95", apron: null, pants: "#1f2937", hair: "#18181b", prop: "none" },
         stats: { speed: 84, vision: 74, control: 94 },
-        skillUsage: "【技能】[E] 推人陷害（7s）：4.8 公尺內有隊友時，將其推向最近的逃犯使其失衡，自己反向衝刺脫身。"
+        skillUsage: "【技能】[E] 推人陷害（7s）：把 6 公尺內離逃犯最近的隊友推向逃犯，使其失衡，自己反向衝刺脫身。附近沒有隊友時，仍可單獨衝刺 1.5 秒（冷卻減半）。"
       },
       {
         id: "gardener", name: "森林少女", title: "自然偽裝型", iconKey: "tree_mimic", skillName: "灌木偽裝",
@@ -3874,7 +4000,7 @@
         side: "survivor", walkSpeed: 96, runSpeed: 170, vision: 15, cd: 11.0,
         outfit: { roleStyle: "tcm", skin: "#d6b29c", torso: "#27405e", apron: null, pants: "#1f2937", hair: "#e5e7eb", prop: "cane" },
         stats: { speed: 40, vision: 70, control: 96 },
-        skillUsage: "【技能】[E] 針灸（11s）：自己與 8 公尺內的隊友移速 +20%、體力回復加快，持續 8 秒。[R] 拔罐（17s）：對倒地 15 秒內、2.8 公尺內的隊友使用，立刻救起並重置傷勢；沒有人倒地時，改為治療 2.8 公尺內最近的受傷隊友。"
+        skillUsage: "【技能】[E] 針灸（11s）：自己與 8 公尺內的隊友移速 +20%、體力快速回復（回復速度 ×4，連奔跑時也在回），所以衝刺不耗體力，持續 8 秒。[R] 拔罐（17s）：對倒地 15 秒內、2.8 公尺內的隊友使用，立刻救起並重置傷勢；沒有人倒地時，改為治療 2.8 公尺內最近的受傷隊友。"
       },
       {
         id: "guilt_master", name: "情勒大師", title: "續航吸取型", iconKey: "soul", skillName: "愧疚",
@@ -4181,7 +4307,7 @@
       document.getElementById("infoSkillSvgBox").innerHTML = `<div style="width:22px;height:22px;">${CUSTOM_ICONS[hero.iconKey]}</div>`;
       document.getElementById("infoSkillName").textContent = `${isEn ? "Skill: " : "技能："}${hero.skillName}`;
       document.getElementById("infoSkillCd").textContent = `${isEn ? "CD: " : "冷卻："}${hero.cd.toFixed(1)}s`;
-      document.getElementById("infoSkillUsage").textContent = hero.skillUsage;
+      document.getElementById("infoSkillUsage").textContent = hero.skillUsage + talentLine(hero.id);
       const bioBox = document.getElementById("infoHeroBio");
       const bio = HERO_BIO[rawHero.id];
       bioBox.style.display = bio ? "block" : "none";
@@ -4249,7 +4375,7 @@
           const a = actors.find((x) => x.peerId === msg.id);
           if (a && !(a.tpHold > performance.now())) {
             const now = performance.now();
-            a.netT = { x: msg.x, z: msg.z, rot: msg.r, mv: msg.mv, run: msg.run, cr: msg.cr, ts: now };
+            a.netT = { x: msg.x, z: msg.z, rot: msg.r, mv: msg.mv, run: msg.run, cr: msg.cr, ts: now }; a.ferryVis = msg.fr | 0;
             if (!a.netHist) a.netHist = [];
             mpHistPush(a.netHist, { t: now, x: msg.x, z: msg.z, r: msg.r });
           }
@@ -4283,15 +4409,17 @@
           else if (msg.k === "col") caveCollapse(msg.i, true);
           else if (msg.k === "dyn") dynStart(msg.x0, msg.z0, msg.x1, msg.z1, null, false);
           else if (msg.k === "nm") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.narcClap = msg.f; narcHeartMark(ac, msg.f, msg.s); const kk = actors.find((q) => q.side === "killer" && q.hero && q.hero.id === "narcissist"); if (kk) narcBeamFx(kk, ac); narcClapSnd(ac); if (ac.isPlayer) { FX.vib([60, 40, 60]); FX.float(ac.x, 2.6, ac.z, currentLang === "en" ? "You… you're so handsome…" : "你…你真的好帥…", "#f9a8d4"); } } }
-          else if (msg.k === "bk") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; ac.bunkT = BUNK.guard; ac.navPath = []; } bunkFx(msg.sx, msg.sz, true); bunkFx(msg.x, msg.z, false); }
+          else if (msg.k === "bk") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; ac.bunkT = BUNK.guard; ac.bunkCd = 5; ac.fcvCd = 5; ac.fcvT = BUNK.guard; ac.navPath = []; } bunkFx(msg.sx, msg.sz, true); bunkFx(msg.x, msg.z, false); }
           else if (msg.k === "tps") altarBeam(msg.x, msg.z, ALT.chan, true);
           else if (msg.k === "tp") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; ac.tpCd = ALT.cd; ac.tpT = 0; } altarBeam(msg.sx, msg.sz, 0.9, false); spawnGlowRingPulse(msg.x, msg.z, 0x8ff3e4, 3.0, 0.6); sound.fx(900, 260, 0.35, "triangle", 0.4 * dynVol(msg.x, msg.z)); }
           else if (msg.k === "tz") { toxSpawn(msg.x, msg.z, msg.kd, msg.r, msg.t); }
           else if (msg.k === "end") { for (const e of msg.st || []) { const ac = actors.find((q) => q.netId === e[0]); if (!ac) continue; ac.boarded = !!e[1]; ac.caught = !!e[2]; ac.isGhost = !!e[3]; if (e[4]) scApply(ac, e[4]); } concludeMatch(msg.ac, msg.bc); }
-          else if (msg.k === "cw") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; if (ac === player) pointerTarget = null; } }
-          else if (msg.k === "mm") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; } spawnGlowRingPulse(msg.ox, msg.oz, 0x818cf8, 3.4, 0.6); spawnGlowRingPulse(msg.x, msg.z, 0xfacc15, 3.6, 0.65); sound.fx(880, 330, 0.28, "triangle", 0.45 * dynVol(msg.x, msg.z)); }
+          else if (msg.k === "cw") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; ac.tunCd = 5; if (ac === player) pointerTarget = null; } }
+          else if (msg.k === "fy") { const ac = actors.find((q) => q.netId === msg.n); if (ac && mpRole === "client") { ac.ferry = ferryMake(ac.x, ac.z, FERRY.docks.find((q) => q.id === msg.s), FERRY.docks.find((q) => q.id === msg.e)); if (!ac.ferry) return; ac.ferryCd = ac.ferry.dur + FERRY.cd; ac.navPath = []; ac.isCrouching = false; if (ac === player) { pointerTarget = null; const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "⛵ Sailing…" : "⛵ 搭船中…"; } sound.fx(300, 560, 0.35, "sine", 0.35 * dynVol(msg.x0, msg.z0)); spawnGlowRingPulse(msg.x0, msg.z0, 0x38bdf8, 2.4, 0.5); } }
+          else if (msg.k === "mm") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; } spawnGlowRingPulse(msg.ox, msg.oz, 0x818cf8, 3.4, 0.6); spawnGlowRingPulse(msg.x, msg.z, 0xfacc15, 3.6, 0.65); mysticBlinkSound(msg.ox, msg.oz, msg.x, msg.z); }
           else if (msg.k === "tree") forestFell(msg.i, null, msg.a, true);
-          else if (msg.k === "coco") cocoStart(msg.x0, msg.z0, msg.x1, msg.z1, null, false, null);
+          else if (msg.k === "ice") iceFall(msg.i, null, msg.a, true);
+          else if (msg.k === "coco") cocoStart(msg.x0, msg.z0, msg.x1, msg.z1, null, false, null, !!msg.sn);
           else if (msg.k === "brd") polarApplyBoardEvent(msg);
           else if (msg.k === "snm") polarSnowmanVacate(POLAR.snowmen[msg.i], true);
           else if (msg.k === "lion") { const l = kmLions[msg.i]; if (l) { l.used = true; spawnGlowRingPulse(l.x, l.z, 0xffd36a, 3.4, 0.8); if (player && Math.hypot(l.x - player.x, l.z - player.z) < 30) sound.lionBless(); } }
@@ -4322,6 +4450,7 @@
       if (msg.type === "jres") { mpOnJoinRes(msg); return; }
       if (msg.type === "presence") {
         mpPeers[msg.id] = { ...msg, ts: Date.now() };
+        if (running) return; // 對局中只記名單，不刷新大廳介面
         renderHeroRoster();
         updateMultiplayerLobbyUI();
       } else if (msg.type === "start_match" && !running && mpInRoom) {
@@ -4556,6 +4685,7 @@
       if (d > 8) { a.x = smp.x; a.z = smp.z; } else { const k = Math.min(1, dt * 30); a.x += dx * k; a.z += dz * k; }
       let da = smp.r - a.rotY; da = Math.atan2(Math.sin(da), Math.cos(da)); a.rotY += da * Math.min(1, dt * 20);
       a.isMoving = !!t.mv; a.isRunning = !!t.run;
+      if (t.mv && a.lionOn && (a.treeMimicTimer || 0) > 0) a.treeMimicTimer = 0; // 風獅爺：連線玩家一動就解除
       if (a.side === "survivor") a.isCrouching = !!t.cr;
       a.netSpd = Math.hypot(a.x - a.prevFrameX, a.z - a.prevFrameZ) / Math.max(0.001, dt);
       if (a.hidingInGrave && t.mv) exitGraveHiding(a, false);
@@ -4572,10 +4702,10 @@
     }
     // 客戶端：套用房主傳來的狀態
     function mpApplyStates(a, e) {
-      if (a.side === "killer") { a.vanishT = e.vn ? 1 : 0; return; }
+      if (a.side === "killer") { a.vanishT = e.vn ? 1 : 0; if (e.fr !== undefined && !a.isPlayer) a.ferryVis = e.fr | 0; return; }
       if (a.side !== "survivor") return;
       if (e.cl !== undefined) {
-        a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.boardMode = !!e.bm && e.sk > 0; a.barbieWardTimer = e.bw;
+        a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.boardMode = !!e.bm && e.sk > 0; if (!a.isPlayer) a.ferryVis = e.fr | 0; a.barbieWardTimer = e.bw;
         a.towerBoostTimer = e.tb || 0; a.acuTimer = e.ac || 0; a.treeMimicTimer = e.tm; a.animalMimicTimer = e.am; a.mimicAnimalKind = e.ak || null;
       }
       if (e.hg !== undefined && e.hg !== a._lastHg) {
@@ -4661,7 +4791,7 @@
     setInterval(() => {
       if (!running || !mpRole) return;
       if (mpRole === "client" && player) {
-        mpSend({ type: "pos", id: mpClientId, x: +player.x.toFixed(2), z: +player.z.toFixed(2), r: +player.rotY.toFixed(2), mv: player.isMoving ? 1 : 0, run: player.isRunning ? 1 : 0, cr: player.isCrouching ? 1 : 0 });
+        mpSend({ type: "pos", id: mpClientId, x: +player.x.toFixed(2), z: +player.z.toFixed(2), r: +player.rotY.toFixed(2), mv: player.isMoving ? 1 : 0, run: player.isRunning ? 1 : 0, cr: player.isCrouching ? 1 : 0, fr: ferryFlag(player) });
       } else if (mpRole === "host") {
         const slowTick = (mpSnapN % 4 === 0);
         mpSnapN++;
@@ -4673,7 +4803,7 @@
           ...(a.guardUsed ? { gu: 1 } : {}), ...(a.soulTaken ? { gx: 1 } : {}), ...(a.blessed ? { bl: 1 } : {}), ...(a.blessedEver ? { be: 1 } : {}), ...((a.vanishT || 0) > 0 ? { vn: 1 } : {}),
           ...((a.slowT || 0) > 0 ? { sl: +a.slowT.toFixed(1), slk: a.slowK } : {}), ...((a.pullT || 0) > 0 ? { pl: [+a.pullX.toFixed(1), +a.pullZ.toFixed(1), +a.pullT.toFixed(1)] } : {}),
           ...(slowTick ? {
-            cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1), bm: a.boardMode ? 1 : 0,
+            cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1), bm: a.boardMode ? 1 : 0, fr: ferryFlag(a),
             bw: +(a.barbieWardTimer || 0).toFixed(1), tb: +(a.towerBoostTimer || 0).toFixed(1), ac: +(a.acuTimer || 0).toFixed(1), tm: +(a.treeMimicTimer || 0).toFixed(1), am: +(a.animalMimicTimer || 0).toFixed(1), ak: a.mimicAnimalKind || null,
             hg: a.hidingInGrave ? graveSites.indexOf(a.hidingInGrave) : -1, inv: a.inventory || [], sc: scPack(a), bk: (a.bikeIdx >= 0 ? a.bikeIdx + 1 : 0)
           } : {})
@@ -4813,14 +4943,14 @@
       const colS = mkCol(isEn ? "Survivors" : "倖存者", "#86efac", plan.humanS, 8);
       const colK = mkCol(isEn ? "Fugitives" : "逃犯", "#fca5a5", plan.humanK, (dSel.value === "hell" || plan.humanS >= 6) ? 2 : 1);
       activeList.forEach((p) => {
-        if (p.ready) readyCount++;
+        if (p.ready && !p.ig) readyCount++;
         const hObj = tHero(HEROES.find((h) => h.id === p.heroId) || HEROES[5]);
         const isK = (HEROES.find((h) => h.id === p.heroId) || { side: "survivor" }).side === "killer";
         const row = document.createElement("div");
         row.className = "mp-peer-row";
         row.innerHTML = `
           <span style="min-width:0;"><strong>${sideAwareName(p.name, isK ? "killer" : "survivor")}</strong> <span style="color:#9ca3af;">（${hObj.name}）</span></span>
-          <span style="color:${p.ready ? "#22c55e" : "#fbbf24"}; font-weight:800;">${p.ready ? (isEn ? "✓ Ready" : "✓ 已同意") : (isEn ? "Picking" : "選擇中")}</span>
+          <span style="color:${p.ig ? "#60a5fa" : (p.ready ? "#22c55e" : "#fbbf24")}; font-weight:800;">${p.ig ? (isEn ? "In match" : "遊戲中") : (p.ready ? (isEn ? "✓ Ready" : "✓ 已同意") : (isEn ? "Picking" : "選擇中"))}</span>
         `;
         (isK ? colK : colS).appendChild(row);
       });
@@ -4857,6 +4987,10 @@
       }
       const dName = { easy: isEn ? "Low" : "低強度", standard: isEn ? "Medium" : "中強度", nightmare: isEn ? "High" : "高強度", hell: isEn ? "Dual Fugitives" : "絕境雙逃犯" }[dSel.value] || dSel.value;
       ownEl.textContent = (isEn ? "👑 Room owner: " : "👑 房主：") + (ownerP ? ownerP.name : name) + (iAmOwner ? (isEn ? " (you)" : "（你）") : "") + " · " + (isEn ? "Difficulty: " : "強度：") + dName + (iAmOwner ? "" : (isEn ? " (set by owner)" : "（由房主決定）"));
+      if (activeList.some((p) => p.ig)) {
+        document.getElementById("roomSyncInfo").textContent = isEn ? "A match is in progress. The next one starts after it ends." : "對局進行中，等這一局結束後才能開下一局";
+        return;
+      }
       const killerHumans = plan.humanK;
       const killerCap = (dSel.value === "hell" || plan.humanS >= 6) ? 2 : 1;
       if (killerHumans > killerCap) {
@@ -4878,7 +5012,15 @@
         }
       }
     }
-    setInterval(() => { if (gameMode === "multi" && !running) broadcastPresence(); }, 2500);
+    // 對局進行中也持續廣播「遊戲中」狀態，讓中途退出、留在房間的人看得到誰還在打（不刷新大廳介面）
+    function mpSendInGamePresence() {
+      if (gameMode !== "multi" || !mpInRoom) return;
+      const code = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
+      const name = (document.getElementById("inputPlayerName").value || "倖存者-01").trim();
+      const payload = { type: "presence", id: mpClientId, code, name, side: selectedSide, heroId: selectedHeroId, ready: false, ig: 1, ts: Date.now(), t0: mpJoinT || Date.now(), diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value, af: document.getElementById("chkAiFill").checked ? 1 : 0, lk: mpRoomLocked ? 1 : 0, map: selectedMapId };
+      mpPeers[mpClientId] = payload; mpSend(payload);
+    }
+    setInterval(() => { if (gameMode === "multi" && !running) broadcastPresence(); else if (gameMode === "multi" && running && mpRole) mpSendInGamePresence(); }, 2500);
 
     // =========================================================================
     // 5. 吉卜力動畫風格：自然蓬鬆柔軟雲朵狀樹冠生成器
@@ -6193,13 +6335,17 @@
 
       // ---------- 手持道具 ----------
       const propSteel = () => std(0xd1d5db, { metalness: 0.85, roughness: 0.25 });
-      if (O.prop === "cleaver") {
+      if (O.prop === "cleaver") { // v182：大把開山刀（長寬加大、刀尖斜削、背厚、血槽、護手＋纏繩握柄）
         const g = new THREE.Group(); g.position.set(0, -0.02, 0.04);
-        cyl(0.02, 0.022, 0.16, std(0x1c1917), 0, -0.02, 0.0, g, 8);
-        box(0.05, 0.02, 0.012, std(0x57534e, { metalness: 0.6 }), 0, -0.1, 0.0, g);
-        const blade = box(0.018, 0.36, 0.06, propSteel(), 0, -0.29, 0.03, g);
-        const edge = box(0.006, 0.36, 0.012, std(0xf8fafc, { metalness: 0.95, roughness: 0.1, emissive: 0x334155 }), 0, -0.29, 0.065, g);
-        g.rotation.x = -0.15;
+        cyl(0.026, 0.03, 0.24, std(0x1c1917), 0, -0.04, 0.0, g, 8); // 握柄
+        for (let q = 0; q < 3; q++) cyl(0.031, 0.031, 0.02, std(0x78716c), 0, -0.0 - q * 0.07, 0.0, g, 8); // 纏繩
+        box(0.1, 0.03, 0.03, std(0x57534e, { metalness: 0.6 }), 0, -0.17, 0.0, g); // 護手
+        const blade = box(0.026, 0.74, 0.16, propSteel(), 0, -0.56, 0.06, g); // 刀身（大把）
+        const spine = box(0.04, 0.74, 0.025, std(0x374151, { metalness: 0.8, roughness: 0.4 }), 0, -0.56, -0.015, g); // 刀背
+        const tip = box(0.026, 0.2, 0.15, propSteel(), 0, -1.0, 0.1, g); tip.rotation.x = 0.55; // 斜削刀尖
+        const edge = box(0.01, 0.82, 0.016, std(0xf8fafc, { metalness: 0.95, roughness: 0.1, emissive: 0x475569 }), 0, -0.6, 0.14, g); // 刃口
+        const groove = box(0.03, 0.5, 0.02, std(0x64748b, { metalness: 0.8 }), 0, -0.52, 0.06, g); // 血槽
+        g.rotation.x = -0.35;
         rightArm.hand.add(g);
       } else if (O.prop === "spraygun") {
         const sg = new THREE.Group(); sg.position.set(0, -0.02, 0.05);
@@ -6208,11 +6354,17 @@
         ell(0.03, 1.2, 0.8, 0.6, std(0x9ca3af, { roughness: 1.0 }), 0, 0.01, 0.37, sg);
         box(0.02, 0.07, 0.03, std(0x111827), 0, -0.07, 0.05, sg);
         rightArm.hand.add(sg);
-      } else if (O.prop === "rifle") {
+      } else if (O.prop === "rifle") { // v182：來福槍（加長加大：長槍管、木托、瞄準鏡、彈匣、槍口制退器）
         const rifleGrp = new THREE.Group();
-        const barrel = cyl(0.022, 0.026, 0.78, metal(0x1f2937), 0, -0.05, 0.32, rifleGrp, 8); barrel.rotation.x = Math.PI / 2;
-        const stock = box(0.05, 0.1, 0.34, std(0x5c3a1e, { roughness: 0.8 }), 0, -0.07, -0.05, rifleGrp);
-        const scope = cyl(0.02, 0.02, 0.16, metal(0x0f172a), 0, 0.0, 0.2, rifleGrp, 8); scope.rotation.x = Math.PI / 2;
+        const barrel = cyl(0.03, 0.034, 1.18, metal(0x1f2937), 0, -0.05, 0.52, rifleGrp, 10); barrel.rotation.x = Math.PI / 2;
+        const shroud = cyl(0.05, 0.05, 0.42, metal(0x111827), 0, -0.05, 0.34, rifleGrp, 10); shroud.rotation.x = Math.PI / 2;
+        const muzzle = cyl(0.042, 0.042, 0.1, metal(0x0b1220), 0, -0.05, 1.12, rifleGrp, 8); muzzle.rotation.x = Math.PI / 2;
+        const body = box(0.075, 0.13, 0.5, metal(0x1f2937), 0, -0.07, 0.02, rifleGrp);
+        const stock = box(0.07, 0.17, 0.46, std(0x5c3a1e, { roughness: 0.8 }), 0, -0.1, -0.34, rifleGrp);
+        const grip = box(0.05, 0.14, 0.06, std(0x4a2f17, { roughness: 0.8 }), 0, -0.17, -0.06, rifleGrp); grip.rotation.x = 0.35;
+        const mag = box(0.045, 0.16, 0.08, metal(0x0f172a), 0, -0.19, 0.12, rifleGrp); mag.rotation.x = -0.15;
+        const scope = cyl(0.036, 0.036, 0.3, metal(0x0f172a), 0, 0.04, 0.16, rifleGrp, 10); scope.rotation.x = Math.PI / 2;
+        const lensF = cyl(0.04, 0.04, 0.02, std(0x38bdf8, { emissive: 0x0284c7, emissiveIntensity: 0.6 }), 0, 0.04, 0.32, rifleGrp, 10); lensF.rotation.x = Math.PI / 2;
         rightArm.hand.add(rifleGrp);
       } else if (O.prop === "hatchet_light") {
         const axeGrp = new THREE.Group();
@@ -6276,6 +6428,8 @@
       if (MAP.polar) { // 極地：任何倖存者都能躲進小雪人（見 polarSnowmanEnter）
         snowmanGroup = polarMakeSnowman(); snowmanGroup.visible = false; root.add(snowmanGroup);
       }
+      let lionGroup = null;
+      if (MAP.kinmen) { lionGroup = lionStatueGroup(0.95); lionGroup.visible = false; root.add(lionGroup); } // 偏鄉小鎮：風獅爺吊飾變身
       let mimicPlantGroups = null;
       if (style === "gardener") {
         mimicPlantGroups = {};
@@ -6399,7 +6553,7 @@
         root, baseRing, hip, torso, head,
         leftArm, rightArm, leftLeg, rightLeg,
         copterProp, rotorBlade, cementFeet, drinkCan, baguaMirrorProp, skateMesh, barbieWardGroup, wardHaloRing, wardShell, wardCage, wardGlow, wardDoll,
-        mimicTreeGroup, mimicAnimalGroup, mimicAnimalModels, mimicPlantGroups, snowmanGroup, allMaterials,
+        mimicTreeGroup, mimicAnimalGroup, mimicAnimalModels, mimicPlantGroups, snowmanGroup, lionGroup, allMaterials,
         scale,
         animState: "idle",
         gaitPhase: Math.random() * Math.PI * 2,
@@ -6494,8 +6648,10 @@
       rig.hip.visible = !isTreeMimic && !isAnimalMimic;
       const isSnowman = isTreeMimic && a.mimicAnimalKind === "snowman" && !!rig.snowmanGroup;
       if (rig.snowmanGroup) { rig.snowmanGroup.visible = isSnowman; if (isSnowman) rig.snowmanGroup.scale.y = 1 + (a.isMoving ? 0.05 * Math.sin(performance.now() * 0.012) : 0); }
-      const plantG = (isTreeMimic && !isSnowman && rig.mimicPlantGroups) ? (rig.mimicPlantGroups[a.mimicAnimalKind] || null) : null;
-      rig.mimicTreeGroup.visible = isTreeMimic && !plantG && !isSnowman;
+      const isLion = isTreeMimic && a.mimicAnimalKind === "lion" && !!rig.lionGroup;
+      if (rig.lionGroup) rig.lionGroup.visible = isLion;
+      const plantG = (isTreeMimic && !isSnowman && !isLion && rig.mimicPlantGroups) ? (rig.mimicPlantGroups[a.mimicAnimalKind] || null) : null;
+      rig.mimicTreeGroup.visible = isTreeMimic && !plantG && !isSnowman && !isLion;
       if (rig.mimicPlantGroups) for (const g of Object.values(rig.mimicPlantGroups)) g.visible = (g === plantG);
       if (rig.mimicAnimalGroup) {
         rig.mimicAnimalGroup.visible = isAnimalMimic;
@@ -6647,6 +6803,8 @@
         if (elev !== null) rootY = elev;
         if (rootY < 0.1) rootY = Math.max(rootY, getBridgeSurfaceHeight(a.x, a.z));
       }
+      if (MAP.islands && FERRY.docks.length) { const dk = dockDeckY(a.x, a.z); if (dk > rootY) rootY = dk; }
+      if (a.ferry ? a.ferry.ph === 1 : a.ferryVis === 1) rootY = 0.43 + Math.sin(performance.now() * 0.004) * 0.05; // 搭船：人站在船上，跟著船一起晃
       const groundY = rootY;
 
       if ((a.narcClap || 0) > 0 && !a.caught) {
@@ -9973,6 +10131,109 @@
       ARCH_COLLAPSE_PLAN.forEach((pl, i) => { if (archCollapseState[i] && archCollapseState[i].phase === 1) out.push(pl.id); });
       return out;
     }
+    // ===== 群島碼頭：每座島一個碼頭，兩兩互通（北線 翡翠叢林島↔休眠火山島、南線 海灣島↔活火山島、中央島↔南岸島）。
+    // 按 [F] 自動搭船過去（不能操控、不會被打），抵達後 5 秒冷卻；逃犯與倖存者都能搭 =====
+    const FERRY = { cd: 5, reach: 3.4, docks: [], rides: [], boats: [], built: false };
+    const ARCH_PAIRS = [["kauai", "maui"], ["oahu", "hawaii"], ["central", "south"]];
+    const ARCH_NAMES = { central: ["中央島", "Central Isle"], kauai: ["翡翠叢林島", "Emerald Jungle Isle"], oahu: ["海灣島", "Bay Isle"], maui: ["休眠火山島", "Dormant Volcano Isle"], hawaii: ["活火山島", "Active Volcano Isle"], south: ["南岸島", "South Isle"] };
+    function archBuildDocks() {
+      FERRY.docks = []; FERRY.rides = []; FERRY.boats = [];
+      const wood = new THREE.MeshStandardMaterial({ color: 0x8a6a3c, roughness: 0.9 }), dark = new THREE.MeshStandardMaterial({ color: 0x4a3a22, roughness: 0.9 }), rope = new THREE.MeshStandardMaterial({ color: 0xc9b283, roughness: 1 });
+      const lamp = new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2b84b, emissiveIntensity: 0.9 });
+      const partner = {}; for (const [a, b] of ARCH_PAIRS) { partner[a] = b; partner[b] = a; }
+      for (const isl of ARCH_ISLANDS) {
+        const pid = partner[isl.id], pi = ARCH_ISLANDS.find((q) => q.id === pid); if (!pi) continue;
+        const base = Math.atan2(pi.cz - isl.cz, pi.cx - isl.cx); let best = null;
+        for (let off = 0; off < 2.4 && !best; off += 0.15) for (const sg of (off ? [1, -1] : [1])) {
+          if (best) break;
+          const ang = base + sg * off, dx = Math.cos(ang), dz = Math.sin(ang);
+          let d = 0; while (d < 60 && archIslandDepth(isl, isl.cx + dx * d, isl.cz + dz * d) > 0.2) d += 0.5;
+          const cx = isl.cx + dx * d, cz = isl.cz + dz * d, lx = cx - dx * 3.0, lz = cz - dz * 3.0;
+          if (archIslandDepth(isl, lx, lz) < 1.6 || isWorldPointBlocked(lx, lz, 1.0)) continue;
+          let ok = true; for (let t = 0; t <= 2.5; t += 1.25) if (isWorldPointBlocked(cx - dx * (3.0 - t), cz - dz * (3.0 - t), 0.5)) ok = false;
+          if (!ok) continue;
+          best = { ang, dx, dz, cx, cz, lx, lz };
+        }
+        if (!best) continue;
+        const g = new THREE.Group(); g.position.set(best.cx, 0, best.cz); g.rotation.y = Math.atan2(best.dx, best.dz); worldGroup.add(g); // 本地 +z = 朝海
+        const plank = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 8.0), wood); plank.position.set(0, 0.38, 1.0); g.add(plank);
+        for (let k = 0; k < 6; k++) for (const sx of [-1, 1]) { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.3, 6), dark); post.position.set(sx * 1.05, 0.05, -2.2 + k * 1.5); g.add(post); }
+        for (const sx of [-1, 1]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 7.0), rope); rail.position.set(sx * 1.05, 1.0, 1.3); g.add(rail); }
+        const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.8, 6), dark); lp.position.set(0.95, 1.2, 4.8); g.add(lp);
+        const lb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), lamp); lb.position.set(0.95, 2.2, 4.8); g.add(lb);
+        const boat = archMakeRowboat(); boat.position.set(-1.9, 0.02, 3.4); boat.rotation.y = 0.15; g.add(boat); // 停泊的小船（裝飾）
+        FERRY.docks.push({ id: isl.id, pid, x: best.lx, z: best.lz, cx: best.cx, cz: best.cz, ang: best.ang });
+      }
+      FERRY.built = true;
+      try { renderer.compile(scene, camera); } catch (e) {} // 先把船、棧橋的材質編譯好，第一次搭船才不會頓一下
+    }
+    let _rowM = null;
+    function archMakeRowboat() {
+      if (!_rowM) _rowM = { hull: new THREE.MeshStandardMaterial({ color: 0x7a4a24, roughness: 0.85 }), inner: new THREE.MeshStandardMaterial({ color: 0xb98a55, roughness: 0.9 }), stripe: new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.8 }) };
+      const g = new THREE.Group(), hull = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 2.6), _rowM.hull); hull.position.y = 0.18; g.add(hull);
+      const bow = new THREE.Mesh(new THREE.ConeGeometry(0.6, 0.9, 4), _rowM.hull); bow.rotation.set(Math.PI / 2, 0, Math.PI / 4); bow.scale.set(1, 1, 0.33); bow.position.set(0, 0.18, 1.7); g.add(bow);
+      const inn = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.1, 2.3), _rowM.inner); inn.position.y = 0.38; g.add(inn);
+      const st = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.06, 0.3), _rowM.stripe); st.position.set(0, 0.4, -0.5); g.add(st);
+      return g;
+    }
+    function dockNear(a) {
+      if (!MAP.islands || !a || !FERRY.docks.length) return null;
+      for (const d of FERRY.docks) if (Math.hypot(d.x - a.x, d.z - a.z) < FERRY.reach) return d;
+      return null;
+    }
+    const FERRY_WALK = 6.5, FERRY_SAIL = 9.5; // 公尺／秒：走上棧橋、划船（划船約跟小貨車一樣慢，比機車慢很多）
+    function dockTip(d, o) { return { x: d.cx + Math.cos(d.ang) * o, z: d.cz + Math.sin(d.ang) * o }; } // 棧橋沿海那一側：o=5.0 是棧橋尖端，5.9 是船停的位置
+    function ferryMake(x, z, src, dst) {
+      if (!src || !dst) return null;
+      const S = dockTip(src, 5.9), D = dockTip(dst, 5.9), L = dst, pts = [{ x, z }, S, D, { x: L.x, z: L.z }], sp = [FERRY_WALK, FERRY_SAIL, FERRY_WALK], len = [], seg = [];
+      let dur = 0; for (let i = 0; i < 3; i++) { const l = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z); len.push(l); seg.push(l / sp[i]); dur += l / sp[i]; }
+      return { pts, seg, dur, t: 0, ph: 0 };
+    }
+    function dockDeckY(x, z) { // 站在棧橋木板上：身體要抬到板面（0.45），不要陷進去
+      for (const d of FERRY.docks) { const dx = Math.cos(d.ang), dz = Math.sin(d.ang), rx = x - d.cx, rz = z - d.cz, al = rx * dx + rz * dz, lat = -rx * dz + rz * dx; if (al > -3.2 && al < 6.9 && Math.abs(lat) < 1.15) return 0.45; }
+      return 0;
+    }
+    function ferryFlag(a) { return a.ferry ? (a.ferry.ph === 1 ? 1 : 2) : ((a.ferryVis | 0) || 0); }
+    function dockDest(d) { return FERRY.docks.find((q) => q.id === d.pid) || null; }
+    function dockTry(a) {
+      const d = dockNear(a); if (!d || !a || a.isGhost || a.caught || a.ferry) return false;
+      const isEn = currentLang === "en", tb = a.isPlayer ? document.getElementById("battleTipBanner") : null, dest = dockDest(d); if (!dest) return false;
+      if ((a.ferryCd || 0) > 0) { if (tb) tb.textContent = isEn ? `⛵ Ferry cooling down (${Math.ceil(a.ferryCd)}s)` : `⛵ 搭船冷卻中（${Math.ceil(a.ferryCd)} 秒）`; return true; }
+      if (a.bikeIdx >= 0 || a.hidingInGrave || (a.treeMimicTimer || 0) > 0 || a.crawling || a.climbing || a.boarded) return false;
+      a.ferry = ferryMake(a.x, a.z, d, dest); if (!a.ferry) return false;
+      a.ferryCd = a.ferry.dur + FERRY.cd; a.isCrouching = false; a.navPath = []; a.isRunning = false;
+      if (a.isPlayer) { pointerTarget = null; if (tb) tb.textContent = isEn ? `⛵ Sailing to ${ARCH_NAMES[dest.id][1]}…` : `⛵ 搭船前往【${ARCH_NAMES[dest.id][0]}】…`; }
+      sound.fx(300, 560, 0.35, "sine", 0.35 * dynVol(a.x, a.z)); spawnGlowRingPulse(a.x, a.z, 0x38bdf8, 2.4, 0.5);
+      if (mpRole === "host" && a.peerId) { a.tpHold = performance.now() + a.ferry.dur * 1000 + 800; mpSend({ type: "evt", id: mpClientId, k: "fy", n: a.netId, s: d.id, e: dest.id }); }
+      return true;
+    }
+    function updateFerry(dt) {
+      if (!MAP.islands) return;
+      for (const a of actors) {
+        if ((a.ferryCd || 0) > 0 && !a.ferry) a.ferryCd = Math.max(0, a.ferryCd - dt);
+        const f = a.ferry;
+        if (f) {
+          if (a.caught || a.isGhost) { a.ferry = null; }
+          else {
+            f.t += dt; let tt = f.t, ph = 0; while (ph < 2 && tt >= f.seg[ph]) { tt -= f.seg[ph]; ph++; }
+            f.ph = ph; const P0 = f.pts[ph], P1 = f.pts[ph + 1], u = Math.min(1, tt / f.seg[ph]), e = ph === 1 ? u * u * (3 - 2 * u) * 0.35 + u * 0.65 : u;
+            a.x = P0.x + (P1.x - P0.x) * e; a.z = P0.z + (P1.z - P0.z) * e; a.rotY = Math.atan2(P1.x - P0.x, P1.z - P0.z); a.isMoving = ph !== 1; a.isRunning = false;
+            if (mpRole === "host" && a.peerId) { a.netHist = []; a.netT = { x: a.x, z: a.z, rot: a.rotY, mv: 0, run: 0, cr: 0, ts: performance.now() }; }
+            if (f.t >= f.dur) { a.ferry = null; a.navPath = []; a.ferryCd = FERRY.cd; spawnGlowRingPulse(a.x, a.z, 0x38bdf8, 2.4, 0.5); sound.fx(620, 300, 0.25, "sine", 0.3 * dynVol(a.x, a.z)); }
+          }
+        }
+        const own = !!a.ferry, on = own || a.ferryVis === 1;
+        if (on && !a.ferryBoat) { a.ferryBoat = archMakeRowboat(); propFxGroup.add(a.ferryBoat); FERRY.boats.push(a.ferryBoat); }
+        if (a.ferryBoat) {
+          a.ferryBoat.visible = on;
+          if (on) {
+            const bob = Math.sin(performance.now() * 0.004) * 0.05; let bx = a.x, bz = a.z, br = a.rotY;
+            if (own) { const ph = a.ferry.ph; if (ph === 0) { bx = a.ferry.pts[1].x; bz = a.ferry.pts[1].z; } else if (ph === 2) { bx = a.ferry.pts[2].x; bz = a.ferry.pts[2].z; } if (ph !== 1) br = Math.atan2(a.ferry.pts[2].x - a.ferry.pts[1].x, a.ferry.pts[2].z - a.ferry.pts[1].z); }
+            a.ferryBoat.position.set(bx, bob, bz); a.ferryBoat.rotation.y = br;
+          }
+        }
+      }
+    }
     function sinkArchIsland(i) {
       const pl = ARCH_COLLAPSE_PLAN[i];
       const isl = archIslandById(pl.id);
@@ -10039,7 +10300,7 @@
         const u = Math.min(1, f.t / 5);
         f.mesh.position.y = -0.3 + 1.9 * (1 - Math.pow(1 - u, 3));
       }
-      if (gamePhase !== "active_hunt" || timeLeft < 30) return;
+      return; // 島嶼沉沒功能已取消（改為碼頭搭船）
       const isEn = currentLang === "en";
       const tip = document.getElementById("battleTipBanner");
       ARCH_COLLAPSE_PLAN.forEach((pl, i) => {
@@ -12000,6 +12261,7 @@
           return { x, z, i, hide: hideIdx.includes(i), used: false, grp, ob };
         });
       }
+      try { polarBuildIce(); } catch (e) { console.warn(e); }
       // 覆雪針葉樹（最多 60 棵，貼近地圖邊緣，不擋中央視野）
       const keep = (x, z) => polarHillNear(x, z, 3) || POLAR.snowmen.some((q) => Math.hypot(q.x - x, q.z - z) < 4) || polarOnLake(x, z, 3) || (x > 22 && x < 76 && z < -22 && z > -60) || Math.hypot(x - W.x, z - W.z) < 13 || MAP.crashSpots.some((c) => Math.hypot(c.x - x, c.z - z) < 7) || MAP.graves.some((g) => Math.hypot(g.x - x, g.z - z) < 6);
       const pts = []; for (let t = 0; t < 4000 && pts.length < 60; t++) {
@@ -12050,6 +12312,20 @@
         [[0, 34, -100, 240, 0, 0x4dffb0, "rgba(60,255,170,0.55)", "rgba(40,200,200,0.35)"], [-50, 40, -98, 160, 0.12, 0xb48cff, "rgba(120,255,190,0.4)", "rgba(170,120,255,0.35)"]].forEach(([x, y, z, w, ry, , c1, c2]) => {
           const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 38), new THREE.MeshBasicMaterial({ map: mkTex(c1, c2), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.y = ry; m.frustumCulled = false; worldGroup.add(m); fx.aurora.push(m); }); }
     }
+    // ===== 風獅爺吊飾：撿到後可變成一尊不能動的風獅爺石像（動了就解除、有冷卻；逃犯碰到才現形）=====
+    let _lionCharmM = null;
+    function lionStatueGroup(sc) {
+      if (!_lionCharmM) { const m = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r || 0.88 }); _lionCharmM = { cream: m(0xf1d98c), stone: m(0x9aa0a6), dark: m(0x15161a), nose: m(0xe4563a), white: m(0xf6f1e4) }; }
+      const L = _lionCharmM, g = new THREE.Group(), add = (geo, mat, x, y, z) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = true; g.add(o); return o; };
+      add(new THREE.BoxGeometry(1.1, 0.24, 1.1), L.stone, 0, 0.12, 0);
+      add(new THREE.CylinderGeometry(0.34, 0.4, 1.0, 14), L.cream, 0, 0.74, 0);
+      const head = add(new THREE.SphereGeometry(0.46, 14, 10), L.cream, 0, 1.52, 0.02); head.scale.set(1.12, 0.94, 1.0);
+      for (const sx of [-1, 1]) { add(new THREE.SphereGeometry(0.13, 8, 6), L.cream, sx * 0.4, 1.86, 0); const eye = add(new THREE.SphereGeometry(0.075, 8, 6), L.white, sx * 0.19, 1.6, 0.4); add(new THREE.SphereGeometry(0.04, 6, 5), L.dark, sx * 0.19, 1.6, 0.46); const br = add(new THREE.BoxGeometry(0.2, 0.05, 0.05), L.dark, sx * 0.19, 1.72, 0.42); br.rotation.z = sx * 0.3; }
+      add(new THREE.SphereGeometry(0.09, 8, 6), L.nose, 0, 1.46, 0.46);
+      add(new THREE.BoxGeometry(0.36, 0.08, 0.06), L.dark, 0, 1.32, 0.45);
+      const mane = add(new THREE.TorusGeometry(0.5, 0.1, 6, 16), L.cream, 0, 1.52, -0.05); mane.rotation.x = Math.PI / 2 * 0.2;
+      g.scale.setScalar(sc || 1); return g;
+    }
     function polarMakeSnowman() {
       const g = new THREE.Group(), white = new THREE.MeshStandardMaterial({ color: 0xf5f9fc, roughness: 0.95 }), coal = new THREE.MeshBasicMaterial({ color: 0x15181c }), carrot = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.6 }), wood = new THREE.MeshStandardMaterial({ color: 0x5b3a1e, roughness: 0.9 }), red = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.7 });
       const sp = (r, y) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), white); m.position.y = y; m.castShadow = true; g.add(m); return m; };
@@ -12061,6 +12337,95 @@
       const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.26, 8), coal); hat.position.y = 1.96; g.add(hat);
       const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 10), coal); brim.position.y = 1.83; g.add(brim);
       return g;
+    }
+    // ===== 極地：可推倒的冰柱（只有倖存者能推；倒下的冰柱橫在路上擋一小段路，每處都留得出繞行的路）=====
+    const ICE = { list: [], anim: [], fx: [], reach: 3.0, secs: 1.2, H: 4.6 };
+    function polarBuildIce() {
+      ICE.list = []; ICE.anim = []; ICE.fx = [];
+      const goals = [[-38, 6], [30, -22], [14, 30], [-8, -36]];
+      const mat = new THREE.MeshStandardMaterial({ color: 0xcfeeff, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.82, emissive: 0x3b82c4, emissiveIntensity: 0.18 });
+      for (const [gx, gz] of goals) {
+        let best = null;
+        for (let r = 0; r <= 20 && !best; r += 1.5) for (let k = 0; k < (r ? 14 : 1) && !best; k++) {
+          const an = k / 14 * 6.283 + r, x = gx + Math.cos(an) * r, z = gz + Math.sin(an) * r;
+          if (isWorldPointBlocked(x, z, 3.0) || polarHillNear(x, z, 4) || polarOnLake(x, z, 5)) continue;
+          if (POLAR.snowmen.some((q) => Math.hypot(q.x - x, q.z - z) < 6)) continue;
+          if (POLAR.thin.some((t) => Math.hypot(t.x - x, t.z - z) < 8)) continue;
+          if (MAP.wreck && Math.hypot(MAP.wreck.x - x, MAP.wreck.z - z) < 13) continue;
+          if (ICE.list.some((q) => Math.hypot(q.x - x, q.z - z) < 30)) continue;
+          best = [x, z];
+        }
+        if (!best) continue;
+        const [x, z] = best, g = new THREE.Group(); g.position.set(x, 0, z);
+        const main = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.62, ICE.H, 6), mat); main.position.y = ICE.H / 2; main.castShadow = true; g.add(main);
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.9, 6), mat); tip.position.y = ICE.H + 0.45; g.add(tip);
+        const sm = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 2.2, 6), mat); sm.position.set(0.55, 1.1, 0.2); sm.rotation.z = -0.25; g.add(sm);
+        const hand = new THREE.Sprite(new THREE.SpriteMaterial({ map: fellHandTex(), transparent: true, depthWrite: false })); hand.scale.set(0.85, 0.85, 1); hand.position.set(0, 1.9, 0.9); g.add(hand);
+        worldGroup.add(g);
+        const col = { shape: "circle", x, z, r: 0.7, kind: "polar_prop" }; obstacles.push(col);
+        ICE.list.push({ i: ICE.list.length, x, z, grp: g, hand, col, done: false });
+      }
+    }
+    function iceNear(a) {
+      if (!MAP.polar || !a) return null; let b = null, bd = ICE.reach;
+      for (const f of ICE.list) { if (f.done) continue; const d = Math.hypot(f.x - a.x, f.z - a.z); if (d < bd) { bd = d; b = f; } }
+      return b;
+    }
+    function iceDirOk(f, ang) {
+      const L = ICE.H * 0.9, dx = Math.cos(ang), dz = -Math.sin(ang);
+      for (let d = 1.2; d <= L + 1.5; d += 1.2) {
+        const x = f.x + dx * d, z = f.z + dz * d;
+        if (Math.abs(x) > PLAYABLE_MAX_X - 3 || Math.abs(z) > PLAYABLE_MAX_Z - 3 || polarOnLake(x, z, 1) || polarHillNear(x, z, 1)) return false;
+        for (const o of obstacles) { if (o === f.col) continue; if (obsDist(o, x, z) < 1.0) return false; }
+      }
+      return true;
+    }
+    function iceFall(i, fromActor, angOverride, fromNet) {
+      const f = ICE.list[i]; if (!f || f.done) return false;
+      let ang;
+      if (angOverride !== undefined && angOverride !== null) ang = angOverride;
+      else {
+        const base = fromActor ? Math.atan2(-(f.z - fromActor.z), f.x - fromActor.x) : 0; let pick = null;
+        for (let k = 0; k < 16 && pick === null; k++) { const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 8); if (iceDirOk(f, base + off)) pick = base + off; }
+        if (pick === null) return false; ang = pick;
+      }
+      f.done = true; f.ang = ang; ICE.anim.push({ f, t: 0, landed: false }); f.hand.visible = false;
+      const ci = obstacles.indexOf(f.col); if (ci >= 0) obstacles.splice(ci, 1);
+      const v = dynVol(f.x, f.z);
+      sound.fx(2400, 700, 0.18, "square", 0.3 * v); sound.fx(900, 300, 0.3, "triangle", 0.3 * v); // 冰裂聲
+      if (!fromNet && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "ice", i, a: +ang.toFixed(3) });
+      return true;
+    }
+    let _iceShardGeo = null, _iceShardMat = null;
+    function iceLand(a) {
+      const f = a.f, L = ICE.H * 0.9, dx = Math.cos(f.ang), dz = -Math.sin(f.ang), cx = f.x + dx * L * 0.5, cz = f.z + dz * L * 0.5;
+      const box = { shape: "box", x: cx, z: cz, hx: L * 0.5, hz: 0.5, rotY: f.ang, kind: "polar_prop" }; obstacles.push(box); f.box = box;
+      for (const k of actors) {
+        const rx = k.x - cx, rz = k.z - cz, c = Math.cos(f.ang), sn = Math.sin(f.ang), lx = rx * c - rz * sn, lz = rx * sn + rz * c;
+        if (Math.abs(lx) < box.hx + 0.5 && Math.abs(lz) < box.hz + 0.5) { const sg = lz >= 0 ? 1 : -1, push = box.hz + 0.9 - Math.abs(lz); k.x += sn * sg * push; k.z += c * sg * push; }
+      }
+      const v = dynVol(f.x, f.z);
+      sound.fx(70, 28, 0.7, "sine", 0.9 * v); sound.fx(3000, 1200, 0.2, "triangle", 0.28 * v); setTimeout(() => { try { sound.fx(2600, 1800, 0.12, "sine", 0.18 * v); sound.fx(3400, 2200, 0.1, "sine", 0.12 * v); } catch (e) {} }, 90); // 碎冰聲
+      if (player && Math.hypot(f.x - player.x, f.z - player.z) < 40) { FX.shakeAdd(0.25 * Math.max(0.3, 1 - Math.hypot(f.x - player.x, f.z - player.z) / 40)); FX.vib([50, 30, 70]); }
+      spawnGlowRingPulse(cx, cz, 0xbfe3ff, 4.0, 0.6);
+      if (!_iceShardGeo) { _iceShardGeo = new THREE.BoxGeometry(1, 1, 1); _iceShardMat = new THREE.MeshBasicMaterial({ color: 0xe6f6ff, transparent: true, opacity: 0.9 }); }
+      const g = new THREE.Group(); g.position.set(f.x + dx * L * 0.8, 0, f.z + dz * L * 0.8); propFxGroup.add(g); const parts = [];
+      for (let q = 0; q < 22; q++) { const m = new THREE.Mesh(_iceShardGeo, _iceShardMat), an = Math.random() * 6.283, sp = 1 + Math.random() * 2.6, s2 = 0.05 + Math.random() * 0.07; m.scale.set(s2 * 1.5, s2, s2); m.position.y = 0.3 + Math.random() * 1.2; g.add(m); parts.push({ m, vx: Math.cos(an) * sp, vz: Math.sin(an) * sp, vy: 1.5 + Math.random() * 2.5 }); }
+      ICE.fx.push({ g, parts, t: 0, life: 1.4 });
+    }
+    function updateIce(dt) {
+      for (let n = ICE.anim.length - 1; n >= 0; n--) {
+        const a = ICE.anim[n], f = a.f; a.t += dt;
+        const u = Math.min(1, a.t / ICE.secs), th = (Math.PI / 2 - 0.02) * Math.pow(u, 2.2);
+        const dx = Math.cos(f.ang), dz = -Math.sin(f.ang), ax = dz, az = -dx;
+        f.grp.quaternion.setFromAxisAngle(new THREE.Vector3(ax, 0, az).normalize(), th);
+        if (u >= 1 && !a.landed) { a.landed = true; iceLand(a); ICE.anim.splice(n, 1); }
+      }
+      for (let i = ICE.fx.length - 1; i >= 0; i--) {
+        const x = ICE.fx[i]; x.t += dt;
+        for (const p of x.parts) { p.vy -= 9 * dt; p.m.position.x += p.vx * dt; p.m.position.z += p.vz * dt; p.m.position.y = Math.max(0.04, p.m.position.y + p.vy * dt); if (p.m.position.y <= 0.04) { p.vx *= 0.4; p.vz *= 0.4; p.vy = 0; } p.m.rotation.x += dt * 6; }
+        if (x.t >= x.life) { propFxGroup.remove(x.g); ICE.fx.splice(i, 1); }
+      }
     }
     function polarNearestSnowman(a, maxD) { let best = null, bd = maxD; for (const q of POLAR.snowmen) { if (!q.hide || q.used) continue; const d = Math.hypot(q.x - a.x, q.z - a.z); if (d < bd) { bd = d; best = q; } } return best; }
     function polarSnowmanVacate(q, fromNet) {
@@ -12090,10 +12455,10 @@
     }
     function polarBoardTake(b, a, fromNet) {
       b.state = 1; b.t = 45; b.grp.visible = false;
-      if (a) { a.skateTimer = 10; a.boardMode = true; }
+      if (a) { a.skateTimer = 20; a.boardMode = true; }
       try { spawnGlowRingPulse(b.x, b.z, 0x67e8f9, 3.2, 0.7); } catch (e) {}
       if (player && Math.hypot(b.x - player.x, b.z - player.z) < 30) sound.boardPick();
-      if (a && a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "🏂 Snowboard! +50% speed for 10s, no stamina used." : "🏂 撿到單板滑雪板！10 秒內移速 +50%，不耗體力。"; }
+      if (a && a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "🏂 Snowboard! +50% speed for 20s, no stamina used." : "🏂 撿到單板滑雪板！20 秒內移速 +50%，不耗體力。"; }
       if (!fromNet && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "brd", i: b.i, n: a ? a.netId : -1 });
     }
     function polarApplyBoardEvent(msg) { const b = POLAR.boards[msg.i]; if (!b) return; polarBoardTake(b, actors.find((x) => x.netId === msg.n), true); }
@@ -12418,7 +12783,7 @@
       kmBikes = [];
       CAVE.carts.forEach(([x, z, ry], i) => {
         const grp = kmMakeCartGroup(i); grp.position.set(x, 0, z); grp.rotation.y = ry; worldGroup.add(grp);
-        kmBikes.push({ i, x, z, rot: ry, state: "parked", fuel: ARCH_TRUCK.fuelSec - 2, rider: null, grp, ci: i, kind: "truck", sub: "cart", speed: 16.5 });
+        kmBikes.push({ i, x, z, rot: ry, state: "parked", fuel: ARCH_TRUCK.fuelSec, rider: null, grp, ci: i, kind: "truck", sub: "cart", speed: 16.5 });
       });
     }
     function buildCaveWorld(env) {
@@ -12645,6 +13010,69 @@
         FELL.list.push({ i: FELL.list.length, x, z, y0, H, tree, swayGroup, sw, col, hand, done: false });
       }
     }
+    // ===== 森林山洞：4 個洞口，兩兩互通（西北↔東南、西南↔東北）。靠近按 [F]，立刻從另一端洞口走出；每人冷卻 5 秒，倖存者與逃犯都能用 =====
+    const TPR = { ring: null, on: false, flash: 0 };
+    const FCAVE = { list: [], reach: 2.7, cd: 5, guard: 0.4 };
+    function fcaveFront(c) { return { x: c.x + c.fx * 3.0, z: c.z + c.fz * 3.0 }; }
+    function forestBuildCaves(env) {
+      const { worldGroup, obstacles } = env; FCAVE.list = [];
+      const targets = [[-50, -26], [48, 34], [-46, 32], [50, -36]], pair = [1, 0, 3, 2];
+      const keep = []; for (const b of BRIDGES) keep.push([getRiverCenterX(b.z), b.z, 12]); for (const h of kmBikes) keep.push([h.x, h.z, 6]); if (MAP.wreck) keep.push([MAP.wreck.x, MAP.wreck.z, 14]);
+      for (const s of (MAP.homeSectors || [])) keep.push([s.x, s.z, 12]);
+      const rockM = new THREE.MeshStandardMaterial({ color: 0x6b6a62, roughness: 1, flatShading: true }), rockD = new THREE.MeshStandardMaterial({ color: 0x4d4c46, roughness: 1, flatShading: true }), blackM = new THREE.MeshBasicMaterial({ color: 0x050505 }), mossM = new THREE.MeshStandardMaterial({ color: 0x4f6b35, roughness: 1 });
+      targets.forEach(([gx, gz], idx) => {
+        let best = null;
+        for (let r = 0; r <= 26 && !best; r += 1.5) for (let k = 0; k < (r ? 16 : 1) && !best; k++) {
+          const an = k / 16 * 6.283 + r, x = gx + Math.cos(an) * r, z = gz + Math.sin(an) * r;
+          if (!forestInside(x, z, 7) || isNonSoilZone(x, z, 3) || forestSwampAt(x, z, 5) || forestBrambleAt(x, z, 5) || Math.abs(x - getRiverCenterX(z)) < 12) continue;
+          if (forestHazardOrHill(x, z, 4) || keep.some(([kx, kz, kr]) => Math.hypot(kx - x, kz - z) < kr)) continue;
+          if (obstacles.some((o) => obsDist(o, x, z) < 4.2)) continue;
+          let fx = -x, fz = -z; const fl = Math.hypot(fx, fz) || 1; fx /= fl; fz /= fl; // 洞口朝向地圖中心
+          if (isWorldPointBlocked(x + fx * 3, z + fz * 3, 0.6) || obstacles.some((o) => obsDist(o, x + fx * 3, z + fz * 3) < 1.2)) continue;
+          best = { x, z, fx, fz };
+        }
+        if (!best) return;
+        const g = new THREE.Group(); g.position.set(best.x, 0, best.z); g.rotation.y = Math.atan2(best.fx, best.fz); worldGroup.add(g); // 本地 +z = 洞口朝外
+        const mound = new THREE.Mesh(new THREE.SphereGeometry(3.2, 9, 6, 0, 6.283, 0, 1.5708), rockM); mound.scale.set(1.15, 0.95, 0.9); mound.position.set(0, 0, -0.4); g.add(mound);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(1.6, 7, 5), mossM); cap.scale.set(1.2, 0.5, 1); cap.position.set(0.3, 2.7, -0.6); g.add(cap);
+        for (const sx of [-1, 1]) { const pil = new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.3, 0.9), rockD); pil.position.set(sx * 1.35, 1.15, 1.9); pil.rotation.z = sx * 0.05; g.add(pil); }
+        const lint = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.7, 1.0), rockD); lint.position.set(0, 2.45, 1.9); g.add(lint);
+        const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.2), blackM); hole.position.set(0, 1.15, 2.05); g.add(hole);
+        const ic = new THREE.Sprite(new THREE.SpriteMaterial({ map: (BUNK.icon = BUNK.icon || bunkIconTex()), transparent: true, opacity: 0.4, depthWrite: false })); ic.scale.set(1.2, 1.2, 1); ic.position.set(0, 4.2, 2.0); g.add(ic);
+        const rg = new THREE.RingGeometry(1.0, 1.12, 40, 1); rg.rotateX(-Math.PI / 2); const ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xbff5de, transparent: true, opacity: 0.18, depthWrite: false })); ring.position.set(0, 0.1, 3.0); g.add(ring);
+        obstacles.push({ shape: "circle", x: best.x - best.fx * 0.4, z: best.z - best.fz * 0.4, r: 2.4, kind: "rock" });
+        FCAVE.list.push({ idx, pid: pair[idx], x: best.x, z: best.z, fx: best.fx, fz: best.fz, icon: ic, ring, ph: idx * 1.3 });
+      });
+    }
+    function fcaveNear(a) {
+      if (!isForestMap() || !a || !FCAVE.list.length || (a.fcvT || 0) > 0 || (a.fcvCd || 0) > 0 || a.caught || a.isGhost || a.hidingInGrave || a.bikeIdx >= 0 || (a.flyTimer || 0) > 0) return null;
+      let best = null, bd = FCAVE.reach; for (const c of FCAVE.list) { const f = fcaveFront(c), d = Math.hypot(f.x - a.x, f.z - a.z); if (d < bd) { bd = d; best = c; } }
+      return best;
+    }
+    function fcaveTry(a) {
+      const c = fcaveNear(a); if (!c) return false; const dst = FCAVE.list.find((q) => q.idx === c.pid); if (!dst) return false;
+      const f = fcaveFront(dst), sf = fcaveFront(c); let nx = f.x, nz = f.z; if (isWorldPointBlocked(nx, nz, 0.5)) { nx = dst.x + dst.fx * 3.6; nz = dst.z + dst.fz * 3.6; }
+      bunkFx(sf.x, sf.z, true); bunkFx(nx, nz, false);
+      a.x = nx; a.z = nz; a.fcvT = FCAVE.guard; a.fcvCd = FCAVE.cd; a.navPath = [];
+      if (a.peerId) { a.tpHold = performance.now() + 600; a.netHist = []; a.netT = { x: nx, z: nz, rot: a.rotY || 0, mv: 0, run: 0, cr: 0, ts: performance.now() }; }
+      if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bk", n: a.netId, x: +nx.toFixed(2), z: +nz.toFixed(2), sx: +sf.x.toFixed(1), sz: +sf.z.toFixed(1) });
+      return true;
+    }
+    function updateTpCd(dt) {
+      for (const a of actors) { if (a.fcvT > 0) a.fcvT = Math.max(0, a.fcvT - dt); if (a.fcvCd > 0) a.fcvCd = Math.max(0, a.fcvCd - dt); if (a.bunkCd > 0) a.bunkCd = Math.max(0, a.bunkCd - dt); if (a.tunCd > 0) a.tunCd = Math.max(0, a.tunCd - dt); }
+      // 傳送冷卻倒數：腳下一圈細環，剩多少就剩多少弧，結束時閃一下（古城祭壇另有自己的環）
+      if (!MAP.colony && player) {
+        const cd = Math.max(MAP.kinmen ? player.bunkCd || 0 : 0, isForestMap() ? player.fcvCd || 0 : 0, MAP.cave ? player.tunCd || 0 : 0, MAP.islands && !player.ferry ? Math.min(player.ferryCd || 0, FERRY.cd) : 0);
+        if (!TPR.ring) { const rg = new THREE.RingGeometry(0.66, 0.72, 48, 1); rg.rotateX(-Math.PI / 2); TPR.ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0x9ee7dc, transparent: true, opacity: 0.6, depthWrite: false })); TPR.ring.renderOrder = 6; TPR.ring.visible = false; propFxGroup.add(TPR.ring); }
+        const R = TPR.ring; if (R.parent !== propFxGroup) propFxGroup.add(R);
+        if (cd > 0 && !player.isGhost) { TPR.on = true; TPR.flash = 0.7; R.visible = true; R.position.set(player.x, getTerrainElevationAt(player.x, player.z, 0) + 0.08, player.z); R.geometry.setDrawRange(0, Math.max(6, Math.round(48 * Math.min(1, cd / 5))) * 6); R.material.opacity = 0.55; }
+        else if (TPR.on && TPR.flash > 0 && !player.isGhost) { TPR.flash -= dt; R.visible = true; R.position.set(player.x, getTerrainElevationAt(player.x, player.z, 0) + 0.08, player.z); R.geometry.setDrawRange(0, 48 * 6); R.material.opacity = Math.max(0, TPR.flash / 0.7) * (0.5 + 0.5 * Math.sin(TPR.flash * 30)); if (TPR.flash <= 0) TPR.on = false; }
+        else R.visible = false;
+      }
+      if (!FCAVE.list.length || !isForestMap()) return;
+      const tt = performance.now() / 1000;
+      for (const c of FCAVE.list) { const f = fcaveFront(c), near = player && !player.isGhost && Math.hypot(f.x - player.x, f.z - player.z) < FCAVE.reach + 3.5; c.icon.material.opacity = near ? 0.95 : 0.4; c.ring.material.opacity = near ? 0.55 + Math.sin(tt * 3) * 0.12 : 0.18; }
+    }
     function forestNearTree(a) {
       if (!isForestMap() || !a) return null; let b = null, bd = FELL.reach;
       for (const f of FELL.list) { if (f.done) continue; const d = Math.hypot(f.x - a.x, f.z - a.z); if (d < bd) { bd = d; b = f; } }
@@ -12709,7 +13137,7 @@
       }
     }
     // ===== 失落古城：傳送祭壇（四個角落：西北↔東北、西南↔東南；冷卻算在每個人身上，只有倖存者能用；沒有文字，靠圖示、符文光與顏色）=====
-    const ALT = { list: [], fx: [], cd: 30, chan: 1.0, reach: 2.6, ring: null, mats: null };
+    const ALT = { list: [], fx: [], cd: 10, chan: 1.0, reach: 2.6, ring: null, mats: null };
     function altarTex(kind) { // 符文環／傳送圖示（畫在畫布上，沒有任何文字）
       const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d"); c.translate(128, 128); c.strokeStyle = "#fff"; c.fillStyle = "#fff"; c.lineCap = "round";
       if (kind === "rune") {
@@ -12818,7 +13246,7 @@
       }
       // 自己身上的細倒數圓環：冷卻剩多少就剩多少弧，結束時閃一下
       if (!ALT.ring) { const rg = new THREE.RingGeometry(0.66, 0.72, 48, 1); rg.rotateX(-Math.PI / 2); ALT.ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0x9ee7dc, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); ALT.ring.visible = false; ALT.ring.frustumCulled = false; scene.add(ALT.ring); }
-      const R = ALT.ring;
+      const R = ALT.ring; if (R.parent !== propFxGroup) propFxGroup.add(R);
       if (MAP.colony && player && !player.isGhost && ((player.tpCd || 0) > 0 || (ALT.flash || 0) > 0)) {
         R.visible = true; R.position.set(player.x, getTerrainElevationAt(player.x, player.z, 0) + 0.08, player.z);
         if ((player.tpCd || 0) > 0) { R.geometry.setDrawRange(0, Math.max(6, Math.round(48 * player.tpCd / ALT.cd)) * 6); R.material.opacity = 0.55; }
@@ -12826,7 +13254,7 @@
       } else R.visible = false;
     }
 
-    // ===== 軍用防空洞（偏鄉小鎮）：6 座，互通。靠近按 [F] 進入，立刻從另一座洞口走出來；無冷卻，倖存者與逃犯都能用 =====
+    // ===== 軍用防空洞（偏鄉小鎮）：6 座，互通。靠近按 [F] 進入，立刻從另一座洞口走出來；冷卻 5 秒，倖存者與逃犯都能用 =====
     const BUNK = { list: [], reach: 2.7, guard: 0.4, icon: null, fx: [] };
     function setChips(id, t) { const el = document.getElementById(id); if (el) el.innerHTML = t.split("　").map((c) => '<span class="chip">' + c + "</span>").join(" "); }
     function bunkIconTex() {
@@ -12839,7 +13267,7 @@
     }
     function bunkFront(b) { return { x: b.x, z: b.z + 3.0 }; }
     function bunkNear(a) {
-      if (!MAP.kinmen || !a || !BUNK.list.length || (a.bunkT || 0) > 0 || a.caught || a.isGhost || a.hidingInGrave || a.bikeIdx >= 0) return null;
+      if (!MAP.kinmen || !a || !BUNK.list.length || (a.bunkT || 0) > 0 || (a.bunkCd || 0) > 0 || a.caught || a.isGhost || a.hidingInGrave || a.bikeIdx >= 0) return null;
       let best = null, bd = BUNK.reach; for (const b of BUNK.list) { const f = bunkFront(b), d = Math.hypot(f.x - a.x, f.z - a.z); if (d < bd) { bd = d; best = b; } }
       return best;
     }
@@ -12849,7 +13277,7 @@
       const dst = outs[Math.floor(Math.random() * outs.length)], f = bunkFront(dst);
       let nx = f.x + (Math.random() - 0.5) * 0.8, nz = f.z + 0.2; if (isWorldPointBlocked(nx, nz, 0.5)) { nx = f.x; nz = f.z; }
       const sf = bunkFront(b); bunkFx(sf.x, sf.z, true); bunkFx(nx, nz, false);
-      a.x = nx; a.z = nz; a.bunkT = BUNK.guard; a.navPath = []; if (a.peerId) { a.tpHold = performance.now() + 600; a.netHist = []; a.netT = { x: nx, z: nz, rot: a.rotY || 0, mv: 0, run: 0, cr: 0, ts: performance.now() }; }
+      a.x = nx; a.z = nz; a.bunkT = BUNK.guard; a.bunkCd = 5; a.navPath = []; if (a.peerId) { a.tpHold = performance.now() + 600; a.netHist = []; a.netT = { x: nx, z: nz, rot: a.rotY || 0, mv: 0, run: 0, cr: 0, ts: performance.now() }; }
       if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bk", n: a.netId, x: +nx.toFixed(2), z: +nz.toFixed(2), sx: +sf.x.toFixed(1), sz: +sf.z.toFixed(1) });
       return true;
     }
@@ -12885,27 +13313,62 @@
       }
       ARCH_PALMS = [];
     }
+    function kinmenSpawnLionCharms() { // 偏鄉小鎮：每局 2 個風獅爺吊飾，隨機散落（可到達、彼此相距遠）
+      const pts = [];
+      for (let t = 0; t < 2500 && pts.length < 2; t++) {
+        const x = (Math.random() * 2 - 1) * (PLAYABLE_MAX_X - 8), z = (Math.random() * 2 - 1) * (PLAYABLE_MAX_Z - 8);
+        if (isWorldPointBlocked(x, z, 1.0) || !isReachableXZ(x, z)) continue;
+        if (pts.some(([px, pz]) => Math.hypot(x - px, z - pz) < (t < 1500 ? 50 : 25))) continue;
+        pts.push([x, z]);
+      }
+      pts.forEach(([x, z]) => createGroundItemMesh("lioncharm", x, z));
+    }
+    function lionCharmUse(a) {
+      const isEn = currentLang === "en", tb = a.isPlayer ? document.getElementById("battleTipBanner") : null;
+      if (a.lionOn) { a.treeMimicTimer = 0; return true; } // 再按一次＝自己解除（會進入冷卻）
+      if ((a.lionCd || 0) > 0) { if (tb) tb.textContent = isEn ? `🦁 Charm cooling down (${Math.ceil(a.lionCd)}s)` : `🦁 風獅爺吊飾冷卻中（${Math.ceil(a.lionCd)} 秒）`; return true; }
+      if (a.isMoving || a.bikeIdx >= 0 || a.hidingInGrave || (a.treeMimicTimer || 0) > 0) { if (tb) tb.textContent = isEn ? "🦁 Stand still first, then use the charm" : "🦁 先站定不動，再使用吊飾"; return true; }
+      a.treeMimicTimer = 9999; a.mimicAnimalKind = "lion"; a.lionOn = true; a.isCrouching = false; a.navPath = null;
+      spawnGlowRingPulse(a.x, a.z, 0xffd36a, 2.6, 0.5); sound.fx(520, 880, 0.3, "sine", 0.4 * dynVol(a.x, a.z));
+      if (tb) tb.textContent = isEn ? "🦁 You are a wind lion statue! Don't move—touched by a fugitive, you're revealed." : "🦁 你變成風獅爺了！別動，逃犯碰到你才會發現。";
+      return true;
+    }
+    function polarSpawnSnowballs() { // 極地：每局 8 顆雪球隨機散落（可到達、離薄冰與彼此都有距離）
+      const pts = [], thin = [[-14, -6], [-1, 9], [12, -11], [24, 3], [-27, 5]];
+      for (let t = 0; t < 2500 && pts.length < 8; t++) {
+        const x = (Math.random() * 2 - 1) * (PLAYABLE_MAX_X - 8), z = (Math.random() * 2 - 1) * (PLAYABLE_MAX_Z - 8);
+        if (isWorldPointBlocked(x, z, 0.9) || !isReachableXZ(x, z)) continue;
+        if (thin.some(([tx, tz]) => Math.hypot(x - tx, z - tz) < 5)) continue;
+        if (pts.some(([px, pz]) => Math.hypot(x - px, z - pz) < (t < 1200 ? 14 : 8))) continue;
+        pts.push([x, z]);
+      }
+      pts.forEach(([x, z]) => createGroundItemMesh("snowball", x, z));
+    }
     function cocoTarget(a) { // 視線內最近的逃犯
       let bk = null, bd = COCO.aim;
       for (const k of actors) { if (k.side !== "killer" || k.caught || k.isGhost) continue; const d = Math.hypot(k.x - a.x, k.z - a.z); if (d < bd && d > 0.4 && hasLineOfSight(a.x, a.z, k.x, k.z, 0.3)) { bd = d; bk = k; } }
       return bk;
     }
-    function cocoStart(x0, z0, x1, z1, owner, authority, target) {
+    let _snowMat = null, _snowShardMat = null;
+    function cocoStart(x0, z0, x1, z1, owner, authority, target, snow) {
       if (!_cocoGeo) { _cocoGeo = new THREE.SphereGeometry(0.17, 10, 8); _cocoMat = new THREE.MeshStandardMaterial({ color: 0x7a4a24, roughness: 0.95 }); }
-      const g = new THREE.Mesh(_cocoGeo, _cocoMat); g.position.set(x0, 1.3, z0); propFxGroup.add(g);
-      cocos.push({ x0, z0, x1, z1, t: 0, fly: COCO.fly + Math.hypot(x1 - x0, z1 - z0) * 0.02, g, owner, authority, target });
-      sound.fx(640, 300, 0.16, "triangle", 0.25 * dynVol(x0, z0));
-      if (authority && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "coco", x0: +x0.toFixed(2), z0: +z0.toFixed(2), x1: +x1.toFixed(2), z1: +z1.toFixed(2) });
+      if (snow && !_snowMat) _snowMat = new THREE.MeshStandardMaterial({ color: 0xf4faff, roughness: 0.95 });
+      const g = new THREE.Mesh(_cocoGeo, snow ? _snowMat : _cocoMat); g.position.set(x0, 1.3, z0); propFxGroup.add(g);
+      cocos.push({ x0, z0, x1, z1, t: 0, fly: COCO.fly + Math.hypot(x1 - x0, z1 - z0) * 0.02, g, owner, authority, target, snow: !!snow });
+      if (snow) sound.fx(520, 760, 0.1, "sine", 0.18 * dynVol(x0, z0)); else sound.fx(640, 300, 0.16, "triangle", 0.25 * dynVol(x0, z0));
+      if (authority && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "coco", sn: snow ? 1 : 0, x0: +x0.toFixed(2), z0: +z0.toFixed(2), x1: +x1.toFixed(2), z1: +z1.toFixed(2) });
     }
     function cocoBreak(c, hitK) {
       const x = c.x1, z = c.z1, v = dynVol(x, z);
       if (!_shardGeo) { _shardGeo = new THREE.BoxGeometry(1, 1, 1); _shardMat = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.9 }); _milkMat = new THREE.MeshBasicMaterial({ color: 0xfaf3e0, transparent: true, opacity: 0.95 }); }
       const g = new THREE.Group(); g.position.set(x, 0, z); propFxGroup.add(g);
       const parts = [];
-      for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(_shardGeo, i < 6 ? _shardMat : _milkMat), a = Math.random() * 6.283, sp = 1.5 + Math.random() * 2.2, s = 0.05 + Math.random() * 0.06; m.scale.set(s * 1.6, s, s); m.position.y = 0.45; g.add(m); parts.push({ m, vx: Math.cos(a) * sp, vz: Math.sin(a) * sp, vy: 2 + Math.random() * 2.5 }); }
+      if (c.snow && !_snowShardMat) _snowShardMat = new THREE.MeshBasicMaterial({ color: 0xf4faff, transparent: true, opacity: 0.95 });
+      for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(_shardGeo, c.snow ? _snowShardMat : (i < 6 ? _shardMat : _milkMat)), a = Math.random() * 6.283, sp = 1.5 + Math.random() * 2.2, s = 0.05 + Math.random() * 0.06; m.scale.set(s * 1.6, s, s); m.position.y = 0.45; g.add(m); parts.push({ m, vx: Math.cos(a) * sp, vz: Math.sin(a) * sp, vy: 2 + Math.random() * 2.5 }); }
       cocoFx.push({ g, parts, t: 0, life: 0.9 });
-      spawnGlowRingPulse(x, z, hitK ? 0xffe2a0 : 0xd9c9a6, 1.9, 0.35);
-      sound.fx(240, 80, 0.14, "square", 0.5 * v); setTimeout(() => { try { sound.fx(1100, 420, 0.07, "triangle", 0.3 * v); } catch (e) {} }, 40);
+      spawnGlowRingPulse(x, z, c.snow ? (hitK ? 0xdbeafe : 0xbfe3ff) : (hitK ? 0xffe2a0 : 0xd9c9a6), 1.9, 0.35);
+      if (c.snow) { sound.fx(300, 110, 0.12, "sine", 0.45 * v); setTimeout(() => { try { sound.fx(2400, 1500, 0.06, "triangle", 0.2 * v); sound.fx(1800, 900, 0.09, "sine", 0.14 * v); } catch (e) {} }, 25); }
+      else { sound.fx(240, 80, 0.14, "square", 0.5 * v); setTimeout(() => { try { sound.fx(1100, 420, 0.07, "triangle", 0.3 * v); } catch (e) {} }, 40); }
       if (player && Math.hypot(x - player.x, z - player.z) < 10) FX.vib([40]);
     }
     function updateCocos(dt) {
@@ -12919,7 +13382,7 @@
           let hit = null;
           if (c.authority !== false && mpRole !== "client") {
             for (const k of actors) { if (k.side !== "killer" || k.caught || k.isGhost) continue; if (Math.hypot(k.x - c.x1, k.z - c.z1) <= COCO.radius) { hit = k; k.stunTimer = Math.max(k.stunTimer || 0, COCO.stun); spawnGlowRingPulse(k.x, k.z, 0xffe2a0, 2.2, 0.5); if (k.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🥥 Hit by a coconut — stunned for 0.5s!" : "🥥 被椰子砸中！暈眩 0.5 秒！"; break; } }
-            if (c.owner && c.owner.isPlayer && hit) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🥥 Coconut hit! The fugitive is stunned for 0.5s!" : "🥥 椰子命中！逃犯暈眩 0.5 秒！";
+            if (c.owner && c.owner.isPlayer && hit) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? (c.snow ? "❄️ Snowball hit! The fugitive is stunned for 0.5s!" : "🥥 Coconut hit! The fugitive is stunned for 0.5s!") : (c.snow ? "❄️ 雪球命中！逃犯暈眩 0.5 秒！" : "🥥 椰子命中！逃犯暈眩 0.5 秒！");
           }
           cocoBreak(c, !!hit); cocos.splice(i, 1);
         }
@@ -13062,7 +13525,7 @@
       for (const lv of (CAVE.levers || [])) { if (CAVE.cols[lv.site].done) continue; const d = Math.hypot(lv.x - a.x, lv.z - a.z) - 1.6; if (d < bd) { bd = d; b = lv; } }
       return b;
     }
-    function caveTrySwitch(a) { const sw = caveNearSwitch(a); if (!sw) return false; if (sw.crawl) caveCrawl(a, sw); else if (sw.col) caveCollapse(sw.site, false); else caveSetSwitch(sw.i, !sw.on, false); return true; }
+    function caveTrySwitch(a) { const sw = caveNearSwitch(a); if (!sw) return false; if (sw.crawl) { if ((a.tunCd || 0) > 0) { const tb = document.getElementById("battleTipBanner"); if (a.isPlayer && tb) tb.textContent = currentLang === "en" ? `Tunnel cooling down (${Math.ceil(a.tunCd)}s)` : `小通道冷卻中（${Math.ceil(a.tunCd)} 秒）`; return true; } caveCrawl(a, sw); } else if (sw.col) caveCollapse(sw.site, false); else caveSetSwitch(sw.i, !sw.on, false); return true; }
     let _caveColTex = null;
     function caveColTex() {
       if (_caveColTex) return _caveColTex;
@@ -13161,7 +13624,7 @@
       return null;
     }
     function caveCrawl(a, h) {
-      if (!a || a.crawling) return; a.crawling = true;
+      if (!a || a.crawling) return; a.crawling = true; a.tunCd = 5;
       if (a.peerId) a.tpHold = performance.now() + 400;
       const to = h.other, v = dynVol(h.x, h.z);
       CAVE.crawls.push({ a, h, to, t: 0, T: 0.12, vis: a.rig && a.rig.root ? a.rig.root.visible : true });
@@ -14218,7 +14681,7 @@
     }
 
     // ===== 摩托車（可騎、油量 10 秒、騎士戴安全帽）=====
-    const KM_BIKE = { fuelSec: 34, mountR: 2.4, road: 15.2, off: 11.6, sand: 9.2, lake: 0 };
+    const KM_BIKE = { fuelSec: 20, mountR: 2.4, road: 15.2, off: 11.6, sand: 9.2, lake: 0 };
     const KM_BIKE_COLORS = [0xb8261c, 0x1f4f9a, 0xd8d6cc, 0x2b2b2d, 0x2f7a46, 0xc9981c];
     function kmMakeBikeGroup(ci) {
       const g = new THREE.Group();
@@ -14248,7 +14711,7 @@
     function isMountMap() { return !!MAP && (MAP.id === "forest" || !!MAP.colony); }
 
     // ===== 群島的椰子採集小貨車（4 台；倖存者與逃犯都能開；有油量；只能在陸地／橋上走）=====
-    const ARCH_TRUCK = { fuelSec: 30, mountR: 3.0, speed: 11.6, count: 4 };
+    const ARCH_TRUCK = { fuelSec: 20, mountR: 3.0, speed: 11.6, count: 4 };
     const ARCH_TRUCK_COLORS = [0x2f8f83, 0xd9a21b, 0xb8261c, 0xdad7cc];
     function kmMakeTruckGroup(ci) {
       const g = new THREE.Group();
@@ -16062,8 +16525,8 @@
         obstacles.push({ shape: "circle", x: tx, z: tz, r: 0.58 * sc, kind: "tree" });
       }
 
-      if (isForestNew) { buildForestNature({ worldGroup, obstacles, barkTex, stoneTex, bushes, forestFoliageSwayList }); forestBuildHorses({ worldGroup }); forestBuildFellable({ worldGroup, obstacles, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); }
-      if (!isForestNew) { FELL.list = []; FELL.anim = []; FELL.fx = []; }
+      if (isForestNew) { buildForestNature({ worldGroup, obstacles, barkTex, stoneTex, bushes, forestFoliageSwayList }); forestBuildHorses({ worldGroup }); forestBuildFellable({ worldGroup, obstacles, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); try { forestBuildCaves({ worldGroup, obstacles }); } catch (e) { console.warn("fcave", e); } }
+      if (!isForestNew) { FELL.list = []; FELL.anim = []; FELL.fx = []; FCAVE.list = []; }
       if (MAP.islands) archBuildTrucks({ worldGroup });
       if (isColony) { buildColonyJungle({ worldGroup, obstacles, barkTex, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); buildColonyNightLife({ worldGroup }); colonyBuildLlamas({ worldGroup }); colonyBuildAltars({ worldGroup, obstacles }); colonyMergeStart(); } else { ALT.list = []; ALT.fx = []; }
       const grassCount = (isPolar || isForestNew || isCave) ? 1 : (isKinmen ? 700 : (isColony ? 350 : 1400));
@@ -16184,6 +16647,21 @@
         for (const [x, z] of [[-0.12, 0], [0.12, 0], [0, 0.14]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.42, 10), red); c.rotation.z = Math.PI / 2; c.position.set(x * 0.6, 0.1 + (z > 0 ? 0.12 : 0), z * 0.8); c.castShadow = true; grp.add(c); }
         const band = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 10), tan); band.rotation.z = Math.PI / 2; band.position.set(0, 0.17, 0.05); grp.add(band);
         const propMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.26, 8), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.7 }));
+        propMesh.position.y = 0.78; grp.add(propMesh);
+        propFxGroup.add(grp); groundItems.push({ id: itemId, x: gx, z: gz, collected: false, grp, propMesh }); return;
+      }
+      if (itemId === "lioncharm") { // 風獅爺吊飾：小石像掛飾＋暖黃微光標示
+        const cs = lionStatueGroup(0.5); cs.position.y = 0.02; grp.add(cs);
+        const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.4, 9, 10, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd36b, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false })); beam.position.y = 4.5; grp.add(beam); // 遠遠就能看到的暖黃光柱
+        const propMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.26, 8), new THREE.MeshStandardMaterial({ color: 0xffe9a8, emissive: 0xf2b84b, emissiveIntensity: 0.8 }));
+        propMesh.position.y = 0.95; grp.add(propMesh);
+        propFxGroup.add(grp); groundItems.push({ id: itemId, x: gx, z: gz, collected: false, grp, propMesh }); return;
+      }
+      if (itemId === "snowball") { // 雪球：白色圓球＋淡藍微光標示
+        const snow = new THREE.MeshStandardMaterial({ color: 0xcfe4fb, emissive: 0x3d6ea8, emissiveIntensity: 0.35, roughness: 0.9 });
+        const pad = new THREE.Mesh(new THREE.CircleGeometry(0.62, 18), new THREE.MeshBasicMaterial({ color: 0x1e3a5f, transparent: true, opacity: 0.38, depthWrite: false })); pad.rotation.x = -Math.PI / 2; pad.position.y = 0.03; grp.add(pad); // 雪地上很難看清白球，墊一塊深藍陰影讓它浮出來
+        for (const [bx, bz, br] of [[0, 0, 0.34], [0.42, 0.12, 0.27], [-0.2, 0.38, 0.25]]) { const ball = new THREE.Mesh(new THREE.SphereGeometry(br, 12, 9), snow); ball.position.set(bx, br, bz); ball.castShadow = true; grp.add(ball); }
+        const propMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.26, 8), new THREE.MeshStandardMaterial({ color: 0xdbeafe, emissive: 0x60a5fa, emissiveIntensity: 0.7 }));
         propMesh.position.y = 0.78; grp.add(propMesh);
         propFxGroup.add(grp); groundItems.push({ id: itemId, x: gx, z: gz, collected: false, grp, propMesh }); return;
       }
@@ -17163,6 +17641,7 @@
 
     function handleKillerStrikeSurvivor(k, s) {
       if (s && s.crawling) return; // 鑽小通道時無法被抓
+      if (s && s.ferry) return; // 搭船中不會被打
       if (s && s.caught && !s.isGhost && (s.downedTimer || 0) > 0) return; // 倒地倒數中不可再被攻擊，只能等隊友救或自己倒數結束
       if (k && (k.vanishT || 0) > 0) return; // 隱身中不能碰人
       if (!s || s.side !== "survivor" || s.isGhost || s.climbing || s.boarded) return;
@@ -17171,6 +17650,13 @@
       if ((s.barbieWardTimer || 0) > 0) {
         spawnGlowRingPulse(s.x, s.z, 0xf472b6, 2.8, 0.45);
         sound.playSkillCue("doll_toss", s.x, s.z, player ? player.x : s.x, player ? player.z : s.z);
+        return;
+      }
+      if (s.lionOn && (s.treeMimicTimer || 0) > 0 && s.mimicAnimalKind === "lion") { // 風獅爺被逃犯碰到：只現形，不受傷
+        s.treeMimicTimer = 0; s.graceT = Math.max(s.graceT || 0, 1.0); scSpot(k, s);
+        if (k) k.attackRecoveryTimer = Math.max(k.attackRecoveryTimer || 0, 0.6);
+        spawnGlowRingPulse(s.x, s.z, 0xffd36a, 3.2, 0.6); sound.fx(620, 260, 0.25, "triangle", 0.4);
+        if (s.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "🦁 The fugitive touched you — the statue is revealed! Run!" : "🦁 被逃犯碰到了，現形了！快跑！"; }
         return;
       }
       if (s.hidingInGrave || (s.treeMimicTimer || 0) > 0) scSpot(k, s);
@@ -17710,6 +18196,49 @@
       if (a.crawlRunT <= 0) a.crawlRunT = 5; a.aiStateLabel = "衝向小通道脫身"; a.isRunning = true; a.isCrouching = false;
       return steerSurvivorViaAStar(a, best.x, best.z, dt);
     }
+    // 高階 AI（地獄／夢魘）倖存者：極地被逃犯追近時，搶先衝向比逃犯更近的單板滑雪板（撿到自動加速 10 秒）
+    function aiBoardRun(a, dt, nearK, bestD) {
+      if (!MAP.polar || !POLAR.boards || (activeDifficulty !== "hell" && activeDifficulty !== "nightmare") || !nearK || bestD > 24 || (a.skateTimer || 0) > 0 || a.hidingInGrave || a.caught || a.isGhost || a.bikeIdx >= 0 || mpRole === "client") return null;
+      let best = null, bd = 1e9;
+      for (const b of POLAR.boards) { if (b.state !== 0) continue; const d = Math.hypot(b.x - a.x, b.z - a.z); if (d < bd) { bd = d; best = b; } }
+      if (!best || bd > 16 || Math.hypot(best.x - nearK.x, best.z - nearK.z) < bd + 2) return null;
+      a.aiStateLabel = "衝向雪板加速"; a.isRunning = true; a.isCrouching = false;
+      return steerSurvivorViaAStar(a, best.x, best.z, dt);
+    }
+    // 高階 AI（地獄／夢魘）倖存者：森林被追時，若有大樹剛好夾在自己與逃犯之間，就推倒它擋路（樹往遠離自己的方向倒）
+    function aiTreePush(a, dt, nearK, bestD) {
+      if (!isForestMap() || !FELL.list.length || (activeDifficulty !== "hell" && activeDifficulty !== "nightmare") || !nearK || bestD < 3.5 || bestD > 18 || (a.treeCd || 0) > 0 || a.hidingInGrave || a.caught || a.isGhost || a.bikeIdx >= 0 || mpRole === "client") { if (a.treeCd > 0) a.treeCd -= dt; return null; }
+      const kx = nearK.x - a.x, kz = nearK.z - a.z, kl = Math.hypot(kx, kz) || 1; let best = null, bs = 1e9;
+      for (const f of FELL.list) {
+        if (f.done) continue; const fx = f.x - a.x, fz = f.z - a.z, fl = Math.hypot(fx, fz); if (fl > 11 || fl >= bestD - 1.5) continue;
+        if ((fx * kx + fz * kz) / (fl * kl + 1e-6) < 0.72) continue; // 樹要在逃犯那個方向
+        if (fl < bs) { bs = fl; best = f; }
+      }
+      if (!best) return null;
+      if (bs <= FELL.reach - 0.4) { a.treeCd = 22; if (forestFell(best.i, a)) { a.aiStateLabel = "推倒大樹擋路"; return { vx: 0, vz: 0 }; } return null; }
+      a.aiStateLabel = "衝向大樹準備推倒"; a.isRunning = true; a.isCrouching = false;
+      return steerSurvivorViaAStar(a, best.x, best.z, dt);
+    }
+    // 高階 AI（地獄／夢魘）倖存者：群島所在島嶼進入「海水倒灌」警告時，立刻跑向最近的安全島（有橋可走才去）
+    function aiIslandEscape(a, dt) {
+      if (!MAP.islands || (activeDifficulty !== "hell" && activeDifficulty !== "nightmare") || a.caught || a.isGhost || a.boarded || a.climbing || mpRole === "client") return null;
+      const warned = archWarnedIds(); if (!warned.length) return null;
+      const gi = archIslandIndexAt(a.x, a.z); if (gi < 0 || !warned.includes(ARCH_ISLANDS[gi].id)) { a.escIsl = null; return null; }
+      if (a.hidingInGrave) exitGraveHiding(a, false);
+      if (a.bikeIdx >= 0) kmBikeDismount(a, "manual");
+      if (!a.escIsl || a.escT <= 0) {
+        a.escT = 2.5; let best = null, bd = 1e9;
+        for (let i = 0; i < ARCH_ISLANDS.length; i++) {
+          const isl = ARCH_ISLANDS[i]; if (i === gi || archFlooded.has(isl.id) || warned.includes(isl.id)) continue;
+          const q = archIslandWorld(isl, 0, 0); if (aiGoalUnreachable(a, q.x, q.z)) continue;
+          const d = Math.hypot(q.x - a.x, q.z - a.z); if (d < bd) { bd = d; best = q; }
+        }
+        a.escIsl = best;
+      } else a.escT -= dt;
+      if (!a.escIsl) return null;
+      a.aiStateLabel = "島嶼將沉沒，逃往安全島"; a.isRunning = true; a.isCrouching = false;
+      return steerSurvivorViaAStar(a, a.escIsl.x, a.escIsl.z, dt);
+    }
     // AI 小畫家：閒逛時遇到合適牆面就畫；被逃犯追時若有連通的門就衝過去
     function aiPaint(a, dt, nearK, bestD) {
       if (a.hidingInGrave) { if (paintDraw && paintDraw.actor === a) paintCancelDraw(false); return null; }
@@ -18172,6 +18701,12 @@
       award("tower", "GPS 工程師", "GPS Engineer", { ok: (r) => r.c.tw >= 1, val: (r) => r.c.tw });
       award("explore", "迷霧探索者", "Mist Explorer", { ok: (r) => (r.c.ex || 0) >= 12, val: (r) => r.c.ex || 0 });
       const medal = ["👑", "🥈", "🥉"];
+      // 點一下名次列才展開細項；平常只看總分，畫面不雜亂
+      const detHtml = (r) => {
+        const c = r.c, m = Math.floor(c.surv / 60), sec = Math.round(c.surv % 60);
+        const items = [[isEn ? "Survived" : "存活", `${m}:${String(sec).padStart(2, "0")}`], [isEn ? "Rescues" : "救人", c.rs], [isEn ? "GPS towers" : "電塔", c.tw], [isEn ? "Explored" : "探索", c.ex || 0], [isEn ? "Items" : "道具", c.it], [isEn ? "Escapes" : "逃脫", c.es]];
+        return `<div class="sb-det" style="display:none;margin:-2px 8px 2px;padding:6px 10px;border-radius:0 0 8px 8px;background:rgba(15,23,42,.75);font-size:12px;color:#cbd5e1;display:none;gap:4px 14px;flex-wrap:wrap;">${items.map(([k, v]) => `<span>${k} <b style="color:#f1f5f9">${v}</b></span>`).join("")}</div>`;
+      };
       const rowHtml = (r, i) => {
         const a = r.a, c = r.c, g = scGrade(r.score);
         const port = portraitCache[a.hero.id] || "";
@@ -18180,7 +18715,7 @@
         const ttl = titled.get(r) ? `<span class="sb-title-chip">🏅 ${titled.get(r)}</span>` : "";
         const rk = c.left ? "—" : rankPlaneSvg(i + 1, aliveEnd);
         const cls = (a.isPlayer ? " sb-me" : "") + (c.left ? " sb-gone" : "") + (!c.left && i < 3 ? ` sb-top${i + 1}` : "");
-        return `<div class="sb-row${cls}"><div class="sb-rk">${rk}</div><img src="${port}" alt=""><div class="sb-nm"><span>${nm}${a.isPlayer ? (isEn ? " (You)" : "（你）") : ""}</span>${tag}${ttl}</div><div class="sb-sc"><span class="sb-num" data-to="${r.score}">0</span></div><div class="sb-gr grade-${g}">${g}</div></div>`;
+        return `<div class="sb-row${cls}"><div class="sb-rk">${rk}</div><img src="${port}" alt=""><div class="sb-nm"><span>${nm}${a.isPlayer ? (isEn ? " (You)" : "（你）") : ""}</span>${tag}${ttl}</div><div class="sb-sc"><span class="sb-num" data-to="${r.score}">0</span></div><div class="sb-gr grade-${g}">${g}</div></div>${detHtml(r)}`;
       };
       const me = actors.find((a) => a.isPlayer);
       let h = "", hh = "";
@@ -18204,6 +18739,7 @@
       const box = document.getElementById("resultBoard");
       if (box) {
         box.innerHTML = h;
+        if (!box._detBound) { box._detBound = true; box.addEventListener("click", (ev) => { const row = ev.target.closest(".sb-row"); const d = row && row.nextElementSibling; if (d && d.classList.contains("sb-det")) { const on = d.style.display === "flex"; box.querySelectorAll(".sb-det").forEach((x) => { x.style.display = "none"; }); d.style.display = on ? "none" : "flex"; } }); }
         const heroBox = document.getElementById("resultHero"); if (heroBox) heroBox.innerHTML = hh;
         const nums = [...(heroBox ? heroBox.querySelectorAll(".sb-num") : []), ...box.querySelectorAll(".sb-num")];
         const t0 = performance.now();
@@ -18253,6 +18789,8 @@
         return;
       }
       if (MAP.cave && !_rescueMate && player && !player.isGhost && !player.caught && !player.hidingInGrave && !(player.bikeIdx >= 0) && caveTrySwitch(player)) return;
+      if (MAP.islands && !_rescueMate && player && dockTry(player)) return;
+      if (isForestMap() && !_rescueMate && player && fcaveTry(player)) return;
       if (MAP.kinmen && !_rescueMate && player && bunkTry(player)) return;
       if (MAP.colony && !_rescueMate && player && altarTry(player)) return;
       if (isForestMap() && !_rescueMate && player && player.side === "survivor" && !player.isGhost && !player.caught && !player.hidingInGrave && !(player.bikeIdx >= 0)) { const ft = forestNearTree(player); if (ft && forestFell(ft.i, player)) { player.rig.actionType = "use_item"; player.rig.actionTimer = 0.5; return; } }
@@ -18267,6 +18805,7 @@
         exitGraveHiding(player, true);
         return;
       }
+      if (MAP.polar && player.side === "survivor" && !player.hidingInGrave && !((player.treeMimicTimer || 0) > 0) && !(player.bikeIdx >= 0)) { const ic = iceNear(player); if (ic && iceFall(ic.i, player)) { player.rig.actionType = "use_item"; player.rig.actionTimer = 0.5; return; } }
       if (MAP.polar && polarSnowmanInteract(player)) return;
       const trappedMate = findNearbyTrappedMate(player);
       if (trappedMate) {
@@ -18298,7 +18837,7 @@
       }
       if (nearestBeacon && !nearestBeacon.completed) {
         nearestBeacon.signalT = 0.6;
-        nearestBeacon.progress = Math.min(nearestBeacon.maxProgress, nearestBeacon.progress + 0.35);
+        nearestBeacon.progress = Math.min(nearestBeacon.maxProgress, nearestBeacon.progress + 0.35 * ((player.tal || TAL0).tower || 1));
         spawnGlowRingPulse(nearestBeacon.x, nearestBeacon.z, 0xfbbf24, 3.2, 0.55);
         sound.fx(520, 780, 0.18, "triangle", 0.5);
         if (nearestBeacon.progress >= nearestBeacon.maxProgress) {
@@ -18349,6 +18888,7 @@
       if (!actor || actor.side !== "survivor" || actor.caught || actor.isGhost || actor.trappedTimer > 0 || (actor.chainedTimer || 0) > 0) return false;
       const itemId = actor.inventory[slotIdx];
       if (!itemId) return false;
+      if (itemId === "lioncharm") return lionCharmUse(actor); // 吊飾不消耗，可反覆使用
       actor.inventory.splice(slotIdx, 1);
       if (actor.isPlayer) refreshInventoryHud();
       const isEn = currentLang === "en";
@@ -18419,6 +18959,12 @@
         const tp = dynLanding(actor);
         dynStart(actor.x, actor.z, tp.x, tp.z, actor, true);
         if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = isEn ? "💥 Dynamite thrown! Blast in ~0.6s after it lands—get the fugitive near it!" : "💥 炸藥丟出去了！落地約 0.6 秒後爆炸，讓逃犯靠近它！";
+      } else if (itemId === "snowball") {
+        actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.4; actor.isCrouching = false;
+        const tg = cocoTarget(actor), tp = tg ? { x: tg.x, z: tg.z } : dynLanding(actor);
+        if (tg) actor.rotY = Math.atan2(tg.x - actor.x, tg.z - actor.z);
+        cocoStart(actor.x, actor.z, tp.x, tp.z, actor, true, tg, true);
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = tg ? (isEn ? "❄️ Snowball thrown!" : "❄️ 雪球丟出去了！") : (isEn ? "❄️ No fugitive in sight—snowball wasted." : "❄️ 視線內沒有逃犯，雪球丟空了。");
       } else if (itemId === "coconut") {
         actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.4; actor.isCrouching = false;
         const tg = cocoTarget(actor), tp = tg ? { x: tg.x, z: tg.z } : dynLanding(actor);
@@ -19092,6 +19638,13 @@
       if (!visualOnly) sound.fx(520, 880, 0.22, "sine", 0.35);
       return fx;
     }
+    function mysticBlinkSound(ox, oz, x, z) { // 乾坤挪移落地音效：起點「咻」下滑＋終點低鑼＋高鈴（音量隨距離）
+      try {
+        const v0 = typeof dynVol === "function" ? dynVol(ox, oz) : 0.6, v1 = typeof dynVol === "function" ? dynVol(x, z) : 0.6;
+        sound.fx(1200, 260, 0.22, "sine", 0.3 * v0);
+        setTimeout(() => { try { sound.fx(150, 70, 0.7, "sine", 0.42 * v1); sound.fx(1568, 1320, 0.5, "triangle", 0.2 * v1); sound.fx(2093, 2093, 0.35, "sine", 0.12 * v1); } catch (e) {} }, 90);
+      } catch (e) {}
+    }
     function clearSwapFx() { for (const f of swapFx) { try { propFxGroup.remove(f.rA); propFxGroup.remove(f.rB); } catch (e) {} } swapFx.length = 0; }
     function endSwapFx(fx, done) {
       propFxGroup.remove(fx.rA); propFxGroup.remove(fx.rB); fx.rA.material.dispose(); fx.rB.material.dispose();
@@ -19125,8 +19678,8 @@
           if (m.virtual) {
             c.x = m.x; c.z = m.z; if (c.peerId) { c.tpHold = performance.now() + 600; c.netHist = []; c.netT = { x: m.x, z: m.z, rot: c.rotY || 0, mv: 0, run: 0, cr: 0 }; }
             if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "mm", n: c.netId, x: +m.x.toFixed(2), z: +m.z.toFixed(2), ox: +ox.toFixed(1), oz: +oz.toFixed(1) });
-            spawnGlowRingPulse(ox, oz, 0x818cf8, 3.4, 0.6);
-          } else { c.x = m.x; c.z = m.z; m.x = ox; m.z = oz; }
+            spawnGlowRingPulse(ox, oz, 0x818cf8, 3.4, 0.6); mysticBlinkSound(ox, oz, m.x, m.z);
+          } else { c.x = m.x; c.z = m.z; m.x = ox; m.z = oz; mysticBlinkSound(ox, oz, c.x, c.z); }
           if (c.isPlayer || m.isPlayer) pointerTarget = null;
           endSwapFx(fx, true);
           if (c.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? (m.virtual ? "Cosmic Shift!" : `Swapped places with [${m.name}]!`) : (m.virtual ? "乾坤挪移成功！" : `乾坤換位成功，已與【${m.name}】互換位置！`);
@@ -19185,9 +19738,12 @@
         actor.rig.actionType = "aim_rifle";
         actor.rig.actionTimer = 0.65;
         spawnGlowRingPulse(actor.x + dirX * 1.0, actor.z + dirZ * 1.0, 0xfbbf24, 1.8, 0.32);
-        const bulletMesh = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-        bulletMesh.position.set(actor.x + dirX * 1.1, 1.32, actor.z + dirZ * 1.1);
+        spawnGlowRingPulse(actor.x + dirX * 1.7, actor.z + dirZ * 1.7, 0xffffff, 1.1, 0.14); // 槍口火光
+        const bulletMesh = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 1.7), new THREE.MeshBasicMaterial({ color: 0xfff3b0, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })); // 來福槍曳光彈（長條光束）
+        bulletMesh.rotation.y = Math.atan2(dirX, dirZ);
+        bulletMesh.position.set(actor.x + dirX * 1.9, 1.32, actor.z + dirZ * 1.9);
         propFxGroup.add(bulletMesh);
+        try { if (player && Math.hypot(actor.x - player.x, actor.z - player.z) < 25) FX.shakeAdd(0.18); } catch (e) {}
         activeEffects.push({ kind: "gun_bullet", mesh: bulletMesh, shooter: actor, vx: dirX * 26.0, vz: dirZ * 26.0, life: 1.05, maxLife: 1.05 });
       } else if (id === "auntie") {
         const A = BAL.aunt;
@@ -19476,18 +20032,19 @@
             : `🐾 發動「動物擬態」！已化身為最近的【${aName}】（持續 6.0 秒，不被逃犯察覺，受擊將變回原形）！`;
         }
       } else if (id === "betrayer") {
-        let victim = null, bestD = 4.8;
+        let victim = null, bestD = 1e9;
+        const fugs0 = actors.filter((k) => k.side === "killer" && !k.caught);
         for (const s of actors) {
-          if (s !== actor && s.side === "survivor" && !s.caught && !s.isGhost && (s.barbieWardTimer || 0) <= 0) {
-            const d = Math.hypot(s.x - actor.x, s.z - actor.z);
+          if (s !== actor && s.side === "survivor" && !s.caught && !s.isGhost && (s.barbieWardTimer || 0) <= 0 && Math.hypot(s.x - actor.x, s.z - actor.z) <= 6.0) {
+            const d = fugs0.length ? Math.min(...fugs0.map((k) => Math.hypot(k.x - s.x, k.z - s.z))) : Math.hypot(s.x - actor.x, s.z - actor.z);
             if (d < bestD) { bestD = d; victim = s; }
           }
         }
         if (!victim) {
-          actor.skillCd = 0;
-          if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
-            ? "No surviving ally nearby to shove!"
-            : "附近沒有其他存活倖存者，無法發動「推人陷害」！";
+          actor.skillCd = cdOf(actor, actor.hero.cd * 0.5);
+          actor.dashTimer = 1.5;
+          spawnGlowRingPulse(actor.x, actor.z, 0xa855f7, 2.6, 0.5);
+          if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "No ally nearby — sprint away!" : "附近沒有隊友，改為單獨衝刺脫身！";
           return;
         }
         actor.rig.actionType = "shove_push";
@@ -19557,8 +20114,8 @@
         fxMsg("tcm_doctor", "E", actor.x, actor.z, 0);
         acuNeedlesAt(actor.x, actor.z);
         if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? `🪡 Acupuncture! ${n > 1 ? `${n} survivors` : "You"} +${Math.round((BAL.acu.mult - 1) * 100)}% speed for ${BAL.acu.sec}s`
-          : `🪡 針灸！${n > 1 ? `${n} 人` : "自己"}移速 +${Math.round((BAL.acu.mult - 1) * 100)}%、體力回復加快（${BAL.acu.sec} 秒）`;
+          ? `🪡 Acupuncture! ${n > 1 ? `${n} survivors` : "You"} +${Math.round((BAL.acu.mult - 1) * 100)}% speed and stamina recovers even while sprinting for ${BAL.acu.sec}s`
+          : `🪡 針灸！${n > 1 ? `${n} 人` : "自己"}移速 +${Math.round((BAL.acu.mult - 1) * 100)}%、體力快速回復、跑步時也在回（${BAL.acu.sec} 秒）`;
       } else if (id === "wanted") {
         const W = BAL.wanted;
         let dist = 0;
@@ -20040,7 +20597,7 @@
       baseFogDensity = Math.max(0.0085, 0.022 - v * 0.00052) * (currentMapId === "archipelago" ? 0.8 : (MAP.cave ? 1.5 : 1));
       scene.fog.density = baseFogDensity;
       playerFlashSpot.distance = 14 + v * 0.85;
-      flashBaseIntensity = (1.35 + (v - 14) * 0.06) * (currentMapId === "archipelago" ? 1.35 : (MAP.cave ? 1.5 : 1));
+      flashBaseIntensity = (1.35 + (v - 14) * 0.06) * (currentMapId === "archipelago" ? 1.35 : (MAP.cave ? 1.5 : (MAP.polar ? 0.32 : 1))); // 雪地反光強，手電筒光圈要壓低，不然腳下像被聚光燈照著
       playerFlashSpot.intensity = flashBaseIntensity;
     }
 
@@ -20091,7 +20648,7 @@
       document.getElementById("mapForestName").textContent = isEn ? "🌲 Misty Forest" : "🌲 迷霧森林";
       setChips("mapForestDesc", isEn ? "🐎 Ride horses　🌳 Topple trees　🪦 Hide in graves" : "🐎 騎馬　🌳 推倒大樹　🪦 躲墳墓");
       document.getElementById("mapArchName").textContent = isEn ? "🏝️ Wild Archipelago" : "🏝️ 荒野群島";
-      setChips("mapArchDesc", isEn ? "🛻 Drive trucks　🥥 Coconut strikes" : "🛻 開小貨車　🥥 椰子攻擊");
+      setChips("mapArchDesc", isEn ? "🛻 Drive trucks　🥥 Coconut strikes　⛵ Dock ferries" : "🛻 開小貨車　🥥 椰子攻擊　⛵ 碼頭搭船");
     }
     const stepFlags = { map: false, hero: false };
     function stepBarRender() {
@@ -20349,8 +20906,11 @@
           spawnRadioBeacons();
           if (MAP.polar) crowFlocks = []; else spawnCrowFlocks(); // 極地沒有烏鴉
           // 只有主機才生成的東西要放在所有「兩邊都要一致」的隨機生成之後，否則會讓兩邊的亂數序列錯開（塔位置不同步）
+          if (MAP.islands) archBuildDocks();
           if (MAP.cave && mpRole !== "client") caveSpawnDynamite();
           if (MAP.islands && mpRole !== "client") archSpawnCoconuts();
+          if (MAP.polar && mpRole !== "client") polarSpawnSnowballs();
+          if (MAP.kinmen && mpRole !== "client") kinmenSpawnLionCharms();
           applyQuality();
         });
 
@@ -21409,12 +21969,15 @@
         if (d < bestD) { bestD = d; nearK = k; }
       }
 
+      { const ie = aiIslandEscape(a, dt); if (ie) return ie; }
       { const ev = aiEvac(a, dt); if (ev) return ev; }
       { const pv = aiPaint(a, dt, nearK, bestD); if (pv) return pv; }
       { const bv = aiBunker(a, dt, nearK, bestD); if (bv) return bv; }
       { const cv = aiCaveCrawl(a, dt, nearK, bestD); if (cv) return cv; }
       { const av = aiAltar(a, dt, nearK, bestD); if (av) return av; }
       { const mv = aiMountRun(a, dt, nearK, bestD); if (mv) return mv; }
+      { const bv2 = aiBoardRun(a, dt, nearK, bestD); if (bv2) return bv2; }
+      { const tp = aiTreePush(a, dt, nearK, bestD); if (tp) return tp; }
       if ((a.treeMimicTimer || 0) > 0 && a.mimicAnimalKind === "snowman") { a.snowAge = (a.snowAge || 0) + dt; if (!nearK && a.snowAge > 22) polarSnowmanLeave(a); }
       if (a.hidingInGrave) {
         a.graveHideDuration = (a.graveHideDuration || 0) + dt;
@@ -21460,12 +22023,12 @@
 
         if (a.inventory.length > 0) {
           const held = a.inventory[0];
-          if (((held === "bagua" || held === "dynamite" || held === "coconut") && bestD < 8.5 && los) ||
+          if (((held === "bagua" || held === "dynamite" || held === "coconut" || held === "snowball") && bestD < 8.5 && los) ||
               (held === "cloak" && bestD < 9.5) ||
               (held === "copter" && bestD < 7.0) ||
               (held === "supau" && bestD < 12.5) ||
               (held === "medkit" && (a.injuredCount || 0) > 0)) {
-            if (held === "bagua" || held === "dynamite" || held === "coconut") {
+            if (held === "bagua" || held === "dynamite" || held === "coconut" || held === "snowball") {
               a.rotY = Math.atan2(nearK.x - a.x, nearK.z - a.z);
             }
             activateSurvivorItem(a, 0);
@@ -21475,8 +22038,8 @@
         if (a.skillCd <= 0) {
           let useSkill = false;
           if (a.hero.id === "betrayer") {
-            const victim = actors.find((m) => m !== a && m.side === "survivor" && !m.caught && !m.isGhost && (m.barbieWardTimer || 0) <= 0 && Math.hypot(m.x - a.x, m.z - a.z) <= 4.6);
-            if (victim && bestD < 11.5) useSkill = true;
+            const victim = actors.find((m) => m !== a && m.side === "survivor" && !m.caught && !m.isGhost && (m.barbieWardTimer || 0) <= 0 && Math.hypot(m.x - a.x, m.z - a.z) <= 5.8);
+            if (bestD < 11.5) useSkill = true;
           } else if (a.hero.id === "mystic_master") {
             if (bestD < 7.5) useSkill = true;
           } else if (a.hero.id === "gardener") {
@@ -21609,7 +22172,7 @@
         if (bd <= 2.3) {
           a.aiStateLabel = "啟動 GPS";
           activeBeacon.signalT = 0.6;
-          activeBeacon.progress += dt * 0.9;
+          activeBeacon.progress += dt * 0.9 * ((a.tal || TAL0).tower || 1);
           if (activeBeacon.progress >= activeBeacon.maxProgress) {
             activeBeacon.completed = true;
             scOf(a).tw++;
@@ -21629,6 +22192,12 @@
       }
 
       if (a.inventory.length > 0 && a.inventory[0] === "medkit" && (a.injuredCount || 0) > 0) activateSurvivorItem(a, 0); // 安全時也會主動使用急救包
+      if (a.inventory.length === 0 && (MAP.islands || MAP.cave) && (activeDifficulty === "hell" || activeDifficulty === "nightmare") && (!nearK || bestD > 14)) {
+        // 高階 AI：主動去撿群島椰子／礦坑炸藥（附近有逃犯的不去），撿到後逃犯靠近 8 公尺內有視線就會丟
+        let wi = null, wd = 55;
+        for (const gi of groundItems) { if (gi.collected || (gi.id !== "coconut" && gi.id !== "dynamite" && gi.id !== "snowball")) continue; if (MAP.islands && aiGoalUnreachable(a, gi.x, gi.z)) continue; const d = Math.hypot(gi.x - a.x, gi.z - a.z); if (d < wd && !actors.some((k) => k.side === "killer" && !k.isGhost && Math.hypot(k.x - gi.x, k.z - gi.z) < 12)) { wd = d; wi = gi; } }
+        if (wi) { a.aiStateLabel = `前往撿【${tItem(wi.id).name}】`; a.isRunning = true; a.isCrouching = false; return steerSurvivorViaAStar(a, wi.x, wi.z, dt); }
+      }
       if (a.inventory.length === 0 && (activeDifficulty === "hell" || activeDifficulty === "nightmare") && !groundItems.some((gi) => !gi.collected && Math.hypot(gi.x - a.x, gi.z - a.z) < 14)) {
         // 高階 AI：主動前往已降落、尚未被打開的空投箱（附近有逃犯則不去）
         let bc = null, bd = 70;
@@ -21777,7 +22346,7 @@
         }
       }
 
-      if (a.flyTimer <= 0 && isNearImpassableRiver(a.x, a.z, a.r * 0.5)) {
+      if (a.flyTimer <= 0 && !a.ferry && !a.ferryVis && isNearImpassableRiver(a.x, a.z, a.r * 0.5)) {
         if (!isNearImpassableRiver(prevX, a.z, a.r * 0.5)) {
           a.x = prevX;
         } else if (!isNearImpassableRiver(a.x, prevZ, a.r * 0.5)) {
@@ -21863,6 +22432,7 @@
     }
 
     function updateBattle(dt, nowMs) {
+      try { talentTick(dt); talentWarnFrame(); } catch (e) { console.warn(e); }
       if (killerReleased) huntClock += dt;
       mpClientSyncGlobal();
       const aiCfg = getAiDifficultyConfig(activeDifficulty);
@@ -22101,7 +22671,7 @@
           if (player && player.side === "survivor" && !player.caught && !player.isGhost && !player.hidingInGrave) {
             if (mpRole !== "client" && Math.hypot(player.x - bc.x, player.z - bc.z) <= 3.6) {
               bc.signalT = 0.6;
-              bc.progress = Math.min(bc.maxProgress, bc.progress + dt * 1.0);
+              bc.progress = Math.min(bc.maxProgress, bc.progress + dt * 1.0 * ((player.tal || TAL0).tower || 1));
               if (bc.progress >= bc.maxProgress) {
                 completeRadioBeaconCalibration(bc, player);
               }
@@ -22269,12 +22839,20 @@
       } else if (isMountMap() && player && player.side === "survivor" && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
         { const mb = kmBikeAtMount(player), ll = mb && mb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙 [F] / Tap: Ride the llama" : "🐎 [F] / Tap: Ride the horse"} (${HORSE.rideSec}s max, faster than the killer)` : `${ll ? "🦙 按 [F] 或點擊：騎乘羊駝" : "🐎 按 [F] 或點擊：騎乘馬"}（最多 ${HORSE.rideSec} 秒，比逃犯跑得快）`; }
+      } else if (isForestMap() && player && !nearestTrappedMate && fcaveNear(player)) {
+        promptEl.style.display = "block"; promptEl.textContent = isEn ? "🕳 [F] / Tap: Enter the cave" : "🕳 按 [F] 或點擊：進入山洞";
       } else if (MAP.kinmen && player && !nearestTrappedMate && bunkNear(player)) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn ? "🕳️ [F] / Tap: Enter the shelter" : "🕳️ 按 [F] 或點擊：進入防空洞";
       } else if (MAP.colony && player && player.side === "survivor" && !(player.bikeIdx >= 0) && !player.caught && !player.isGhost && !player.hidingInGrave && !nearestTrappedMate && altarNear(player)) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn ? "🌀 [F] / Tap: Teleport" : "🌀 按 [F] 或點擊：傳送";
+      } else if (MAP.islands && player && !(player.bikeIdx >= 0) && !player.caught && !player.isGhost && !player.hidingInGrave && !player.ferry && !nearestTrappedMate && dockNear(player)) {
+        promptEl.style.display = "block"; const dd = dockNear(player), de = dockDest(dd);
+        promptEl.textContent = (player.ferryCd || 0) > 0 ? (isEn ? `⛵ Ferry cooling down (${Math.ceil(player.ferryCd)}s)` : `⛵ 搭船冷卻中（${Math.ceil(player.ferryCd)} 秒）`) : (isEn ? `⛵ [F] / Tap: Sail to ${ARCH_NAMES[de.id][1]}` : `⛵ 按 [F] 或點擊：搭船前往【${ARCH_NAMES[de.id][0]}】`);
+      } else if (MAP.polar && player && player.side === "survivor" && !(player.bikeIdx >= 0) && !player.caught && !player.isGhost && !player.hidingInGrave && !nearestTrappedMate && iceNear(player)) {
+        promptEl.style.display = "block";
+        promptEl.textContent = isEn ? "✋ [F] / Tap: Push the ice pillar over" : "✋ 按 [F] 或點擊：推倒冰柱";
       } else if (isForestMap() && player && player.side === "survivor" && !(player.bikeIdx >= 0) && !player.caught && !player.isGhost && !player.hidingInGrave && !nearestTrappedMate && forestNearTree(player)) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn ? "✋ [F] / Tap: Push the big tree over" : "✋ 按 [F] 或點擊：推倒大樹";
@@ -22283,7 +22861,7 @@
         { const sw = caveNearSwitch(player); if (sw.crawl) promptEl.textContent = isEn ? "✋ [F] / Tap: Crawl through the small tunnel" : "✋ 按 [F] 或點擊：鑽過小通道"; else if (sw.col) promptEl.textContent = isEn ? "⛏ [F] / Tap: Pull the support — collapse this tunnel" : "⛏ 按 [F] 或點擊：拉倒支撐柱，讓這條通道坍塌"; else promptEl.textContent = isEn ? `💡 [F] / Tap: ${sw.on ? "Turn all mine lamps off" : "Turn all mine lamps on"}` : `💡 按 [F] 或點擊：${sw.on ? "關閉全部礦燈" : "打開全部礦燈"}`; }
       } else if ((MAP.islands || MAP.cave) && player && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
-        { const cm = MAP.cave; promptEl.textContent = isEn ? (cm ? `🚃 [F] / Tap: Drive the mine cart (~${ARCH_TRUCK.fuelSec - 2}s of fuel)` : `🛻 [F] / Tap: Drive the coconut truck (~${ARCH_TRUCK.fuelSec}s of fuel, land and bridges only)`) : (cm ? `🚃 按 [F] 或點擊：駕駛礦車（約 ${ARCH_TRUCK.fuelSec - 2} 秒油量）` : `🛻 按 [F] 或點擊：駕駛椰子小貨車（約 ${ARCH_TRUCK.fuelSec} 秒油量，只能走陸地與橋）`); }
+        { const cm = MAP.cave; promptEl.textContent = isEn ? (cm ? `🚃 [F] / Tap: Drive the mine cart (~${ARCH_TRUCK.fuelSec}s of fuel)` : `🛻 [F] / Tap: Drive the coconut truck (~${ARCH_TRUCK.fuelSec}s of fuel, land and bridges only)`) : (cm ? `🚃 按 [F] 或點擊：駕駛礦車（約 ${ARCH_TRUCK.fuelSec - 2} 秒油量）` : `🛻 按 [F] 或點擊：駕駛椰子小貨車（約 ${ARCH_TRUCK.fuelSec} 秒油量，只能走陸地與橋）`); }
       } else if (MAP.kinmen && player && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
         promptEl.textContent = isEn ? `🏍️ [F] / Tap: Ride the motorbike (~${KM_BIKE.fuelSec}s of fuel, fastest on roads)` : `🏍️ 按 [F] 或點擊：騎乘摩托車（約 ${KM_BIKE.fuelSec} 秒油量，馬路上最快）`;
@@ -22336,9 +22914,12 @@
         else if ((player.pullT || 0) > 0) o = player;
         else if (player.climbing || canClimb(player)) o = (typeof evac !== "undefined" && evac && evac.x !== undefined) ? evac : player;
         else if (MAP.kinmen && player && kmNearLion(player) && !nearestTrappedMate) o = kmNearLion(player);
+        else if (isForestMap() && !nearestTrappedMate && fcaveNear(player)) { o = fcaveFront(fcaveNear(player)); tag = "bunker"; }
         else if (MAP.kinmen && !nearestTrappedMate && bunkNear(player)) { const bb = bunkNear(player); o = bunkFront(bb); tag = "bunker"; }
         else if (MAP.colony && player.side === "survivor" && !nearestTrappedMate && altarNear(player)) { o = altarNear(player); tag = "altar"; }
         else if (isForestMap() && player.side === "survivor" && !nearestTrappedMate && forestNearTree(player)) { o = forestNearTree(player); tag = "tree"; }
+        else if (MAP.polar && player.side === "survivor" && !nearestTrappedMate && iceNear(player)) { o = iceNear(player); tag = "tree"; }
+        else if (MAP.islands && !player.ferry && !nearestTrappedMate && dockNear(player)) { o = dockNear(player); tag = "dock"; }
         else if (MAP.cave && !nearestTrappedMate && caveNearSwitch(player)) { o = caveNearSwitch(player); tag = o.crawl ? "crawl" : o.col ? "col" : "switch"; }
         else if (isMountMap() && !nearestTrappedMate && kmBikeAtMount(player)) { o = kmBikeAtMount(player); tag = "ride"; }
         else if ((MAP.kinmen || MAP.islands || MAP.cave) && !nearestTrappedMate && kmBikeAtMount(player)) { o = kmBikeAtMount(player); tag = "ride"; }
@@ -22350,8 +22931,8 @@
         if (ox === undefined && o.grp) { ox = o.grp.position.x; oz = o.grp.position.z; }
         if (ox === undefined) { ox = player.x; oz = player.z; }
         // 單純的「躲藏／撿道具／騎乘／下車」改成只顯示圖示按鈕，點它就等於按 [F]（不再顯示文字）
-        const ICON = { bunker: "\uD83D\uDD73", altar: "\uD83C\uDF00", tree: "\u270B", crawl: "\u270B", col: "\u26CF", switch: "\uD83D\uDCA1", exit: "\u21A9", dismount: "\u2B07", ride: "\u2191", hide: "\u270B", item: "\u270B" };
-        const TONE = { bunker: "#a7f3d0", altar: "#5eead4", tree: "#9ca3af", crawl: "#9ca3af", col: "#f97316", switch: "#fbbf24", exit: "#9ca3af", hide: "#9ca3af", item: "#facc15", ride: "#22d3ee", dismount: "#22d3ee" };
+        const ICON = { dock: "\u26F5", bunker: "\uD83D\uDD73", altar: "\uD83C\uDF00", tree: "\u270B", crawl: "\u270B", col: "\u26CF", switch: "\uD83D\uDCA1", exit: "\u21A9", dismount: "\u2B07", ride: "\u2191", hide: "\u270B", item: "\u270B" };
+        const TONE = { dock: "#38bdf8", bunker: "#a7f3d0", altar: "#5eead4", tree: "#9ca3af", crawl: "#9ca3af", col: "#f97316", switch: "#fbbf24", exit: "#9ca3af", hide: "#9ca3af", item: "#facc15", ride: "#22d3ee", dismount: "#22d3ee" };
         if (tag) {
           let ic = ICON[tag];
           if (tag === "ride") { const mb = kmBikeAtMount(player); ic = (mb && mb.species === "llama") ? "\uD83E\uDD99" : (mb && mb.kind === "horse") ? "\uD83D\uDC0E" : (mb && mb.kind === "truck") ? (mb.sub === "cart" ? "\uD83D\uDE83" : "\uD83D\uDEFB") : "\uD83C\uDFCD\uFE0F"; }
@@ -22407,6 +22988,7 @@
       if (dynamites.length || dynFx.length) updateDynamites(dt);
       if (cocos.length || cocoFx.length) updateCocos(dt);
       if (FELL.anim.length || FELL.fx.length) updateFell(dt);
+      if (ICE.anim.length || ICE.fx.length) updateIce(dt);
       if (MAP.colony) updateAltars(dt);
       charLodTick(dt); updateTox(dt); if (MAP.kinmen) updateBunkers(dt);
       if (COLMERGE.t >= 0 && !COLMERGE.done) colonyMergeTick(dt);
@@ -22433,8 +23015,10 @@
         if (a.remote) mpHostStepRemote(a, dt);
         if (a.isGhost && !a.isPlayer && !a.remote && mpRole !== "client") ghostAiFollow(a, dt);
 
+        if (a.caught && !a.isGhost && (a.downedTimer || 0) <= 0 && a.side === "survivor" && mpRole !== "client" && (a.caughtStuckT = (a.caughtStuckT || 0) + dt) > 0.6) { convertSurvivorToGhost(a); a.caughtStuckT = 0; continue; } // 保險：倒地但倒數已歸零（躺著不死）→ 轉幽靈
+        else if (!a.caught || (a.downedTimer || 0) > 0) a.caughtStuckT = 0;
         if (a.caught && !a.isGhost && (a.downedTimer || 0) > 0) {
-          a.downedTimer = Math.max(0, a.downedTimer - dt);
+          a.downedTimer = Math.max(0, a.downedTimer - dt * 15 / (15 + ((a.tal || TAL0).downedAdd || 0)));
           if (a.downedTimer <= 0) {
             convertSurvivorToGhost(a);
             continue;
@@ -22449,7 +23033,7 @@
             a.smokeTrailT = Math.max(0, a.smokeTrailT - dt); a.smokeDropT = (a.smokeDropT || 0) - dt;
             if (a.smokeDropT <= 0) { a.smokeDropT = BAL.smokeTrail.every; dropSmokePuff(a.x, a.z); }
           }
-          if (a.skillCd > 0) a.skillCd = Math.max(0, a.skillCd - dt);
+          if (a.skillCd > 0) a.skillCd = Math.max(0, a.skillCd - dt / ((a.tal || TAL0).cd || 1));
           if ((a.hasteTimer || 0) > 0) a.hasteTimer = Math.max(0, a.hasteTimer - dt);
           if ((a.narcT || 0) > 0) {
             a.narcT = Math.max(0, a.narcT - dt); a.narcSay = (a.narcSay || 0) - dt;
@@ -22468,12 +23052,14 @@
           if ((a.attackRecoveryTimer || 0) > 0) a.attackRecoveryTimer = Math.max(0, a.attackRecoveryTimer - dt);
           if ((a.laughCd || 0) > 0) a.laughCd = Math.max(0, a.laughCd - dt);
           if ((a.bushRustleCd || 0) > 0) a.bushRustleCd = Math.max(0, a.bushRustleCd - dt);
-          if (a.stunTimer > 0) a.stunTimer = Math.max(0, a.stunTimer - dt);
+          if (a.stunTimer > 0) a.stunTimer = Math.max(0, a.stunTimer - dt / ((a.tal || TAL0).cc || 1));
           if ((a.narcClap || 0) > 0) a.narcClap = Math.max(0, a.narcClap - dt);
           if (a.trappedTimer > 0) a.trappedTimer = Math.max(0, a.trappedTimer - dt);
           if ((a.webbedTimer || 0) > 0) a.webbedTimer = Math.max(0, a.webbedTimer - dt);
           if ((a.chainedTimer || 0) > 0) a.chainedTimer = Math.max(0, a.chainedTimer - dt);
           if ((a.treeMimicTimer || 0) > 0) a.treeMimicTimer = Math.max(0, a.treeMimicTimer - dt);
+          if (a.lionOn && (a.treeMimicTimer || 0) <= 0) { a.lionOn = false; a.lionCd = 20; if (a.mimicAnimalKind === "lion") a.mimicAnimalKind = null; spawnGlowRingPulse(a.x, a.z, 0xffd36a, 2.2, 0.4); }
+          if ((a.lionCd || 0) > 0) a.lionCd = Math.max(0, a.lionCd - dt);
           if ((a.animalMimicTimer || 0) > 0) {
             a.animalMimicTimer = Math.max(0, a.animalMimicTimer - dt);
             if (a.animalMimicTimer === 0) {
@@ -22489,7 +23075,7 @@
           if (a.caught || a.isGhost) { a.skateTimer = 0; a.boardMode = false; }
           if ((a.skateTimer || 0) > 0) a.skateTimer = Math.max(0, a.skateTimer - dt); else a.boardMode = false;
           if ((a.barbieWardTimer || 0) > 0) a.barbieWardTimer = Math.max(0, a.barbieWardTimer - dt);
-          if ((a.staggerTimer || 0) > 0) a.staggerTimer = Math.max(0, a.staggerTimer - dt);
+          if ((a.staggerTimer || 0) > 0) a.staggerTimer = Math.max(0, a.staggerTimer - dt / ((a.tal || TAL0).cc || 1));
           if (a.cloakTimer > 0) a.cloakTimer = Math.max(0, a.cloakTimer - dt);
           if (a.flyTimer > 0) a.flyTimer = Math.max(0, a.flyTimer - dt);
           if (a.sodaTimer > 0) a.sodaTimer = Math.max(0, a.sodaTimer - dt);
@@ -22548,7 +23134,7 @@
         }
 
         const isDownedCrawling = a.caught && !a.isGhost && (a.downedTimer || 0) > 0;
-        const canAct = (a.isGhost || isDownedCrawling || (!a.caught && a.stunTimer <= 0 && a.trappedTimer <= 0 && (a.webbedTimer || 0) <= 0 && (a.chainedTimer || 0) <= 0 && (a.chantT || 0) <= 0 && (a.leapT || 0) <= 0 && !(a.side === "killer" && !killerReleased)));
+        const canAct = (a.isGhost || isDownedCrawling || (!a.caught && !a.ferry && a.stunTimer <= 0 && a.trappedTimer <= 0 && (a.webbedTimer || 0) <= 0 && (a.chainedTimer || 0) <= 0 && (a.chantT || 0) <= 0 && (a.leapT || 0) <= 0 && !(a.side === "killer" && !killerReleased)));
         let vx = 0, vz = 0;
 
         if (canAct) {
@@ -22729,14 +23315,15 @@
           if ((a.sprintBanT || 0) > 0) { a.sprintBanT -= dt; a.isRunning = false; }
           if (a.isRunning && moving && !sprintItem) {
             if (a.stamLock) { a.isRunning = false; }
+            else if ((a.acuTimer || 0) > 0) { a.stam = Math.min(1, a.stam + dt / BAL.sprintRegenSec * BAL.acu.regen); a.stamDelay = 0; } // 針灸期間：邊跑邊回體力（不耗、反而回復）
             else {
-              a.stam -= dt / (sprintSecOf(a) * ((a.side === "killer" && allTowersActivated) ? BAL.towerKillerStam : 1)) * ((a.acuTimer || 0) > 0 ? 0.65 : 1); a.stamDelay = BAL.sprintRegenDelay;
+              a.stam -= dt / (sprintSecOf(a) * ((a.side === "killer" && allTowersActivated) ? BAL.towerKillerStam : 1)) * ((a.acuTimer || 0) > 0 ? BAL.acu.drain : 1); a.stamDelay = BAL.sprintRegenDelay;
               if (a.stam <= 0) { a.stam = 0; a.stamLock = true; a.isRunning = false; }
             }
           }
           if (!(a.isRunning && moving && !sprintItem)) {
-            if (a.stamDelay > 0) a.stamDelay -= dt;
-            else a.stam = Math.min(1, a.stam + dt / BAL.sprintRegenSec * ((a.acuTimer || 0) > 0 ? BAL.acu.regen : 1) * ((a.side === "killer" && allTowersActivated) ? BAL.towerKillerRegen : 1));
+            if (a.stamDelay > 0 && !((a.acuTimer || 0) > 0)) a.stamDelay -= dt; // 針灸期間：停跑立刻開始回體力（無延遲）
+            else a.stam = Math.min(1, a.stam + dt / BAL.sprintRegenSec * ((a.acuTimer || 0) > 0 ? BAL.acu.regen : 1) * ((a.tal || TAL0).regen || 1) * ((a.side === "killer" && allTowersActivated) ? BAL.towerKillerRegen : 1));
             if (a.stamLock && a.stam >= BAL.sprintResume) a.stamLock = false;
           }
           if (a.isPlayer) {
@@ -22780,7 +23367,7 @@
               : a.isCrouching
               ? a.walkSpeed * 0.58
               : ((a.injuredCount || 0) > 0 && a.side === "survivor"
-                ? (a.isRunning ? a.runSpeed * BAL.injuredMult : a.walkSpeed * BAL.injuredMult)
+                ? (a.isRunning ? a.runSpeed : a.walkSpeed) * (1 - (1 - BAL.injuredMult) * ((a.tal || TAL0).limp || 1))
                 : ((a.staggerTimer || 0) > 0 ? a.walkSpeed * 0.52 : (a.isRunning ? (a.side === "killer" ? Math.max(a.runSpeed, (a.hero && a.hero.runFloor) || 8.45) : a.runSpeed) : a.walkSpeed)));
             const maxBonus = a.side === "killer" ? 0.05 : (((a.skateTimer || 0) > 0 && a.boardMode) ? 0.5 : (((a.skateTimer || 0) > 0 || a.hero.id === "skater") ? 0.34 : 0.24));
             const barbieWardMult = (a.side === "survivor" && (a.barbieWardTimer || 0) > 0) ? 1.25 : 1.0;
@@ -22789,7 +23376,7 @@
             const frenzyMult = ((a.side === "killer" && (a.frenzyTimer || 0) > 0) ? BAL.frenzyBoost : 1.0) * ((a.side === "killer" && (a.cultBoostT || 0) > 0) ? BAL.cult.chantBoostK : 1.0);
             const bloodMoonMult = (a.side === "killer" && allTowersActivated) ? BAL.towerKillerSpd : 1.0; // 全塔啟動 +5%（時間累積加速已移除）
             const bellMult = (a.side === "killer" && MAP.colony && bellState.boostT > 0) ? BAL.bell.boost : 1.0;
-            const towerMult = ((a.side === "survivor" && (a.towerBoostTimer || 0) > 0) ? BAL.towerBoostMult : 1.0) * ((a.side === "survivor" && (a.acuTimer || 0) > 0) ? BAL.acu.mult : 1.0) * ((a.side === "survivor" && (a.lionT || 0) > 0) ? 1.1 : 1.0) * ((a.hero && a.hero.id === "guilt_master") ? (1 + (a.soulStacks || 0) * BAL.soul.spd) : 1.0);
+            const towerMult = ((a.side === "survivor") ? ((a.tal || TAL0).spd || 1) : 1.0) * ((a.side === "survivor" && (a.towerBoostTimer || 0) > 0) ? BAL.towerBoostMult : 1.0) * ((a.side === "survivor" && (a.acuTimer || 0) > 0) ? BAL.acu.mult : 1.0) * ((a.side === "survivor" && (a.lionT || 0) > 0) ? 1.1 : 1.0) * ((a.hero && a.hero.id === "guilt_master") ? (1 + (a.soulStacks || 0) * BAL.soul.spd) : 1.0);
             const debuffMult = (a.side === "survivor" && (a.slowT || 0) > 0) ? (a.slowK || 0.7) : 1.0;
             const smokeSlow = (a.side === "killer" && smokeZones.length && smokeZones.some((sm) => sm.trail && Math.hypot(a.x - sm.x, a.z - sm.z) < sm.r)) ? BAL.smokeTrail.slowK : 1.0;
             // v125：逃犯所有加速效果（狂熱／狼群／獵鷹／鈴聲／血月／時間加成）疊加後，總倍率上限 1.10（+10%），避免技能期間異常暴衝
@@ -22818,7 +23405,7 @@
             }
           }
 
-          if (!a.isGhost && a.side === "survivor" && a.isRunning && !a.isCrouching && a.flyTimer <= 0 && a.cloakTimer <= 0 && (a.animalMimicTimer || 0) <= 0) {
+          if (!a.isGhost && a.side === "survivor" && a.isRunning && !a.isCrouching && a.flyTimer <= 0 && a.cloakTimer <= 0 && (a.animalMimicTimer || 0) <= 0 && !(a.tal && a.tal.noPrint)) {
             a.stepAccum = (a.stepAccum || 0) + stepDist;
             if (a.stepAccum >= 1.35) {
               a.stepAccum = 0;
@@ -22827,7 +23414,7 @@
               const offZ = -Math.sin(a.rotY) * 0.14 * a.stepSide;
               spawnRunnerFootprint(a.x + offX, a.z + offZ, a.rotY);
             }
-            if ((a.bushRustleCd || 0) <= 0 && getCoverStatus(a).inBush) {
+            if ((a.bushRustleCd || 0) <= 0 && !(a.tal && a.tal.noPrint) && getCoverStatus(a).inBush) {
               a.bushRustleCd = 2.4;
               spawnGlowRingPulse(a.x, a.z, 0x86efac, 2.2, 0.45);
               sound.fx(280, 190, 0.14, "triangle", 0.35);
@@ -23908,6 +24495,7 @@
       else if ((player.chainedTimer || 0) > 0) statusLine = isEn ? `⛓️ Chained (${player.chainedTimer.toFixed(1)}s)` : `⛓️ 遭恐怖情人執念鎖鏈鎖住 (${player.chainedTimer.toFixed(1)}s)`;
       else if ((player.barbieWardTimer || 0) > 0) statusLine = isEn ? `🎀 Doll Ward - Invulnerable & Speed Up (${player.barbieWardTimer.toFixed(1)}s)` : `🎀 洋娃娃護體中（無敵免疫負面＋加速 ${player.barbieWardTimer.toFixed(1)}s）`;
       else if ((player.injuredCount || 0) > 0 && player.side === "survivor") statusLine = isEn ? "🩸 Limping (1 more shot is fatal)" : "🩸 槍傷跛行中（速度下降，再中一槍即死亡）";
+      else if ((player.treeMimicTimer || 0) > 0 && player.mimicAnimalKind === "lion") statusLine = isEn ? "🦁 Wind Lion Statue (moving breaks it)" : "🦁 風獅爺偽裝中（一動就解除）";
       else if ((player.treeMimicTimer || 0) > 0 && player.mimicAnimalKind === "snowman") statusLine = isEn ? "⛄ Snowman Disguise (move freely, [F] to leave)" : "⛄ 雪人偽裝中（可移動，按 [F] 起身）";
       else if ((player.treeMimicTimer || 0) > 0) statusLine = isEn ? `🌲 Tree Disguise (${player.treeMimicTimer.toFixed(1)}s)` : `🌲 灌木偽裝中 (${player.treeMimicTimer.toFixed(1)}s)`;
       else if (player.cloakTimer > 0) statusLine = isEn ? `👻 Invisibility Cloak (${player.cloakTimer.toFixed(1)}s)` : `👻 隱形斗篷生效中 (${player.cloakTimer.toFixed(1)}s)`;
@@ -23939,6 +24527,20 @@
           const kAge = (performance.now() - keyHintT0) / 1000;
           kb.classList.toggle("on", kAge < 22);
           kb.classList.toggle("fade", kAge >= 18);
+        }
+      }
+      { // 傷勢條：健康＝滿格綠、受傷＝半格橘、倒地＝紅色隨倒數縮短、幽靈＝空；逃犯不顯示
+        const hf = document.getElementById("dockHpFill"), hw = hf && hf.parentNode;
+        if (hf && hw) {
+          if (player.side !== "survivor") { if (hw.style.display !== "none") hw.style.display = "none"; }
+          else {
+            if (hw.style.display === "none") hw.style.display = "";
+            let w = 100, bg = "linear-gradient(90deg,#16a34a,#22c55e)";
+            if (player.isGhost) { w = 0; }
+            else if (player.caught) { w = Math.max(3, Math.min(100, ((player.downedTimer || 0) / 15) * 100)); bg = "linear-gradient(90deg,#b91c1c,#ef4444)"; }
+            else if ((player.injuredCount || 0) > 0) { w = 50; bg = "linear-gradient(90deg,#d97706,#f59e0b)"; }
+            const ws = w + "%"; if (hf.style.width !== ws) hf.style.width = ws; if (hf._bg !== bg) { hf._bg = bg; hf.style.background = bg; }
+          }
         }
       }
       { const hidNow = !!(isHiddenInBush || isHiddenInGrave); document.getElementById("dockHeroName").classList.toggle("hid-on", hidNow); document.getElementById("hideVignette").classList.toggle("on", hidNow); }
@@ -24085,6 +24687,7 @@
       const isEn = currentLang === "en";
       labelCtx.clearRect(0, 0, vw, vh);
       if (!camera) return;
+      const tagRects = []; // 頭頂名字防重疊：已畫出的名字方塊
 
       for (const w of activeWolves) {
         const pos = new THREE.Vector3(w.x, 1.35 + ((MAP.colony || MAP.polar) ? getTerrainElevationAt(w.x, w.z, 0) : 0), w.z);
@@ -24109,10 +24712,10 @@
         const sy = (-pos.y * 0.5 + 0.5) * vh;
         labelCtx.font = "bold 12px sans-serif";
         labelCtx.textAlign = "center";
-        labelCtx.fillStyle = "rgba(12, 16, 15, 0.88)";
-        labelCtx.fillRect(sx - 56, sy - 16, 112, 20);
+        labelCtx.shadowColor = "rgba(0,0,0,0.6)"; labelCtx.shadowBlur = 2; labelCtx.shadowOffsetY = 1;
         labelCtx.fillStyle = "#fde047";
         labelCtx.fillText(isEn ? "Handsome Tai" : "泰英俊", sx, sy - 2);
+        labelCtx.shadowColor = "transparent"; labelCtx.shadowBlur = 0; labelCtx.shadowOffsetY = 0;
       }
 
       for (const ef of activeEffects) {
@@ -24172,7 +24775,15 @@
         labelCtx.shadowBlur = 2;
         labelCtx.shadowOffsetX = 0; labelCtx.shadowOffsetY = 1;
         labelCtx.fillStyle = isDownedNow ? "#fca5a5" : (isKiller ? "#f87171" : (isAnyHidden ? "#86efac" : (a.isGhost ? "#c4b5fd" : "#f9fafb")));
-        labelCtx.fillText(tag, sx, sy - 1);
+        // 少即是多：自己的名字不顯示、遠處隊友不顯示；靠得近而重疊的名字自動往上錯開
+        const farMate = player && !a.isPlayer && !isKiller && !isDownedNow && Math.hypot(a.x - player.x, a.z - player.z) > 30;
+        if (!((a.isPlayer && !isDownedNow) || farMate || sy > vh - 70)) {
+          const tw = labelCtx.measureText(tag).width;
+          let ty = sy - 1;
+          for (let it = 0; it < 4; it++) { const hit = tagRects.find((r) => Math.abs(sx - r.x) < (tw + r.w) / 2 + 2 && Math.abs(ty - r.y) < 15); if (!hit) break; ty = hit.y - 15; }
+          tagRects.push({ x: sx, y: ty, w: tw });
+          labelCtx.fillText(tag, sx, ty);
+        }
         labelCtx.shadowColor = "transparent"; labelCtx.shadowBlur = 0; labelCtx.shadowOffsetY = 0;
 
         if (isKiller && killerReleased) {
@@ -24266,13 +24877,71 @@
     }
     // 封面：不再顯示「輕觸畫面開啟音樂」提示；瀏覽器允許出聲時自動播放，被擋住時，第一次點擊／按鍵／觸碰任何地方就會開始（見上方全域解鎖）
     { const el = document.getElementById("audioHint"); if (el) el.style.display = "none"; }
+    // ===== 性能紀錄（每張地圖都會記；平時只做幾個加法，不影響遊戲）=====
+    // 連點封面左下角版本號 5 下開啟面板，可複製紀錄傳給開發者。卡頓（單幀 >100ms）會記下場景資料；
+    // 紀錄每 5 秒存一次，就算瀏覽器閃退，重開後也看得到最後的狀態。
+    const PERF = { maps: {}, hitches: [], t0: 0, lastSave: 0, lastSample: 0, prev: null };
+    try { PERF.prev = JSON.parse(localStorage.getItem("mcPerf") || "null"); } catch (e) {}
+    function perfFrame(dtMs, nowMs) {
+      if (!running || dtMs <= 0 || dtMs > 10000) return;
+      const id = currentMapId || "forest";
+      const m = PERF.maps[id] || (PERF.maps[id] = { fr: 0, ms: 0, worst: 0, s50: 0, s100: 0, calls: 0, tris: 0, n: 0, pr: 0 });
+      m.fr++; m.ms += dtMs; if (dtMs > m.worst) m.worst = dtMs; if (dtMs > 50) m.s50++;
+      const inf = renderer && renderer.info;
+      if (dtMs > 100) {
+        m.s100++;
+        if (nowMs - (PERF.lastH || 0) > 1000 || dtMs > 400) { PERF.lastH = nowMs; // 同一段持續卡頓只記一筆，避免洗版
+        PERF.hitches.push({ map: id, at: Math.round((typeof timeLeft === "number" ? timeLeft : 0)), ms: Math.round(dtMs), pr: +(_dynPr || 0).toFixed(2), calls: inf ? inf.render.calls : 0, tris: inf ? inf.render.triangles : 0, geo: inf ? inf.memory.geometries : 0, tex: inf ? inf.memory.textures : 0, prog: inf ? (inf.programs ? inf.programs.length : 0) : 0, act: actors ? actors.length : 0, heap: (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : -1) });
+        if (PERF.hitches.length > 60) PERF.hitches.shift(); }
+      }
+      if (nowMs - PERF.lastSample > 2000) { PERF.lastSample = nowMs; if (inf) { m.calls += inf.render.calls; m.tris += inf.render.triangles; m.n++; m.pr = +(_dynPr || 0).toFixed(2); } }
+      if (nowMs - PERF.lastSave > 5000) {
+        PERF.lastSave = nowMs;
+        try { localStorage.setItem("mcPerf", JSON.stringify({ maps: PERF.maps, hitches: PERF.hitches, last: { map: id, left: typeof timeLeft === "number" ? Math.round(timeLeft) : -1, heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : -1, ts: Date.now() } })); } catch (e) {}
+      }
+    }
+    function perfReport() {
+      let gpu = "?"; try { const gl = renderer.getContext(), x = gl.getExtension("WEBGL_debug_renderer_info"); gpu = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : "?"; } catch (e) {}
+      const L = ["【性能紀錄】v" + ((document.getElementById("verTag") || {}).textContent || "").replace(/^v/, ""), "機型：" + navigator.userAgent, "GPU：" + gpu, `螢幕：${screen.width}x${screen.height} dpr ${window.devicePixelRatio} 視窗 ${innerWidth}x${innerHeight}｜CPU 核心 ${navigator.hardwareConcurrency || "?"}｜記憶體 ${navigator.deviceMemory || "?"}GB｜畫質 ${typeof QUALITY !== "undefined" ? QUALITY : "?"}`, ""];
+      const sec = (title, d) => {
+        L.push(title);
+        for (const [id, m] of Object.entries(d.maps || {})) { const fps = m.ms > 0 ? (m.fr / (m.ms / 1000)) : 0; L.push(`${id}: 平均 ${fps.toFixed(0)}fps｜最慢單幀 ${Math.round(m.worst)}ms｜>50ms ${m.s50} 次｜>100ms ${m.s100} 次｜繪製 ${m.n ? Math.round(m.calls / m.n) : 0} 次/幀｜面數 ${m.n ? Math.round(m.tris / m.n / 1000) : 0}K｜解析度 ${m.pr}`); }
+        if (d.hitches && d.hitches.length) { L.push("卡頓事件（最近 " + Math.min(20, d.hitches.length) + " 筆；時間=剩餘秒數）："); for (const h of d.hitches.slice(-20)) L.push(`  ${h.map} 剩${h.at}s ${h.ms}ms｜繪製${h.calls} 面${Math.round(h.tris / 1000)}K 幾何${h.geo} 貼圖${h.tex} 著色器${h.prog} 角色${h.act} JS記憶體${h.heap}MB 解析度${h.pr}`); }
+        L.push("");
+      };
+      sec("— 本次開啟 —", PERF);
+      if (PERF.prev) { L.push("上次最後狀態：" + (PERF.prev.last ? `${PERF.prev.last.map} 剩${PERF.prev.last.left}s JS記憶體${PERF.prev.last.heap}MB ${new Date(PERF.prev.last.ts).toLocaleString()}` : "?")); sec("— 上次紀錄（若上次閃退，看這裡）—", PERF.prev); }
+      return L.join("\n");
+    }
+    (function perfPanelSetup() {
+      const tag = document.getElementById("verTag"); if (!tag) return;
+      tag.style.pointerEvents = "auto"; tag.style.padding = "8px 10px 8px 0";
+      let n = 0, t = 0;
+      tag.addEventListener("click", () => {
+        const now = performance.now(); n = (now - t < 1500) ? n + 1 : 1; t = now; if (n < 5) return; n = 0;
+        let box = document.getElementById("perfPanel");
+        if (!box) {
+          box = document.createElement("div"); box.id = "perfPanel";
+          box.style.cssText = "position:fixed;inset:6% 5%;z-index:9999;background:rgba(10,14,22,.96);border:1px solid #475569;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;color:#e2e8f0;";
+          box.innerHTML = '<pre id="perfText" style="flex:1;overflow:auto;margin:0;font-size:11px;line-height:1.45;white-space:pre-wrap;"></pre><div style="display:flex;gap:8px;"><button id="perfCopy" style="flex:1;padding:8px;border-radius:8px;border:0;background:#2563eb;color:#fff;font-weight:700;">複製</button><button id="perfClear" style="padding:8px 14px;border-radius:8px;border:0;background:#475569;color:#fff;">清除</button><button id="perfClose" style="padding:8px 14px;border-radius:8px;border:0;background:#475569;color:#fff;">關閉</button></div>';
+          document.body.appendChild(box);
+          box.querySelector("#perfClose").onclick = () => { box.style.display = "none"; };
+          box.querySelector("#perfClear").onclick = () => { PERF.maps = {}; PERF.hitches = []; PERF.prev = null; try { localStorage.removeItem("mcPerf"); } catch (e) {} box.querySelector("#perfText").textContent = perfReport(); };
+          box.querySelector("#perfCopy").onclick = () => { const tx = perfReport(); const done = () => { box.querySelector("#perfCopy").textContent = "已複製"; setTimeout(() => { box.querySelector("#perfCopy").textContent = "複製"; }, 1500); }; try { navigator.clipboard.writeText(tx).then(done, () => { const r = document.createRange(); r.selectNodeContents(box.querySelector("#perfText")); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); }); } catch (e) {} };
+        }
+        box.style.display = "flex"; box.querySelector("#perfText").textContent = perfReport();
+      });
+    })();
     function mainLoop(nowMs) {
+      perfFrame(nowMs - lastFrame, nowMs);
       dynRes(nowMs - lastFrame);
       const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastFrame) / 1000));
       lastFrame = nowMs;
       try {
         if (running && renderer && scene && camera) {
           updateBattle(dt, nowMs);
+          if (MAP.islands) updateFerry(dt);
+          updateTpCd(dt);
           updateArchSky(performance.now() * 0.001);
           if (shakeAmp > 0) { camera.position.x += (Math.random() - 0.5) * shakeAmp; camera.position.y += (Math.random() - 0.5) * shakeAmp * 0.6; }
           occUpdate();
@@ -24516,12 +25185,12 @@
       running = false;
       allTowersActivated = false; // 回到選單只留原本的背景旋律（不帶著上一局的加速節奏）
       if (gameMode === "multi") {
-        if (midMatch) { mpLeaveNow(); mpInRoom = false; }
+        if (midMatch) { mpLeaveNow(); myReadyState = false; } // 中途退出：通知對局改由 AI 接手，但人仍留在房間（presence 會自動重新廣播）
         else { mpRole = null; mpHostId = null; mpSnapMap = {}; mpSnapHist = {}; mpSnapMeta = null; }
       }
       document.getElementById("radarMinimapPanel").style.display = "none";
       document.getElementById("modalResult").style.display = "none";
-      if (gameMode === "multi" && !mpInRoom) lobbyShow(); else switchScreen("screen-hero");
+      if (gameMode === "multi" && !mpInRoom) lobbyShow(); else { switchScreen("screen-hero"); if (gameMode === "multi") { try { broadcastPresence(); } catch (e) {} } }
     };
     (function setupExitConfirm() {
       const btn = document.getElementById("btnExitBattle");
