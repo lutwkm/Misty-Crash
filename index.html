@@ -667,19 +667,19 @@
     #fugitiveGuidePanel ul { margin: 0; padding-left: 15px; }
     #howToPanel {
       display: none; position: absolute; top: 84px; left: max(12px, env(safe-area-inset-left)); z-index: 21;
-      max-width: 210px; padding: 9px 12px 10px; border-radius: 10px;
+      max-width: 276px; padding: 10px 14px 11px; border-radius: 10px;
       background: rgba(8, 12, 14, 0.78); border: 1px solid rgba(251, 191, 36, 0.45);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); pointer-events: none;
-      color: #f3f4f6; font-size: 13px; line-height: 1.55; transition: opacity 0.7s ease;
+      color: #f3f4f6; font-size: 13px; line-height: 1.5; transition: opacity 0.7s ease;
     }
     #howToPanel b { display: block; color: #fbbf24; font-size: 12px; letter-spacing: 0.08em; margin-bottom: 3px; }
-    #howToPanel div { padding-left: 1.5em; text-indent: -1.5em; }
+    #howToPanel div { padding-left: 1.5em; text-indent: -1.5em; margin-top: 5px; text-wrap: pretty; }
     @media (max-height: 520px), (max-width: 920px) { #howToPanel { top: 72px; font-size: 11.5px; max-width: 168px; padding: 6px 9px 7px; } }
 
     /* 矮螢幕（手機橫放）：頂部提示條與任務條不再被左側的時間欄／說明卡／右側小地圖壓住；說明卡不碰搖桿 */
     @media (max-height: 520px), (max-width: 920px) {
-      #battleTipBanner { top: 64px !important; left: 190px !important; right: 230px !important; transform: none !important; width: auto !important; max-width: none !important; text-align: center; }
-      #missionIntroBanner { left: 190px !important; right: 230px !important; transform: none !important; width: auto !important; max-width: none !important; text-align: center; }
+      #battleTipBanner { top: 64px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: max-content !important; max-width: calc(100vw - 440px) !important; text-align: center; }
+      #missionIntroBanner { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: max-content !important; max-width: calc(100vw - 440px) !important; text-align: center; }
     }
     @media (max-height: 420px) {
       #howToPanel { font-size: 10.5px !important; line-height: 1.35 !important; padding: 5px 8px 6px !important; }
@@ -759,6 +759,7 @@
     @keyframes fxRise { 0% { opacity: 0; transform: translate(-50%, -20%) scale(0.6); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); } 100% { opacity: 0; transform: translate(-50%, -190%) scale(1); } }
     #fxFlash { position: fixed; inset: 0; z-index: 55; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, rgba(239,68,68,0) 45%, rgba(239,68,68,0.5) 100%); transition: opacity 0.35s ease-out; }
     #battleTipBanner:empty { display: none; }
+    #battleTipBanner, #missionIntroBanner, #rescueBanner, #trapAlertBanner { width: max-content; }
     #battleTipBanner {
       position: absolute;
       top: 72px;
@@ -1366,8 +1367,8 @@
     #chaseVignette.dark { background: radial-gradient(ellipse at center, rgba(0,0,0,0.05) 28%, rgba(0,0,0,0.78) 100%); }
     /* v125：直立手機——頂部提示條不再被左右固定邊距壓成細長條，各種手機尺寸呈現一致 */
     @media (orientation: portrait) and (max-width: 920px) {
-      #battleTipBanner { top: 64px !important; left: 10px !important; right: 10px !important; width: auto !important; max-width: none !important; font-size: 12px; }
-      #missionIntroBanner { top: 352px !important; left: 12px !important; right: 12px !important; width: auto !important; max-width: none !important; }
+      #battleTipBanner { top: 64px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: max-content !important; max-width: calc(100vw - 24px) !important; font-size: 12px; }
+      #missionIntroBanner { top: 352px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: max-content !important; max-width: calc(100vw - 24px) !important; }
     }
     @keyframes pulseHint { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
 </style>
@@ -1547,7 +1548,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v200</div>
+      <div id="verTag" aria-hidden="true">v206</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -1734,7 +1735,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           </button>
           <button type="button" id="btnMapColony" class="map-card" data-map="colony">
             <span class="map-thumb colony"></span>
-            <span><b id="mapColonyName">🏛️ 失落古城</b><small id="mapColonyDesc"><span class="chip">🧗 攀塔</span><span class="chip">🔔 敲鐘</span><span class="chip">🦙 騎羊駝</span><span class="chip">🌀 傳送</span><span class="chip">🔥 點火</span></small></span>
+            <span><b id="mapColonyName">🏛️ 失落古城</b><small id="mapColonyDesc"><span class="chip">🧗 攀塔</span><span class="chip">🦙 騎羊駝</span><span class="chip">🌀 傳送</span><span class="chip">🔥 點火</span></small></span>
           </button>
           <button type="button" id="btnMapKinmen" class="map-card" data-map="kinmen">
             <span class="map-thumb kinmen"></span>
@@ -1843,9 +1844,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           <div style="display:flex; align-items:center; gap:6px;">
             <span id="uiLabelDifficulty" style="color:#fbbf24; font-weight:700;">強度:</span>
             <select id="selectDifficulty">
-              <option value="easy">低強度（新手 AI）</option>
+              <option value="easy" selected>低強度（新手 AI）</option>
               <option value="standard">中強度（標準 AI）</option>
-              <option value="nightmare" selected>高強度（高危 AI）</option>
+              <option value="nightmare">高強度（高危 AI）</option>
               <option value="hell">絕境雙逃犯</option>
             </select>
           </div>
@@ -2043,7 +2044,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     // 0. 視窗同步、AI 難度技巧參數與雙語切換系統 (中文 / English)
     // =========================================================================
     let currentLang = "zh";
-    let activeDifficulty = "nightmare";
+    let activeDifficulty = "easy";
 
     function getAiDifficultyConfig(diff) {
       const c = getAiDifficultyConfigRaw(diff);
@@ -2513,7 +2514,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       slipper: `<svg viewBox="0 0 36 36" fill="none"><path d="M6 24C6 18 12 14 20 14C26 14 31 17 31 21C31 25 26 27 18 27H9C7 27 6 26 6 24Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2"/><path d="M14 15C16 19 22 19 25 15" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/><path d="M3 9L10 12M2 15L8 16M5 4L11 8" stroke="#fbcfe8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       preach: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="5" fill="#9ca3af" stroke="#e5e7eb" stroke-width="2"/><path d="M8 31C8 22 12 18 18 18C24 18 28 22 28 31Z" fill="#6b7280" stroke="#d1d5db" stroke-width="2" stroke-linejoin="round"/><path d="M4 12C6 9 8 8 10 8M32 12C30 9 28 8 26 8M2 18C5 15 7 14 9 14M34 18C31 15 29 14 27 14" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       follower: `<svg viewBox="0 0 36 36" fill="none"><circle cx="13" cy="11" r="4" fill="#9ca3af" stroke="#e5e7eb" stroke-width="1.8"/><path d="M6 28C6 21 9 18 13 18C17 18 20 21 20 28Z" fill="#6b7280" stroke="#d1d5db" stroke-width="1.8"/><circle cx="26" cy="14" r="3" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="2 2"/><path d="M21 28C21 23 23 21 26 21C29 21 31 23 31 28" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="2 2" stroke-linecap="round"/></svg>`,
-      barbie: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="10" r="4.5" fill="#fde68a" stroke="#f472b6" stroke-width="1.8"/><path d="M18 14.5L11 29H25L18 14.5Z" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      doll: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="10" r="4.5" fill="#fde68a" stroke="#f472b6" stroke-width="1.8"/><path d="M18 14.5L11 29H25L18 14.5Z" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
       autograph: `<svg viewBox="0 0 36 36" fill="none"><rect x="8" y="6" width="20" height="24" rx="2.5" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/><circle cx="18" cy="14" r="3.5" fill="#fde68a"/><path d="M11 24C14 21 17 26 21 22C23 20 25 23 26 23" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>`,
       yin_yang: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="11" stroke="#fbbf24" stroke-width="2.2" fill="#111827"/><path d="M18 7A5.5 5.5 0 0 1 18 18A5.5 5.5 0 0 0 18 29A11 11 0 0 0 18 7Z" fill="#facc15"/><circle cx="18" cy="12.5" r="1.8" fill="#111827"/><circle cx="18" cy="23.5" r="1.8" fill="#facc15"/></svg>`,
       doodle_door: `<svg viewBox="0 0 36 36" fill="none"><rect x="9" y="5" width="14" height="26" rx="2" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/><circle cx="20" cy="19" r="1.4" fill="#fbbf24"/><path d="M26 8L32 14M32 8L26 14" stroke="#f472b6" stroke-width="0"/><path d="M24 26C27 22 30 24 32 20" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/></svg>`,
@@ -3949,7 +3950,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (nm && nm.parentNode) { const b = document.createElement("span"); b.id = "talBadge"; b.style.cssText = "margin-left:6px;font-size:13px;line-height:1;padding:2px 5px;border-radius:9px;border:1px solid transparent;background:rgba(15,23,42,.55);pointer-events:auto;cursor:pointer;"; nm.parentNode.insertBefore(b, nm.nextSibling); TAL.badge = b;
           const tip = document.createElement("div"); tip.id = "talTip"; tip.style.cssText = "position:fixed;display:none;z-index:60;max-width:240px;padding:7px 10px;border-radius:8px;background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.5);color:#f1f5f9;font-size:12px;line-height:1.45;pointer-events:none;white-space:pre-line;"; document.body.appendChild(tip); TAL.tip = tip;
           const show = (ev) => { ev.preventDefault(); ev.stopPropagation(); const id = player.hero && player.hero.id; if (!TALENT_TXT[id]) return; tip.textContent = (TALENT[id].icon) + " " + (currentLang === "en" ? TALENT_TXT[id][1] : TALENT_TXT[id][0]) + ((player.talSrc || []).map((q) => "\n＋ " + ((TALENT[q.id] || {}).icon || "") + (currentLang === "en" ? " Boosted by " : " 受到加成：") + q.name).join("")); tip.style.display = "block"; const r = b.getBoundingClientRect(); tip.style.left = Math.max(6, Math.min(innerWidth - 250, r.left - 20)) + "px"; tip.style.bottom = (innerHeight - r.top + 40) + "px"; clearTimeout(TAL.tipT); TAL.tipT = setTimeout(() => { tip.style.display = "none"; }, 4000); };
-          b.addEventListener("pointerdown", show); }
+          b.addEventListener("pointerdown", show);
+          b.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") show(ev); });
+          b.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") { clearTimeout(TAL.tipT); tip.style.display = "none"; } }); }
       }
       if (!TAL.warnEl) {
         const w = document.createElement("div"); w.id = "talWarn"; w.textContent = "▲"; w.style.cssText = "position:fixed;left:50%;top:50%;z-index:9;font-size:26px;color:#ef4444;text-shadow:0 0 8px rgba(239,68,68,.9);pointer-events:none;display:none;will-change:transform;";
@@ -4077,9 +4080,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         skillUsage: "【技能】[E] 洗腦布道（18s）：誦經 1 秒（可移動），鎖定 20 公尺內最近的倖存者（不需視線）使其減速 25% 並被緩慢拉近，連按兩次 [F] 可掙脫；結束後你加速 10%、3 秒。[R] 狂信徒（20s）：信徒衝向 22 公尺內最近的倖存者，存在 6 秒，碰到減速 40%、3 秒（不會倒地）。"
       },
       {
-        id: "little_fu", name: "符小妹", title: "童真護體型", iconKey: "barbie", skillName: "洋娃娃護體",
+        id: "little_fu", name: "符小妹", title: "童真護體型", iconKey: "doll", skillName: "洋娃娃護體",
         side: "survivor", walkSpeed: 108, runSpeed: 178, vision: 15.5, cd: 11.0,
-        outfit: { roleStyle: "little_fu", skin: "#f3cdb8", torso: "#f472b6", apron: "#fbcfe8", pants: "#ffffff", hair: "#3f2314", prop: "barbie" },
+        outfit: { roleStyle: "little_fu", skin: "#f3cdb8", torso: "#f472b6", apron: "#fbcfe8", pants: "#ffffff", hair: "#3f2314", prop: "doll" },
         stats: { speed: 74, vision: 80, control: 97 },
         skillUsage: "【技能】[E] 洋娃娃護體（11s）：2.5 秒內無法被攻擊、免疫負面效果，且移速 +25%。"
       },
@@ -4630,7 +4633,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       } else if (msg.type === "start_match" && !running && mpInRoom) {
         const myCode = (document.getElementById("inputRoomCode").value || "FLT-404").trim().toUpperCase();
         if (msg.code === myCode) {
-          document.getElementById("selectDifficulty").value = msg.diff || "nightmare";
+          document.getElementById("selectDifficulty").value = msg.diff || "easy";
           if (msg.killerChoice) document.getElementById("selectCustomKiller").value = msg.killerChoice;
           launchWithLoading(() => launchSurvivalBattle(true, msg.seed, msg.mapId || null, msg.info || null));
         }
@@ -4880,7 +4883,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (a.side === "killer") { a.vanishT = e.vn ? 1 : 0; if (e.fr !== undefined && !a.isPlayer) a.ferryVis = e.fr | 0; return; }
       if (a.side !== "survivor") return;
       if (e.cl !== undefined) {
-        a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.boardMode = !!e.bm && e.sk > 0; if (!a.isPlayer) a.ferryVis = e.fr | 0; a.barbieWardTimer = e.bw;
+        a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.boardMode = !!e.bm && e.sk > 0; if (!a.isPlayer) a.ferryVis = e.fr | 0; a.dollWardTimer = e.bw;
         a.towerBoostTimer = e.tb || 0; a.acuTimer = e.ac || 0; a.treeMimicTimer = e.tm; a.animalMimicTimer = e.am; a.mimicAnimalKind = e.ak || null;
       }
       if (e.hg !== undefined && e.hg !== a._lastHg) {
@@ -4979,7 +4982,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           ...((a.slowT || 0) > 0 ? { sl: +a.slowT.toFixed(1), slk: a.slowK } : {}), ...((a.pullT || 0) > 0 ? { pl: [+a.pullX.toFixed(1), +a.pullZ.toFixed(1), +a.pullT.toFixed(1)] } : {}),
           ...(slowTick ? {
             cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1), bm: a.boardMode ? 1 : 0, fr: ferryFlag(a),
-            bw: +(a.barbieWardTimer || 0).toFixed(1), tb: +(a.towerBoostTimer || 0).toFixed(1), ac: +(a.acuTimer || 0).toFixed(1), tm: +(a.treeMimicTimer || 0).toFixed(1), am: +(a.animalMimicTimer || 0).toFixed(1), ak: a.mimicAnimalKind || null,
+            bw: +(a.dollWardTimer || 0).toFixed(1), tb: +(a.towerBoostTimer || 0).toFixed(1), ac: +(a.acuTimer || 0).toFixed(1), tm: +(a.treeMimicTimer || 0).toFixed(1), am: +(a.animalMimicTimer || 0).toFixed(1), ak: a.mimicAnimalKind || null,
             hg: a.hidingInGrave ? graveSites.indexOf(a.hidingInGrave) : -1, inv: a.inventory || [], sc: scPack(a), bk: (a.bikeIdx >= 0 ? a.bikeIdx + 1 : 0)
           } : {})
         }));
@@ -6566,7 +6569,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         box(0.1, 0.012, 0.1, std(0xffffff, { roughness: 0.95 }), 0, 0, 0, hg);
         box(0.1, 0.012, 0.016, std(0x93c5fd, { roughness: 0.9 }), 0, 0.001, 0.042, hg);
         rightArm.hand.add(hg);
-      } else if (O.prop === "barbie") {
+      } else if (O.prop === "doll") {
         const dollGrp = new THREE.Group();
         dollGrp.position.set(0, -0.04, 0.11);
         dollGrp.rotation.x = 0.45;
@@ -6651,8 +6654,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       skateMesh.visible = false;
       root.add(skateMesh);
 
-      const barbieWardGroup = new THREE.Group();
-      barbieWardGroup.visible = false;
+      const dollWardGroup = new THREE.Group();
+      dollWardGroup.visible = false;
       const wardBaseRingGeo = new THREE.RingGeometry(0.68 * scale, 0.88 * scale, 28);
       wardBaseRingGeo.rotateX(-Math.PI / 2);
       const wardBaseRing = new THREE.Mesh(wardBaseRingGeo, regMat(new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.82, side: THREE.DoubleSide })));
@@ -6688,8 +6691,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       [-1, 1].forEach((sd) => { const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.11, 6), dollSkin); arm.position.set(sd * 0.075, 0.1, 0); arm.rotation.z = sd * -0.9; wardDoll.add(arm); });
       const dollStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.035, 0), new THREE.MeshBasicMaterial({ color: 0xfef08a })); dollStar.position.y = 0.3;
       wardDoll.add(dollStar);
-      barbieWardGroup.add(wardBaseRing, wardShell, wardCage, wardGlow, wardDoll); // 腰間光圈與環繞小球已移除
-      root.add(barbieWardGroup);
+      dollWardGroup.add(wardBaseRing, wardShell, wardCage, wardGlow, wardDoll); // 腰間光圈與環繞小球已移除
+      root.add(dollWardGroup);
 
       const cementFeet = new THREE.Group();
       cementFeet.visible = false;
@@ -6728,7 +6731,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       return {
         root, baseRing, hip, torso, head,
         leftArm, rightArm, leftLeg, rightLeg,
-        copterProp, rotorBlade, cementFeet, drinkCan, baguaMirrorProp, skateMesh, barbieWardGroup, wardHaloRing, wardShell, wardCage, wardGlow, wardDoll,
+        copterProp, rotorBlade, cementFeet, drinkCan, baguaMirrorProp, skateMesh, dollWardGroup, wardHaloRing, wardShell, wardCage, wardGlow, wardDoll,
         mimicTreeGroup, mimicAnimalGroup, mimicAnimalModels, mimicPlantGroups, snowmanGroup, lionGroup, allMaterials,
         scale,
         animState: "idle",
@@ -6871,11 +6874,11 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
       const isSkating = (a.skateTimer || 0) > 0 && !a.caught && !a.isGhost;
       rig.skateMesh.visible = isSkating; if (isSkating) { const bm = !!a.boardMode; rig.skateMesh.scale.set(bm ? 1.1 : 1, 1, bm ? 1.7 : 1); rig.skateMesh.material.color.setHex(bm ? 0xf97316 : 0x0284c7); rig.skateMesh.material.emissive.setHex(bm ? 0x9a3412 : 0x0369a1); }
-      if (rig.barbieWardGroup) {
-        const isWardActive = (a.barbieWardTimer || 0) > 0;
-        rig.barbieWardGroup.visible = isWardActive;
+      if (rig.dollWardGroup) {
+        const isWardActive = (a.dollWardTimer || 0) > 0;
+        rig.dollWardGroup.visible = isWardActive;
         if (isWardActive) {
-          rig.barbieWardGroup.rotation.y += dt * 5.2;
+          rig.dollWardGroup.rotation.y += dt * 5.2;
           if (rig.wardHaloRing) {
             rig.wardHaloRing.position.y = (0.95 + Math.sin(performance.now() * 0.01) * 0.18) * sc;
           }
@@ -6886,7 +6889,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             rig.wardCage.material.opacity = 0.42 + Math.sin(tw * 2.3) * 0.12;
             rig.wardGlow.material.opacity = 0.1 + Math.sin(tw * 1.1) * 0.04;
             rig.wardDoll.position.y = rig.wardDoll.userData.base + Math.sin(tw * 2.0) * 0.03;
-            rig.wardDoll.rotation.y = -rig.barbieWardGroup.rotation.y + tw * 0.6;
+            rig.wardDoll.rotation.y = -rig.dollWardGroup.rotation.y + tw * 0.6;
           }
         }
       }
@@ -10637,7 +10640,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     let colonyMats = null;
     let colonyBellObj = null;
     let colonyAnim = { bats: [], owls: [], flames: [] };
-    const PYR = { spd: 1.05, lit: false, k: 0, t: 0, flames: [], beam: null, embers: [] }; // 金字塔頂端祭壇：點火後整座古城變亮
+    const PYR = { spd: 1.05, lit: false, k: 0, t: 0, flames: [], beam: null, embers: [], icon: null }; // 金字塔頂端祭壇：點火後整座古城變亮
     const COLONY_HIDE_LABELS = {
       sarcophagus: ["石棺", "Stone Sarcophagus"], confessional: ["懺悔室", "Confessional"], well: ["古井地窖", "Well Cellar"],
       barrels: ["大木桶", "Giant Barrel"], arch: ["拱門石龕", "Arch Niche"], vine: ["藤蔓牆", "Vine Wall"]
@@ -10867,7 +10870,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const R = Math.random;
       const rr = (a, b) => a + R() * (b - a);
       colonyAnim = { bats: [], owls: [], flames: [] };
-      PYR.lit = false; PYR.k = 0; PYR.t = 0; PYR.flames = []; PYR.beam = null; PYR.embers = [];
+      PYR.lit = false; PYR.k = 0; PYR.t = 0; PYR.flames = []; PYR.beam = null; PYR.embers = []; PYR.icon = null;
       colonyBellObj = null;
       const M = {
         stone: new THREE.MeshStandardMaterial({ map: stoneTex, color: 0x9a9280, roughness: 0.95 }),
@@ -11086,6 +11089,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         for (let q = 0; q < 4; q++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 1.3, 6), wood); lg.rotation.z = Math.PI / 2; lg.rotation.y = q * 0.8 + 0.2; lg.position.set(px, H + 2.15 + (q % 2) * 0.12, pz); worldGroup.add(lg); }
         const pf = flame(px, H + 2.5, pz, 0.46); pf.visible = false; PYR.flames.push(pf);
         const ember = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.55 })); ember.position.set(px, H + 2.0, pz); worldGroup.add(ember); PYR.embers.push(ember);
+        { const ic = document.createElement("canvas"); ic.width = ic.height = 96; const ig = ic.getContext("2d"); ig.font = "64px sans-serif"; ig.textAlign = "center"; ig.textBaseline = "middle"; ig.shadowColor = "rgba(255,150,40,0.9)"; ig.shadowBlur = 14; ig.fillText("\uD83D\uDD25", 48, 52);
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(ic), transparent: true, opacity: 0.92, depthWrite: false })); sp.scale.set(2.6, 2.6, 1); sp.position.set(px, H + 4.2, pz); worldGroup.add(sp); PYR.icon = sp; }
         const bm = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.4, 26, 14, 1, true), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); bm.position.set(px, H + 14, pz); bm.visible = false; worldGroup.add(bm); PYR.beam = bm; }
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((sg) => {
         const bx = px + sg[0] * (T - 1.2), bz = pz + sg[1] * (T - 1.2);
@@ -13485,9 +13490,10 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const goals = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => [sx * 62, sz * 40]); // 西北、東北、西南、東南
       goals.forEach(([gx, gz], gi) => {
         let best = null;
-        for (let r = 0; r <= 26 && !best; r += 1.5) for (let k = 0; k < (r ? 16 : 1) && !best; k++) {
+        for (let pass = 0; pass < 3 && !best; pass++) for (let r = 0; r <= 26 && !best; r += 1.5) for (let k = 0; k < (r ? 16 : 1) && !best; k++) { // 先找樹冠不會蓋到祭壇的位置（樹 ≥ 9 公尺），找不到再放寬
           const an = k / 16 * 6.283 + r, x = gx + Math.cos(an) * r, z = gz + Math.sin(an) * r;
           if (!colonyInside(x, z, 9) || keep.some(([kx, kz, kr]) => Math.hypot(kx - x, kz - z) < kr) || obstacles.some((o) => obsDist(o, x, z) < 3.2)) continue;
+          if (pass < 2 && obstacles.some((o) => o.kind === "tree" && obsDist(o, x, z) < (pass === 0 ? 9 : 7))) continue;
           if (Math.abs(getTerrainElevationAt(x + 2.5, z, 0) - getTerrainElevationAt(x - 2.5, z, 0)) > 0.4 || Math.abs(getTerrainElevationAt(x, z + 2.5, 0) - getTerrainElevationAt(x, z - 2.5, 0)) > 0.4) continue;
           best = [x, z];
         }
@@ -13536,6 +13542,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const P = COLONY.pyr, top = P.H + 2.2, isEn = currentLang === "en";
       for (const f of PYR.flames) f.visible = true;
       for (const e of PYR.embers) e.visible = false;
+      if (PYR.icon) PYR.icon.visible = false;
       if (PYR.beam) { PYR.beam.visible = true; PYR.beam.material.opacity = 0.6; }
       spawnGlowRingPulse(P.x, P.z, 0xffb347, 9, 1.1); setTimeout(() => { try { spawnGlowRingPulse(P.x, P.z, 0xfff1c2, 16, 1.5); } catch (e) {} }, 220);
       FX.shakeAdd(0.18);
@@ -13551,11 +13558,12 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     }
     const PYR_C = { h0: new THREE.Color(0x7580b0), h1: new THREE.Color(0xd9cfae), g0: new THREE.Color(0x2a2630), g1: new THREE.Color(0x5a4c3c), d0: new THREE.Color(0xaebcff), d1: new THREE.Color(0xffe3b8) };
     function pyrUpdate(dt, nowSec) { // 點燃後 3 秒內光線漸亮、光柱漸隱；之後維持明亮
+      if (PYR.icon && !PYR.lit) { PYR.icon.position.y = COLONY.pyr.H + 4.2 + Math.sin(nowSec * 2) * 0.25; PYR.icon.material.opacity = 0.8 + Math.sin(nowSec * 3) * 0.12; }
       if (!PYR.lit) return;
       PYR.t += dt; PYR.k = Math.min(1, PYR.t / 3);
       const k = PYR.k * PYR.k * (3 - 2 * PYR.k);
-      if (hemiLightRef) { if (PYR.wH !== undefined && hemiLightRef.intensity !== PYR.wH) PYR.hI = hemiLightRef.intensity; /* 天氣等外部改了亮度就以新的為底 */ PYR.wH = hemiLightRef.intensity = PYR.hI + 0.2 * k; hemiLightRef.color.lerpColors(PYR_C.h0, PYR_C.h1, k); hemiLightRef.groundColor.lerpColors(PYR_C.g0, PYR_C.g1, k); }
-      if (dirLight) { if (PYR.wD !== undefined && dirLight.intensity !== PYR.wD) PYR.dI = dirLight.intensity; PYR.wD = dirLight.intensity = PYR.dI + 0.16 * k; dirLight.color.lerpColors(PYR_C.d0, PYR_C.d1, k); }
+      if (hemiLightRef) { if (PYR.wH !== undefined && hemiLightRef.intensity !== PYR.wH) PYR.hI = hemiLightRef.intensity; /* 天氣等外部改了亮度就以新的為底 */ PYR.wH = hemiLightRef.intensity = PYR.hI + 0.05 * k; hemiLightRef.color.lerpColors(PYR_C.h0, PYR_C.h1, k * 0.25); hemiLightRef.groundColor.lerpColors(PYR_C.g0, PYR_C.g1, k * 0.25); }
+      if (dirLight) { if (PYR.wD !== undefined && dirLight.intensity !== PYR.wD) PYR.dI = dirLight.intensity; PYR.wD = dirLight.intensity = PYR.dI + 0.04 * k; dirLight.color.lerpColors(PYR_C.d0, PYR_C.d1, k * 0.25); }
       if (PYR.beam) { const bo = Math.max(0, 0.6 * (1 - PYR.t / 4)); PYR.beam.material.opacity = bo; if (bo <= 0) PYR.beam.visible = false; }
     }
     function altarNear(a) {
@@ -17355,7 +17363,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       a.vanishT = VANISH.sec; a.vanishCd = VANISH.cd;
       a.skillSilenceTimer = Math.max(a.skillSilenceTimer || 0, VANISH.sec); // 隱身期間不能用技能
       sound.fx(260, 90, 0.4, "sine", 0.35);
-      tip(en ? "🌫️ Vanished for 5s: you can't touch survivors or use skills." : "🌫️ 隱身 5 秒：期間不能碰人、不能用技能，可以走到對方身邊等結束。");
+      
     }
     function activateKillerRadarSkill(killerActor) {
       if (mpRole === "client" && killerActor && killerActor === player && !mpProxying) mpSend({ type: "act", id: mpClientId, k: "Q" });
@@ -17946,7 +17954,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       g.pingCd = PING.cd;
       fxMsg("ghost", "P", k.x, k.z, PING.sec);
       scOf(g).gd = Math.max(scOf(g).gd || 0, 1);
-      tip(en ? "👻 Fugitive marked on your teammates' minimaps for 3s." : "👻 已在隊友的小地圖標出逃犯位置 3 秒。");
+      
       if (g.isPlayer) FX.vib(30);
     }
     // ===== 呼救脈衝（倒地時按 [F]）：20 公尺內活著的隊友畫面邊緣出現指向你的箭頭 5 秒；近處的殺手會聽到小小的呼救聲 =====
@@ -18058,8 +18066,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           return;
         }
       }
-      if ((s.barbieWardTimer || 0) <= 0) { const en = currentLang === "en"; if (s.isPlayer) { FX.shakeAdd(0.85); FX.vib([70, 30, 90]); FX.flash(); FX.float(s.x, 2.4, s.z, en ? "Hit!" : "被擊中！", "#fca5a5"); } else if (k && k.isPlayer) { FX.shakeAdd(0.45); FX.vib(45); FX.float(s.x, 2.4, s.z, en ? "Hit!" : "擊中！", "#fde68a"); } else { FX.float(s.x, 2.4, s.z, en ? "Hit!" : "被擊中", "#fca5a5"); } }
-      if ((s.barbieWardTimer || 0) > 0) {
+      if ((s.dollWardTimer || 0) <= 0) { const en = currentLang === "en"; if (s.isPlayer) { FX.shakeAdd(0.85); FX.vib([70, 30, 90]); FX.flash(); FX.float(s.x, 2.4, s.z, en ? "Hit!" : "被擊中！", "#fca5a5"); } else if (k && k.isPlayer) { FX.shakeAdd(0.45); FX.vib(45); FX.float(s.x, 2.4, s.z, en ? "Hit!" : "擊中！", "#fde68a"); } else { FX.float(s.x, 2.4, s.z, en ? "Hit!" : "被擊中", "#fca5a5"); } }
+      if ((s.dollWardTimer || 0) > 0) {
         spawnGlowRingPulse(s.x, s.z, 0xf472b6, 2.8, 0.45);
         sound.playSkillCue("doll_toss", s.x, s.z, player ? player.x : s.x, player ? player.z : s.z);
         return;
@@ -18897,7 +18905,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     let bellState = { rings: 0, cd: 0, boostT: 0 };
     function bellReset() { bellState = { rings: 0, cd: 0, boostT: 0 }; const h = document.getElementById("bellBoostHud"); if (h) h.style.display = "none"; }
     function nearBell(a) {
-      return !!(MAP.colony && a && a.side === "survivor" && !a.caught && !a.isGhost && !a.hidingInGrave && Math.hypot(a.x - COLONY.bell.x, a.z - COLONY.bell.z) < BAL.bell.range);
+      return false; // 敲鐘功能已移除（鐘塔保留為場景）
     }
     function bellAlert(rings) {
       const isEn = currentLang === "en";
@@ -19313,18 +19321,14 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         actor.isCrouching = false;
         sound.fx(440, 880, 0.28, "sine", 0.5);
         if (actor.isPlayer) {
-          document.getElementById("battleTipBanner").textContent = isEn
-            ? "Activated [Invisibility Cloak]! Fully invisible to fugitives for 3s!"
-            : "已披上【隱形斗篷】！身體已漸隱透明 3 秒！";
+          
         }
       } else if (itemId === "copter") {
         actor.flyTimer = 3.0;
         actor.isCrouching = false;
         sound.fx(260, 740, 0.35, "triangle", 0.55);
         if (actor.isPlayer) {
-          document.getElementById("battleTipBanner").textContent = isEn
-            ? "[Flying Cap] on! Flying above obstacles for 3s!"
-            : "【飛行帽】戴上帽子，張開小翅膀升空飛行 3 秒！";
+          
         }
       } else if (itemId === "supau") {
         actor.sodaTimer = 5.0;
@@ -19332,9 +19336,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         actor.rig.actionTimer = 0.85;
         sound.fx(380, 680, 0.25, "sine", 0.5);
         if (actor.isPlayer) {
-          document.getElementById("battleTipBanner").textContent = isEn
-            ? "Drank [Speed Potion]! Speed boosted for 5s!"
-            : "飲用了【增速藥水】！移動速度提升持續 5 秒！";
+          
         }
       } else if (itemId === "medkit") {
         // 自己受傷先治自己；自己沒傷才治附近受傷的隊友；都沒傷＝沒效果（不消耗）
@@ -19363,9 +19365,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         spawnGlowRingPulse(tgt.x, tgt.z, 0x22c55e, 2.6, 0.5);
         sound.fx(360, 720, 0.25, "sine", 0.5);
         if (actor.isPlayer) {
-          document.getElementById("battleTipBanner").textContent = tgt === actor
-            ? (isEn ? "Used [First-Aid Kit]! Healed yourself and gained 1 shield!" : "已使用【急救包】治療自己並獲得一次防護護盾！")
-            : (isEn ? `Used [First-Aid Kit] on ${tgt.name}! Healed and 1 shield!` : `已對隊友【${tgt.name}】使用急救包：治療並給予一次護盾！`);
+          
         } else if (tgt.isPlayer) {
           document.getElementById("battleTipBanner").textContent = isEn ? `🩹 ${actor.name} patched you up—healed and 1 shield!` : `🩹 【${actor.name}】幫你包紮：治療並獲得一次護盾！`;
         }
@@ -19373,19 +19373,19 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.45; actor.isCrouching = false;
         const tp = dynLanding(actor);
         dynStart(actor.x, actor.z, tp.x, tp.z, actor, true);
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = isEn ? "💥 Dynamite thrown! Blast in ~0.6s after it lands—get the fugitive near it!" : "💥 炸藥丟出去了！落地約 0.6 秒後爆炸，讓逃犯靠近它！";
+        
       } else if (itemId === "snowball") {
         actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.4; actor.isCrouching = false;
         const tg = cocoTarget(actor), tp = tg ? { x: tg.x, z: tg.z } : dynLanding(actor);
         if (tg) actor.rotY = Math.atan2(tg.x - actor.x, tg.z - actor.z);
         cocoStart(actor.x, actor.z, tp.x, tp.z, actor, true, tg, true);
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = tg ? (isEn ? "❄️ Snowball thrown!" : "❄️ 雪球丟出去了！") : (isEn ? "❄️ No fugitive in sight—snowball wasted." : "❄️ 視線內沒有逃犯，雪球丟空了。");
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = tg ? "" : (isEn ? "❄️ No fugitive in sight—snowball wasted." : "❄️ 視線內沒有逃犯，雪球丟空了。");
       } else if (itemId === "coconut") {
         actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.4; actor.isCrouching = false;
         const tg = cocoTarget(actor), tp = tg ? { x: tg.x, z: tg.z } : dynLanding(actor);
         if (tg) actor.rotY = Math.atan2(tg.x - actor.x, tg.z - actor.z);
         cocoStart(actor.x, actor.z, tp.x, tp.z, actor, true, tg);
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = tg ? (isEn ? "🥥 Coconut thrown!" : "🥥 椰子丟出去了！") : (isEn ? "🥥 No fugitive in sight—coconut wasted." : "🥥 視線內沒有逃犯，椰子丟空了。");
+        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = tg ? "" : (isEn ? "🥥 No fugitive in sight—coconut wasted." : "🥥 視線內沒有逃犯，椰子丟空了。");
       } else if (itemId === "bagua") {
         actor.rig.actionType = "bagua_beam";
         actor.rig.actionTimer = 0.85;
@@ -20097,7 +20097,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           } else { c.x = m.x; c.z = m.z; m.x = ox; m.z = oz; mysticBlinkSound(ox, oz, c.x, c.z); }
           if (c.isPlayer || m.isPlayer) pointerTarget = null;
           endSwapFx(fx, true);
-          if (c.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? (m.virtual ? "Cosmic Shift!" : `Swapped places with [${m.name}]!`) : (m.virtual ? "乾坤挪移成功！" : `乾坤換位成功，已與【${m.name}】互換位置！`);
+          
         }
       }
     }
@@ -20168,14 +20168,14 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         actor.leapT = A.leapSec + 0.45;
         fxMsg("auntie", "E", actor.x, actor.z, actor.rotY);
         activeEffects.push({ kind: "auntie_leap", actor, sx: actor.x, sz: actor.z, dx: dirX, dz: dirZ, dist, life: A.leapSec, maxLife: A.leapSec, wind: 0.45 });
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🩴 Brazen Stomp! Leap and shake the ground!" : "🩴 發動「賴皮重踏」！跳過去震翻他們！";
+        
       } else if (id === "cult_leader") {
         const C = BAL.cult;
         actor.chantT = 0;
         actor.rig.actionType = "stagger"; actor.rig.actionTimer = 0.5;
         fxMsg("cult_leader", "E", actor.x, actor.z, 0);
         activeEffects.push({ kind: "cult_chant", actor, life: C.chantSec, maxLife: C.chantSec, ringT: 0 });
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🙏 Brainwashing Sermon! The nearest survivor within 20m is drawn toward you for 1s." : "🙏 發動「洗腦布道」！鎖定 20 公尺內最近的一位倖存者，1 秒內讓他走向你，你可以照常移動。";
+        
       } else if (id === "web_stalker") {
         actor.rig.actionType = "slash_lunge";
         actor.rig.actionTimer = 0.45;
@@ -20192,7 +20192,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         actor.rig.actionTimer = 0.5;
         let lockedTarget = null, bestD = 7.0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.flyTimer > 0 || (s.barbieWardTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.flyTimer > 0 || (s.dollWardTimer || 0) > 0) continue;
           const d = Math.hypot(s.x - actor.x, s.z - actor.z);
           if (d <= bestD && hasLineOfSight(actor.x, actor.z, s.x, s.z, 0.3)) {
             bestD = d;
@@ -20222,9 +20222,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
               ? "⚠️ Bound by Obsessive Lover's Chains for 0.5 seconds!"
               : "⚠️ 你被恐怖情人的「執念鎖鏈」鎖住了 0.5 秒！";
           } else if (actor.isPlayer) {
-            document.getElementById("battleTipBanner").textContent = currentLang === "en"
-              ? `Obsession Chains bound [${lockedTarget.name}] for 0.5s! Move in!`
-              : `執念鎖鏈已鎖住【${lockedTarget.name}】0.5 秒！快上前追擊！`;
+            
           }
         } else {
           spawnGlowRingPulse(actor.x + dirX * 2.0, actor.z + dirZ * 2.0, 0xf43f5e, 3.6, 0.45);
@@ -20273,9 +20271,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             spawnGlowRingPulse(actor.x, actor.z, 0xfef08a, 3.6, 0.65);
             sound.playKillerEerieLaugh("mamas_boy", actor.x, actor.z, player ? player.x : actor.x, player ? player.z : actor.z);
             if (actor.isPlayer) {
-              document.getElementById("battleTipBanner").textContent = currentLang === "en"
-                ? `🍼 Teleported near [${targetSurv.name}] (3.2m)! Don't let them escape!`
-                : `🍼 發動「糾纏不清」短距瞬移出現在【${targetSurv.name}】身旁！快纏上去！`;
+              
             } else if (targetSurv.isPlayer) {
               document.getElementById("battleTipBanner").textContent = currentLang === "en"
                 ? "⚠️ Mama's Boy teleported near you! Run!"
@@ -20333,19 +20329,15 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         spawnGlowRingPulse(wx, wz, 0xf59e0b, 3.0, 0.55);
         if (actor.isPlayer) {
           if (currentLang === "en") {
-            document.getElementById("battleTipBanner").textContent = nearestSurv
-              ? `🐺 Hunting Wolf tracking [${nearestSurv.name}] via river bridges (5s)! Follow paw prints for 1.12x speed!`
-              : "🐺 Hunting Wolf unleashed to search nearby survivors (5s)!";
+            
           } else {
-            document.getElementById("battleTipBanner").textContent = nearestSurv
-              ? `🐺 野狼已出擊追蹤【${nearestSurv.name}】（存在 5 秒，會沿跨河橋樑追擊）！沿著爪印走可獲得 1.12 倍追蹤加速！`
-              : "🐺 野狼已出擊搜索附近倖存者（存在 5 秒）！";
+            
           }
         }
       } else if (id === "little_fu") {
         actor.rig.actionType = "use_item";
         actor.rig.actionTimer = 0.55;
-        actor.barbieWardTimer = 2.5;
+        actor.dollWardTimer = 2.5;
         actor.staggerTimer = 0;
         actor.trappedTimer = 0;
         actor.webbedTimer = 0;
@@ -20354,11 +20346,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         actor.pushVx = 0;
         actor.pushVz = 0;
         spawnGlowRingPulse(actor.x, actor.z, 0xf472b6, 3.4, 0.65);
-        if (actor.isPlayer) {
-          document.getElementById("battleTipBanner").textContent = currentLang === "en"
-            ? "🎀 Doll Ward active for 3.0s! Invulnerable, immune to all debuffs, and +25% speed!"
-            : "🎀 發動「洋娃娃護體」！3 秒內無法被攻擊、免疫所有負面效果且移動速度加快！";
-        }
       } else if (id === "tai_handsome") {
         actor.rig.actionType = "use_item";
         actor.rig.actionTimer = 0.45;
@@ -20377,9 +20364,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           kind: "tai_clone", name: currentLang === "en" ? "Handsome Tai (Decoy)" : "泰英俊(簽名分身)", x: sx, z: sz,
           vx: dirX * 7.5, vz: dirZ * 7.5, life: 2.0, rig: cloneRig
         });
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? "Tossed [Signed Photo]! Decoy charges the fugitive for 2s—run now!"
-          : "已拋出「簽名照」！分身將在 2 秒內衝向逃犯吸引注意，趁現在快逃！";
+        
       } else if (id === "painter") {
         if (mpRole === "client" && !mpProxying) return;
         paintStart(actor);
@@ -20393,7 +20378,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           return;
         }
         startMysticSwap(actor, { x: dest.x, z: dest.z, netId: -1, virtual: true }, false);
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "Cosmic Shift charging... blinking in 1s!" : "乾坤挪移啟動，1 秒後瞬間移動！";
+        
       } else if (id === "counselor") {
         actor.rig.actionType = "use_item";
         actor.rig.actionTimer = 0.5;
@@ -20419,9 +20404,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             : "沒關係，我在這裡",
           life: 1.4, maxLife: 1.4
         });
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? "Launched [Unconditional Acceptance] wave toward the fugitive!"
-          : "已釋放「無條件接納」療癒亂碼波動飄向逃犯！";
+        
       } else if (id === "veterinarian") {
         // 獸醫專屬技能「動物擬態」：自動偵測場上距離最近的野生動物外型擬態 6.0 秒
         let nearestAnimal = null;
@@ -20441,15 +20424,13 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         spawnGlowRingPulse(actor.x, actor.z, 0x2dd4bf, 3.2, 0.65);
         if (actor.isPlayer) {
           const aName = getAnimalDisplayName(chosenKind);
-          document.getElementById("battleTipBanner").textContent = currentLang === "en"
-            ? `🐾 Animal Mimicry! Disguised as a [${aName}] for 6.0s (undetected by fugitives, reverts if hit)!`
-            : `🐾 發動「動物擬態」！已化身為最近的【${aName}】（持續 6.0 秒，不被逃犯察覺，受擊將變回原形）！`;
+          
         }
       } else if (id === "betrayer") {
         let victim = null, bestD = 1e9;
         const fugs0 = actors.filter((k) => k.side === "killer" && !k.caught);
         for (const s of actors) {
-          if (s !== actor && s.side === "survivor" && !s.caught && !s.isGhost && (s.barbieWardTimer || 0) <= 0 && Math.hypot(s.x - actor.x, s.z - actor.z) <= 6.0) {
+          if (s !== actor && s.side === "survivor" && !s.caught && !s.isGhost && (s.dollWardTimer || 0) <= 0 && Math.hypot(s.x - actor.x, s.z - actor.z) <= 6.0) {
             const d = fugs0.length ? Math.min(...fugs0.map((k) => Math.hypot(k.x - s.x, k.z - s.z))) : Math.hypot(s.x - actor.x, s.z - actor.z);
             if (d < bestD) { bestD = d; victim = s; }
           }
@@ -20477,18 +20458,16 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         victim.isCrouching = false;
         actor.dashTimer = 1.5;
         spawnGlowRingPulse(victim.x, victim.z, 0xa855f7, 3.4, 0.55);
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? `Shoved [${victim.name}] toward the fugitive and sprinted away!`
-          : `已將【${victim.name}】推向逃犯方向，並借力反向衝刺脫身！`;
+        
       } else if (id === "gardener") {
         actor.treeMimicTimer = 4.0;
         if (MAP.colony) {
           const pk = nearestColonyPlantKind(actor.x, actor.z);
           actor.mimicAnimalKind = pk;
-          if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? `🌿 Disguised as a [${COLONY_PLANT_NAMES[pk][1]}] — the plant nearest to you!` : `🌿 擬態成附近的【${COLONY_PLANT_NAMES[pk][0]}】！`;
+          
         } else if (MAP.polar) {
           actor.mimicAnimalKind = "snowpine";
-          if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🌲 Disguised as a [Snow-covered Pine]!" : "🌲 擬態成【覆雪矮松】！";
+          
         } else actor.mimicAnimalKind = null;
         actor.isCrouching = false;
         spawnGlowRingPulse(actor.x, actor.z, 0x22c55e, 3.2, 0.65);
@@ -20519,17 +20498,13 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           vx: Math.sin(aimAng) * 16.5, vz: Math.cos(aimAng) * 16.5,
           life: 1.8, maxLife: 1.8, dispose: bolt.dispose
         });
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? "Fired homing [High-Voltage Ring] toward the nearest fugitive!"
-          : "已發射追蹤高壓「電擊圈」飛向逃犯！";
+        
       } else if (id === "tcm_doctor") {
         actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.5;
         const n = tcmApplyAcu(actor);
         fxMsg("tcm_doctor", "E", actor.x, actor.z, 0);
         acuNeedlesAt(actor.x, actor.z);
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? `🪡 Acupuncture! ${n > 1 ? `${n} survivors` : "You"} +${Math.round((BAL.acu.mult - 1) * 100)}% speed and stamina recovers even while sprinting for ${BAL.acu.sec}s`
-          : `🪡 針灸！${n > 1 ? `${n} 人` : "自己"}移速 +${Math.round((BAL.acu.mult - 1) * 100)}%、體力快速回復、跑步時也在回（${BAL.acu.sec} 秒）`;
+        
       } else if (id === "wanted") {
         const W = BAL.wanted;
         let dist = 0;
@@ -20538,7 +20513,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         actor.rig.actionType = "slash_lunge"; actor.rig.actionTimer = W.chargeSec + 0.45; actor.leapT = W.chargeSec + 0.45; // v125：衝撞前有 0.45 秒蓄力預警，不再瞬間暴衝
         fxMsg("wanted", "E", actor.x, actor.z, actor.rotY);
         activeEffects.push({ kind: "wanted_charge", actor, sx: actor.x, sz: actor.z, dx: dirX, dz: dirZ, dist, hitWall, hit: new Set(), life: W.chargeSec, maxLife: W.chargeSec, wind: 0.45 });
-        if (actor.isPlayer) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "💢 Charge! Ram everything ahead!" : "💢 衝撞！把前面的人都撞開！";
+        
       } else if (id === "camper") {
         actor.rig.actionType = "use_item";
         actor.rig.actionTimer = 0.45;
@@ -20587,7 +20562,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         spawnGlowRingPulse(killerActor.x, killerActor.z, 0xdc2626, 8.0, 0.65);
         let hitCnt = 0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.barbieWardTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.dollWardTimer || 0) > 0) continue;
           if (Math.hypot(s.x - killerActor.x, s.z - killerActor.z) <= 8.0) {
             if (ghostGuardTry(s)) continue;
             breakAnimalMimicIfActive(
@@ -20619,7 +20594,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         spawnGlowRingPulse(gx, gz, 0xfef08a, 5.8, 0.55);
         let blindedCnt = 0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.barbieWardTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.dollWardTimer || 0) > 0) continue;
           if (Math.hypot(s.x - gx, s.z - gz) <= 5.5 && hasLineOfSight(gx, gz, s.x, s.z, 0.3)) {
             if (ghostGuardTry(s)) continue;
             breakAnimalMimicIfActive(
@@ -20807,7 +20782,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         sound.playKillerEerieLaugh("mamas_boy", killerActor.x, killerActor.z, player ? player.x : killerActor.x, player ? player.z : killerActor.z);
         let hitCnt = 0;
         for (const s of actors) {
-          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.barbieWardTimer || 0) > 0) continue;
+          if (s.side !== "survivor" || s.caught || s.isGhost || s.hidingInGrave || (s.dollWardTimer || 0) > 0) continue;
           if (Math.hypot(s.x - killerActor.x, s.z - killerActor.z) <= 5.2) {
             if (ghostGuardTry(s)) continue;
             breakAnimalMimicIfActive(
@@ -21054,7 +21029,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       setChips("mapKinmenDesc", isEn ? "🏍️ Ride motorbikes　🏺 Hide in jars & hay　🕳️ Linked shelters　🦁 Lion charm" : "🏍️ 騎摩托車　🏺 躲酒甕與稈堆　🕳️ 防空洞互通　🦁 風獅爺吊飾");
       co.classList.toggle("on", selectedMapId === "colony");
       document.getElementById("mapColonyName").textContent = isEn ? "🏛️ Lost City" : "🏛️ 失落古城";
-      setChips("mapColonyDesc", isEn ? "🧗 Climb tower　🔔 Ring bell　🦙 Ride llamas　🌀 Teleport　🔥 Light altar" : "🧗 攀塔　🔔 敲鐘　🦙 騎羊駝　🌀 傳送　🔥 點火");
+      setChips("mapColonyDesc", isEn ? "🧗 Climb tower　🦙 Ride llamas　🌀 Teleport　🔥 Light altar" : "🧗 攀塔　🦙 騎羊駝　🌀 傳送　🔥 點火");
       f.classList.toggle("on", selectedMapId === "forest");
       a.classList.toggle("on", selectedMapId === "archipelago");
       document.getElementById("mapForestName").textContent = isEn ? "🌲 Misty Forest" : "🌲 迷霧森林";
@@ -21232,13 +21207,14 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (!mb) return;
       if (missionBannerTimeout1) clearTimeout(missionBannerTimeout1);
       if (missionBannerTimeout2) clearTimeout(missionBannerTimeout2);
+      let kn = ""; try { kn = (pendingKillerDefs || []).map((k) => k.name).join(currentLang === "en" ? ", " : "、"); } catch (e) {}
       mb.textContent = selectedSide === "killer"
         ? (currentLang === "en"
-          ? "The crash is your chance at freedom! Let no one live to tell."
-          : "墜機，是你重獲自由的機會！別讓任何人活著說出去。")
+          ? "The crash is your chance! You appear in 10s—check the map's red dots."
+          : "墜機是你的自由機會！10 秒後現身，看地圖紅點選目標。")
         : (currentLang === "en"
-          ? "We crashed. The prisoner knows you saw his face—survive until rescue."
-          : "墜機了。逃犯不會放過看過他臉的人——撐到救援來。");
+          ? (kn ? `We crashed! Flee the wreckage—[${kn}] arrives in 10s. Survive until rescue.` : "We crashed! Flee the wreckage and survive until rescue.")
+          : (kn ? `墜機了！快撤離機骸，10 秒後【${kn}】現身追獵，撐到救援來。` : "墜機了！快撤離機骸，撐到救援來。"));
       mb.style.display = "block";
       mb.style.opacity = "1";
       missionBannerTimeout1 = setTimeout(() => {
@@ -21246,7 +21222,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         missionBannerTimeout2 = setTimeout(() => {
           mb.style.display = "none";
         }, 680);
-      }, 5500);
+      }, 7000);
     }
 
     // 教學提示：停留 10 秒（一般提示照字數 4～9 秒；事件提示 4 秒走 showRescueBanner）
@@ -21260,13 +21236,13 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const en = currentLang === "en", touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
       const f = touch ? (en ? "tap the prompt" : "點提示") : (en ? "press [F]" : "按 [F]");
       const NW = (t) => `<span style="white-space:nowrap">${t}</span>`, rideZh = NW(touch ? "點「騎乘」" : "按 [F] 騎乘"), rideEn = NW(touch ? "tap Ride" : "press [F] to ride");
-      const mapLineZh = ({ forest: `⑤ 本圖有馬：靠近後${rideZh}`, kinmen: `⑤ 本圖有摩托車：靠近後${rideZh}`, cave: `⑤ 有礦車：靠近後${rideZh}；最後 60 秒到亮光天坑`, archipelago: `⑤ 本圖有 4 台小貨車：靠近後${rideZh}（逃犯也能開）；${NW("滑翔繩可跨島")}`, colony: `⑤ 本圖有羊駝：靠近後${rideZh}；敲鐘可縮短救援；${NW("塔頂點火＝倖存者加速")}`, polar: "⑤ 本圖有雪板：撿到加速 10 秒（+50%）" })[currentMapId] || "";
-      const mapLineEn = ({ forest: `⑤ Horses here: go near and ${rideEn}`, kinmen: `⑤ Motorbikes here: go near and ${rideEn}`, cave: `⑤ Mine carts: go near and ${rideEn}; last 60 s: lit sinkhole`, archipelago: `⑤ 4 trucks here: go near and ${rideEn} (fugitives can drive too); ${NW("zip lines cross islands")}`, colony: `⑤ Llamas here: go near and ${rideEn}; ring the bell to cut the rescue time; ${NW("altar fire = survivor speed boost")}`, polar: "⑤ Snowboards here: grab one for a 10 s speed boost" })[currentMapId] || "";
+      const mapLineZh = ({ forest: [`⑤ 馬可騎：靠近${rideZh}`], kinmen: [`⑤ 摩托車：靠近${rideZh}`], cave: [`⑤ 礦車：靠近${rideZh}`, "⑥ 最後 60 秒去亮光天坑"], archipelago: [`⑤ 小貨車：靠近${rideZh}`, "⑥ 滑翔繩可跨島"], colony: [`⑤ 羊駝：靠近${rideZh}`, NW("⑥ 塔頂點火加速")], polar: ["⑤ 雪板：撿到加速 10 秒"] })[currentMapId] || null;
+      const mapLineEn = ({ forest: [`⑤ Horses: ${rideEn}`], kinmen: [`⑤ Motorbikes: ${rideEn}`], cave: [`⑤ Mine carts: ${rideEn}`, "⑥ Last 60 s: lit sinkhole"], archipelago: [`⑤ Trucks: ${rideEn}`, "⑥ Zip lines cross islands"], colony: [`⑤ Llamas: ${rideEn}`, NW("⑥ Altar fire: speed up")], polar: ["⑤ Snowboard: 10 s speed boost"] })[currentMapId] || null;
       const L = selectedSide === "killer"
         ? (en ? ["How to play", "① Down every survivor before rescue arrives (8 min)", "② Check hiding spots", "③ Use your skills well", "④ A light beam = someone is activating GPS — go stop them"]
               : ["怎麼玩", "① 救援到達前（8 分鐘內）擊倒所有倖存者", "② 搜查躲藏點", "③ 善用技能", "④ 光束亮起＝有人在啟動 GPS，去阻止"])
-        : (en ? ["How to play", "① Activate 3 GPS beacons (cuts rescue time)", "② " + (touch ? "Tap glowing rings / icons: loot, ride, hide" : "Glowing ring = loot/ride, grey hand = hide; [F]"), "③ Red screen edge = fugitive near, run!", "④ Survive 8 min; last 60 s: board the heli"].concat(mapLineEn ? [mapLineEn] : [])
-              : ["怎麼玩", "① 啟動 3 座 GPS 定位" + NW("（縮短救援）"), "② " + (touch ? "點發光圈／圖示：撿、騎、躲" : "發光圈＝可撿／騎，灰手＝可躲，按 [F]"), "③ 畫面邊緣變紅＝逃犯近，快跑", "④ 撐 8 分鐘，最後 60 秒登機"].concat(mapLineZh ? [mapLineZh] : []));
+        : (en ? ["How to play", "① Activate 3 GPS beacons", "② " + (touch ? "Tap glowing rings: loot, ride, hide" : "[F] at glowing rings: loot, ride, hide"), "③ Red screen edge = fugitive near", "④ Survive 8 min; board heli in last 60 s"].concat(mapLineEn || [])
+              : ["怎麼玩", "① 啟動 3 座 GPS（縮短救援）", "② " + (touch ? "點發光圈：撿、騎、躲" : "發光圈按 [F]：撿、騎、躲"), "③ 畫面邊緣變紅＝逃犯接近", "④ 撐 8 分鐘，最後 60 秒登機"].concat(mapLineZh || []));
       el.innerHTML = "<b>" + L[0] + "</b>" + L.slice(1).map((t) => "<div>" + t + "</div>").join("");
       el.style.display = "block"; el.style.opacity = "1";
       howToT1 = setTimeout(() => { el.style.opacity = "0"; howToT2 = setTimeout(() => { el.style.display = "none"; }, 750); }, 16000);
@@ -21384,7 +21360,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             dashTimer: 0, dashCd: 0, skillTimer: 0, skillCd: 0, skillSilenceTimer: 0,
             trapCd: 0, trappedTimer: 0, webbedTimer: 0, chainedTimer: 0,
             treeMimicTimer: 0, animalMimicTimer: 0, mimicAnimalKind: null,
-            skateTimer: 0, barbieWardTimer: 0,
+            skateTimer: 0, dollWardTimer: 0,
             pushVx: 0, pushVz: 0, pushTimer: 0, staggerTimer: 0,
             hidingInGrave: null, graveSlot: null, graveHideDuration: 0, injuredCount: 0,
             downedTimer: 0, rescueCount: 0, rescueTargetId: null, bushRustleCd: 0,
@@ -21507,9 +21483,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           document.getElementById("svgIconSprint").innerHTML = CUSTOM_ICONS[chosenHero.rIconKey || "blood_roar"];
           document.getElementById("keycapSpaceBadge").textContent = "R";
           document.getElementById("wheelAuxLabel").textContent = hLoc.rSkillName || (isEn ? "R-Skill" : "副技能");
-          document.getElementById("battleTipBanner").textContent = isEn
-            ? `Fugitive spawns in 10s! Check the red dots on the top-right map and pick who to chase.`
-            : `逃犯現身倒數 10 秒！先看右上角地圖上倖存者的紅點，決定要追哪邊。`;
+          document.getElementById("battleTipBanner").textContent = "";
         } else {
           document.getElementById("btnCrouchToggle").style.display = "flex";
           document.getElementById("btnKillerRadar").style.display = "none";
@@ -21518,9 +21492,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           document.getElementById("keycapSpaceBadge").textContent = "Space";
           document.getElementById("wheelAuxLabel").textContent = isEn ? "Sprint" : "衝刺";
           const kNames = pendingKillerDefs.map((k) => k.name).join(isEn ? ", " : "、");
-          document.getElementById("battleTipBanner").textContent = isEn
-            ? `Evacuate the wreckage & await Airdrops! [${kNames}] arrives in 10 seconds!`
-            : `快撤離機骸並留意空投補給箱！10 秒後【${kNames}】即將現身追獵！`;
+          document.getElementById("battleTipBanner").textContent = "";
         }
         document.getElementById("radarMinimapPanel").style.display = "none";
         showMissionIntroBanner();
@@ -22455,7 +22427,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (a.skillCd <= 0) {
           let useSkill = false;
           if (a.hero.id === "betrayer") {
-            const victim = actors.find((m) => m !== a && m.side === "survivor" && !m.caught && !m.isGhost && (m.barbieWardTimer || 0) <= 0 && Math.hypot(m.x - a.x, m.z - a.z) <= 5.8);
+            const victim = actors.find((m) => m !== a && m.side === "survivor" && !m.caught && !m.isGhost && (m.dollWardTimer || 0) <= 0 && Math.hypot(m.x - a.x, m.z - a.z) <= 5.8);
             if (bestD < 11.5) useSkill = true;
           } else if (a.hero.id === "mystic_master") {
             if (bestD < 7.5) useSkill = true;
@@ -23501,7 +23473,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           }
           if (a.caught || a.isGhost) { a.skateTimer = 0; a.boardMode = false; }
           if ((a.skateTimer || 0) > 0) a.skateTimer = Math.max(0, a.skateTimer - dt); else a.boardMode = false;
-          if ((a.barbieWardTimer || 0) > 0) a.barbieWardTimer = Math.max(0, a.barbieWardTimer - dt);
+          if ((a.dollWardTimer || 0) > 0) a.dollWardTimer = Math.max(0, a.dollWardTimer - dt);
           if ((a.staggerTimer || 0) > 0) a.staggerTimer = Math.max(0, a.staggerTimer - dt / ((a.tal || TAL0).cc || 1));
           if (a.cloakTimer > 0) a.cloakTimer = Math.max(0, a.cloakTimer - dt);
           if (a.flyTimer > 0) a.flyTimer = Math.max(0, a.flyTimer - dt);
@@ -23581,7 +23553,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
               pointerTarget = null;
               a.isRunning = !isDownedCrawling && Boolean(
                 keys["ShiftLeft"] || keys["ShiftRight"] || (mobileJoy.active && mobileJoy.isSprint) ||
-                a.dashTimer > 0 || a.sodaTimer > 0 || (a.skateTimer || 0) > 0 || (a.barbieWardTimer || 0) > 0
+                a.dashTimer > 0 || a.sodaTimer > 0 || (a.skateTimer || 0) > 0 || (a.dollWardTimer || 0) > 0
               );
             } else if (pointerTarget) {
               if (a.hidingInGrave) exitGraveHiding(a, true);
@@ -23589,7 +23561,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
               const d = Math.hypot(dx, dz);
               if (d > 0.25) {
                 vx = dx / d; vz = dz / d;
-                a.isRunning = !isDownedCrawling && Boolean(pointerRunFlag || a.dashTimer > 0 || a.sodaTimer > 0 || (a.skateTimer || 0) > 0 || (a.barbieWardTimer || 0) > 0);
+                a.isRunning = !isDownedCrawling && Boolean(pointerRunFlag || a.dashTimer > 0 || a.sodaTimer > 0 || (a.skateTimer || 0) > 0 || (a.dollWardTimer || 0) > 0);
               } else pointerTarget = null;
             }
           } else if (a.remote) {
@@ -23737,7 +23709,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         // 統一體力衝刺規則：真人與 AI 完全相同（道具／技能加速不耗體力）
         if (!a.isGhost && !a.remote) {
           if (a.stam === undefined) { a.stam = 1; a.stamLock = false; a.stamDelay = 0; }
-          const sprintItem = a.dashTimer > 0 || a.sodaTimer > 0 || (a.skateTimer || 0) > 0 || (a.barbieWardTimer || 0) > 0 || (a.hasteTimer || 0) > 0 || a.flyTimer > 0;
+          const sprintItem = a.dashTimer > 0 || a.sodaTimer > 0 || (a.skateTimer || 0) > 0 || (a.dollWardTimer || 0) > 0 || (a.hasteTimer || 0) > 0 || a.flyTimer > 0;
           const moving = Math.hypot(vx, vz) > 0.01;
           if ((a.sprintBanT || 0) > 0) { a.sprintBanT -= dt; a.isRunning = false; }
           if (a.isRunning && moving && !sprintItem) {
@@ -23797,7 +23769,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
                 ? (a.isRunning ? a.runSpeed : a.walkSpeed) * (1 - (1 - BAL.injuredMult) * ((a.tal || TAL0).limp || 1))
                 : ((a.staggerTimer || 0) > 0 ? a.walkSpeed * 0.52 : (a.isRunning ? (a.side === "killer" ? Math.max(a.runSpeed, (a.hero && a.hero.runFloor) || 8.45) : a.runSpeed) : a.walkSpeed)));
             const maxBonus = a.side === "killer" ? 0.05 : (((a.skateTimer || 0) > 0 && a.boardMode) ? 0.5 : (((a.skateTimer || 0) > 0 || a.hero.id === "skater") ? 0.34 : 0.24));
-            const barbieWardMult = (a.side === "survivor" && (a.barbieWardTimer || 0) > 0) ? 1.25 : 1.0;
+            const dollWardMult = (a.side === "survivor" && (a.dollWardTimer || 0) > 0) ? 1.25 : 1.0;
             const wolfTrailMult = (a.side === "killer" && a.hero.id === "hunter" && (a.wolfTrailBoostTimer || 0) > 0) ? BAL.wolfBoost : 1.0;
             const falconMult = (a.side === "killer" && a.hero.id === "hunter" && (a.falconBoostTimer || 0) > 0) ? BAL.falconBoost : 1.0;
             const frenzyMult = ((a.side === "killer" && (a.frenzyTimer || 0) > 0) ? BAL.frenzyBoost : 1.0) * ((a.side === "killer" && (a.cultBoostT || 0) > 0) ? BAL.cult.chantBoostK : 1.0);
@@ -23808,7 +23780,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             const smokeSlow = (a.side === "killer" && smokeZones.length && smokeZones.some((sm) => sm.trail && Math.hypot(a.x - sm.x, a.z - sm.z) < sm.r)) ? BAL.smokeTrail.slowK : 1.0;
             // v125：逃犯所有加速效果（狂熱／狼群／獵鷹／鈴聲／血月／時間加成）疊加後，總倍率上限 1.10（+10%），避免技能期間異常暴衝
             const killerStack = Math.min(1.08, bloodMoonMult) * Math.min(1.10, wolfTrailMult * falconMult * frenzyMult * bellMult * ((a.side === "killer" && (a.narcT || 0) > 0) ? BAL.narc.spd : 1.0)); // 永久加成（時間／血月）上限 +8%，短暫技能加速另計
-            targetSpd = ((a.treeMimicTimer || 0) > 0 && a.mimicAnimalKind === "snowman" ? 0.72 : 1) * baseSpd * (1 + (a.dashSurge || 0) * maxBonus) * barbieWardMult * killerStack * towerMult * debuffMult * smokeSlow;
+            targetSpd = ((a.treeMimicTimer || 0) > 0 && a.mimicAnimalKind === "snowman" ? 0.72 : 1) * baseSpd * (1 + (a.dashSurge || 0) * maxBonus) * dollWardMult * killerStack * towerMult * debuffMult * smokeSlow;
             if (a.bikeIdx >= 0) targetSpd = kmBikeSpeed(a) * debuffMult * smokeSlow;
             if (MAP.id === "forest") targetSpd *= forestZoneMult(a); else if (MAP.kinmen) targetSpd *= kmZoneMult(a); else if (MAP.polar) targetSpd *= polarSlideMult(a, vx, vz);
           }
@@ -23852,7 +23824,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           else a.currentSpeed = (a.currentSpeed || 0) * Math.max(0, 1 - dt * 10);
         }
 
-        if (!a.isGhost && a.side === "survivor" && !a.caught && a.trappedTimer <= 0 && a.flyTimer <= 0 && (a.barbieWardTimer || 0) <= 0) {
+        if (!a.isGhost && a.side === "survivor" && !a.caught && a.trappedTimer <= 0 && a.flyTimer <= 0 && (a.dollWardTimer || 0) <= 0) {
           for (let tIdx = killerTraps.length - 1; tIdx >= 0; tIdx--) {
             const tr = killerTraps[tIdx];
             if (tr.life !== undefined) {
@@ -23950,7 +23922,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         }
         if (w.target) {
           const distToTarget = Math.hypot(w.target.x - w.x, w.target.z - w.z);
-          if (distToTarget < 0.95 && w.target.flyTimer <= 0 && !w.target.hidingInGrave && (w.target.barbieWardTimer || 0) <= 0 && !ghostGuardTry(w.target)) {
+          if (distToTarget < 0.95 && w.target.flyTimer <= 0 && !w.target.hidingInGrave && (w.target.dollWardTimer || 0) <= 0 && !ghostGuardTry(w.target)) {
             breakAnimalMimicIfActive(
               w.target,
               "🐺 被失控獵戶的野狼撲中！「動物擬態」解除變回原形並被咬住 0.8 秒！",
@@ -24308,7 +24280,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           ef.puffT = (ef.puffT || 0) - dt;
           if (ef.puffT <= 0) { ef.puffT = 0.07; spawnGlowRingPulse(ox, oz, 0x9ca3af, 1.2, 0.3); }
           for (const sv of actors) {
-            if (!skillTargetOk(sv) || ef.hit.has(sv) || (sv.barbieWardTimer || 0) > 0) continue;
+            if (!skillTargetOk(sv) || ef.hit.has(sv) || (sv.dollWardTimer || 0) > 0) continue;
             if (Math.hypot(sv.x - a0.x, sv.z - a0.z) > W.hitR) continue;
             ef.hit.add(sv);
             if (ghostGuardTry(sv)) continue;
@@ -24460,7 +24432,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
               if (s.side !== "survivor" || s.caught || s.isGhost || s.flyTimer > 0) continue;
               if (Math.hypot(s.x - bx, s.z - bz) < 0.72) {
                 ef.life = 0;
-                if ((s.barbieWardTimer || 0) > 0) {
+                if ((s.dollWardTimer || 0) > 0) {
                   spawnGlowRingPulse(s.x, s.z, 0xf472b6, 2.4, 0.4);
                 } else {
                   breakAnimalMimicIfActive(
@@ -24506,7 +24478,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
               if (s.side !== "survivor" || s.caught || s.isGhost || s.flyTimer > 0) continue;
               if (Math.hypot(s.x - wx, s.z - wz) < 0.85) {
                 ef.life = 0;
-                if ((s.barbieWardTimer || 0) > 0) {
+                if ((s.dollWardTimer || 0) > 0) {
                   spawnGlowRingPulse(s.x, s.z, 0xf472b6, 2.4, 0.4);
                 } else {
                   breakAnimalMimicIfActive(
@@ -24716,7 +24688,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           : (stuck > 0
             ? (isEn ? `Nobody made it onto the helicopter. ${stuck} survivor(s) remain in ${place}.` : `沒有人成功登機，${stuck} 名倖存者滯留在${place}的迷霧中。`)
             : (isEn ? `All survivors were eliminated. Silence returns to ${place}.` : `所有倖存者都已淘汰，${place}重歸寂靜。`));
-        showScoreBoard(boardedCount > 0, aliveCount === 0 && boardedCount === 0);
+        try { showScoreBoard(boardedCount > 0, aliveCount === 0 && boardedCount === 0); } catch (e) { /* 積分板出錯也一定要跳出結算畫面 */ try { console.error("showScoreBoard failed", e); localStorage.setItem("mc_lastErr", String((e && e.stack) || e).slice(0, 600)); } catch (e2) {} }
         document.getElementById("modalResult").style.display = "flex";
       if (mpRole === "host") {
         const st = actors.map((a) => [a.netId, a.boarded ? 1 : 0, a.caught ? 1 : 0, a.isGhost ? 1 : 0, scPack(a)]);
@@ -24788,6 +24760,12 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           q.strokeStyle = "rgba(0,0,0,0.7)"; q.lineWidth = 1; q.stroke();
           q.fillStyle = "#0b1410"; q.font = "bold 8px sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("G", x, z + 0.5);
         }
+      }
+      if (MAP.colony && !PYR.lit) { // 塔頂祭壇：未點燃時顯示橘色小火點（點燃後消失）
+        const x = X(COLONY.pyr.x), z = Z(COLONY.pyr.z), pr = 6 + 2 * Math.sin(tt * 3);
+        q.strokeStyle = "rgba(251,146,60,0.55)"; q.lineWidth = 1.5; q.beginPath(); q.arc(x, z, pr, 0, 6.283); q.stroke();
+        q.fillStyle = "#fb923c"; q.beginPath(); q.arc(x, z, 4.5, 0, 6.283); q.fill(); q.strokeStyle = "rgba(0,0,0,0.7)"; q.lineWidth = 1; q.stroke();
+        q.fillStyle = "#fff7ed"; q.beginPath(); q.arc(x, z, 1.6, 0, 6.283); q.fill();
       }
       if (!isK && performance.now() < killerRevealUntil) { // GPS／現身：逃犯即時位置（紅點＋脈動圈）；逃犯隱身時照樣顯示
         for (const a of actors) {
@@ -24928,7 +24906,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       else if (player.side === "killer" && player.hero.id === "hunter" && (player.wolfTrailBoostTimer || 0) > 0) statusLine = isEn ? "🐺 Wolf Trail 1.06x Speed Boost!" : "🐺 追蹤野狼腳印 1.06x 加速中！";
       else if (isHiddenInBush) statusLine = isEn ? "🌿 Hidden" : "🌿 隱藏中";
       else if ((player.chainedTimer || 0) > 0) statusLine = isEn ? `⛓️ Chained (${player.chainedTimer.toFixed(1)}s)` : `⛓️ 遭恐怖情人執念鎖鏈鎖住 (${player.chainedTimer.toFixed(1)}s)`;
-      else if ((player.barbieWardTimer || 0) > 0) statusLine = isEn ? `🎀 Doll Ward - Invulnerable & Speed Up (${player.barbieWardTimer.toFixed(1)}s)` : `🎀 洋娃娃護體中（無敵免疫負面＋加速 ${player.barbieWardTimer.toFixed(1)}s）`;
+      else if ((player.dollWardTimer || 0) > 0) statusLine = isEn ? `🎀 Doll Ward - Invulnerable & Speed Up (${player.dollWardTimer.toFixed(1)}s)` : `🎀 洋娃娃護體中（無敵免疫負面＋加速 ${player.dollWardTimer.toFixed(1)}s）`;
       else if ((player.injuredCount || 0) > 0 && player.side === "survivor") statusLine = isEn ? "🩸 Limping (1 more shot is fatal)" : "🩸 槍傷跛行中（速度下降，再中一槍即死亡）";
       else if ((player.treeMimicTimer || 0) > 0 && player.mimicAnimalKind === "lion") statusLine = isEn ? "🦁 Wind Lion Statue (moving breaks it)" : "🦁 風獅爺偽裝中（一動就解除）";
       else if ((player.treeMimicTimer || 0) > 0 && player.mimicAnimalKind === "snowman") statusLine = isEn ? "⛄ Snowman Disguise (move freely, [F] to leave)" : "⛄ 雪人偽裝中（可移動，按 [F] 起身）";
@@ -24948,7 +24926,12 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       else if (player.shield > 0) statusLine += isEn ? " (Medkit Shield)" : "（急救護盾）";
       if (!statusLine && MAP.colony && PYR.lit && player.side === "survivor" && !player.isGhost) statusLine = isEn ? "🔥 Mystic Blessing: +5% speed" : "🔥 神秘的祝福：移速 +5%";
       { let bb = document.getElementById("blessBadge"); const nmE = document.getElementById("dockHeroName");
-        if (!bb && nmE && nmE.parentNode) { bb = document.createElement("div"); bb.id = "blessBadge"; bb.style.cssText = "align-self:flex-start;font-size:10px;font-weight:800;line-height:1;padding:2px 7px;border-radius:9px;border:1px solid #fb923c;color:#fed7aa;background:rgba(251,146,60,.16);white-space:nowrap;display:none;text-shadow:0 1px 2px rgba(0,0,0,.7);"; nmE.parentNode.insertBefore(bb, nmE.nextSibling); }
+        if (!bb && nmE && nmE.parentNode) { bb = document.createElement("div"); bb.id = "blessBadge"; bb.style.cssText = "align-self:flex-start;font-size:10px;font-weight:800;line-height:1;padding:2px 7px;border-radius:9px;border:1px solid #fb923c;color:#fed7aa;background:rgba(251,146,60,.16);white-space:nowrap;display:none;text-shadow:0 1px 2px rgba(0,0,0,.7);"; nmE.parentNode.insertBefore(bb, nmE.nextSibling);
+          bb.style.pointerEvents = "auto"; bb.style.cursor = "pointer";
+          const btip = () => { const tp = TAL.tip; if (!tp) return; tp.textContent = currentLang === "en" ? "🔥 Mystic Blessing: +5% speed" : "🔥 神秘的祝福：移速 +5%"; tp.style.display = "block"; const r = bb.getBoundingClientRect(); tp.style.left = Math.max(6, Math.min(innerWidth - 250, r.left - 20)) + "px"; tp.style.bottom = (innerHeight - r.top + 40) + "px"; clearTimeout(TAL.tipT); TAL.tipT = setTimeout(() => { tp.style.display = "none"; }, 4000); };
+          bb.addEventListener("pointerdown", (ev) => { ev.preventDefault(); ev.stopPropagation(); btip(); });
+          bb.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") btip(); });
+          bb.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && TAL.tip) { clearTimeout(TAL.tipT); TAL.tip.style.display = "none"; } }); }
         if (bb) { const on = MAP.colony && PYR.lit && player.side === "survivor" && !player.isGhost; bb.style.display = on ? "block" : "none"; if (on) { const t = isEn ? "🔥 Blessing +5%" : "🔥 神秘的祝福 +5%"; if (bb.textContent !== t) bb.textContent = t; } } }
       document.getElementById("dockStateText").textContent = statusLine;
       document.getElementById("dockStateText").style.display = statusLine ? "block" : "none";
@@ -25920,6 +25903,23 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       }
     }
 
+    // 手機：第一次點擊時自動進入全螢幕並鎖定橫放（Android Chrome 支援；iPhone 不支援，維持「請橫放」提示）
+    (function autoLandscape() {
+      try {
+        if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+        let tries = 0;
+        const go = () => {
+          if (tries++ > 6) { document.removeEventListener("pointerup", go, true); return; }
+          try {
+            const de = document.documentElement, fs = de.requestFullscreen || de.webkitRequestFullscreen;
+            const lock = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").then(() => { tries = 99; }).catch(() => {}); } catch (e) {} };
+            if (fs && !document.fullscreenElement && !document.webkitFullscreenElement) { const r = fs.call(de, { navigationUI: "hide" }); if (r && r.then) r.then(lock).catch(() => lock()); else lock(); }
+            else lock();
+          } catch (e) {}
+        };
+        document.addEventListener("pointerup", go, true);
+      } catch (e) {}
+    })();
     if (document.readyState === "complete" || document.readyState === "interactive") {
       bootApplication();
     } else {
