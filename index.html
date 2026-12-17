@@ -75,6 +75,7 @@
       padding-right: env(safe-area-inset-right);
     }
 
+    .screen[data-fit] > * { zoom: var(--hz, 1); box-sizing: border-box; }
     .screen.active {
       display: flex;
       opacity: 1;
@@ -517,6 +518,9 @@
       font-size: 12px;
     }
 
+    /* 單人大廳三欄（代號／逃犯／強度）：標籤等寬、輸入框等寬，左緣整齊對齊 */
+    .room-config-bar #uiLabelPlayerCode, .room-config-bar #uiLabelSpawnKiller, .room-config-bar #uiLabelDifficulty { display: inline-block; min-width: 5.6em; white-space: nowrap; }
+    .room-config-bar #inputPlayerName, .room-config-bar #selectCustomKiller, .room-config-bar #selectDifficulty { width: 12.5em !important; box-sizing: border-box; }
     .room-config-bar input, .room-config-bar select {
       background: #131917;
       border: 1px solid #4b5563;
@@ -558,7 +562,7 @@
       transition: background 0.25s ease;
     }
 
-    #evacCount { display:none; position:absolute; top:74px; right:14px; z-index:22; background:rgba(8,47,73,.72); border:1px solid #67e8f9; color:#ecfeff; padding:3px 10px; border-radius:999px; font-size:14px; font-weight:900; pointer-events:none; }
+    #evacCount { display:none; position:absolute; top:46px; right:max(14px, env(safe-area-inset-right)); z-index:22; background:rgba(8,47,73,.72); border:1px solid #67e8f9; color:#ecfeff; padding:3px 10px; border-radius:999px; font-size:14px; font-weight:900; pointer-events:none; }
     #evacCount.hot { background:rgba(127,29,29,.85); border-color:#fca5a5; color:#fff; box-shadow:0 0 14px rgba(239,68,68,.7); }
     #rescueBanner {
       display: none;
@@ -584,7 +588,7 @@
 
     #hudTopBar {
       position: absolute;
-      top: max(10px, env(safe-area-inset-top));
+      top: calc(max(10px, env(safe-area-inset-top)) / var(--uiz, 1));
       left: max(12px, env(safe-area-inset-left));
       right: max(12px, env(safe-area-inset-right));
       z-index: 15;
@@ -666,15 +670,16 @@
     #fugitiveGuidePanel .fg-title { font-size: 13px; font-weight: 900; color: #fca5a5; margin-bottom: 3px; }
     #fugitiveGuidePanel ul { margin: 0; padding-left: 15px; }
     #howToPanel {
-      display: none; position: absolute; top: 84px; left: max(12px, env(safe-area-inset-left)); z-index: 21;
+      display: none; position: absolute; top: 94px; left: max(12px, env(safe-area-inset-left)); z-index: 21;
       max-width: 276px; padding: 10px 14px 11px; border-radius: 10px;
       background: rgba(8, 12, 14, 0.78); border: 1px solid rgba(251, 191, 36, 0.45);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); pointer-events: none;
       color: #f3f4f6; font-size: 13px; line-height: 1.5; transition: opacity 0.7s ease;
     }
+    #howToPanel.howto-yield { visibility: hidden !important; }
     #howToPanel b { display: block; color: #fbbf24; font-size: 12px; letter-spacing: 0.08em; margin-bottom: 3px; }
     #howToPanel div { padding-left: 1.5em; text-indent: -1.5em; margin-top: 5px; text-wrap: pretty; }
-    @media (max-height: 520px), (max-width: 920px) { #howToPanel { top: 72px; font-size: 11.5px; max-width: 168px; padding: 6px 9px 7px; } }
+    @media (max-height: 520px), (max-width: 920px) { #howToPanel { top: 80px; font-size: 11.5px; max-width: 168px; padding: 6px 9px 7px; } }
 
     /* 矮螢幕（手機橫放）：頂部提示條與任務條不再被左側的時間欄／說明卡／右側小地圖壓住；說明卡不碰搖桿 */
     @media (max-height: 520px), (max-width: 920px) {
@@ -682,7 +687,12 @@
       #missionIntroBanner { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: max-content !important; max-width: calc(100vw - 440px) !important; text-align: center; }
     }
     @media (max-height: 420px) {
+      #wheelSkillName, #uiWheelCrouchLabel, #invSlot0Name, #invSlot1Name { font-size: 8.5px !important; line-height: 1.05 !important; white-space: normal !important; overflow-wrap: normal; text-align: center; max-width: 100%; letter-spacing: -0.2px; }
+      #dockHeroName { font-size: 10.5px !important; }
       #howToPanel { font-size: 10.5px !important; line-height: 1.35 !important; padding: 5px 8px 6px !important; }
+      #howToPanel { top: 74px !important; left: 8px !important; max-width: none !important; width: 176px !important; column-count: 1; font-size: 9.5px !important; line-height: 1.2 !important; padding: 4px 7px !important; }
+      #howToPanel b { column-span: all; margin-bottom: 1px !important; font-size: 10.5px !important; }
+      #howToPanel div { margin-top: 2px !important; break-inside: avoid; }
       #fugitiveGuidePanel { top: 64px !important; width: 168px !important; font-size: 10px !important; line-height: 1.3 !important; padding: 4px 7px !important; }
       #fugitiveGuidePanel .fg-title { font-size: 10.5px !important; }
       #fugitiveGuidePanel ul { padding-left: 12px; }
@@ -783,6 +793,10 @@
     #dockHeroName.hid-on { color:#6ee7b7 !important; }
     #hideVignette { position:fixed; inset:0; z-index:5; pointer-events:none; opacity:0; transition:opacity .5s; background:radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(4,30,18,.55) 100%); }
     #hideVignette.on { opacity:1; }
+
+    /* 整體介面比例：視窗比 1280×720 小時，所有 HUD（計時、小地圖、搖桿、體力/血量、技能、提示）一起等比縮小 */
+    #hudTopBar, #howToPanel, #survMinimap, #radarMinimapPanel, #hudBottomDock, #staminaBar, #battleTipBanner, #missionIntroBanner, #rescueBanner, #trapAlertBanner, #evacCount, #fugitiveGuidePanel, #pickupPrompt, #keyHintBar { zoom: var(--uiz, 1); }
+    #mobileMovePad { zoom: var(--padz, 1); }
     #hudBottomDock {
       position: absolute;
       bottom: max(12px, env(safe-area-inset-bottom));
@@ -895,7 +909,8 @@
       pointer-events: none;
     }
 
-    #btnDropItem { pointer-events: auto !important; padding: 5px 7px !important; top: -12px !important; right: -10px !important; font-size: 11px !important; cursor: pointer; touch-action: none; }
+    #invSlot0Name { text-align: center; line-height: 1.1; max-width: 56px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+    #btnDropItem { pointer-events: auto !important; padding: 4px 7px !important; top: -25px !important; right: 2px !important; white-space: nowrap; font-size: 11px !important; cursor: pointer; touch-action: none; }
     .inv-empty #btnDropItem { display: none !important; }
     .keycap-sub-badge {
       position: absolute;
@@ -1024,6 +1039,9 @@
       padding: 16px;
     }
 
+    #modalResult .modal-card.result-card { max-height: none !important; overflow: visible !important; }
+    #modalResult .sb-list { max-height: none !important; overflow: visible !important; }
+    #modalResult.modal-mask { overflow: hidden; }
     .modal-card.result-card { max-width: 860px; width: min(96vw, 860px); padding: 14px 16px; }
     .result-btns { display: flex; gap: 10px; margin-top: 10px; position: sticky; bottom: -14px; padding: 8px 0 2px; background: linear-gradient(to bottom, rgba(15,23,42,0), rgba(15,23,42,0.96) 40%); }
     .result-btns button { flex: 1; }
@@ -1092,11 +1110,15 @@
       .sb-title-chip { font-size: 10px; padding: 0 5px; }
     }
     /* v122：手機橫屏（矮螢幕）選角頁：地圖在左、角色在右，一屏放完 */
-    @media (orientation: landscape) and (max-height: 520px) {
+    @media (orientation: portrait) { #btnLockHeroStart { position: sticky; bottom: 8px; z-index: 6; box-shadow: 0 -8px 16px rgba(0,0,0,0.45); } } /* 高視窗選角頁需要捲動時，開始鈕固定在畫面底部，一定點得到 */
+    @media (orientation: landscape) {
       #screen-hero { padding: 4px 10px; gap: 2px; justify-content: flex-start; }
       #screen-hero .header-bar { max-width: none !important; margin: 0; padding: 0; }
       #screen-hero .header-bar h2 { font-size: 16px; } #uiHeroHallSub { display: none; }
-      #screen-hero .btn-tactical-ghost { padding: 4px 10px; font-size: 12px; }
+      #screen-hero .header-bar { padding-top: max(8px, env(safe-area-inset-top)) !important; align-items: center; } /* 手機橫屏：切換模式按鈕離螢幕上緣遠一點、加高，才按得到 */
+      #screen-hero #btnBackMode { min-height: 34px; padding: 6px 16px; font-size: 13px; }
+      #btnBackFromLobby { margin-top: 8px; min-height: 36px; padding: 6px 16px; }
+      #screen-hero .btn-tactical-ghost:not(#btnBackMode) { padding: 4px 10px; font-size: 12px; }
       .single-col-hall { max-width: none; display: grid; grid-template-columns: 36% 1fr; grid-auto-rows: min-content; column-gap: 12px; row-gap: 3px; padding: 3px 10px; align-items: start; }
       .pick-h { font-size: 13px; margin: 0; }
       #pickMapH { grid-column: 1; grid-row: 1; } #mapPickRow { grid-column: 1; grid-row: 2 / span 2; grid-template-columns: 1fr 1fr; gap: 3px; margin: 0; }
@@ -1108,7 +1130,7 @@
       #heroListGrid { grid-column: 2; grid-row: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; min-width: 0; }
       .hero-tile > *:last-child { min-width: 0; overflow-wrap: anywhere; }
       .hero-tile div[style*="text-overflow"] { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
-      .hero-tile { padding: 1px 4px; gap: 4px; border-radius: 6px; } .tile-thumb { width: 22px; height: 22px; } .hero-tile * { font-size: 11px; line-height: 1.15; } .hero-tile { min-height: 0; }
+      .hero-tile { padding: 1px 4px; gap: 4px; border-radius: 6px; } .tile-thumb { width: 22px; height: 22px; } .hero-tile * { font-size: 11px !important; line-height: 1.15; overflow-wrap: break-word; word-break: normal; hyphens: manual; } .hero-tile { min-height: 0; }
       .compact-hero-summary { grid-column: 2; grid-row: 4 / span 2; padding: 5px 8px; gap: 3px; border-radius: 8px; }
       .hero-portrait-mini { width: 36px; height: 36px; } .compact-hero-top { gap: 8px; }
       #heroDisplayName { font-size: 15px !important; }
@@ -1117,6 +1139,16 @@
       .room-config-bar { grid-column: 1; grid-row: 4; padding: 3px 6px; gap: 4px 8px; font-size: 11px; }
       .room-config-bar input, .room-config-bar select { padding: 2px 4px; font-size: 11px; }
       #mpLobbyBox { grid-column: 1 / 3; grid-row: 6; }
+    }
+    /* 手機橫屏再矮一點（例如網頁遊戲的內嵌視窗、瀏覽器有網址列）：地圖卡收成一行、開始鈕一定看得到，不用捲動 */
+    @media (orientation: landscape) and (max-height: 420px) {
+      .map-card small { display: none !important; }
+      .single-col-hall { row-gap: 2px; padding-top: 0; padding-bottom: 2px; } .room-config-bar { padding: 2px 6px; gap: 2px 8px; }
+      .map-card { padding: 2px 8px; } .map-card b { font-size: 11.5px; }
+      .hero-tile { padding: 0 3px; } .tile-thumb { width: 18px; height: 18px; }
+      #pickMapH, #pickHeroH { font-size: 12px; }
+      .compact-hero-summary { padding: 3px 6px; } #infoSkillUsage { font-size: 9.5px !important; }
+      #btnLockHeroStart { padding: 6px !important; font-size: 13px !important; position: sticky; bottom: 4px; z-index: 6; box-shadow: 0 -6px 14px rgba(0,0,0,0.55); }
     }
     /* v122：手機橫屏指南：三欄、小字，一屏看完 */
     @media (orientation: landscape) and (max-height: 520px) {
@@ -1153,7 +1185,7 @@
     #portraitHintToast {
       display: none;
       position: fixed;
-      top: max(8px, env(safe-area-inset-top));
+      top: calc(max(8px, env(safe-area-inset-top)) + 54px); /* 放在頂部徽章與設定鈕下方，不蓋住它們 */
       left: 50%;
       transform: translateX(-50%);
       z-index: 9999;
@@ -1189,8 +1221,8 @@
       }
       #hudBottomDock {
         left: auto;
-        right: max(10px, env(safe-area-inset-right));
-        bottom: max(12px, env(safe-area-inset-bottom));
+        right: calc(max(84px, env(safe-area-inset-right)) / var(--uiz, 1)); /* 右下角留空給 CrazyGames 的全螢幕鈕 */
+        bottom: calc(max(14px, env(safe-area-inset-bottom)) / var(--uiz, 1));
         transform: none;
         max-width: calc(100vw - 164px);
         padding: 6px 8px;
@@ -1279,7 +1311,7 @@
         gap: 8px;
       }
       #hudTopBar {
-        top: max(6px, env(safe-area-inset-top));
+        top: calc(max(10px, env(safe-area-inset-top)) / var(--uiz, 1));
       }
       .hud-box {
         padding: 4px 10px;
@@ -1300,7 +1332,7 @@
       #mobileMovePad {
         width: 148px;
         height: 148px;
-        bottom: max(10px, env(safe-area-inset-bottom));
+        bottom: calc(max(14px, env(safe-area-inset-bottom)) / var(--uiz, 1));
         left: max(14px, env(safe-area-inset-left));
       }
       #mobileMoveKnob {
@@ -1308,8 +1340,8 @@
         height: 54px;
       }
       #hudBottomDock {
-        bottom: max(10px, env(safe-area-inset-bottom));
-        right: max(14px, env(safe-area-inset-right));
+        bottom: calc(max(14px, env(safe-area-inset-bottom)) / var(--uiz, 1));
+        right: calc(max(84px, env(safe-area-inset-right)) / var(--uiz, 1)); /* 右下角留空給 CrazyGames 的全螢幕鈕 */
         max-width: calc(100vw - 154px);
         padding: 5px 8px;
       }
@@ -1548,7 +1580,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v206</div>
+      <div id="verTag" aria-hidden="true">v260</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -1703,7 +1735,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         <div class="survival-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
           <h3 id="lobbyJoinTitle" style="font-size:18px; font-weight:900;"></h3>
           <p id="lobbyJoinDesc" style="font-size:13px; color:#d1d5db; line-height:1.55; min-height:40px;"></p>
-          <div style="height:42px; display:flex; align-items:center;"><input id="lobbyJoinInput" class="lobby-field" type="text" maxlength="10" autocomplete="off" style="text-align:center; letter-spacing:2px; text-transform:uppercase;" /></div>
+          <div style="height:42px; display:flex; align-items:center;"><input id="lobbyJoinInput" class="lobby-field" type="text" maxlength="5" autocomplete="off" style="text-align:center; letter-spacing:3px; text-transform:uppercase; max-width:150px;" /></div>
           <button type="button" id="btnLobbyJoin" class="btn-danger-cta" style="padding:12px; font-size:15px; margin-top:auto;"></button>
         </div>
         <div class="survival-panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
@@ -1810,7 +1842,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           </div>
 
           <div id="customKillerWrap" style="display:flex; align-items:center; gap:6px;">
-            <span id="uiLabelSpawnKiller" style="color:#fca5a5; font-weight:800;">🔪 登場逃犯:</span>
+            <span id="uiLabelSpawnKiller" style="color:#fca5a5; font-weight:800;">登場逃犯:</span>
             <select id="selectCustomKiller">
               <option value="random" selected>🎲 隨機逃犯</option>
               <option value="butcher">快刀手</option>
@@ -1973,7 +2005,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
           <div class="wheel-btn inv-slot inv-empty" id="btnInvSlot0" title="隨身道具欄 [1]（按 [G] 可丟棄）">
             <span class="keycap-badge">1</span>
-            <span class="keycap-sub-badge" id="btnDropItem" title="丟棄道具 [G]">✕丟</span>
+            <span class="keycap-sub-badge" id="btnDropItem" title="丟棄道具 [G]"><span data-dev="pc">G </span>丟</span>
             <div id="invSlot0Icon" style="width:24px; height:24px;"></div>
             <span id="invSlot0Name" style="font-size:9px; font-weight:700;">空道具</span>
           </div>
@@ -1983,7 +2015,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             <span style="font-size:13px; font-weight:900; color:#67e8f9;">👁️</span>
             <span id="uiWheelGhostLabel" style="font-size:9px; font-weight:700; color:#bae6fd;">切換</span>
           </div>
-          <div class="wheel-btn" id="btnGhostPing" style="display:none; border-color:#f87171;" title="標記逃犯 [Q]">
+          <div class="wheel-btn" id="btnGhostPing" style="display:none; border-color:#f87171;" title="標記逃犯">
             <span class="keycap-badge">Q</span>
             <span style="font-size:13px; font-weight:900; color:#fca5a5;">📍</span>
             <span id="uiWheelPingLabel" style="font-size:9px; font-weight:700; color:#fecaca;">標記</span>
@@ -2011,7 +2043,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           <li><strong>啟動 GPS</strong>：靠近 GPS 站，<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選提示按鈕</span>，持續約 9 秒。每啟動一座，救援時間縮短 30 秒，並於小地圖公開逃犯位置 10 秒（可累加）；三座全數啟動，再公開 20 秒。光束出現時，逃犯將前往阻止。</li>
           <li><strong>技能與道具</strong>：各角色技能不同，詳見選角畫面。<span data-dev="pc">按 <strong>[E]</strong> 施放。</span><span data-dev="touch">點選右側技能按鈕施放。</span>空投箱定時降落，靠近後<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選提示</span>拾取（限 1 件）；<span data-dev="pc">按 <strong>[1]</strong> 使用、<strong>[G]</strong> 丟棄。</span><span data-dev="touch">點選道具格使用。</span></li>
           <li><strong>躲藏</strong>：蹲入草叢，或靠近藏身處<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「躲進去」</span>；離開時<span data-dev="pc">再按 <strong>[F]</strong></span><span data-dev="touch">點選「出來」</span>。躲藏過久，大致位置將被標示。</li>
-          <li><strong>救援與幽靈</strong>：隊友倒地時靠近<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「扶起」</span>，救援時間縮短 10 秒（每人限一次）。自身倒地可<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「呼救」</span>。成為幽靈後可穿牆飛行，靠近存活隊友<span data-dev="pc">按 <strong>[E]</strong></span><span data-dev="touch">點選「祝福」</span>，替其擋下一次倒地<span style="white-space:nowrap">（每位幽靈、每位對象限一次）</span>。</li>
+          <li><strong>救援與幽靈</strong>：隊友倒地時靠近<span data-dev="pc">按 <strong>[F]</strong></span><span data-dev="touch">點選「扶起」</span>，救援時間縮短 10 秒（每人限一次）。成為幽靈後可穿牆飛行，靠近存活隊友<span data-dev="pc">按 <strong>[E]</strong></span><span data-dev="touch">點選「祝福」</span>，替其擋下一次倒地<span style="white-space:nowrap">（每位幽靈、每位對象限一次）</span>。</li>
           <li><strong>逃犯玩法</strong>：接觸倖存者即可擊倒。光束表示有人啟動 GPS，應前往阻止，並搜查躲藏點。<span data-dev="pc"><strong>[E]</strong> 技能、<strong>[R]</strong> 副技能、<strong>[Q]</strong> 瞬移（冷卻 60 秒）、<strong>[V]</strong> 隱身。</span><span data-dev="touch">點選右側按鈕施放技能、副技能、瞬移與隱身。</span>隱身持續 5 秒，期間無法接觸倖存者與施放技能，冷卻 45 秒。</li>
           <li><strong>操作方式</strong>：<span data-dev="pc"><strong>WASD</strong> 移動、<strong>[Shift]</strong> 衝刺、<strong>[C]</strong> 蹲下、<strong>[Tab]</strong> 切換觀戰對象。</span><span data-dev="touch">請橫向持握裝置。左側搖桿移動，推至邊緣即衝刺；右側按鈕可蹲下、施放技能、使用道具。</span></li>
         </ul>
@@ -2353,7 +2385,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 <li><strong>Activate GPS</strong>: Stay near a GPS station for about 9 seconds (<span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap the prompt</span>). Each GPS cuts the rescue by 30 s and reveals the fugitive on the minimap for 10 s (stacking); all three add 20 s more. A light beam appears — the fugitive will come to stop you.</li>
 <li><strong>Skills &amp; items</strong>: Every hero is different — read it on the hero screen. <span data-dev="pc">Press <strong>[E]</strong> to use your skill.</span><span data-dev="touch">Tap the skill button on the right.</span> Airdrop crates fall on a timer; get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap the prompt</span> to pick up (1 item max). <span data-dev="pc">Press <strong>[1]</strong> to use, <strong>[G]</strong> to drop.</span><span data-dev="touch">Tap the item slot to use.</span></li>
 <li><strong>Hiding</strong>: Crouch in bushes, or get close to a hiding spot and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Hide</span>; <span data-dev="pc">press <strong>[F]</strong> again</span><span data-dev="touch">tap Come out</span> to come out. Hide too long and your rough area is marked.</li>
-<li><strong>Rescue &amp; ghosts</strong>: When a teammate is down, get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Revive</span> — rescue time is cut by 10 s (once per teammate). If you are down, <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Help!</span>. As a ghost you fly through walls; get close to a living teammate and <span data-dev="pc">press <strong>[E]</strong></span><span data-dev="touch">tap Bless</span> to block one down (once per ghost, once per teammate).</li>
+<li><strong>Rescue &amp; ghosts</strong>: When a teammate is down, get close and <span data-dev="pc">press <strong>[F]</strong></span><span data-dev="touch">tap Revive</span> — rescue time is cut by 10 s (once per teammate). As a ghost you fly through walls; get close to a living teammate and <span data-dev="pc">press <strong>[E]</strong></span><span data-dev="touch">tap Bless</span> to block one down (once per ghost, once per teammate).</li>
 <li><strong>Playing the fugitive</strong>: Touch a survivor to down them. A light beam means someone is activating GPS — go stop them — and check hiding spots. <span data-dev="pc"><strong>[E]</strong> skill, <strong>[R]</strong> 2nd skill, <strong>[Q]</strong> Blink (60 s cooldown), <strong>[V]</strong> Vanish.</span><span data-dev="touch">Tap the right-side buttons: skill, 2nd skill, Blink, Vanish.</span> Vanish lasts 5 s: you can't touch anyone or use skills; 45 s cooldown.</li>
 <li><strong>Controls</strong>: <span data-dev="pc"><strong>WASD</strong> move, <strong>[Shift]</strong> sprint, <strong>[C]</strong> crouch, <strong>[Tab]</strong> switch spectate target.</span><span data-dev="touch">Use landscape. Left joystick moves (push to the edge to sprint); right buttons crouch, cast skills and use items.</span></li>`;
           gl.innerHTML = isEn ? window.__guideEn : gl.dataset.zh;
@@ -2376,6 +2408,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       currentLang = lang === "en" ? "en" : "zh";
       const isEn = currentLang === "en";
       renderGuide();
+      try { const db = document.getElementById("btnDropItem"); if (db) { db.innerHTML = '<span data-dev="pc">G </span>' + (isEn ? "Drop" : "丟"); db.title = isEn ? "Drop item [G]" : "丟棄道具 [G]"; } } catch (e) {}
       try { refreshMapPickerUI(); } catch (e) {}
       try { applyQuality(); } catch (e) {}
 
@@ -2443,7 +2476,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         ? "Room Members"
         : "房間成員";
       document.getElementById("uiLabelPlayerCode").textContent = isEn ? "Callsign:" : "代號:";
-      document.getElementById("uiLabelSpawnKiller").textContent = isEn ? "🔪 Fugitive:" : "🔪 登場逃犯:";
+      document.getElementById("uiLabelSpawnKiller").textContent = isEn ? "Fugitive:" : "登場逃犯:";
       document.getElementById("uiLabelRoomCode").textContent = isEn ? "Room:" : "房號:";
       document.getElementById("btnCopyRoom").textContent = isEn ? "Copy Link" : "複製連結";
       document.getElementById("uiLabelDifficulty").textContent = isEn ? "Threat:" : "強度:";
@@ -3994,6 +4027,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const pt = TALENT[player.hero && player.hero.id];
       if (TAL.badge) {
         TAL.badge.textContent = player.side === "survivor" ? ((pt ? pt.icon : "") + ((player.talSrc && player.talSrc.length) ? " " + player.talSrc.map((q) => (TALENT[q.id] || {}).icon || "").join("") : "")) : "";
+        if (player.side === "survivor" && !player.isGhost && MAP.colony && typeof PYR !== "undefined" && PYR.lit) TAL.badge.textContent = (TAL.badge.textContent ? TAL.badge.textContent + " " : "") + "🔥";
         TAL.badge.style.borderColor = "transparent";
         TAL.badge.style.boxShadow = "none"; TAL.badge.style.opacity = player.talShared ? "1" : "0.7";
       }
@@ -4548,6 +4582,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (msg.type === "pos") {
         if (mpRole === "host" && running) {
           const a = actors.find((x) => x.peerId === msg.id);
+          if (a && a._dropT && a.remote === false) { a.remote = true; a._dropT = 0; a.netHist = []; a.aiStateLabel = ""; try { scOf(a).left = 0; } catch (e) {} } // 只是網路／手機暫時卡住：位置回來就把角色還給玩家，不要一直讓 AI 代打
           if (a && !(a.tpHold > performance.now())) {
             const now = performance.now();
             a.netT = { x: msg.x, z: msg.z, rot: msg.r, mv: msg.mv, run: msg.run, cr: msg.cr, ts: now }; a.ferryVis = msg.fr | 0;
@@ -4577,8 +4612,10 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           if (msg.k === "air") mpSeededRandom(msg.sd, () => triggerAirdropSupplyCrate());
           else if (msg.k === "wx") setRandomWeather(msg.w, true);
           else if (msg.k === "fx") mpPlayHeroFx(msg);
+          else if (msg.k === "bless") { const gg = actors.find((q) => q.netId === msg.g), ss = actors.find((q) => q.netId === msg.s); if (gg && ss) { try { ghostBlessFx(gg, ss); } catch (e) {} } }
           else if (msg.k === "brk") smashSpotApply(msg.t, msg.x, msg.z);
           else if (msg.k === "bike") kmApplyBikeEvent(msg);
+          else if (msg.k === "bikeok") { const bb = kmBikes[msg.b]; if (bb && bb.state !== "ridden") kmBikeRecoverApply(bb); }
           else if (msg.k === "lamp") caveSetSwitch(msg.i, !!msg.on, true);
           else if (msg.k === "crawl") { const A = { dust: [] }; for (let q = 0; q < 4; q++) caveDust(A, msg.x + (Math.random() - 0.5), msg.z + (Math.random() - 0.5), 0.6, 0.6, 0.6, 0.8); CAVE.collAnim.push({ c: { x: msg.x, z: msg.z, R: 1 }, t: 99, rocks: [], dust: A.dust, a2: true, done: false, seed: 1 }); sound.fx(180, 90, 0.5, "sawtooth", 0.2 * dynVol(msg.x, msg.z)); }
           else if (msg.k === "col") caveCollapse(msg.i, true);
@@ -4640,10 +4677,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       }
     }
     function mpSend(msg) {
-      if (mpChannel) { try { mpChannel.postMessage(msg); } catch (e) {} }
-      if (mpPR && mpNetState === "ready") {
+      if (mpPR && mpNetState === "ready") { // 已連上 Playroom 就只走它；同時再走 BroadcastChannel 只會多複製一份大封包（房主每秒 20 次）
         try { mpPR.RPC.call("mc", msg, mpPR.RPC.Mode.OTHERS); } catch (e) {}
-      }
+      } else if (mpChannel) { try { mpChannel.postMessage(msg); } catch (e) {} }
     }
     function mpLoadScript(src) {
       return new Promise((resolve, reject) => {
@@ -4672,11 +4708,11 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         let opts;
         if (mpMatchMode) {
           try { history.replaceState(null, "", location.pathname); } catch (e) {}
-          opts = { skipLobby: true, matchmaking: true, maxPlayersPerRoom: 8 };
+          opts = { skipLobby: true, matchmaking: true, maxPlayersPerRoom: 9 };
         } else {
           const room = mpRoomFor(code);
           try { history.replaceState(null, "", location.pathname + "#r=" + room); } catch (e) {}
-          opts = { skipLobby: true, roomCode: room, maxPlayersPerRoom: 8 };
+          opts = { skipLobby: true, roomCode: room, maxPlayersPerRoom: 9 };
           mpConnRoom = room;
         }
         if (MP_GAME_ID) opts.gameId = MP_GAME_ID;
@@ -4685,7 +4721,18 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), mpMatchMode ? 25000 : 15000))
         ]);
         if (mpMatchMode) {
-          try { const rc = String(PR.getRoomCode() || "").toUpperCase(); if (rc) { document.getElementById("inputRoomCode").value = rc; mpConnRoom = rc; } } catch (e) {}
+          // Playroom 配對：insertCoin 一連上就回來，但之後 1～5 秒內還會把你「換」到別人的公開房間（或系統開的新房）。
+          // 太早讀房號會讀到暫時的房間，雙方的房號對不上、互相看不到。這裡等它換完、房號穩定後才當作進房。
+          const t0 = performance.now(); let last = "", lastAt = t0;
+          const rcNow = () => { try { return String(PR.getRoomCode() || "").toUpperCase(); } catch (e) { return ""; } };
+          last = rcNow();
+          while (performance.now() - t0 < 8500) {
+            await new Promise((r) => setTimeout(r, 300));
+            const rc = rcNow(); const now = performance.now();
+            if (rc !== last) { last = rc; lastAt = now; }
+            if (now - t0 > 2500 && last && now - lastAt > 2500 && lastAt > t0) break; // 房號有換過、且已穩定 2.5 秒：換房完成
+          }
+          const rc = rcNow(); if (rc) { document.getElementById("inputRoomCode").value = rc; mpConnRoom = rc; }
         }
         PR.RPC.register("mc", async (data) => { mpHandleMessage(data); });
         mpPR = PR;
@@ -4857,7 +4904,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     function mpHostStepRemote(a, dt) {
       const t = a.netT;
       if (!t) return;
-      if (performance.now() - t.ts > 6000) { a.remote = false; if (!a.isGhost) scOf(a).left = 1; a.aiStateLabel = "玩家斷線，由 AI 接手"; return; }
+      if (performance.now() - t.ts > 10000) { a.remote = false; a._dropT = performance.now(); if (!a.isGhost) scOf(a).left = 1; a.aiStateLabel = "玩家斷線，由 AI 接手"; return; } // 10 秒沒收到位置才暫時交給 AI；對方的封包一恢復就會接回來（見 pos 處理）
       const smp = mpHistSample(a.netHist, MP_INTERP_HOST_MS) || { x: t.x, z: t.z, r: t.rot };
       const dx = smp.x - a.x, dz = smp.z - a.z, d = Math.hypot(dx, dz);
       if (d > 8) { a.x = smp.x; a.z = smp.z; } else { const k = Math.min(1, dt * 30); a.x += dx * k; a.z += dz * k; }
@@ -4870,7 +4917,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (a.side === "survivor" && !a.caught && !a.isGhost) {
         for (const bc of radioBeacons) {
           if (bc.completed) continue;
-          if (Math.hypot(a.x - bc.x, a.z - bc.z) <= 3.6) {
+          if (Math.hypot(a.x - bc.x, a.z - bc.z) <= 5.0) { // 連線玩家：房主端的座標會落後一點（網路＋插值），範圍放寬以免明明站在裡面卻不算
             bc.signalT = 0.6;
             bc.progress = Math.min(bc.maxProgress, bc.progress + dt);
             if (bc.progress >= bc.maxProgress) completeRadioBeaconCalibration(bc, a);
@@ -4886,11 +4933,12 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         a.cloakTimer = e.cl; a.flyTimer = e.fl; a.sodaTimer = e.sd; a.skateTimer = e.sk; a.boardMode = !!e.bm && e.sk > 0; if (!a.isPlayer) a.ferryVis = e.fr | 0; a.dollWardTimer = e.bw;
         a.towerBoostTimer = e.tb || 0; a.acuTimer = e.ac || 0; a.treeMimicTimer = e.tm; a.animalMimicTimer = e.am; a.mimicAnimalKind = e.ak || null;
       }
-      if (e.hg !== undefined && e.hg !== a._lastHg) {
-        a._lastHg = e.hg;
+      if (e.hg !== undefined) {
         const cur = a.hidingInGrave ? graveSites.indexOf(a.hidingInGrave) : -1;
-        if (e.hg >= 0 && cur !== e.hg && graveSites[e.hg]) { if (cur >= 0) exitGraveHiding(a, false); enterGraveHiding(a, graveSites[e.hg]); }
-        else if (e.hg < 0 && cur >= 0) exitGraveHiding(a, a === player);
+        if (cur !== e.hg) { // 每次快照都核對，沒對上就重試（以前只試一次，失敗就永遠躺在地上）
+          if (e.hg >= 0 && graveSites[e.hg]) { if (cur >= 0) exitGraveHiding(a, false); const gs = graveSites[e.hg]; for (const sl of gs.slots) if (sl.occupant && sl.occupant !== a && !sl.occupant.hidingInGrave) sl.occupant = null; enterGraveHiding(a, gs); }
+          else if (e.hg < 0 && cur >= 0) exitGraveHiding(a, a === player);
+        }
       }
       if (a === player && e.inv && e.inv.join() !== a.inventory.join()) { a.inventory = e.inv.slice(); refreshInventoryHud(); }
       a.slowT = e.sl || 0; a.slowK = e.slk || 1; if (e.pl) { a.pullX = e.pl[0]; a.pullZ = e.pl[1]; a.pullT = e.pl[2]; } else a.pullT = 0;
@@ -4962,7 +5010,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (e) {
           if (isRideMap() && e.bk !== undefined) kmClientBikeSync(player, e.bk);
           mpApplyStates(player, e);
-          if (!player.isGhost && Math.hypot(e.x - player.x, e.z - player.z) > 14) { player.x = e.x; player.z = e.z; }
+          if (!player.isGhost) { const dd = Math.hypot(e.x - player.x, e.z - player.z); if ((e.tp && dd > 1.5) || dd > 70) { player.x = e.x; player.z = e.z; } } // 只有主機明確傳送（tp 旗標）才拉回；主機卡頓造成的落差不再把你拉回去
         }
       }
     }
@@ -4975,7 +5023,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         mpSnapN++;
         const arr = actors.filter((a) => a.netId !== undefined).map((a) => ({
           i: a.netId, x: +a.x.toFixed(2), z: +a.z.toFixed(2), r: +a.rotY.toFixed(2),
-          mv: a.isMoving ? 1 : 0, run: a.isRunning ? 1 : 0, cr: a.isCrouching ? 1 : 0,
+          mv: a.isMoving ? 1 : 0, run: a.isRunning ? 1 : 0, cr: a.isCrouching ? 1 : 0, ...((a.tpHold || 0) > performance.now() ? { tp: 1 } : {}),
           cg: a.caught ? 1 : 0, gh: a.isGhost ? 1 : 0, ...(a.boarded ? { bd: 1 } : {}), ...(a.climbing ? { cm: +a.climbT.toFixed(2) } : {}), dn: +(a.downedTimer || 0).toFixed(1),
           inj: a.injuredCount || 0, st: +(a.stunTimer || 0).toFixed(1), sh: a.shield || 0, rc: a.rescueCount || 0, tr: +(a.trappedTimer || 0).toFixed(1),
           ...(a.guardUsed ? { gu: 1 } : {}), ...(a.soulTaken ? { gx: 1 } : {}), ...(a.blessed ? { bl: 1 } : {}), ...(a.blessedEver ? { be: 1 } : {}), ...((a.vanishT || 0) > 0 ? { vn: 1 } : {}),
@@ -6873,7 +6921,13 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (isFlying) { const fl = Math.sin(performance.now() * 0.03) * 0.55; rig.rotorBlade.children.forEach((w, i) => { w.rotation.z = (i === 0 ? 1 : -1) * (-0.25 + fl); }); }
 
       const isSkating = (a.skateTimer || 0) > 0 && !a.caught && !a.isGhost;
-      rig.skateMesh.visible = isSkating; if (isSkating) { const bm = !!a.boardMode; rig.skateMesh.scale.set(bm ? 1.1 : 1, 1, bm ? 1.7 : 1); rig.skateMesh.material.color.setHex(bm ? 0xf97316 : 0x0284c7); rig.skateMesh.material.emissive.setHex(bm ? 0x9a3412 : 0x0369a1); }
+      rig.skateMesh.visible = isSkating; if (isSkating) { const bm = !!a.boardMode; rig.skateMesh.scale.set(bm ? 1.1 : 1, 1, bm ? 1.7 : 1); rig.skateMesh.material.color.setHex(bm ? 0xf97316 : 0x0284c7); rig.skateMesh.material.emissive.setHex(bm ? 0x9a3412 : 0x0369a1);
+        if (MAP.polar && POLAR.hills) { // 雪山坡上：滑雪板貼著坡面（依前後端雪面高度抬高並俯仰），不再被山吃進去
+          const gh = (x, z) => { let m = 0; for (const h of POLAR.hills) m = Math.max(m, polarHillH(h, x, z)); return m; };
+          const ry = rig.root.rotation.y, fx = Math.sin(ry) * 0.75 * (bm ? 1.7 : 1), fz = Math.cos(ry) * 0.75 * (bm ? 1.7 : 1), hc = gh(a.x, a.z), hf = gh(a.x + fx, a.z + fz), hb = gh(a.x - fx, a.z - fz);
+          const lift = Math.max(0, Math.max(hf, hb) - hc) + 0.04, pit = -Math.atan2(hf - hb, 2 * Math.hypot(fx, fz));
+          rig.skateMesh.position.y += (0.09 + lift - rig.skateMesh.position.y) * 0.5; rig.skateMesh.rotation.x += (pit - rig.skateMesh.rotation.x) * 0.5;
+        } }
       if (rig.dollWardGroup) {
         const isWardActive = (a.dollWardTimer || 0) > 0;
         rig.dollWardGroup.visible = isWardActive;
@@ -6941,7 +6995,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         targetState = rig.actionType || "use_item";
       } else if (a.isMoving) {
         if (a.isCrouching && a.side === "survivor") targetState = "sneak";
-        else if ((a.injuredCount || 0) > 0 && a.side === "survivor") targetState = "limp_walk";
         else if (a.isRunning && isChasedByKiller && a.side === "survivor") targetState = "panic_sprint";
         else if (a.isRunning) targetState = "run";
         else targetState = "walk";
@@ -7235,6 +7288,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
       rig.root.position.y = lerp(rig.root.position.y, rootY);
       rig.hip.position.y = lerp(rig.hip.position.y, hipY);
+      if (targetState === "zip_hang") rig.root.position.y = rootY; // 吊在繩上：高度直接貼繩，不做平滑（平滑會讓角色相對吊環上下抖）
       rig.root.rotation.x = lerp(rig.root.rotation.x, rootPitchX);
       rig.root.rotation.z = lerp(rig.root.rotation.z, rootRollZ);
       rig.torso.rotation.x = lerp(rig.torso.rotation.x, torsoPitch);
@@ -7453,7 +7507,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       for (let i = 0; i < segs.length; i++) {
         const lk = segs[i];
         if (archFlooded.size && (archFlooded.has(lk.a) || archFlooded.has(lk.b))) continue;
-        if (archLinkDist(lk, x, z) <= lk.w * 0.5 - clearance) return lk;
+        if (archLinkDist(lk, x, z) <= lk.w * 0.5 + (lk.type === "stones" ? 1.1 : 0) - clearance) return lk; // 石徑的踏石／淺灘畫得比通行寬度寬，兩側多放 1.1 公尺，避免看得到石頭卻走不上去的死角
       }
       return null;
     }
@@ -7462,7 +7516,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     function archVolBlocked(x, z, margin) {
       if (!archVolPts) {
         archVolPts = [];
-        for (const isl of ARCH_ISLANDS) if (isl.vol) { const w = archIslandWorld(isl, isl.vol.dx, isl.vol.dz); archVolPts.push({ x: w.x, z: w.z, r: isl.vol.r * 0.9 }); }
+        for (const isl of ARCH_ISLANDS) if (isl.vol) { const w = archIslandWorld(isl, isl.vol.dx, isl.vol.dz); archVolPts.push({ x: w.x, z: w.z, r: isl.vol.r * 1.12 }); }
       }
       for (const v of archVolPts) if (Math.hypot(x - v.x, z - v.z) < v.r + margin * 0.5) return true;
       return false;
@@ -8331,7 +8385,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       { // 失落古城有高低差（金字塔）：技能特效依出現位置的地面高度抬高，避免埋在階梯裡
         const _fxAdd = propFxGroup.add.bind(propFxGroup);
         propFxGroup.add = function (...objs) {
-          if (MAP.colony || MAP.polar) for (const o of objs) { if (o && o.position && !o.userData.__elev) { o.userData.__elev = 1; const e = getTerrainElevationAt(o.position.x, o.position.z, 0); if (e > 0.05) o.position.y += e; } }
+          if (MAP.colony || MAP.polar || isForestMap()) for (const o of objs) { if (o && o.position && !o.userData.__elev) { o.userData.__elev = 1; const e = getTerrainElevationAt(o.position.x, o.position.z, 0); if (e > 0.05) o.position.y += e; } }
           return _fxAdd(...objs);
         };
       }
@@ -9570,7 +9624,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         }
       }
       worldGroup.add(grp);
-      obstacles.push({ shape: "circle", x: pos.x, z: pos.z, r: v.r * 0.72, kind: "rock" });
+      obstacles.push({ shape: "circle", x: pos.x, z: pos.z, r: v.r * 0.98, kind: "rock" });
       return { x: pos.x, z: pos.z, r: v.r };
     }
 
@@ -9600,7 +9654,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const placed = [];
       const free = (x, z, pad, minSep) => {
         if (isNonSoilZone(x, z, pad)) return false;
-        for (const v of volcanoes) if (Math.hypot(x - v.x, z - v.z) < v.r * 0.85 + 1.2) return false;
+        for (const v of volcanoes) if (Math.hypot(x - v.x, z - v.z) < v.r * 1.12 + 1.2) return false;
         for (let i = 0; i < placed.length; i++) if (Math.hypot(placed[i].x - x, placed[i].z - z) < Math.max(minSep, placed[i].s)) return false;
         return true;
       };
@@ -10889,7 +10943,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         moss: new THREE.MeshStandardMaterial({ color: 0x3d6b3a, roughness: 0.98 }),
         bronze: new THREE.MeshStandardMaterial({ color: 0xb08d57, metalness: 0.7, roughness: 0.4 }),
         bone: new THREE.MeshStandardMaterial({ color: 0xd9d2bd, roughness: 0.9 }),
-        water: new THREE.MeshStandardMaterial({ color: 0x0f2a33, roughness: 0.25, metalness: 0.3 }),
+        water: new THREE.MeshStandardMaterial({ color: 0x0f2a33, roughness: 0.9, metalness: 0.05 }), // 粗糙度高＝手電筒／火光不會在水面打出一顆亮球
         glow: new THREE.MeshBasicMaterial({ color: 0xfb923c }),
         cloths: [0x6e2a2a, 0x7a5228, 0x2c446e, 0x2c5238, 0x4f3466, 0x7a6530].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, side: THREE.DoubleSide })),
         walls: null
@@ -11055,7 +11109,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       PY.tiers.forEach((S, k) => {
         const topH = PY.tierH * (k + 1);
         [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach((sg) => {
-          Bq(k % 2 ? M.stoneL : M.stone, S - w, topH, S - w, px + sg[0] * (w + S) / 2, topH / 2, pz + sg[1] * (w + S) / 2, 0);
+          Bq(k % 2 ? M.stoneL : M.stone, S - w + 0.006 * k, topH + 0.004 * k, S - w + 0.006 * k, px + sg[0] * (w + S) / 2, topH / 2, pz + sg[1] * (w + S) / 2, 0);
         });
         // 每層邊緣的石飾帶（貼在側面，不懸空）
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach((sd) => {
@@ -11785,7 +11839,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       };
       for (let i = 0; i < 9; i++) {
         const g = mkBat();
-        const hub = [{ x: COLONY.tower.x, z: COLONY.tower.z }, { x: 0, z: -36 }, { x: COLONY.pyr.x, z: COLONY.pyr.z }, { x: -50, z: 36 }][i % 4];
+        const hub = [{ x: COLONY.tower.x, z: COLONY.tower.z }, { x: 0, z: -36 }, { x: -50, z: 36 }, { x: 40, z: -30 }][i % 4];
         const b = { g, hx: hub.x + (Math.random() - 0.5) * 6, hz: hub.z + (Math.random() - 0.5) * 6, r: 5 + Math.random() * 9, h: 5 + Math.random() * 5, ph: Math.random() * 6.28, sp: 0.5 + Math.random() * 0.5 };
         worldGroup.add(g); colonyAnim.bats.push(b);
       }
@@ -11801,7 +11855,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         g.userData = { head };
         return g;
       };
-      const perches = [[COLONY.tower.x + 1.1, 18.8, COLONY.tower.z + 1.1], [COLONY.tower.x - 1.2, 18.8, COLONY.tower.z - 1.0], [0, 9.6, COLONY.church.z1], [-8.5, 9.2, -40], [8.5, 9.2, -33], [COLONY.pyr.x, 16.7, COLONY.pyr.z]];
+      const perches = [[COLONY.tower.x + 1.1, 18.8, COLONY.tower.z + 1.1], [COLONY.tower.x - 1.2, 18.8, COLONY.tower.z - 1.0], [0, 9.6, COLONY.church.z1], [-8.5, 9.2, -40], [8.5, 9.2, -33]];
       perches.forEach((p, i) => {
         if (i > 3 && Math.random() < 0.4) return;
         const g = mkOwl(); g.position.set(p[0], p[1], p[2]); g.rotation.y = Math.random() * 6.28; g.scale.setScalar(1.15);
@@ -11812,12 +11866,12 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
     // 古城：靜態小物件依材質＋區塊合併（減少繪製呼叫）。開局 0.3 秒記錄位置、3.5 秒時只合併「完全沒動、祖先也沒有動畫標記」的物件
     const COLMERGE = { t: -1, snap: null, done: false, cands: null };
-    function colonyMergeStart() { try { _colVc.forEach((m) => m.dispose()); _colVc.clear(); } catch (e) {} COLMERGE.t = 0; COLMERGE.snap = null; COLMERGE.done = false; COLMERGE.cands = null; }
+    function colonyMergeStart() { try { _colVc.forEach((m) => m.dispose()); _colVc.clear(); } catch (e) {} COLMERGE.t = 0; COLMERGE.snap = null; COLMERGE.ctx = null; COLMERGE.done = false; COLMERGE.cands = null; }
     // 靜態合併：同一類（型號／粗糙度／金屬度等相同、只有顏色不同）的材質，把顏色寫進頂點色後合成同一次繪製
     function colonyMatClass(mt) {
       try {
         if (!(mt.isMeshStandardMaterial || mt.isMeshLambertMaterial || mt.isMeshPhongMaterial) || mt.map || mt.normalMap || mt.bumpMap || mt.alphaMap || mt.envMap || mt.aoMap || mt.lightMap || mt.emissiveMap || mt.vertexColors || mt.opacity !== 1 || mt.transparent || (mt.emissive && mt.emissive.getHex() !== 0) || (mt.userData && Object.keys(mt.userData).length) || String(mt.customProgramCacheKey ? mt.customProgramCacheKey() : "").indexOf("ftwind") >= 0) return mt.uuid;
-        return "cls:" + [mt.type, mt.roughness, mt.metalness, mt.flatShading ? 1 : 0, mt.side, mt.fog ? 1 : 0, mt.envMapIntensity, mt.shininess, mt.specular ? mt.specular.getHex() : 0, mt.toneMapped ? 1 : 0, mt.dithering ? 1 : 0].join(",");
+        return "cls:" + [mt.type, mt.roughness, mt.metalness, mt.flatShading ? 1 : 0, mt.side, mt.fog ? 1 : 0, mt.envMapIntensity, mt.shininess, mt.specular ? mt.specular.getHex() : 0, mt.toneMapped ? 1 : 0, mt.dithering ? 1 : 0, mt.polygonOffset ? 1 : 0, mt.polygonOffsetFactor, mt.polygonOffsetUnits, mt.depthWrite ? 1 : 0, mt.depthTest ? 1 : 0].join(",");
       } catch (e) { return mt.uuid; }
     }
     const _colVc = new Map();
@@ -11861,6 +11915,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         worldGroup.updateMatrixWorld(true);
         const dyn = new Set(); const walk = (v, d) => { if (!v || d > 3) return; if (v.isObject3D) { dyn.add(v); return; } if (Array.isArray(v)) { v.forEach((q) => walk(q, d + 1)); return; } if (typeof v === "object") for (const k in v) walk(v[k], d + 1); };
         walk(colonyAnim, 0); walk(colonyBellObj, 0); walk(ALT.list, 0); walk(forestFoliageSwayList, 0); walk(kmBikes, 0); walk(FELL.list, 0); walk(FELL.anim, 0); walk(obstacles, 0); try { walk(GRAVES, 0); } catch (e) {}
+        try { walk(kmAnim, 0); walk(kmLions, 0); walk(BUNK, 0); } catch (e) {} try { walk(CAVE, 0); } catch (e) {} try { walk(POLAR, 0); } catch (e) {} try { walk(PYR, 0); } catch (e) {}
         worldGroup.traverse((q) => { if (q.userData && q.userData.beaconLight) { dyn.delete(q); walk(q.userData, 0); } });
         const cands = [];
         const rec = (o, bad) => {
@@ -11879,7 +11934,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         rec(worldGroup, false); COLMERGE.cands = cands; COLMERGE.snap = true;
       }
       if (COLMERGE.snap && COLMERGE.t > 3.5) {
-        COLMERGE.done = true; worldGroup.updateMatrixWorld(true);
+        if (!COLMERGE.ctx) { worldGroup.updateMatrixWorld(true);
         const still = COLMERGE.cands.filter((c) => { const e = c.o.matrixWorld.elements; for (let i = 0; i < 16; i++) if (Math.abs(e[i] - c.e[i]) > 1e-5) return false; return c.o.visible && c.o.parent; });
         const inv = new THREE.Matrix4().copy(worldGroup.matrixWorld).invert(), groups = new Map(), tmp = new THREE.Matrix4(), nm = new THREE.Matrix3(), v = new THREE.Vector3();
         for (const c of still) {
@@ -11888,8 +11943,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           let gr = groups.get(key); if (!gr) { gr = { mt, cs: o.castShadow, rs: o.receiveShadow, ro: o.renderOrder, items: [], idx: !!g.index }; groups.set(key, gr); }
           gr.items.push(o);
         }
-        let merged = 0, made = 0;
-        groups.forEach((gr) => {
+        COLMERGE.ctx = { inv, tmp, nm, v, q: Array.from(groups.values()), merged: 0, made: 0, still: still.length }; }
+        const X = COLMERGE.ctx, inv = X.inv, tmp = X.tmp, nm = X.nm, v = X.v; let nDo = 0; const tS = performance.now(); // 分批合併：每幀最多 8 組／約 4ms，避免開局瞬間卡一下
+        while (X.q.length && nDo < 8 && (nDo < 1 || performance.now() - tS < 4)) { nDo++; const gr0 = X.q.shift(); ((gr) => {
           if (gr.items.length < 2) return;
           const mixed = gr.items.some((o) => o.material !== gr.items[0].material);
           if (mixed) { gr.mt = colonyVcMat(gr.items[0].material); }
@@ -11912,9 +11968,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           const G = new THREE.BufferGeometry(); G.setAttribute("position", new THREE.BufferAttribute(pos, 3)); G.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); G.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); if (col) G.setAttribute("color", new THREE.BufferAttribute(col, 3)); if (idx) G.setIndex(new THREE.BufferAttribute(idx, 1));
           G.computeBoundingSphere();
           const M = new THREE.Mesh(G, gr.mt); M.castShadow = gr.cs; M.receiveShadow = gr.rs; M.renderOrder = gr.ro; M.userData.noMerge = true; worldGroup.add(M);
-          gr.items.forEach((o) => { if (o.parent) o.parent.remove(o); try { o.geometry.dispose(); } catch (e) {} }); merged += gr.items.length; made++;
-        });
-        COLMERGE.stat = { merged, made, cands: COLMERGE.cands.length, still: still.length };
+          gr.items.forEach((o) => { if (o.parent) o.parent.remove(o); try { o.geometry.dispose(); } catch (e) {} }); X.merged += gr.items.length; X.made++;
+        })(gr0); }
+        if (!X.q.length) { COLMERGE.done = true; COLMERGE.stat = { merged: X.merged, made: X.made, cands: COLMERGE.cands.length, still: X.still }; COLMERGE.ctx = null; }
       }
     }
     function updateColonyLife(dt, nowSec) {
@@ -12748,13 +12804,13 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (!a || !q || q.used || a.caught || a.isGhost || a.side !== "survivor") return false;
       polarSnowmanVacate(q, false);
       a.x = q.x; a.z = q.z; a.treeMimicTimer = 9999; a.mimicAnimalKind = "snowman"; a.snowAge = 0; a.isCrouching = false; a.navPath = null;
-      if (a.isPlayer) { pointerTarget = null; const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "⛄ You're a snowman! Move slowly, stay away from the fugitive. Touch = down. [F] to leave." : "⛄ 你變成小雪人了！可慢速移動；被逃犯碰到會倒地，按 [F] 起身。"; }
+      if (a.isPlayer) pointerTarget = null;
       return true;
     }
     function polarSnowmanLeave(a) {
       if (!a || (a.treeMimicTimer || 0) <= 0 || a.mimicAnimalKind !== "snowman") return false;
       a.treeMimicTimer = 0; a.mimicAnimalKind = null; spawnGlowRingPulse(a.x, a.z, 0xe0f2fe, 2.4, 0.45);
-      if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "⛄ You left the snowman." : "⛄ 已從雪人裡起身。"; }
+      // （提示文字已移除：已有按鍵／圖示／光圈）
       return true;
     }
     function polarSnowmanInteract(a) {
@@ -12768,7 +12824,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (a) { a.skateTimer = 20; a.boardMode = true; }
       try { spawnGlowRingPulse(b.x, b.z, 0x67e8f9, 3.2, 0.7); } catch (e) {}
       if (player && Math.hypot(b.x - player.x, b.z - player.z) < 30) sound.boardPick();
-      if (a && a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "🏂 Snowboard! +50% speed for 20s, no stamina used." : "🏂 撿到單板滑雪板！20 秒內移速 +50%，不耗體力。"; }
+      // （提示文字已移除：已有按鍵／圖示／光圈）
       if (!fromNet && mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "brd", i: b.i, n: a ? a.netId : -1 });
     }
     function polarApplyBoardEvent(msg) { const b = POLAR.boards[msg.i]; if (!b) return; polarBoardTake(b, actors.find((x) => x.netId === msg.n), true); }
@@ -13347,6 +13403,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           if (forestHazardOrHill(x, z, 4) || keep.some(([kx, kz, kr]) => Math.hypot(kx - x, kz - z) < kr)) continue;
           if (obstacles.some((o) => obsDist(o, x, z) < 4.2)) continue;
           const fx = 0, fz = 1; // 洞口一律朝南＝朝向遊戲鏡頭（玩家看得到洞口）
+          if ([2, 3.5, 5, 6.5, 8].some((d) => [-2.5, 0, 2.5].some((sx) => obstacles.some((q) => obsDist(q, x + sx, z + d) < 2.6)))) continue; // 洞口前方一定要空，不可有樹
           if (isWorldPointBlocked(x + fx * 3, z + fz * 3, 0.6) || obstacles.some((o) => obsDist(o, x + fx * 3, z + fz * 3) < 1.2)) continue;
           best = { x, z, fx, fz };
         }
@@ -13367,7 +13424,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           try { mergeStaticMeshes(g); } catch (e) {}
         }
         const ic = new THREE.Sprite(new THREE.SpriteMaterial({ map: (BUNK.icon = BUNK.icon || bunkIconTex()), transparent: true, opacity: 0.4, depthWrite: false })); ic.scale.set(1.2, 1.2, 1); ic.position.set(0, 4.2, 2.0); g.add(ic);
-        const rg = new THREE.RingGeometry(1.0, 1.12, 40, 1); rg.rotateX(-Math.PI / 2); const ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xbff5de, transparent: true, opacity: 0.18, depthWrite: false })); ring.position.set(0, 0.1, 3.0); g.add(ring);
+        const rg = new THREE.RingGeometry(1.0, 1.12, 40, 1); rg.rotateX(-Math.PI / 2); const ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: 0xbff5de, transparent: true, opacity: 0.18, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -30, polygonOffsetUnits: -30 })); ring.position.set(0, 0.3, 3.0); ring.renderOrder = 3; g.add(ring);
         obstacles.push({ shape: "circle", x: best.x - best.fx * 0.4, z: best.z - best.fz * 0.4, r: 2.4, kind: "rock" });
         FCAVE.list.push({ idx, pid: pair[idx], x: best.x, z: best.z, fx: best.fx, fz: best.fz, icon: ic, ring, ph: idx * 1.3 });
       });
@@ -13549,7 +13606,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const v = Math.max(0.4, dynVol(P.x, P.z));
       sound.fx(110, 55, 1.1, "sawtooth", 0.5 * v); sound.fx(260, 980, 0.8, "triangle", 0.28 * v); sound.fx(196, 170, 1.6, "sine", 0.4 * v);
       for (let q = 0; q < 6; q++) setTimeout(() => { try { sound.fx(1800 + Math.random() * 1400, 900, 0.05, "square", 0.07 * v); } catch (e) {} }, 250 + q * 140 + Math.random() * 60);
-      const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = isEn ? "🔥 Mystic Blessing awakened: survivors +5% speed" : "🔥 啟動神秘的祝福：倖存者移速 +5%";
+      // （提示文字已移除：已有按鍵／圖示／光圈）
       // 神秘的祝福：每位倖存者身上各升起一圈金光，配上上行的和弦
       let bi = 0; for (const a of actors) if (a.side === "survivor" && !a.isGhost) { const d = bi++ * 130; setTimeout(() => { try { spawnGlowRingPulse(a.x, a.z, 0xfde68a, 3.0, 0.8); } catch (e) {} }, 450 + d); }
       [523, 659, 784, 1047].forEach((f0, q) => setTimeout(() => { try { sound.fx(f0, f0 * 1.01, 0.55, "sine", 0.22 * v); sound.fx(f0 * 2, f0 * 2, 0.35, "triangle", 0.07 * v); } catch (e) {} }, 500 + q * 140));
@@ -14261,7 +14318,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           const mm = new THREE.Mesh(gg, new THREE.MeshStandardMaterial({ map: tex, color, roughness: 1, polygonOffset: true, polygonOffsetFactor: -(y * 40), polygonOffsetUnits: -(y * 40) })); mm.receiveShadow = true; worldGroup.add(mm);
         };
         strip(-9.5, -2, sandTex, 0.015, 0xffffff); strip(-2.4, 0.9, wetTex, 0.03, 0xdddddd);
-        const seaMat = new THREE.MeshStandardMaterial({ color: 0x0b2a36, roughness: 0.28, metalness: 0.35 });
+        const seaMat = new THREE.MeshStandardMaterial({ color: 0x0b2a36, roughness: 0.9, metalness: 0.05 });
         const sea = new THREE.Mesh(new THREE.PlaneGeometry(520, 150), seaMat); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.06, 118); worldGroup.add(sea);
         // 浪線：沿海岸的白色泡沫帶，來回推近退遠
         for (let i = 0; i < 3; i++) {
@@ -14292,20 +14349,24 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         }
         const wp = []; const quadW = (cx, cz, ux, uz, len, wid) => { const nx = -uz, nz = ux, hl = len / 2, hw = wid / 2; wp.push(cx - ux * hl - nx * hw, cz - uz * hl - nz * hw, cx - ux * hl + nx * hw, cz - uz * hl + nz * hw, cx + ux * hl - nx * hw, cz + uz * hl - nz * hw, cx + ux * hl + nx * hw, cz + uz * hl + nz * hw); };
         const tanAt = (r, x, z) => { let bd = 1e9, bt = [1, 0]; for (let i = 0; i < r.pts.length - 1; i++) { const sg = segAt(r, i), dx = sg.bx - sg.ax, dz = sg.bz - sg.az, L2 = dx * dx + dz * dz; let t = ((x - sg.ax) * dx + (z - sg.az) * dz) / L2; t = Math.max(0, Math.min(1, t)); const d = Math.hypot(x - sg.ax - dx * t, z - sg.az - dz * t); if (d < bd) { bd = d; const L = Math.sqrt(L2); bt = [dx / L, dz / L]; } } return { d: bd, t: bt }; };
+        const xwAll = [];
         for (const j of J) for (const r of j.rs) {
-          if (r.w < 4.4) continue;
+          continue; // 偏鄉小鎮：所有斑馬線拿掉（使用者要求）
+          if (r.w < 5.2 || Math.max(...j.rs.map((q) => q.w)) < 6) continue;
           const tg = tanAt(r, j.x, j.z); if (tg.d > r.w / 2 + 0.8) continue;
           // 這條路在路口的每個方向（穿過：前後兩側；止於路口：只有來的那一側）
           const others = j.rs.filter((q) => q !== r), ow = Math.max(...others.map((q) => q.w / 2 + 0.3 + (q.sw || 0) * 0.4)) + 1.9;
           for (const sg of [1, -1]) {
-            const ux = tg.t[0] * sg, uz = tg.t[1] * sg, cx = j.x + ux * ow, cz = j.z + uz * ow;
+            let ux = tg.t[0] * sg, uz = tg.t[1] * sg, cx = j.x + ux * ow, cz = j.z + uz * ow;
+            { let bd = 1e9, bp = null; for (let i = 0; i < r.pts.length - 1; i++) { const s2 = segAt(r, i), dx = s2.bx - s2.ax, dz = s2.bz - s2.az, L2 = dx * dx + dz * dz; let t = ((cx - s2.ax) * dx + (cz - s2.az) * dz) / L2; t = Math.max(0, Math.min(1, t)); const qx = s2.ax + dx * t, qz = s2.az + dz * t, d = Math.hypot(cx - qx, cz - qz); if (d < bd) { bd = d; const L = Math.sqrt(L2); let tx = dx / L, tz = dz / L; if (tx * ux + tz * uz < 0) { tx = -tx; tz = -tz; } bp = [qx, qz, tx, tz]; } } if (bp) { cx = bp[0]; cz = bp[1]; ux = bp[2]; uz = bp[3]; } } // 斑馬線貼齊道路中線（彎道也置中、和路方向垂直）
             const aw = (x, z) => kmRoadDist(x, z); const probe = aw(j.x + ux * (ow + 4.5), j.z + uz * (ow + 4.5)); if (probe.d > r.w / 2 + 0.6 || (kmRoadDist(cx, cz).d > r.w / 2 + 0.6)) continue; // 這側沒有路（路在此止住）
+            if (xwAll.some((q) => q[2] !== j && Math.hypot(q[0] - cx, q[1] - cz) < 13)) continue; xwAll.push([cx, cz, j]); // 同一處不重複畫
             const nx = -uz, nz = ux, nStripe = Math.max(3, Math.floor((r.w - 0.8) / 0.9));
             xwZones.push({ r, x: cx, z: cz, rad: 2.15 }); xwZones.push({ r, x: j.x + ux * (ow + 2.2), z: j.z + uz * (ow + 2.2), rad: 1.1 });
             for (let k = 0; k < nStripe; k++) { const o = (k - (nStripe - 1) / 2) * 0.9; quadW(cx + nx * o, cz + nz * o, ux, uz, 2.4, 0.45); }
             // 停止線：在斑馬線外側（遠離路口）、只畫駛向路口那側的車道（靠右行駛 → 面向路口時的右手邊）
             const sx = j.x + ux * (ow + 2.2), sz = j.z + uz * (ow + 2.2); // 右手邊 = -n
-            quadW(sx - nx * (r.w / 4 + 0.15), sz - nz * (r.w / 4 + 0.15), nx, nz, r.w / 2 - 0.8, 0.3); // 停止線不碰中線
+            // （停止線已拿掉：短白條散在路口很凌亂，只留整齊的斑馬線）
           }
         }
         if (wp.length) { const pos = [], idx = []; for (let q = 0; q < wp.length / 8; q++) { const o = pos.length / 3; for (let v = 0; v < 4; v++) pos.push(wp[q * 8 + v * 2], 0.074, wp[q * 8 + v * 2 + 1]); idx.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); }
@@ -14348,8 +14409,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           // 人行道只在別條路的車道上斷開（斑馬線處）；遇到更寬的路的人行道帶就併入，不重疊、不留縫
           const dTo = (o, x, z, noCap) => { let bd = 1e9; for (let k = 0; k < o.pts.length - 1; k++) { const a = o.pts[k], b = o.pts[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz; let t0 = L2 ? ((x - a[0]) * dx + (z - a[1]) * dz) / L2 : 0; if (noCap && ((k === 0 && t0 < 0) || (k === o.pts.length - 2 && t0 > 1))) continue; const t = Math.max(0, Math.min(1, t0)); bd = Math.min(bd, Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t)); } return bd; };
           const swBlock = (x, z) => { for (const o of KM_ROADS) { if (o === r) continue; const d = dTo(o, x, z); if (d < o.w / 2 + 0.05) return true; if (o.sw && (o.w > r.w || (o.w === r.w && KM_ROADS.indexOf(o) < KM_ROADS.indexOf(r))) && dTo(o, x, z, true) < o.w / 2 + 0.3 + o.sw + 0.05) return true; } return false; };
-          const boxes = obs.filter((o) => o.shape === "box" && /^km_(house|wall|bld|shed|tower|shrine|prop)$/.test(o.kind));
-          const hit = (x, z) => { for (const o of boxes) { const dx = x - o.x, dz = z - o.z, c = Math.cos(o.rotY || 0), sn = Math.sin(o.rotY || 0), lx = dx * c - dz * sn, lz = dx * sn + dz * c; if (Math.abs(lx) < o.hx + 0.4 && Math.abs(lz) < o.hz + 0.4) return true; } return kmInStone(x, z, -0.04); };
+          const boxes = obs.filter((o) => o.shape === "box" && /^km_(house|bld|shed|tower|shrine)$/.test(o.kind)); // 圍牆、雜物不再切斷人行道（人行道要連續）
+          const hit = (x, z) => { for (const o of boxes) { const dx = x - o.x, dz = z - o.z, c = Math.cos(o.rotY || 0), sn = Math.sin(o.rotY || 0), lx = dx * c - dz * sn, lz = dx * sn + dz * c; if (Math.abs(lx) < o.hx + 0.05 && Math.abs(lz) < o.hz + 0.05) return true; } return kmInStone(x, z, -0.04); };
           const smp = kmRoadRibbon(r, 0.4), oi = r.w / 2 + 0.3, oo = oi + SW, om = (oi + oo) / 2;
           for (let i = 0; i < smp.length - 1; i++) {
             const a = smp[i], b = smp[i + 1];
@@ -14691,7 +14752,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
       // ===== 現代城鎮（東區）：樓房、騎樓小店、鐵皮屋 =====
       const modernList = [
-        [46, -9, 0, 10, 9, 3, "tileW", true], [60, -9, 0, 12, 9, 4, "concA", true], [75, -10, 0, 10, 8, 2, "tileG", true], [88, -9, 0, 11, 9, 3, "tileP", true],
+        [46, -9, 0, 10, 9, 3, "tileW", true], [60, -9, 0, 12, 9, 4, "concA", true], [75, -10, 0, 10, 8, 2, "tileG", true], 
         [50, -26, 0, 9, 8, 2, "concB", true], [66, -27, 0, 12, 9, 3, "tileW", false], [84, -27, 0, 10, 9, 2, "concA", true],
       ];
       modernList.forEach((m, i) => { const sg = KM_SIGNS.slice((i * 2) % 6, (i * 2) % 6 + 3); kmModernBuilding(ctx, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7] ? sg : null, i % 2 === 0); rects.push({ x0: m[0] - m[3] / 2 - 1, x1: m[0] + m[3] / 2 + 1, z0: m[1] - m[4] / 2 - 1, z1: m[1] + m[4] / 2 + 1 }); });
@@ -14748,7 +14809,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         const sh = new THREE.Shape(), N = 64, pts = [];
         for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2, f = 1 + 0.08 * Math.sin(a * 3 + 1) + 0.05 * Math.sin(a * 5); const x = Math.cos(a) * KM_LAKE.rx * f, z = Math.sin(a) * KM_LAKE.rz * f; pts.push([x, z]); if (i === 0) sh.moveTo(x, -z); else sh.lineTo(x, -z); }
         const lg = new THREE.ShapeGeometry(sh); lg.rotateX(-Math.PI / 2);
-        const lm = new THREE.Mesh(lg, new THREE.MeshStandardMaterial({ color: 0x10303a, roughness: 0.15, metalness: 0.5, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); lm.position.set(KM_LAKE.x, 0.05, KM_LAKE.z); worldGroup.add(lm);
+        const lm = new THREE.Mesh(lg, new THREE.MeshStandardMaterial({ color: 0x10303a, roughness: 0.9, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); lm.position.set(KM_LAKE.x, 0.05, KM_LAKE.z); worldGroup.add(lm);
         for (let i = 0; i < N; i += 1) { const a = pts[i], b = pts[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); B(M.granite, L + 0.3, 0.55, 1.0, KM_LAKE.x + (a[0] + b[0]) / 2 * 1.04, 0.22, KM_LAKE.z + (a[1] + b[1]) / 2 * 1.04, Math.atan2(b[0] - a[0], b[1] - a[1]) + Math.PI / 2, 2); col(KM_LAKE.x + (a[0] + b[0]) / 2 * 1.04, KM_LAKE.z + (a[1] + b[1]) / 2 * 1.04, (L + 0.3) / 2, 0.5, Math.atan2(b[0] - a[0], b[1] - a[1]) + Math.PI / 2, "km_wall"); }
         const rt = kmReedTexture(), rm = new THREE.MeshStandardMaterial({ map: rt, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1 });
         const rg = new THREE.PlaneGeometry(1.5, 2.0); rg.translate(0, 1.0, 0);
@@ -14936,7 +14997,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         for (let x = -90; x <= 90; x += 3) for (let z = -86; z <= kmCoastZ(x) - 9; z += 3) {
           if (!kinmenInside(x, z, 6) || kmInLake(x, z, 8) || kmOnRoad(x, z) || !freeSpot(x, z, 5)) continue;
           if (isWorldPointBlocked(x, z, 4.2) || isWorldPointBlocked(x, z + 3.0, 1.0)) continue;
-          let bad = false; for (const [du, dv] of [[-3.4, -1.9], [3.4, -1.9], [-3.4, 3.6], [3.4, 3.6], [0, 3.0], [0, 0], [-3.4, 0.5], [3.4, 0.5]]) { if (kmSwNeed(x + du, z + dv, 1.0) > 0) { bad = true; break; } }
+          let bad = false; for (const [du, dv] of [[-3.4, -1.9], [3.4, -1.9], [-3.4, 3.6], [3.4, 3.6], [0, 3.0], [0, 0], [-3.4, 0.5], [3.4, 0.5]]) { if (kmSwNeed(x + du, z + dv, 2.4) > 0) { bad = true; break; } }
           if (bad) continue;
           const rd = kmRoadDist(x, z); if (rd.d < rd.w * 0.5 + 6.5) continue;
           if (wreck && Math.hypot(x - wreck.x, z - wreck.z) < 16) continue;
@@ -15116,17 +15177,18 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       }
     }
     function archBuildTrucks(ctx) {
-      const { worldGroup } = ctx; kmBikes = [];
+      const { worldGroup, obstacles } = ctx; kmBikes = [];
       const wantIsl = ["central", "kauai", "maui", "hawaii"];
       const gps = (MAP.beaconZones || []);
       wantIsl.forEach((id, i) => {
         const isl = archIslandById(id); if (!isl) return;
         let spot = null;
-        for (let t = 0; t < 400 && !spot; t++) {
-          const ang = Math.random() * Math.PI * 2, f = 0.25 + Math.random() * 0.55;
+        for (let t = 0; t < 1200 && !spot; t++) {
+          const ang = Math.random() * Math.PI * 2, f = 0.2 + Math.random() * 0.65;
           const q = archIslandWorld(isl, Math.cos(ang) * f * isl.rx, Math.sin(ang) * f * isl.rz);
           if (archIslandDepth(isl, q.x, q.z) < 6 || archSurfaceHeight(q.x, q.z) > 0.01) continue;
           if (isWorldPointBlocked(q.x, q.z, 3.0) || isNonSoilZone(q.x, q.z, 1.5)) continue;
+          if (obstacles && obstacles.some((o) => obsDist(o, q.x, q.z) < (t < 700 ? 3.6 : 2.6))) continue; // 車不可生在石頭／樹／建物裡
           if (MAP.wreck && Math.hypot(q.x - MAP.wreck.x, q.z - MAP.wreck.z) < 12) continue;
           if (MAP.crashSpots && MAP.crashSpots.some((c) => Math.hypot(c.x - q.x, c.z - q.z) < 6)) continue;
           if (isl.vol) { const w = archIslandWorld(isl, isl.vol.dx, isl.vol.dz); if (Math.hypot(q.x - w.x, q.z - w.z) < isl.vol.r * 1.5) continue; }
@@ -15274,7 +15336,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       });
     }
     function kmBikeAtMount(a) {
-      let best = null, bd = (kmBikes[0] && kmBikes[0].kind === "horse") ? HORSE.mountR : (kmBikes[0] && kmBikes[0].kind === "truck") ? ARCH_TRUCK.mountR : KM_BIKE.mountR;
+      let best = null, bd = (kmBikes[0] && kmBikes[0].kind === "horse") ? HORSE.mountR : (kmBikes[0] && kmBikes[0].kind === "truck") ? ARCH_TRUCK.mountR : KM_BIKE.mountR; if (a && a.remote) bd += 1.6; // 連線玩家的座標在房主端略有延遲，上車範圍放寬
       for (const b of kmBikes) { if (b.state !== "parked" || b.fuel < 1) continue; if (b.kind === "horse" && (a.side !== "survivor" || b.rest > 0)) continue; const d = Math.hypot(b.x - a.x, b.z - a.z); if (d < bd) { bd = d; best = b; } }
       return best;
     }
@@ -15320,8 +15382,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (b.grp.parent) b.grp.parent.remove(b.grp);
       const wg = worldGroup; wg.add(b.grp);
       b.x = a ? a.x : b.x; b.z = a ? a.z : b.z; b.rot = a ? a.rotY : b.rot;
-      b.grp.position.set(b.x, MAP.colony ? getTerrainElevationAt(b.x, b.z) : 0, b.z); b.grp.rotation.set(0, b.rot, 0);
-      if (dead) { if (b.kind !== "truck") { b.grp.rotation.z = 1.35; b.grp.position.y = 0.22; } b.state = "dead"; } else b.state = "parked";
+      b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0), b.z); b.grp.rotation.set(0, b.rot, 0);
+      if (dead) { if (b.kind !== "truck") { b.grp.rotation.z = 1.35; b.grp.position.y = 0.22 + getTerrainElevationAt(b.x, b.z, 0); } b.state = "dead"; } else b.state = "parked";
       b.rider = null; if (a) a.bikeIdx = -1;
     }
     function kmBikeMount(a, b, silent) {
@@ -15356,18 +15418,18 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (isWorldPointBlocked(x, z, 1.2)) continue;
         if (MAP.islands) { const I = ARCH_ISLANDS[archIslandIndexAt(x, z)]; if (!I || archIslandDepth(I, x, z) < 1.8) continue; }
         if (MAP.colony && getTerrainElevationAt(x, z) > 0.05) continue;
-        b.x = x; b.z = z; b.grp.position.set(x, MAP.colony ? getTerrainElevationAt(x, z) : 0, z); return;
+        b.x = x; b.z = z; b.grp.position.set(x, getTerrainElevationAt(x, z, 0), z); return;
       }
     }
     function kmBikeDismount(a, why) {
       if (!a || a.bikeIdx === undefined || a.bikeIdx < 0) return;
       const b = kmBikes[a.bikeIdx]; if (!b) { a.bikeIdx = -1; return; }
       const isH = b.kind === "horse", dead = !isH && b.fuel <= 0.05;
-      if (isH && (why === "fuel" || b.fuel <= 0.05)) { b.rest = HORSE.restSec; b.fuel = HORSE.rideSec; if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? `${b.species === "llama" ? "🦙 The llama" : "🐎 The horse"} is out of breath — it needs 20s to rest.` : `${b.species === "llama" ? "🦙 羊駝" : "🐎 馬"}喘不過氣了，要歇 20 秒才能再騎。`; } }
+      if (isH && (why === "fuel" || b.fuel <= 0.05)) { b.rest = HORSE.restSec; b.fuel = HORSE.rideSec; if (false) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? `${b.species === "llama" ? "🦙 The llama" : "🐎 The horse"} is out of breath — it needs 20s to rest.` : `${b.species === "llama" ? "🦙 羊駝" : "🐎 馬"}喘不過氣了，要歇 20 秒才能再騎。`; } }
       kmDetachBikeVisual(a, b, dead);
       if (why === "hit") kmHitParkOffset(a, b);
       if (isH) colonyParkLlama(b);
-      if (dead) { if (player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? (b.kind === "truck" ? (b.sub === "cart" ? "⛽ Out of fuel! The cart has stopped — you're on foot." : "⛽ Out of fuel! The truck is dead — you're on foot.") : "⛽ Out of fuel! The bike is dead — you're on foot.") : (b.kind === "truck" ? (b.sub === "cart" ? "⛽ 沒油了！礦車停下，只能下車步行。" : (b.sub === "cart" ? "⛽ 沒油了！礦車停下，只能下車步行。" : "⛽ 沒油了！小貨車熄火，只能下車步行。")) : "⛽ 沒油了！摩托車熄火報廢，只能下車步行。"); } }
+      if (dead) { if (player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); if (false) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? (b.kind === "truck" ? (b.sub === "cart" ? "⛽ Out of fuel! The cart has stopped — you're on foot." : "⛽ Out of fuel! The truck is dead — you're on foot.") : "⛽ Out of fuel! The bike is dead — you're on foot.") : (b.kind === "truck" ? (b.sub === "cart" ? "⛽ 沒油了！礦車停下，只能下車步行。" : (b.sub === "cart" ? "⛽ 沒油了！礦車停下，只能下車步行。" : "⛽ 沒油了！小貨車熄火，只能下車步行。")) : "⛽ 沒油了！摩托車熄火報廢，只能下車步行。"); } }
       if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bike", n: a.netId, b: b.i, on: 0, dead: dead ? 1 : 0, rest: (isH && b.rest > 0) ? 1 : 0, x: +a.x.toFixed(2), z: +a.z.toFixed(2), r: +a.rotY.toFixed(2), bx: +b.x.toFixed(2), bz: +b.z.toFixed(2) });
     }
     function kmBikeSpeed(a) {
@@ -15384,8 +15446,39 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (MAP.colony && b.kind === "horse" && getTerrainElevationAt(a.x, a.z) > 0.3) { if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "Can't ride on the stairs — step onto flat ground first." : "階梯上不能騎，先下到平地再騎。"; } return true; }
       return kmBikeMount(a, b);
     }
+    const BIKE_RECOVER_SEC = 20;
+    // 摩托車／小貨車／礦車沒油後的冷卻：頭上顯示小倒數（和馬、羊駝一樣），不再用上方文字提示
+    function rideCoolLabels(dt) {
+      for (const b of kmBikes) {
+        if (b.kind === "horse" || !b.grp) continue;
+        const stuck = b.state === "dead" || (b.state === "parked" && b.fuel < 1);
+        if (!stuck) { b._cd = 0; } else b._cd = (b._cd || 0) + dt;
+        if (!b.lbl) {
+          const lb = document.createElement("canvas"); lb.width = 128; lb.height = 64; const lt = new THREE.CanvasTexture(lb), ls = new THREE.Sprite(new THREE.SpriteMaterial({ map: lt, transparent: true, depthTest: false }));
+          ls.scale.set(1.6, 0.8, 1); ls.position.set(0, b.kind === "truck" ? 3.2 : 2.4, 0); ls.visible = false; ls.renderOrder = 20; b.grp.add(ls); b.lbl = { cv: lb, tex: lt, sp: ls, n: -1 };
+        }
+        const n = stuck ? Math.max(1, Math.ceil(BIKE_RECOVER_SEC - b._cd)) : 0;
+        if (n !== b.lbl.n) { b.lbl.n = n; b.lbl.sp.visible = n > 0; if (n > 0) { const c = b.lbl.cv.getContext("2d"); c.clearRect(0, 0, 128, 64); c.fillStyle = "rgba(20,24,20,0.72)"; c.fillRect(8, 8, 112, 48); c.fillStyle = "#ffd36a"; c.font = "bold 34px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("⛽ " + n, 64, 34); b.lbl.tex.needsUpdate = true; } }
+      }
+    }
+    function kmBikeRecoverApply(b) { // 沒油／喘不過氣的座騎休息後恢復：光圈回來、可以再騎
+      b.state = "parked"; b.rider = null; b._rec = 0;
+      b.fuel = b.kind === "horse" ? HORSE.rideSec : (b.kind === "truck" ? ARCH_TRUCK.fuelSec : KM_BIKE.fuelSec);
+      if (b.kind === "horse") b.rest = 0;
+      if (b.grp) { b.grp.rotation.set(0, b.rot || 0, 0); b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0), b.z); }
+    }
+    function kmBikeRecoverTick(dt) {
+      for (const b of kmBikes) {
+        if (b.state === "ridden") { b._rec = 0; continue; }
+        const stuck = b.state === "dead" || (b.state === "parked" && b.fuel < 1 && !(b.kind === "horse" && b.rest > 0));
+        if (!stuck) { b._rec = 0; continue; }
+        b._rec = (b._rec || 0) + dt;
+        if (b._rec >= BIKE_RECOVER_SEC) { kmBikeRecoverApply(b); if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bikeok", b: b.i }); }
+      }
+    }
     function kmUpdateBikes(dt) {
       if (!isRideMap()) return;
+      if (mpRole !== "client") kmBikeRecoverTick(dt);
       if (mpRole !== "client") {
         for (const a of actors) {
           if (a.bikeIdx === undefined || a.bikeIdx < 0) continue;
@@ -15485,6 +15578,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         ud.segs.forEach((s, i) => { s.position.x = Math.sin(w.slither - i * 0.7) * amp * (0.4 + i * 0.05); });
         ud.snakeHead.position.x = Math.sin(w.slither + 0.7) * amp * 0.3; ud.snakeHead.rotation.y = Math.cos(w.slither + 0.7) * 0.3;
         if (ud.tongue) ud.tongue.visible = Math.sin(w.slither * 1.7) > 0.2;
+        { const rd = kmRoadDist(w.x, w.z), onSw = rd.d < rd.w * 0.5 + 2.4; w._swLift = (w._swLift || 0) + ((onSw ? 0.075 : 0) - (w._swLift || 0)) * Math.min(1, dt * 8); w.y = (w.y || 0) + w._swLift; } // 蛇爬過人行道／馬路帶：抬高一點貼在路面上，不會鑽到磚面下
       }
       if (ud.isOtter) {
         const inW = kmInLake(w.x, w.z, 0.3);
@@ -15512,7 +15606,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     function kmApplyBikeEvent(msg) {
       const a = actors.find((x) => x.netId === msg.n), b = kmBikes[msg.b]; if (!a || !b) return;
       if (msg.on) { if (a.bikeIdx !== msg.b) { if (a.bikeIdx >= 0) kmClientBikeSync(a, 0); kmAttachBikeVisual(a, b); if (b.kind !== "horse" && player && Math.hypot(a.x - player.x, a.z - player.z) < 30) sound.bikeStart(); } }
-      else if (a.bikeIdx === msg.b) { if (b.kind === "horse" && msg.rest) { b.rest = HORSE.restSec; b.fuel = HORSE.rideSec; } b.fuel = msg.dead ? 0 : b.fuel; a.x = msg.x !== undefined ? a.x : a.x; kmDetachBikeVisual(a, b, !!msg.dead); if (msg.bx !== undefined) { b.x = msg.bx; b.z = msg.bz; b.grp.position.set(b.x, MAP.colony ? getTerrainElevationAt(b.x, b.z) : 0, b.z); } if (msg.dead && player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); }
+      else if (a.bikeIdx === msg.b) { if (b.kind === "horse" && msg.rest) { b.rest = HORSE.restSec; b.fuel = HORSE.rideSec; } b.fuel = msg.dead ? 0 : b.fuel; a.x = msg.x !== undefined ? a.x : a.x; kmDetachBikeVisual(a, b, !!msg.dead); if (msg.bx !== undefined) { b.x = msg.bx; b.z = msg.bz; b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0), b.z); } if (msg.dead && player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); }
     }
     function updateKinmenLife(dt, t) {
       for (const s of kmAnim.sea) { s.m.position.z = Math.sin(t * 0.45 + s.ph) * 0.9; s.m.material.opacity = 0.14 + 0.24 * (0.5 + 0.5 * Math.sin(t * 0.45 + s.ph + 1.3)); }
@@ -15537,7 +15631,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       { x: -36, z: -20, rx: 13, rz: 10, h: 1.7 }, { x: -74, z: 4, rx: 11, rz: 14, h: 1.5 }, { x: -34, z: 24, rx: 12, rz: 9, h: 1.6 },
       { x: 58, z: -22, rx: 12, rz: 10, h: 1.7 }, { x: 68, z: 12, rx: 10, rz: 12, h: 1.4 }, { x: 28, z: 30, rx: 12, rz: 9, h: 1.5 }, { x: 28, z: -36, rx: 10, rz: 8, h: 1.3 }
     ];
-    const FOREST_PONDS = [[-6, 6, 4.2], [-84, 38, 3.8], [-76, -38, 4.2], [58, 34, 4.0], [-14, -66, 3.6], [6, 60, 3.8], [-50, 12, 4.4], [-54, 60, 3.6], [16, -20, 4.0], [-46, -54, 3.8]].map(([x, z, r]) => ({ x, z, r }));
+    const FOREST_PONDS = [[-24, 14, 4.2], [-84, 38, 3.8], [-76, -38, 4.2], [58, 34, 4.0], [-14, -66, 3.6], [6, 60, 3.8], [-50, 12, 4.4], [-54, 60, 3.6], [16, -20, 4.0], [-46, -54, 3.8]].map(([x, z, r]) => ({ x, z, r }));
     function forestPondAt(x, z, pad) { for (const q of FOREST_PONDS) if (Math.hypot(x - q.x, z - q.z) < q.r + (pad || 0)) return q; return null; }
     const FOREST_SWAMPS = [{ x: -24, z: 47, rx: 9, rz: 6.5 }, { x: 42, z: 51, rx: 10, rz: 6.5 }, { x: -52, z: -10, rx: 7.5, rz: 7 }];
     let forestBrambles = [];
@@ -15552,6 +15646,12 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     function forestHillH(x, z) {
       let h = 0;
       for (const p of FOREST_HILLS) { const dx = (x - p.x) / p.rx, dz = (z - p.z) / p.rz, d = dx * dx + dz * dz; if (d < 4) h += p.h * Math.exp(-d * 1.6); }
+      if (h > 0) { // 池塘與河流周圍不起丘，丘陵不會蓋住水面與岸邊
+        const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+        let f = sm((Math.abs(x - getRiverCenterX(z)) - (getRiverHalfWidth(z) + 1.8)) / 3.5);
+        if (f > 0) for (const q of FOREST_PONDS) { const f2 = sm((Math.hypot(x - q.x, z - q.z) - (q.r + 1.6)) / 3.5); if (f2 < f) f = f2; if (f <= 0) break; }
+        h *= f;
+      }
       return h < 0.03 ? 0 : h;
     }
     function forestLimit(th) { return 1.0 + 0.0756 * Math.sin(3 * th + 0.7) + 0.0526 * Math.sin(5 * th + 2.1) + 0.0571 * Math.sin(8 * th + 1.9586); }
@@ -15825,9 +15925,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const reeds = [];
       { // 小池塘：不可涉水（有碰撞），池邊有石頭與睡蓮，逼玩家繞路
         const pg = new THREE.CircleGeometry(1, 28); pg.rotateX(-Math.PI / 2);
-        const m1 = new THREE.MeshStandardMaterial({ color: 0x24402f, roughness: 0.35, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-        const m2 = new THREE.MeshStandardMaterial({ color: 0x1d5a6a, roughness: 0.1, metalness: 0.35, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
-        const lilyG = new THREE.CircleGeometry(0.38, 8).rotateX(-Math.PI / 2), lilyM = new THREE.MeshStandardMaterial({ color: 0x4f8a3a, roughness: 0.8 });
+        const m1 = new THREE.MeshStandardMaterial({ color: 0x24402f, roughness: 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8 });
+        const m2 = new THREE.MeshStandardMaterial({ color: 0x174653, roughness: 0.9, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -10 });
+        const lilyG = new THREE.CircleGeometry(0.38, 8).rotateX(-Math.PI / 2), lilyM = new THREE.MeshStandardMaterial({ color: 0x4f8a3a, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -16, polygonOffsetUnits: -16 });
         const stoneM = new THREE.MeshStandardMaterial({ color: 0x6d7266, roughness: 0.95, flatShading: true }), stoneG = new THREE.DodecahedronGeometry(1, 0);
         const sts = [], lil = []; let ps = 55;
         const pr = () => { ps = (ps * 16807) % 2147483647; return ps / 2147483647; };
@@ -15840,16 +15940,16 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         });
         const o2 = new THREE.Object3D();
         const si = new THREE.InstancedMesh(stoneG, stoneM, sts.length); sts.forEach(([x, z, sz, ry], i) => { o2.position.set(x, sz * 0.3, z); o2.rotation.set(0, ry, 0); o2.scale.set(sz * 1.2, sz * 0.8, sz); o2.updateMatrix(); si.setMatrixAt(i, o2.matrix); }); si.frustumCulled = false; si.castShadow = true; add(si);
-        const li = new THREE.InstancedMesh(lilyG, lilyM, lil.length); lil.forEach(([x, z, sc], i) => { o2.position.set(x, 0.1, z); o2.rotation.set(0, 0, 0); o2.scale.setScalar(sc); o2.updateMatrix(); li.setMatrixAt(i, o2.matrix); }); li.frustumCulled = false; add(li);
+        const li = new THREE.InstancedMesh(lilyG, lilyM, lil.length); lil.forEach(([x, z, sc], i) => { o2.position.set(x, 0.12, z); o2.rotation.set(0, 0, 0); o2.scale.setScalar(sc); o2.updateMatrix(); li.setMatrixAt(i, o2.matrix); }); li.frustumCulled = false; add(li);
       }
       FOREST_SWAMPS.forEach((s, si) => {
         const wg = new THREE.CircleGeometry(1, 36); wg.rotateX(-Math.PI / 2);
-        const w1 = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: 0x2a3a22, roughness: 0.3, metalness: 0.15, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); w1.scale.set(s.rx, 1, s.rz); w1.position.set(s.x, 0.075, s.z); w1.receiveShadow = true; add(w1);
-        const w2 = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: 0x17302c, roughness: 0.12, metalness: 0.3, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); w2.scale.set(s.rx * 0.66, 1, s.rz * 0.66); w2.position.set(s.x + 0.4, 0.09, s.z - 0.3); add(w2);
+        const w1 = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: 0x2a3a22, roughness: 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); w1.scale.set(s.rx, 1, s.rz); w1.position.set(s.x, 0.075, s.z); w1.receiveShadow = true; add(w1);
+        const w2 = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: 0x17302c, roughness: 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); w2.scale.set(s.rx * 0.66, 1, s.rz * 0.66); w2.position.set(s.x + 0.4, 0.09, s.z - 0.3); add(w2);
         for (let i = 0; i < 16; i++) { const a = rnd() * 6.28, k = 0.78 + rnd() * 0.4; reeds.push([s.x + Math.cos(a) * s.rx * k, s.z + Math.sin(a) * s.rz * k, 0.8 + rnd() * 0.7]); }
         for (let i = 0; i < 4; i++) { const a = rnd() * 6.28, k = rnd() * 0.55, mm = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide })); mm.rotation.x = -Math.PI / 2; mm.position.set(s.x + Math.cos(a) * s.rx * k, 0.55 + i * 0.12, s.z + Math.sin(a) * s.rz * k); add(mm); }
-        const pad = new THREE.InstancedMesh(new THREE.CircleGeometry(0.34, 8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4d7a35, roughness: 0.8 }), 24), o = new THREE.Object3D();
-        for (let i = 0; i < 12; i++) { const a = rnd() * 6.28, k = Math.sqrt(rnd()) * 0.85; o.position.set(s.x + Math.cos(a) * s.rx * k, 0.1, s.z + Math.sin(a) * s.rz * k); o.rotation.set(0, rnd() * 6, 0); o.scale.setScalar(0.7 + rnd() * 0.8); o.updateMatrix(); pad.setMatrixAt(i, o.matrix); }
+        const pad = new THREE.InstancedMesh(new THREE.CircleGeometry(0.34, 8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4d7a35, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -16, polygonOffsetUnits: -16 }), 24), o = new THREE.Object3D();
+        for (let i = 0; i < 12; i++) { const a = rnd() * 6.28, k = Math.sqrt(rnd()) * 0.85; o.position.set(s.x + Math.cos(a) * s.rx * k, 0.12, s.z + Math.sin(a) * s.rz * k); o.rotation.set(0, rnd() * 6, 0); o.scale.setScalar(0.7 + rnd() * 0.8); o.updateMatrix(); pad.setMatrixAt(i, o.matrix); }
         pad.count = 12; pad.frustumCulled = false; add(pad);
         for (let i = 0; i < 4; i++) { const a = rnd() * 6.28, k = 0.6 + rnd() * 0.5, x = s.x + Math.cos(a) * s.rx * k, z = s.z + Math.sin(a) * s.rz * k; if (forestInside(x, z, 3)) addTree(pick(G.dead), x, z, 0.9 + rnd() * 0.5, true); }
       });
@@ -16931,7 +17031,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
       if (isForestNew) { buildForestNature({ worldGroup, obstacles, barkTex, stoneTex, bushes, forestFoliageSwayList }); forestBuildHorses({ worldGroup }); forestBuildFellable({ worldGroup, obstacles, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); try { forestBuildCaves({ worldGroup, obstacles }); } catch (e) { console.warn("fcave", e); } }
       if (!isForestNew) { FELL.list = []; FELL.anim = []; FELL.fx = []; FCAVE.list = []; }
-      if (MAP.islands) archBuildTrucks({ worldGroup });
       if (isColony) { buildColonyJungle({ worldGroup, obstacles, barkTex, sharedMats, sharedGeos, foliageAssets, forestFoliageSwayList }); buildColonyNightLife({ worldGroup }); colonyBuildLlamas({ worldGroup }); colonyBuildAltars({ worldGroup, obstacles }); colonyMergeStart(); } else { ALT.list = []; ALT.fx = []; }
       const grassCount = (isPolar || isForestNew || isCave) ? 1 : (isKinmen ? 700 : (isColony ? 350 : 1400));
       const grassInst = new THREE.InstancedMesh(foliageAssets.crossedGrassGeo, foliageAssets.crossedGrassMat, grassCount);
@@ -17038,6 +17137,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       archFishSchools = [];
       if (isArch) {
         buildArchipelagoWorld({ worldGroup, obstacles, barkTex, stoneTex, foliageAssets, bushes, forestFoliageSwayList, flameMat: archFlameMat });
+        archBuildTrucks({ worldGroup, obstacles }); // 要在島上石頭／樹都生成後才放車
       }
       if (isArch) buildArchFish({ worldGroup });
       buildNavigationGrid();
@@ -17103,9 +17203,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     function spawnRunnerFootprint(x, z, rotY) {
       const fpGeo = new THREE.PlaneGeometry(0.22, 0.42);
       fpGeo.rotateX(-Math.PI / 2);
-      const fpMat = new THREE.MeshBasicMaterial({ color: 0x111815, transparent: true, opacity: 0.72, depthWrite: false });
+      const fpMat = new THREE.MeshBasicMaterial({ color: 0x111815, transparent: true, opacity: 0.72, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
       const mesh = new THREE.Mesh(fpGeo, fpMat);
-      mesh.position.set(x, 0.04, z);
+      mesh.position.set(x, 0.1 + (MAP.id === "forest" ? forestHillH(x, z) : 0), z); mesh.renderOrder = 4; mesh.userData.__elev = 1; // 貼地的腳印：抬高並加深度偏移，不再和地面／人行道搶同一個高度而閃爍
       mesh.rotation.y = rotY;
       propFxGroup.add(mesh);
       footprints.push({ x, z, mesh, life: 9.0, maxLife: 9.0 });
@@ -17114,9 +17214,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     function spawnWolfPawPrint(x, z, rotY) {
       const pawGeo = new THREE.CircleGeometry(0.22, 10);
       pawGeo.rotateX(-Math.PI / 2);
-      const pawMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.85, depthWrite: false });
+      const pawMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
       const mesh = new THREE.Mesh(pawGeo, pawMat);
-      mesh.position.set(x, 0.05, z);
+      mesh.position.set(x, 0.11 + (MAP.id === "forest" ? forestHillH(x, z) : 0), z); mesh.renderOrder = 4; mesh.userData.__elev = 1;
       mesh.rotation.y = rotY;
       propFxGroup.add(mesh);
       wolfTracks.push({ x, z, mesh, life: 11.0, maxLife: 11.0 });
@@ -17868,14 +17968,18 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       }
       return best;
     }
-    function ghostBlessApply(g, s) {
+    function ghostBlessFx(g, s) { // 祝福的畫面／音效／提示（房主與連線玩家共用）
       const en = currentLang === "en";
-      g.guardUsed = true; s.blessedEver = true; s.blessed = true; s._blessAt = performance.now();
-      scOf(g).gd = 1;
       spawnAbsorbStream(g.x, 1.3, g.z, s, 0xbfe9ff, 36, 1.6);
       spawnGlowRingPulse(s.x, s.z, 0x7dd3fc, 2.6, 1.1);
       if (s.isPlayer) { FX.vib([30, 30, 60]); FX.float(s.x, 2.9, s.z, en ? "Blessed!" : "受到祝福", "#bfe9ff"); document.getElementById("battleTipBanner").textContent = en ? "💎 A ghost blessed you: the crystal will block one fugitive hit, then you get a 3s speed boost." : "💎 幽靈祝福了你：頭上的水晶可擋下逃犯碰到你的那一擊（不會倒地），碎裂後還會讓你加速 3 秒逃開。"; }
       if (g.isPlayer) { FX.vib(40); document.getElementById("battleTipBanner").textContent = en ? `💎 Last Blessing given to [${s.name}] (used up).` : `💎 已把「最後的祝福」給了【${s.name}】（已用完）。`; }
+    }
+    function ghostBlessApply(g, s) {
+      g.guardUsed = true; s.blessedEver = true; s.blessed = true; s._blessAt = performance.now();
+      scOf(g).gd = 1;
+      ghostBlessFx(g, s);
+      if (mpRole === "host" && g.netId !== undefined && s.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "bless", g: g.netId, s: s.netId }); // 讓連線玩家（含這位幽靈本人）也看到祝福
     }
     function ghostBlessTry(g) {
       if (!g || !g.isGhost || g.side !== "survivor") return;
@@ -17942,7 +18046,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       { const tp = document.getElementById("battleTipBanner"); if (tp && /GPS 啟動中|GPS activating/.test(tp.textContent)) tp.textContent = ""; }
     }
     const PING = { r: 40, cd: 30, sec: 3 };
-    function ghostPingTry(g) {
+    function ghostPingTry(g) { return; // 幽靈標記 [Q] 已移除
+
       return; // 已移除：亡魂只保留「最後的祝福」
       if (!g || !g.isGhost || g.side !== "survivor") return;
       const en = currentLang === "en", tip = (t) => { if (g.isPlayer) document.getElementById("battleTipBanner").textContent = t; };
@@ -17960,7 +18065,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     // ===== 呼救脈衝（倒地時按 [F]）：20 公尺內活著的隊友畫面邊緣出現指向你的箭頭 5 秒；近處的殺手會聽到小小的呼救聲 =====
     const CRY = { r: 20, sec: 5, killerHear: 25 };
     const cryArrows = [];
-    function cryForHelp(a) {
+    function cryForHelp(a) { return; // 呼救功能已移除
+
       if (!a || !a.caught || a.isGhost || (a.downedTimer || 0) <= 0 || a.cried) return;
       a.cried = true;
       const en = currentLang === "en";
@@ -17977,14 +18083,14 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     // ===== 世界提示圈：可騎乘的馬／羊駝／摩托車腳下有發光圈（靠近出現「騎乘」按鈕）；附近有空位的躲藏點（墳墓）有淡綠色呼吸圈（靠近出現「躲進去」按鈕）=====
     function updateWorldCues(t) {
       const pl = player, ok = !!(pl && pl.side && !pl.caught && !pl.isGhost && !pl.hidingInGrave && !(pl.bikeIdx >= 0) && (pl.skateTimer || 0) <= 0);
-      const mk = (r0, r1, color) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 36).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 3; propFxGroup.add(m); return m; };
-      const gyOf = (x, z) => ((MAP.colony || MAP.polar) ? getTerrainElevationAt(x, z, 0) : 0);
+      const mk = (r0, r1, color) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 36).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: MAP.kinmen ? -30 : -4, polygonOffsetUnits: MAP.kinmen ? -30 : -4 })); m.renderOrder = 3; propFxGroup.add(m); return m; };
+      const gyOf = (x, z) => ((MAP.colony || MAP.polar) ? getTerrainElevationAt(x, z, 0) : (isForestMap() ? Math.max(forestHillH(x, z), forestHillH(x + 1.6, z), forestHillH(x - 1.6, z), forestHillH(x, z + 1.6), forestHillH(x, z - 1.6)) : 0));
       for (const b of kmBikes) {
         let show = false;
         if (ok && b.state === "parked" && b.fuel >= 1 && !(b.kind === "horse" && (b.rest > 0 || pl.side !== "survivor"))) show = Math.hypot(b.x - pl.x, b.z - pl.z) < 45;
         if (!show) { if (b.cue) b.cue.visible = false; continue; }
         if (!b.cue) { const R = b.kind === "horse" ? HORSE.mountR : (b.kind === "truck" ? ARCH_TRUCK.mountR : KM_BIKE.mountR); b.cue = mk(R - 0.4, R - 0.12, b.kind === "horse" ? 0xfacc15 : 0x4ade80); }
-        b.cue.visible = true; b.cue.position.set(b.x, gyOf(b.x, b.z) + 0.07, b.z);
+        b.cue.visible = true; b.cue.position.set(b.x, gyOf(b.x, b.z) + 0.16, b.z); // 0.16：高過金門人行道（0.082），圈不會被磚面蓋掉一半
         b.cue.material.opacity = 0.5 + 0.3 * Math.sin(t * 3 + b.i); b.cue.scale.setScalar(1 + 0.05 * Math.sin(t * 3 + b.i));
       }
       for (const gv of graveSites) {
@@ -17992,7 +18098,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (ok && pl.side === "survivor" && !gv.destroyed && Math.hypot(gv.x - pl.x, gv.z - pl.z) < 14 && gv.slots.some((sl) => !sl.occupant || sl.occupant.caught || sl.occupant.isGhost || sl.occupant.hidingInGrave !== gv)) show = true;
         if (!show) { if (gv.cue) gv.cue.visible = false; continue; }
         if (!gv.cue) gv.cue = mk(1.5, 1.75, 0x86efac);
-        gv.cue.visible = true; gv.cue.position.set(gv.x, gyOf(gv.x, gv.z) + 0.07, gv.z);
+        gv.cue.visible = true; gv.cue.position.set(gv.x, gyOf(gv.x, gv.z) + 0.16, gv.z);
         gv.cue.material.opacity = 0.3 + 0.3 * (0.5 + 0.5 * Math.sin(t * 2.4)); gv.cue.scale.setScalar(1 + 0.08 * Math.sin(t * 2.4));
       }
     }
@@ -18012,7 +18118,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       }
       // 倒地者的呼救按鈕（手機）；倒地爬起後可再呼救
       const cb = document.getElementById("btnCryHelp");
-      if (cb) { const show = !!(player && player.caught && !player.isGhost && (player.downedTimer || 0) > 0 && !player.cried); const want = show ? "flex" : "none"; if (cb.style.display !== want) cb.style.display = want; }
+      if (cb) { const show = false; /* 呼救功能已移除 */ const want = show ? "flex" : "none"; if (cb.style.display !== want) cb.style.display = want; }
       const pb = document.getElementById("btnGhostPing");
       if (pb && player && player.isGhost) { const l = document.getElementById("uiWheelPingLabel"); if (l) { const t = (player.pingCd || 0) > 0 ? String(Math.ceil(player.pingCd)) : (currentLang === "en" ? "Mark" : "標記"); if (l.textContent !== t) l.textContent = t; } }
       for (const a of actors) { if (a.side !== "survivor") continue; if (a.pingCd > 0) a.pingCd -= dt; if (!a.caught) a.cried = false; }
@@ -18037,6 +18143,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         document.getElementById("btnInvSlot0").style.display = "none";
         document.getElementById("btnGhostCycle").style.display = "flex";
         document.getElementById("btnGhostBless").style.display = "flex";
+        document.getElementById("btnGhostPing").style.display = "none"; // 幽靈的「標記逃犯」按鈕之前從沒顯示過
         { const tch = window.matchMedia("(hover: none) and (pointer: coarse)").matches, en = currentLang === "en";
           tipLong(en
             ? `👻 You are a ghost: fly through walls. Near a living teammate, ${tch ? "tap Bless" : "press [E]"} — a crystal will save him from one fugitive touch.`
@@ -18154,8 +18261,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         const isEn = currentLang === "en";
         if (s.isPlayer) {
           document.getElementById("battleTipBanner").textContent = isEn
-            ? "🩸 DOWNED! Crawl away, press [F] to call for help, and wait for a teammate to rescue you within 15s!"
-            : "🩸 你已重傷倒地！可緩慢爬行，按 [F] 呼救，15 秒內等待隊友靠近扶起救援！";
+            ? "🩸 DOWNED! Crawl away and wait for a teammate to rescue you within 15s!"
+            : "🩸 你已重傷倒地！可緩慢爬行，15 秒內等待隊友靠近扶起救援！";
         } else if (k.isPlayer) {
           document.getElementById("battleTipBanner").textContent = isEn
             ? `🩸 Downed [${s.name}]! Watch out for teammates coming to rescue within 15s!`
@@ -18222,9 +18329,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       sound.fx(160, 95, 0.25, "sine", 0.42);
       if (actor.isPlayer) {
         document.getElementById("btnCrouchToggle").classList.remove("active-toggle");
-        document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? `${hideIcon(graveSite)} Hidden inside [${tGraveLabel(graveSite)}] (invisible to fugitives)! Press [F] or move to exit`
-          : `${hideIcon(graveSite)} 已躲進【${tGraveLabel(graveSite)}】隱藏中（逃犯無法發現）！按 [F] 或移動即可離開`;
       }
       return true;
     }
@@ -18245,11 +18349,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       actor.graveSlot = null;
       actor.graveHideDuration = 0;
       sound.fx(210, 320, 0.2, "sine", 0.38);
-      if (actor.isPlayer && announce) {
-        document.getElementById("battleTipBanner").textContent = currentLang === "en"
-          ? `${hideIcon(gv)} Left [${tGraveLabel(gv)}]; no longer hidden!`
-          : `${hideIcon(gv)} 已離開【${tGraveLabel(gv)}】，解除隱藏狀態！`;
-      }
+
     }
 
     function findNearbyTrappedMate(actor) {
@@ -18789,10 +18889,10 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const cone = new THREE.Mesh(new THREE.CylinderGeometry(EVAC_RING * 0.9, EVAC_RING * 1.15, HELI_Y, 20, 1, true),
         new THREE.MeshBasicMaterial({ color: 0xfff3b0, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
       cone.position.set(x, gy + HELI_Y / 2, z); scene.add(cone);
-      const ring = new THREE.Mesh(new THREE.RingGeometry(EVAC_RING - 0.18, EVAC_RING, 40), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide }));
-      ring.rotation.x = -Math.PI / 2; ring.position.set(x, gy + 0.12, z); scene.add(ring);
-      const disc = new THREE.Mesh(new THREE.CircleGeometry(EVAC_RING - 0.18, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide }));
-      disc.rotation.x = -Math.PI / 2; disc.position.set(x, gy + 0.1, z); scene.add(disc);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(EVAC_RING - 0.18, EVAC_RING, 40), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -30, polygonOffsetUnits: -30 }));
+      ring.rotation.x = -Math.PI / 2; ring.position.set(x, gy + 0.2, z); ring.renderOrder = 3; scene.add(ring);
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(EVAC_RING - 0.18, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -28, polygonOffsetUnits: -28 }));
+      disc.rotation.x = -Math.PI / 2; disc.position.set(x, gy + 0.18, z); disc.renderOrder = 3; scene.add(disc);
       const lad = new THREE.Group(); lad.position.set(x, gy, z);
       const rope = new THREE.MeshStandardMaterial({ color: 0xd6c9a8, roughness: 0.9 });
       for (const sx of [-0.25, 0.25]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, HELI_Y - 1.6, 5), rope); r.position.set(sx, (HELI_Y - 1.6) / 2 + 0.0, 0); lad.add(r); }
@@ -18828,7 +18928,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       a.climbing = true; a.climbT = 0; a.climbX = a.x; a.climbZ = a.z; a.pullT = 0;
       spawnGlowRingPulse(evac.x, evac.z, 0xfde047, EVAC_RING, 0.5);
       sound.fx(520, 760, 0.14, "triangle", 0.3);
-      if (a === player) document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "🚁 Climbing the rope ladder… (invulnerable, can't move)" : "🚁 攀爬繩梯中…（期間無敵、無法移動）";
       return true;
     }
     function finishBoard(a) {
@@ -18897,6 +18996,9 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const ec = document.getElementById("evacCount"); if (!ec) return;
       if (!evac || gamePhase !== "active_hunt") { ec.style.display = "none"; return; }
       ec.style.display = "block"; ec.textContent = "🚁 " + timeLeft;
+      { const nw = performance.now(); if (!ec._pt || nw - ec._pt > 300) { ec._pt = nw; // 倒數放在小地圖正下方，不跟小地圖／雷達重疊（小地圖放大時也跟著）
+        const mm = ["survMinimap", "radarMinimapPanel"].map((id) => document.getElementById(id)).find((e) => e && e.style.display !== "none" && e.offsetParent);
+        const want = mm ? Math.round(mm.getBoundingClientRect().bottom + 6) : 46; if (ec._top !== want) { ec._top = want; ec.style.top = want + "px"; } } }
       const hot = timeLeft <= 10; ec.classList.toggle("hot", hot);
       if (timeLeft !== evac.lastSec) { evac.lastSec = timeLeft; if (hot && timeLeft > 0) sound.fx(900, 900, 0.07, "square", 0.22); }
     }
@@ -18952,6 +19054,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           objs: [], gref: null, iref: null, bref: null };
       }
       const W = _wh, pl = player;
+      { const po = MAP.colony ? -80 : -3; if (W.mItem.polygonOffsetFactor !== po) { W.mItem.polygonOffsetFactor = W.mItem.polygonOffsetUnits = po; W.mRide.polygonOffsetFactor = W.mRide.polygonOffsetUnits = po; } } // 極地有雪堆牆／山丘：偏移太大會讓地上的光圈穿牆顯示，但被牆擋住的道具看不到
       const live = running && pl && !pl.isGhost && pl.side === "survivor" && !pl.caught;
       _whT += dt;
       const bob = Math.sin(_whT * 2.2), pulse = 1 + 0.12 * Math.sin(_whT * 3);
@@ -18978,7 +19081,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         let r = b._hr;
         if (!r) { r = b._hr = new THREE.Mesh(W.ringGeo, W.mRide); r.rotation.x = -Math.PI / 2; r.renderOrder = 19; r.visible = false; scene.add(r); W.objs.push(r); }
         const ok = pl && running && !pl.isGhost && !pl.caught && b.state === "parked" && b.fuel >= 1 && (b.rest || 0) <= 0 && (b.kind !== "horse" || pl.side === "survivor") && !(pl.bikeIdx >= 0);
-        const on = ok && Math.hypot(b.x - pl.x, b.z - pl.z) < 30;
+        const on = false; // 騎乘物腳下的提示圈改由 updateWorldCues 一個圈就好，這裡不再重複畫第二個圈
         r.visible = on; if (on) { r.position.set(b.x, (b.grp ? b.grp.position.y : 0) + 0.12, b.z); const sc = 1.7 * pulse; r.scale.set(sc, sc, 1); }
       }
     }
@@ -19196,7 +19299,13 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     }
 
     function tryPickupNearbyItem() {
-      if (mpRole === "client" && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "F" }); return; }
+      if (mpRole === "client" && !mpProxying) {
+        if (player && player.caught && !player.isGhost && false) { // 倒地呼救（已移除）：先在自己畫面給回饋（按鈕收起＋提示），再通知房主廣播給隊友
+          player.cried = true; try { FX.vib([30, 30, 30]); } catch (e) {}
+          const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "📣 You called for help! Nearby teammates see an arrow." : "📣 你發出了呼救！附近的隊友會看到指向你的箭頭。";
+        }
+        mpSend({ type: "act", id: mpClientId, k: "F" }); return;
+      }
       // 隊友倒地/被困就在身邊時，[F] 優先救人（不被上車、敲鐘、爬梯搶走）
       if (player && player.caught && !player.isGhost && (player.downedTimer || 0) > 0) { cryForHelp(player); return; }
       const _rescueMate = (player && player.side === "survivor" && !player.caught && !player.isGhost && !player.hidingInGrave) ? findNearbyTrappedMate(player) : null;
@@ -19210,6 +19319,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         } else document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "✊ Tap [F] once more to break free!" : "✊ 再按一次 [F] 掙脫洗腦！";
         return;
       }
+      if (!_rescueMate && isRideMap() && player && !player.isGhost && !player.caught && !player.hidingInGrave && !(player.bikeIdx >= 0) && kmCanRide(player) && kmBikeAtMount(player)) { if (kmTryBikeInteract(player)) return; } // 座騎就在身邊時優先上車（不被樹、洞口、開關搶走 F）
       if (MAP.cave && !_rescueMate && player && !player.isGhost && !player.caught && !player.hidingInGrave && !(player.bikeIdx >= 0) && caveTrySwitch(player)) return;
       if (MAP.islands && !_rescueMate && player && dockTry(player)) return;
       if (isForestMap() && !_rescueMate && player && fcaveTry(player)) return;
@@ -20358,7 +20468,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           sx = actor.x;
           sz = actor.z;
         }
-        cloneRig.root.position.set(sx, 0, sz);
+        cloneRig.root.position.set(sx, getTerrainElevationAt(sx, sz, 0), sz);
+        cloneRig.root.userData.__elev = 1; // 已自行貼地，別讓特效群組再把高度加一次（金字塔上會飛到兩倍高）
         propFxGroup.add(cloneRig.root);
         decoys.push({
           kind: "tai_clone", name: currentLang === "en" ? "Handsome Tai (Decoy)" : "泰英俊(簽名分身)", x: sx, z: sz,
@@ -20898,7 +21009,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           dx = (dx / dist) * maxR;
           dy = (dy / dist) * maxR;
         }
-        knob.style.transform = `translate(${dx}px, ${dy}px)`;
+        { const z = window.PAD_Z || window.UI_Z || 1; knob.style.transform = `translate(${dx / z}px, ${dy / z}px)`; }
         const norm = Math.min(1, dist / maxR);
         if (norm > 0.14) {
           mobileJoy.vx = dx / Math.max(1, dist);
@@ -21215,14 +21326,14 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         : (currentLang === "en"
           ? (kn ? `We crashed! Flee the wreckage—[${kn}] arrives in 10s. Survive until rescue.` : "We crashed! Flee the wreckage and survive until rescue.")
           : (kn ? `墜機了！快撤離機骸，10 秒後【${kn}】現身追獵，撐到救援來。` : "墜機了！快撤離機骸，撐到救援來。"));
-      mb.style.display = "block";
+      mb.style.display = "block"; mb.style.visibility = "visible";
       mb.style.opacity = "1";
       missionBannerTimeout1 = setTimeout(() => {
         mb.style.opacity = "0";
         missionBannerTimeout2 = setTimeout(() => {
           mb.style.display = "none";
         }, 680);
-      }, 7000);
+      }, 4000);
     }
 
     // 教學提示：停留 10 秒（一般提示照字數 4～9 秒；事件提示 4 秒走 showRescueBanner）
@@ -21243,9 +21354,33 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
               : ["怎麼玩", "① 救援到達前（8 分鐘內）擊倒所有倖存者", "② 搜查躲藏點", "③ 善用技能", "④ 光束亮起＝有人在啟動 GPS，去阻止"])
         : (en ? ["How to play", "① Activate 3 GPS beacons", "② " + (touch ? "Tap glowing rings: loot, ride, hide" : "[F] at glowing rings: loot, ride, hide"), "③ Red screen edge = fugitive near", "④ Survive 8 min; board heli in last 60 s"].concat(mapLineEn || [])
               : ["怎麼玩", "① 啟動 3 座 GPS（縮短救援）", "② " + (touch ? "點發光圈：撿、騎、躲" : "發光圈按 [F]：撿、騎、躲"), "③ 畫面邊緣變紅＝逃犯接近", "④ 撐 8 分鐘，最後 60 秒登機"].concat(mapLineZh || []));
+      if (!touch) L.push(en ? "⚡ Hold [Shift] to sprint (uses stamina)" : "⚡ 按住 [Shift] 奔跑（會消耗體力）");
+      if (selectedSide !== "killer") L.push(touch ? (en ? "Tap Drop on a slot to drop an item" : "點道具格的「丟」丟棄道具") : (en ? "[G] Drop item" : "[G] 丟棄道具"));
       el.innerHTML = "<b>" + L[0] + "</b>" + L.slice(1).map((t) => "<div>" + t + "</div>").join("");
       el.style.display = "block"; el.style.opacity = "1";
-      howToT1 = setTimeout(() => { el.style.opacity = "0"; howToT2 = setTimeout(() => { el.style.display = "none"; }, 750); }, 16000);
+      // 說明框與其他提示條（任務介紹、教學提示、救援／陷阱提示）撞在同一塊區域時，先讓路（暫時隱藏），提示條消失後再回來
+      if (window._howToAvoid) clearInterval(window._howToAvoid);
+      el._shown = false; el._vis = 0;
+      el.classList.remove("howto-yield");
+      window._howToAvoid = setInterval(() => {
+        if (el.style.display === "none") { clearInterval(window._howToAvoid); return; }
+        const r = el.getBoundingClientRect(); let hit = false;
+        for (const id of ["missionIntroBanner", "battleTipBanner", "rescueBanner", "trapAlertBanner", "keyHintBar"]) {
+          const b = document.getElementById(id); if (!b) continue;
+          const cs = getComputedStyle(b); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < 0.1) continue;
+          const q = b.getBoundingClientRect(); if (q.width < 4 || q.height < 4) continue;
+          if (q.left > r.right + 4 || q.right < r.left - 4 || q.top > r.bottom + 4 || q.bottom < r.top - 4) continue; // 只有真的壓到說明框才讓位，沒壓到就照常顯示
+          hit = true; break;
+        }
+        if (!hit) el._vis = (el._vis || 0) + 250;
+        if (el._vis >= 10000) { el.style.opacity = "0"; setTimeout(() => { el.style.display = "none"; }, 750); clearInterval(window._howToAvoid); return; } // 實際看得到的時間滿 10 秒才收
+        if (hit && el._shown && el._vis >= 8000) { el.style.display = "none"; el._shown = false; if (howToT1) clearTimeout(howToT1); if (howToT2) clearTimeout(howToT2); clearInterval(window._howToAvoid); return; } // 已經顯示過一次，之後有提示來就直接收掉，不再來回閃
+        el.classList.toggle("howto-yield", hit); if (!hit) el._shown = true;
+        // 任務介紹條與教學／救援提示同時出現時，讓位給較新的提示，避免互相疊在一起
+        const mi = document.getElementById("missionIntroBanner");
+        if (mi && mi.style.display !== "none") for (const id of ["battleTipBanner", "rescueBanner", "trapAlertBanner"]) { const b = document.getElementById(id); if (b && getComputedStyle(b).display !== "none" && +getComputedStyle(b).opacity >= 0.1 && (b.textContent || "").trim()) { mi.style.visibility = "hidden"; break; } }
+      }, 250);
+      howToT1 = setTimeout(() => { el.style.opacity = "0"; howToT2 = setTimeout(() => { el.style.display = "none"; }, 750); }, 60000);
     }
 
     let keyHintT0 = 0;
@@ -21290,7 +21425,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
           spawnWorldItems();
           if (!MAP.islands) ARCH_PALMS = [];
-          if (MAP.colony || MAP.islands || MAP.id === "forest") colonyMergeStart(); else COLMERGE.t = -1;
+          if (MAP.colony || MAP.islands || MAP.id === "forest" || MAP.kinmen || MAP.cave || MAP.polar) colonyMergeStart(); else COLMERGE.t = -1;
           if (MAP.islands && ARCH_PAIRS.length) archBuildDocks();
           spawnRadioBeacons();
           if (MAP.polar) crowFlocks = []; else spawnCrowFlocks(); // 極地沒有烏鴉
@@ -21596,6 +21731,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           ? "You have arrived! Touch survivors to down them · [E] Skill · [Q] Blink · [R] Skill!"
           : "你已現身！碰觸倖存者即可擊倒 · [E] 專屬技能 · [Q] 瞬移 · [R] 專屬副技能！";
       } else {
+        // 逃犯現身提示一出現，說明框與任務介紹條就直接收掉，不再與它同時存在
+        try { const h = document.getElementById("howToPanel"); if (h && (h._vis || 0) >= 8000) { h.style.display = "none"; if (howToT1) clearTimeout(howToT1); if (howToT2) clearTimeout(howToT2); if (window._howToAvoid) clearInterval(window._howToAvoid); } const mi = document.getElementById("missionIntroBanner"); if (mi) mi.style.display = "none"; } catch (e) {}
         document.getElementById("battleTipBanner").textContent = currentLang === "en"
           ? (MAP.islands ? "10s prep is over! The Fugitive has landed on the islands—survive or activate GPS to shorten the rescue countdown!" : "10s prep is over! The Fugitive has entered the forest—survive or activate GPS to shorten the rescue countdown!")
           : "10 秒準備結束！逃犯已現身展開追獵，可啟動 GPS 縮短救援時間！";
@@ -23061,6 +23198,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             }
           }
         }
+        if (bc.completed && bc.bulb) { bc.bulb.visible = true; if (bc.bulbMat) bc.bulbMat.color.setHex(0x22c55e); } // 完成後所有塔的燈泡一致：常亮綠色
         if (!bc.completed && bc.bulb) {
           bc.bulb.visible = Math.sin(nowMs * 0.009) > 0;
           if (player && player.side === "survivor" && !player.caught && !player.isGhost && !player.hidingInGrave) {
@@ -23152,10 +23290,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
                   document.getElementById("battleTipBanner").textContent = currentLang === "en"
                     ? `🐦‍⬛ Startled Crows! Someone sprinted past crows near (${Math.round(fl.x)}, ${Math.round(fl.z)})!`
                     : `🐦‍⬛ 烏鴉群受驚起飛！有倖存者全速奔跑驚動了林間鳥群！`;
-                } else if (s.isPlayer) {
-                  document.getElementById("battleTipBanner").textContent = currentLang === "en"
-                    ? "🐦‍⬛ You startled a flock of crows while sprinting! Crouch [C] to sneak past quietly!"
-                    : "🐦‍⬛ 奔跑驚動了烏鴉群，位置已暴露！經過鳥群請按 [C] 蹲下潛行！";
                 }
                 break;
               }
@@ -23226,11 +23360,11 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           : `${hideIcon(player.hidingInGrave)} 按 [F] 或點擊：離開【${tGraveLabel(player.hidingInGrave)}】`;
       } else if (isRideMap() && player && player.bikeIdx >= 0 && !player.caught && !player.isGhost && kmBikes[player.bikeIdx] && kmBikes[player.bikeIdx].kind === "horse") {
         promptEl.style.display = "block";
-        { const hb = kmBikes[player.bikeIdx]; const lf = Math.max(0, Math.ceil(hb ? hb.fuel : 0)); const ll = hb && hb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙" : "🐎"} [F] / Tap: Dismount (≈${lf}s of stamina)` : `${ll ? "🦙" : "🐎"} 按 [F] 或點擊：下${ll ? "羊駝" : "馬"}（體力約剩 ${lf} 秒）`; }
+        { const hb = kmBikes[player.bikeIdx]; const lf = Math.max(0, Math.ceil(hb ? hb.fuel : 0)); const ll = hb && hb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙" : "🐎"} [F] / Tap: Dismount` : `${ll ? "🦙" : "🐎"} 按 [F] 或點擊：下${ll ? "羊駝" : "馬"}`; }
       } else if ((MAP.kinmen || MAP.islands || MAP.cave) && player && player.bikeIdx >= 0 && !player.caught && !player.isGhost) {
         const bb = kmBikes[player.bikeIdx], tk = bb && bb.kind === "truck", ic0 = tk ? (bb.sub === "cart" ? "🚃" : "🛻") : "🏍️";
         promptEl.style.display = "block";
-        promptEl.textContent = isEn ? `${ic0} [F] / Tap: Get off (fuel ≈ ${Math.ceil(bb ? bb.fuel : 0)}s)` : `${ic0} 按 [F] 或點擊：下車（油量約剩 ${Math.ceil(bb ? bb.fuel : 0)} 秒）`;
+        promptEl.textContent = isEn ? `${ic0} [F] / Tap: Get off` : `${ic0} 按 [F] 或點擊：下車`;
       } else if (isMountMap() && player && player.side === "survivor" && !player.caught && !player.isGhost && !nearestTrappedMate && kmCanRide(player) && kmBikeAtMount(player)) {
         promptEl.style.display = "block";
         { const mb = kmBikeAtMount(player), ll = mb && mb.species === "llama"; promptEl.textContent = isEn ? `${ll ? "🦙 [F] / Tap: Ride the llama" : "🐎 [F] / Tap: Ride the horse"} (${HORSE.rideSec}s max, faster than the killer)` : `${ll ? "🦙 按 [F] 或點擊：騎乘羊駝" : "🐎 按 [F] 或點擊：騎乘馬"}（最多 ${HORSE.rideSec} 秒，比逃犯跑得快）`; }
@@ -23394,6 +23528,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (MAP.cave && CAVE.collAnim && CAVE.collAnim.length) updateCaveCollapse(dt);
       if (MAP.cave && CAVE.crawls && CAVE.crawls.length) updateCaveCrawl(dt);
       if (MAP.kinmen) updateKinmenLife(dt, nowMs * 0.001);
+      if (isRideMap()) rideCoolLabels(dt);
       if (isMountMap()) forestUpdateHorses(dt);
       else if (MAP.islands || MAP.cave) archUpdateTrucks(dt);
       ghostGuardUpdate(dt);
@@ -24561,7 +24696,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             if (isWorldPointBlocked(dcy.x, dcy.z, 0.5)) { dcy.x = px; dcy.z = pz; }
           }
           if (dcy.rig) {
-            dcy.rig.root.position.set(dcy.x, 0, dcy.z);
+            dcy.rig.root.position.set(dcy.x, getTerrainElevationAt(dcy.x, dcy.z, 0), dcy.z);
             dcy.rig.root.rotation.y = ang;
             updateCharacterSkeletalAnimation({
               rig: dcy.rig, x: dcy.x, z: dcy.z, isMoving: distK > 2.2, isRunning: true,
@@ -24582,7 +24717,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       const prepKView = isPrepKillerView();
       const camTarget = prepKView ? { x: MAP.crashSpots[0].x, z: MAP.crashSpots[0].z } : (player || actors.find((a) => !a.isGhost) || actors[0]);
       if (camTarget) {
-        const camSmooth = 1 - Math.exp(-16.0 * dt);
+        const camSmooth = (MAP.islands && camTarget.ferry && camTarget.ferry.ph === 1) ? 1 : 1 - Math.exp(-16.0 * dt); // 滑翔繩高速滑行：鏡頭完全貼住角色，不再因幀間隔不均而讓角色在畫面上抖動
         const targetElev = getTerrainElevationAt(camTarget.x, camTarget.z, 0);
         camFocus.x += (camTarget.x - camFocus.x) * camSmooth;
         camFocus.y += (targetElev - camFocus.y) * (1 - Math.exp(-8.0 * dt));
@@ -24689,7 +24824,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             ? (isEn ? `Nobody made it onto the helicopter. ${stuck} survivor(s) remain in ${place}.` : `沒有人成功登機，${stuck} 名倖存者滯留在${place}的迷霧中。`)
             : (isEn ? `All survivors were eliminated. Silence returns to ${place}.` : `所有倖存者都已淘汰，${place}重歸寂靜。`));
         try { showScoreBoard(boardedCount > 0, aliveCount === 0 && boardedCount === 0); } catch (e) { /* 積分板出錯也一定要跳出結算畫面 */ try { console.error("showScoreBoard failed", e); localStorage.setItem("mc_lastErr", String((e && e.stack) || e).slice(0, 600)); } catch (e2) {} }
-        document.getElementById("modalResult").style.display = "flex";
+        document.getElementById("modalResult").style.display = "flex"; setTimeout(() => { try { window.fitHeroScreen && window.fitHeroScreen(); } catch (e) {} }, 30);
       if (mpRole === "host") {
         const st = actors.map((a) => [a.netId, a.boarded ? 1 : 0, a.caught ? 1 : 0, a.isGhost ? 1 : 0, scPack(a)]);
         mpSend({ type: "evt", id: mpClientId, k: "end", ac: aliveCount, bc: boardedCount, st });
@@ -24907,7 +25042,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       else if (isHiddenInBush) statusLine = isEn ? "🌿 Hidden" : "🌿 隱藏中";
       else if ((player.chainedTimer || 0) > 0) statusLine = isEn ? `⛓️ Chained (${player.chainedTimer.toFixed(1)}s)` : `⛓️ 遭恐怖情人執念鎖鏈鎖住 (${player.chainedTimer.toFixed(1)}s)`;
       else if ((player.dollWardTimer || 0) > 0) statusLine = isEn ? `🎀 Doll Ward - Invulnerable & Speed Up (${player.dollWardTimer.toFixed(1)}s)` : `🎀 洋娃娃護體中（無敵免疫負面＋加速 ${player.dollWardTimer.toFixed(1)}s）`;
-      else if ((player.injuredCount || 0) > 0 && player.side === "survivor") statusLine = isEn ? "🩸 Limping (1 more shot is fatal)" : "🩸 槍傷跛行中（速度下降，再中一槍即死亡）";
       else if ((player.treeMimicTimer || 0) > 0 && player.mimicAnimalKind === "lion") statusLine = isEn ? "🦁 Wind Lion Statue (moving breaks it)" : "🦁 風獅爺偽裝中（一動就解除）";
       else if ((player.treeMimicTimer || 0) > 0 && player.mimicAnimalKind === "snowman") statusLine = isEn ? "⛄ Snowman Disguise (move freely, [F] to leave)" : "⛄ 雪人偽裝中（可移動，按 [F] 起身）";
       else if ((player.treeMimicTimer || 0) > 0) statusLine = isEn ? `🌲 Tree Disguise (${player.treeMimicTimer.toFixed(1)}s)` : `🌲 灌木偽裝中 (${player.treeMimicTimer.toFixed(1)}s)`;
@@ -24924,15 +25058,14 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       else if ((player.towerBoostTimer || 0) > 0) statusLine = isEn ? `⚡ GPS Boost +${Math.round((BAL.towerBoostMult - 1) * 100)}% (${player.towerBoostTimer.toFixed(1)}s)` : `⚡ GPS 加速 +${Math.round((BAL.towerBoostMult - 1) * 100)}%（${player.towerBoostTimer.toFixed(1)} 秒）`;
       else if (player.sodaTimer > 0) statusLine = isEn ? `🧪 Speed Potion Boost (${player.sodaTimer.toFixed(1)}s)` : `🧪 增速藥水加速中 (${player.sodaTimer.toFixed(1)}s)`;
       else if (player.shield > 0) statusLine += isEn ? " (Medkit Shield)" : "（急救護盾）";
-      if (!statusLine && MAP.colony && PYR.lit && player.side === "survivor" && !player.isGhost) statusLine = isEn ? "🔥 Mystic Blessing: +5% speed" : "🔥 神秘的祝福：移速 +5%";
       { let bb = document.getElementById("blessBadge"); const nmE = document.getElementById("dockHeroName");
-        if (!bb && nmE && nmE.parentNode) { bb = document.createElement("div"); bb.id = "blessBadge"; bb.style.cssText = "align-self:flex-start;font-size:10px;font-weight:800;line-height:1;padding:2px 7px;border-radius:9px;border:1px solid #fb923c;color:#fed7aa;background:rgba(251,146,60,.16);white-space:nowrap;display:none;text-shadow:0 1px 2px rgba(0,0,0,.7);"; nmE.parentNode.insertBefore(bb, nmE.nextSibling);
+        if (!bb && nmE && nmE.parentNode) { bb = document.createElement("span"); bb.id = "blessBadge"; bb.style.cssText = "margin-left:4px;vertical-align:middle;font-size:10px;font-weight:800;line-height:1;padding:2px 7px;border-radius:9px;border:1px solid #fb923c;color:#fed7aa;background:rgba(251,146,60,.16);white-space:nowrap;display:none;text-shadow:0 1px 2px rgba(0,0,0,.7);"; (document.getElementById("talBadge") || nmE).after(bb);
           bb.style.pointerEvents = "auto"; bb.style.cursor = "pointer";
           const btip = () => { const tp = TAL.tip; if (!tp) return; tp.textContent = currentLang === "en" ? "🔥 Mystic Blessing: +5% speed" : "🔥 神秘的祝福：移速 +5%"; tp.style.display = "block"; const r = bb.getBoundingClientRect(); tp.style.left = Math.max(6, Math.min(innerWidth - 250, r.left - 20)) + "px"; tp.style.bottom = (innerHeight - r.top + 40) + "px"; clearTimeout(TAL.tipT); TAL.tipT = setTimeout(() => { tp.style.display = "none"; }, 4000); };
           bb.addEventListener("pointerdown", (ev) => { ev.preventDefault(); ev.stopPropagation(); btip(); });
           bb.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") btip(); });
           bb.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && TAL.tip) { clearTimeout(TAL.tipT); TAL.tip.style.display = "none"; } }); }
-        if (bb) { const on = MAP.colony && PYR.lit && player.side === "survivor" && !player.isGhost; bb.style.display = on ? "block" : "none"; if (on) { const t = isEn ? "🔥 Blessing +5%" : "🔥 神秘的祝福 +5%"; if (bb.textContent !== t) bb.textContent = t; } } }
+        if (bb) { const on = false; /* 火焰圖示改放進被動天賦那一格 */ bb.style.display = on ? "inline-block" : "none"; if (on) { const tbd = document.getElementById("talBadge"); if (tbd && bb.previousSibling !== tbd) tbd.after(bb); const t = "🔥"; if (bb.textContent !== t) bb.textContent = t; } } }
       document.getElementById("dockStateText").textContent = statusLine;
       document.getElementById("dockStateText").style.display = statusLine ? "block" : "none";
       { // 電腦版鍵位列：依角色／狀態顯示對應按鍵
@@ -24944,11 +25077,15 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           else if (player.side === "killer") html = K("WASD","移動","Move") + K("Shift","衝刺","Sprint");
           else html = K("WASD","移動","Move") + K("Shift","衝刺","Sprint") + K("C","蹲下","Crouch");
           if (kb.dataset.k !== html) { kb.dataset.k = html; kb.innerHTML = html; }
-          // 只在開局前幾秒顯示一次，之後淡出（技能旁的鍵位仍常駐）
+          // 只在開局前約 10 秒顯示一次，之後淡出（技能旁的鍵位仍常駐）
           if (!keyHintT0) keyHintT0 = performance.now();
           const kAge = (performance.now() - keyHintT0) / 1000;
-          kb.classList.toggle("on", kAge < 22);
-          kb.classList.toggle("fade", kAge >= 18);
+          kb.classList.toggle("on", kAge < 10);
+          if (kAge < 10) { // 鍵位列放在底部欄正上方，不壓到體力條與技能鈕
+            const dk = document.getElementById("hudBottomDock"), dr = dk && dk.getBoundingClientRect();
+            if (dr && dr.height > 4) { const z = window.UI_Z || 1; kb.style.bottom = (Math.max(3, window.innerHeight - dr.top + 4) / z).toFixed(1) + "px"; }
+          }
+          kb.classList.toggle("fade", kAge >= 7);
         }
       }
       { // 傷勢條：健康＝滿格綠、受傷＝半格橘、倒地＝紅色隨倒數縮短、幽靈＝空；逃犯不顯示
@@ -25117,7 +25254,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (pos.z > 1) continue;
         const sx = (pos.x * 0.5 + 0.5) * vw;
         const sy = (-pos.y * 0.5 + 0.5) * vh;
-        labelCtx.font = "bold 11px sans-serif";
+        labelCtx.font = "bold " + (11 * Math.max(0.75, window.UI_Z || 1)).toFixed(1) + "px sans-serif";
         labelCtx.textAlign = "center";
         labelCtx.fillStyle = "rgba(120, 53, 15, 0.9)";
         labelCtx.fillRect(sx - 42, sy - 14, 84, 18);
@@ -25132,7 +25269,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (pos.z > 1) continue;
         const sx = (pos.x * 0.5 + 0.5) * vw;
         const sy = (-pos.y * 0.5 + 0.5) * vh;
-        labelCtx.font = "bold 12px sans-serif";
+        labelCtx.font = "bold " + (12 * Math.max(0.75, window.UI_Z || 1)).toFixed(1) + "px sans-serif";
         labelCtx.textAlign = "center";
         labelCtx.shadowColor = "rgba(0,0,0,0.6)"; labelCtx.shadowBlur = 2; labelCtx.shadowOffsetY = 1;
         labelCtx.fillStyle = "#fde047";
@@ -25147,7 +25284,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         if (pos.z > 1) continue;
         const sx = (pos.x * 0.5 + 0.5) * vw;
         const sy = (-pos.y * 0.5 + 0.5) * vh;
-        labelCtx.font = "600 12px sans-serif";
+        labelCtx.font = "600 " + (12 * Math.max(0.75, window.UI_Z || 1)).toFixed(1) + "px sans-serif";
         labelCtx.textAlign = "center";
         const tw = labelCtx.measureText(ef.textStr).width + 18, la = Math.min(1, ef.life / 0.4) * 0.85;
         labelCtx.globalAlpha = la;
@@ -25193,7 +25330,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
             ? `${a.name} ${Math.ceil(a.downedTimer)}s`
             : (isAnyHidden ? `${hideIcon}${a.name}` : a.name));
 
-        labelCtx.font = "bold 13px sans-serif";
+        labelCtx.font = "bold " + (13 * Math.max(0.75, window.UI_Z || 1)).toFixed(1) + "px sans-serif";
         labelCtx.textAlign = "center";
         labelCtx.shadowColor = "rgba(0,0,0,0.55)";
         labelCtx.shadowBlur = 2;
@@ -25220,7 +25357,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           }
 
           if (line) {
-            labelCtx.font = "bold 12px sans-serif";
+            labelCtx.font = "bold " + (12 * Math.max(0.75, window.UI_Z || 1)).toFixed(1) + "px sans-serif";
             const bw = labelCtx.measureText(line).width + 18;
             labelCtx.fillStyle = bubbleBg;
             labelCtx.beginPath();
@@ -25307,7 +25444,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     const PERF = { maps: {}, hitches: [], t0: 0, lastSave: 0, lastSample: 0, prev: null };
     try { PERF.prev = JSON.parse(localStorage.getItem("mcPerf") || "null"); } catch (e) {}
     function perfFrame(dtMs, nowMs) {
-      if (!running || dtMs <= 0 || dtMs > 10000) return;
+      if (!running || dtMs <= 0 || dtMs > 10000 || nowMs < (PERF.skip || 0)) return; // 載入／預熱期間不計入（那是載入畫面，不是遊戲中的卡頓）
       const id = currentMapId || "forest";
       const m = PERF.maps[id] || (PERF.maps[id] = { fr: 0, ms: 0, worst: 0, s50: 0, s100: 0, calls: 0, tris: 0, n: 0, pr: 0 });
       m.fr++; m.ms += dtMs; if (dtMs > m.worst) m.worst = dtMs; if (dtMs > 50) m.s50++;
@@ -25363,8 +25500,8 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       lastFrame = nowMs;
       try {
         if (running && renderer && scene && camera) {
+          if (MAP.islands) updateFerry(dt); // 先移動滑翔繩上的人與吊環，再畫角色與鏡頭：之前順序相反，角色／鏡頭永遠慢吊環一幀，幀間隔不均時就會一直抖
           updateBattle(dt, nowMs);
-          if (MAP.islands) updateFerry(dt);
           updateTpCd(dt);
           updateArchSky(performance.now() * 0.001);
           if (shakeAmp > 0) { camera.position.x += (Math.random() - 0.5) * shakeAmp; camera.position.y += (Math.random() - 0.5) * shakeAmp * 0.6; }
@@ -25465,7 +25602,15 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     applyQuality();
     { // 設定齒輪：開關面板；點外面或按 Esc 收起
       const wrap = document.getElementById("settingsWrap"), gear = document.getElementById("btnSettingsGear");
-      const setOpen = (o) => { wrap.classList.toggle("open", o); gear.setAttribute("aria-expanded", o ? "true" : "false"); };
+      const panel = document.getElementById("settingsPanel");
+      const fitSet = () => { // 小視窗：整個面板等比縮到放得進畫面，不蓋標題、不出現捲軸
+        panel.style.zoom = 1; panel.style.top = "48px";
+        const ph = panel.offsetHeight, top = wrap.getBoundingClientRect().top + 48;
+        const z = Math.max(0.45, Math.min(1, (window.innerHeight - top - 6) / Math.max(1, ph)));
+        if (z < 1) { panel.style.zoom = z; panel.style.top = (48 / z) + "px"; }
+      };
+      const setOpen = (o) => { wrap.classList.toggle("open", o); gear.setAttribute("aria-expanded", o ? "true" : "false"); if (o) fitSet(); };
+      window.addEventListener("resize", () => { if (wrap.classList.contains("open")) fitSet(); });
       gear.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!wrap.classList.contains("open")); });
       document.addEventListener("pointerdown", (e) => { if (!wrap.contains(e.target)) setOpen(false); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
@@ -25473,7 +25618,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     renderGuide();
     document.getElementById("btnLangZh").addEventListener("click", () => setLangAll("zh"));
     document.getElementById("btnLangEn").addEventListener("click", () => setLangAll("en"));
-    { let sv = null, nv = ""; try { sv = localStorage.getItem("mc_lang"); } catch (e) {} try { nv = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase(); } catch (e) {} setLangAll(sv === "zh" || sv === "en" ? sv : (nv.startsWith("zh") ? "zh" : "en")); } // 玩家選過就記住；否則依瀏覽器／裝置語系：中文區用中文，其餘預設英文
+    { let sv = null, nv = ""; try { sv = localStorage.getItem("mc_lang"); } catch (e) {} try { nv = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase(); } catch (e) {} setLangAll(sv === "zh" || sv === "en" ? sv : "en"); } // 玩家選過就記住；否則依瀏覽器／裝置語系：中文區用中文，其餘預設英文
 
     document.getElementById("btnDismissPortraitToast").addEventListener("click", () => {
       document.body.classList.add("hide-portrait-toast");
@@ -25560,11 +25705,12 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       el.textContent = currentLang === "en" ? "Loading..." : "載入中…"; el.style.display = "flex";
       requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
         let ok = false;
-        try { (fn || (() => launchSurvivalBattle(false)))(); ok = true; } finally { if (!ok) { el.style.display = "none"; _launchBusy = false; } }
+        PERF.skip = Infinity;
+        try { (fn || (() => launchSurvivalBattle(false)))(); ok = true; } finally { if (!ok) { el.style.display = "none"; _launchBusy = false; PERF.skip = 0; } }
         if (!ok) return;
         // v125：場景建好後，趁「載入中」畫面還在，先把所有材質編譯、貼圖上傳到 GPU 一次，進遊戲後的開頭不再卡
         el.textContent = currentLang === "en" ? "Preparing scene…" : "準備場景…";
-        setTimeout(() => { try { prewarmScene(); } catch (e) {} el.style.display = "none"; _launchBusy = false; }, 40);
+        setTimeout(() => { try { prewarmScene(); } catch (e) {} el.style.display = "none"; _launchBusy = false; PERF.skip = performance.now() + 1200; }, 40);
       }, 30)));
     }
     // 大範圍的實例化植被（樹冠、草叢等）原本整張地圖每幀全畫；依位置切成小區塊，視野外的區塊整塊不畫（只處理不投影、面數多、散布廣的靜態實例）
@@ -25767,7 +25913,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       if (mpNeedReload({ a: "create", lk: locked ? 1 : 0 })) return;
       if (!locked) { lobbyMatch(true); return; } // 公開房間：走自由配對的公開房間池，別人按「自由配對」就能進來
       const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let c = ""; for (let i = 0; i < 6; i++) c += A[Math.floor(Math.random() * A.length)];
+      let c = ""; for (let i = 0; i < 5; i++) c += A[Math.floor(Math.random() * A.length)];
       mpMatchMode = false; mpIsMatched = false; mpRoomLocked = locked;
       document.getElementById("inputRoomCode").value = c;
       gameMode = "multi";
@@ -25793,7 +25939,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         const list = mpActiveList().filter((p) => p.id !== mpClientId);
         const owner = mpPickOwner(list);
         if (owner) {
-          if (list.length >= 8) { lobbyFail(LT("房間已滿", "The room is full")); return; }
+          if (list.length >= 9) { lobbyFail(LT("房間已滿", "The room is full")); return; }
           if (!owner.lk) { lobbyEnterRoom(); return; }
           if (!asked) { asked = true; lobbyStatus(LT("這間房間已上鎖，已送出加入請求，等待房主同意…", "This room is locked. Request sent, waiting for the host to approve…")); }
           if (now - reqT > 2500) { reqT = now; mpSend({ type: "jreq", id: mpClientId, code, name: (document.getElementById("inputPlayerName").value || LT("倖存者-01", "Survivor-01")).trim() }); }
@@ -25926,6 +26072,50 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       window.addEventListener("DOMContentLoaded", bootApplication, { once: true });
       window.addEventListener("load", bootApplication, { once: true });
     }
-  </script>
+  
+    (function () {
+      function applyUiScale() {
+        const w = window.innerWidth, h = window.innerHeight;
+        const z = h >= 560 ? 1 : (h > 420 ? Math.max(0.62, Math.min(1, h / 560, w / 1000)) : Math.max(0.72, Math.min(1, h / 420)));
+        window.UI_Z = z; document.documentElement.style.setProperty("--uiz", String(Math.round(z * 100) / 100));
+        const pz = h >= 560 ? 1 : (h > 420 ? Math.max(0.55, z * 0.85) : Math.max(0.55, Math.min(1, h / 520))); window.PAD_Z = pz; document.documentElement.style.setProperty("--padz", String(Math.round(pz * 100) / 100));
+      }
+      applyUiScale(); window.addEventListener("resize", applyUiScale); window.addEventListener("orientationchange", () => setTimeout(applyUiScale, 200));
+    })();
+
+    // 選單頁（選模式／大廳／選角）整頁等比縮放：內容比視窗高或寬就整體縮小到一屏放完（不出現捲軸）；緊湊版內容太矮就放大填滿
+    (function () {
+      const ids = ["screen-mode", "screen-lobby", "screen-hero"], last = {};
+      function fit(id) {
+        const sc = document.getElementById(id); if (!sc) return;
+        if (getComputedStyle(sc).display === "none") return;
+        const H = window.innerHeight, W = window.innerWidth;
+        const compact = id === "screen-hero" && window.matchMedia("(orientation: landscape)").matches && H > 420;
+        if (last[id] !== undefined && sc.dataset.fz === String(last[id]) && !sc._dirty) { /* fallthrough: re-measure below */ }
+        sc.removeAttribute("data-fit"); sc.style.setProperty("--hz", "1");
+        const kids = [...sc.children].filter((e) => getComputedStyle(e).display !== "none" && getComputedStyle(e).position !== "fixed" && getComputedStyle(e).position !== "absolute");
+        let bottom = 0, right = 0; kids.forEach((e) => { const r = e.getBoundingClientRect(); bottom = Math.max(bottom, r.bottom, e.scrollHeight ? r.top + e.scrollHeight : 0); right = Math.max(right, r.right); });
+        const sh = Math.max(sc.scrollHeight, bottom), sw = Math.max(sc.scrollWidth, right);
+        let z = 1;
+        if (sh > H + 2 || sw > W + 2) z = Math.max(0.45, Math.min(H / sh, W / sw));
+        else if (compact && bottom > 20) z = Math.max(1, Math.min(1.8, (H - 14) / bottom, W / 900)); // 橫向視窗：整頁等比放大到剛好一頁放完（有效寬度不低於約 900，版面和預覽小窗一樣）
+        z = Math.round(z * 100) / 100;
+        if (z !== 1) { sc.setAttribute("data-fit", "1"); sc.style.setProperty("--hz", String(z)); }
+        if (id === "screen-hero" && z !== 1) { // 縮放後重新量一次：開始鈕若仍超出視窗底部，就再縮（版面換行會讓高度和預估不同）
+          for (let it = 0; it < 6; it++) { const bt = document.getElementById("btnLockHeroStart"); if (!bt) break; const br = bt.getBoundingClientRect(); if (!br.height || br.bottom <= H - 6) break; z = Math.max(0.4, Math.round(z * (H - 8) / br.bottom * 100) / 100); sc.style.setProperty("--hz", String(z)); }
+        }
+        sc.style.overflow = (compact || sh <= H + 2) ? "hidden" : ""; last[id] = z; // 高視窗保持原本可捲動，不然下面的按鈕會被切掉點不到
+      }
+      function fitResult() { // 結算畫面：整張卡片等比縮到一屏放完，不出現捲軸
+        const m = document.getElementById("modalResult"); if (!m || getComputedStyle(m).display === "none") return;
+        const c = m.querySelector(".result-card"); if (!c) return;
+        c.style.zoom = "1"; const r = c.getBoundingClientRect(), H = window.innerHeight, W = window.innerWidth;
+        const z = Math.max(0.4, Math.min(1, (H - 12) / r.height, (W - 8) / r.width)); c.style.zoom = String(Math.round(z * 100) / 100);
+      }
+      function all() { ids.forEach(fit); fitResult(); }
+      window.fitHeroScreen = all;
+      setInterval(all, 500); window.addEventListener("resize", () => setTimeout(all, 50));
+    })();
+</script>
 </body>
 </html>
