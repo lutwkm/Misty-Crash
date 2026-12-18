@@ -207,6 +207,8 @@
     #screen-title .top-nav-strip { z-index: 5; pointer-events: none; }
     #screen-title .top-nav-strip > * { pointer-events: auto; }
     #settingsPanel { transform-origin: top right; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (orientation: landscape) and (max-height: 440px) { html.ios-island #screen-hero { justify-content: center; } }
     #coverArt .cv-smoke circle { animation: cvRise 7s linear infinite; }
     #coverArt .cv-smoke .s2 { animation-delay: -1.8s; } #coverArt .cv-smoke .s3 { animation-delay: -3.6s; } #coverArt .cv-smoke .s4 { animation-delay: -5.3s; }
     @keyframes cvRise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(60px, -380px); opacity: 0; } }
@@ -1188,6 +1190,17 @@
       #uiGuideList { column-count: 2; column-gap: 22px; padding-left: 0 !important; font-size: 12.5px !important; line-height: 1.4 !important; margin-bottom: 0 !important; --gt: 5.6em; } #uiGuideList.en { --gt: 9.4em; }
       #btnCloseGuide { position: absolute; top: 6px; right: 12px; width: auto !important; padding: 3px 14px !important; font-size: 12px; }
     }
+    /* v282 生存指南：電腦與手機同一套兩欄排版；按鈕在下方正中；左右避開動態島 */
+    #modalGuide.modal-mask { padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px)); }
+    #modalGuide .modal-card { max-width: min(98%, 980px); width: 98%; padding: 12px 20px; max-height: 98%; overflow: visible !important; position: static; box-sizing: border-box; }
+    #uiGuideTitle { font-size: 18px !important; margin-bottom: 6px !important; }
+    #uiGuideList { column-count: 2; column-gap: 26px; font-size: 13.5px !important; line-height: 1.45 !important; margin-bottom: 8px !important; }
+    #uiGuideList li { margin: 0 0 5px !important; }
+    @media (min-height: 700px) { #modalGuide .modal-card { max-width: min(98%, 1100px); } #uiGuideList { font-size: 15px !important; } #uiGuideTitle { font-size: 20px !important; } }
+    @media (max-height: 520px) { #uiGuideList { font-size: 12.5px !important; line-height: 1.4 !important; column-gap: 22px; } #uiGuideTitle { font-size: 15px !important; margin-bottom: 4px !important; } }
+    @media (max-height: 420px) { #uiGuideList { font-size: 11.5px !important; line-height: 1.3 !important; } #uiGuideList li { margin-bottom: 3px !important; } #modalGuide .modal-card { padding: 8px 16px; } #uiGuideTitle { font-size: 14px !important; margin-bottom: 2px !important; } #btnCloseGuide { padding: 4px 24px !important; font-size: 12px !important; } }
+    @media (max-height: 380px) { #uiGuideList { font-size: 10px !important; line-height: 1.25 !important; } #uiGuideList li { margin-bottom: 2px !important; } }
+    #btnCloseGuide { position: static !important; display: block; width: auto !important; margin: 0 auto; padding: 6px 30px !important; font-size: 13px; }
     /* 結局氣氛：有人生還＝暖金；全滅＝冷暗、淡紅標題、無皇冠 */
     .result-card.res-win #resultHeading { color: #f1c75b; text-shadow: 0 0 14px rgba(241,199,91,0.35); }
     .result-card.res-win { box-shadow: 0 0 40px rgba(214,169,60,0.18), inset 0 0 40px rgba(214,169,60,0.05); }
@@ -1610,7 +1623,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v280</div>
+      <div id="verTag" aria-hidden="true">v282</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -7141,6 +7154,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         const elev = getTerrainElevationAt(a.x, a.z, rootY);
         if (elev !== null) rootY = elev;
         if (rootY < 0.1) rootY = Math.max(rootY, getBridgeSurfaceHeight(a.x, a.z));
+        if (MAP.kinmen && window.kmSwAt) { a._swY = (a._swY || 0) + ((window.kmSwAt(a.x, a.z) ? 0.082 : 0) - (a._swY || 0)) * Math.min(1, dt * 14); if (a._swY > 0.001) rootY = Math.max(rootY, a._swY); } // 人行道磚面比地面高 8 公分：角色跟著抬高（倒地爬行不陷進磚面）
       }
       let zipLift = 0; if (MAP.islands && zipRiding(a)) { const zr = zipU(a.x, a.z); if (zr) zipLift = zipFeetY(zr.u); } // 滑翔繩：吊在繩上，高度跟著繩的弧度
       const groundY = rootY; rootY += zipLift;
@@ -12139,6 +12153,15 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       for (const l of KM_STONE.lanes) test(l[0], l[1], l[2], l[3]);
       return ang;
     }
+    // 金門人行道（高 0.082）：點是否落在人行道磚面上（供角色抬高，倒地爬行不陷進去）
+    window.kmSwAt = function (x, z) {
+      const Q = window.__kmSwQ; if (!Q || !Q.length) return false;
+      if (!window.__kmSwH) { const H = new Map(); Q.forEach((q, i) => { const xs = [q[0], q[2], q[4], q[6]], zs = [q[1], q[3], q[5], q[7]]; const x0 = Math.floor(Math.min(...xs) / 3), x1 = Math.floor(Math.max(...xs) / 3), z0 = Math.floor(Math.min(...zs) / 3), z1 = Math.floor(Math.max(...zs) / 3); for (let i2 = x0; i2 <= x1; i2++) for (let j2 = z0; j2 <= z1; j2++) { const k = i2 * 4096 + j2; let l = H.get(k); if (!l) H.set(k, l = []); l.push(i); } }); window.__kmSwH = H; }
+      const l = window.__kmSwH.get(Math.floor(x / 3) * 4096 + Math.floor(z / 3)); if (!l) return false;
+      const tri = (ax, az, bx, bz, cx, cz) => { const d1 = (x - bx) * (az - bz) - (ax - bx) * (z - bz), d2 = (x - cx) * (bz - cz) - (bx - cx) * (z - cz), d3 = (x - ax) * (cz - az) - (cx - ax) * (z - az); return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0)); };
+      for (const i of l) { const q = Q[i]; if (tri(q[0], q[1], q[2], q[3], q[4], q[5]) || tri(q[6], q[7], q[4], q[5], q[2], q[3])) return true; }
+      return false;
+    };
     function kmRoadDist(x, z) { // 到最近馬路中心線的距離與該路寬度
       let best = 1e9, bw = 0;
       for (const r of KM_ROADS) {
@@ -14530,6 +14553,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
               if (hit(cx, cz) || hit(a1[0], a1[1]) || hit(a2[0], a2[1]) || hit(b1[0], b1[1]) || hit(b2[0], b2[1])) continue;
               const o = sp.length / 3;
               sp.push(a1[0], 0.082, a1[1], a2[0], 0.082, a2[1], b1[0], 0.082, b1[1], b2[0], 0.082, b2[1]); si.push(o, o + 1, o + 2, o + 2, o + 1, o + 3);
+              (window.__kmSwQ || (window.__kmSwQ = [])).push([a1[0], a1[1], a2[0], a2[1], b1[0], b1[1], b2[0], b2[1]]); window.__kmSwH = null;
               su.push(oi * sg / 6.4, a.s / 6.4, oo * sg / 6.4, a.s / 6.4, oi * sg / 6.4, b.s / 6.4, oo * sg / 6.4, b.s / 6.4);
             }
           }
@@ -25743,7 +25767,9 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       switchScreen("screen-mode");
     });
 
-    document.getElementById("btnShowGuide").addEventListener("click", () => { document.getElementById("modalGuide").style.display = "flex"; });
+    document.getElementById("btnShowGuide").addEventListener("click", () => { document.getElementById("modalGuide").style.display = "flex"; bindGuidePunct(); });
+    // 標點不放行首、左括號不放行尾：在標點前後插入不換行的零寬接合字元
+    function bindGuidePunct() { const ul = document.getElementById("uiGuideList"); if (!ul) return; const w = document.createTreeWalker(ul, NodeFilter.SHOW_TEXT); const ns = []; while (w.nextNode()) ns.push(w.currentNode); ns.forEach((n) => { const t = n.nodeValue.replace(/\u2060/g, ""); const u = t.replace(/([，。；：、！？）」』])/g, "\u2060$1").replace(/([（「『])/g, "$1\u2060"); if (u !== n.nodeValue) n.nodeValue = u; }); }
     document.getElementById("btnCloseGuide").addEventListener("click", () => { document.getElementById("modalGuide").style.display = "none"; });
 
     document.getElementById("btnBackTitle").addEventListener("click", () => switchScreen("screen-title"));
@@ -26217,16 +26243,18 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       function fit(id) {
         const sc = document.getElementById(id); if (!sc) return;
         if (getComputedStyle(sc).display === "none") return;
-        const H = window.innerHeight, W = window.innerWidth - (window.__sideInsets ? window.__sideInsets() : 0);
-        const compact = id === "screen-hero" && window.matchMedia("(orientation: landscape)").matches && H > 420;
+        const H = window.innerHeight, WF = window.innerWidth, W = WF - (window.__sideInsets ? window.__sideInsets() : 0);
+        const isIos = document.documentElement.classList.contains("ios-island");
+        const compact = id === "screen-hero" && window.matchMedia("(orientation: landscape)").matches && (H > 420 || (isIos && H <= 440));
+        const minEff = H <= 420 ? 800 : 900; // iPhone 橫向：有效寬度不低於約 800，地圖名和角色名才不會被切掉或擠成多行
         if (last[id] !== undefined && sc.dataset.fz === String(last[id]) && !sc._dirty) { /* fallthrough: re-measure below */ }
         sc.removeAttribute("data-fit"); sc.style.setProperty("--hz", "1");
         const kids = [...sc.children].filter((e) => getComputedStyle(e).display !== "none" && getComputedStyle(e).position !== "fixed" && getComputedStyle(e).position !== "absolute");
         let bottom = 0, right = 0; kids.forEach((e) => { const r = e.getBoundingClientRect(); bottom = Math.max(bottom, r.bottom, e.scrollHeight ? r.top + e.scrollHeight : 0); right = Math.max(right, r.right); });
         const sh = Math.max(sc.scrollHeight, bottom), sw = Math.max(sc.scrollWidth, right);
         let z = 1;
-        if (sh > H + 2 || sw > W + 2) z = Math.max(0.45, Math.min(H / sh, W / sw));
-        else if (compact && bottom > 20) z = Math.max(1, Math.min(1.8, (H - 14) / bottom, W / 900)); // 橫向視窗：整頁等比放大到剛好一頁放完（有效寬度不低於約 900，版面和預覽小窗一樣）
+        if (sh > H + 2 || sw > WF + 2) z = Math.max(0.45, Math.min(H / sh, WF / sw));
+        else if (compact && bottom > 20) z = Math.max(1, Math.min(1.8, (H - 14) / bottom, W / minEff)); // 橫向視窗：整頁等比放大到剛好一頁放完（有效寬度不低於約 900，版面和預覽小窗一樣）
         z = Math.round(z * 100) / 100;
         if (z !== 1) { sc.setAttribute("data-fit", "1"); sc.style.setProperty("--hz", String(z)); }
         if (id === "screen-hero" && z !== 1) { // 縮放後重新量一次：開始鈕若仍超出視窗底部，就再縮（版面換行會讓高度和預估不同）
