@@ -206,8 +206,7 @@
     #screen-title .top-nav-strip { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-sizing: border-box; }
     #screen-title .top-nav-strip { z-index: 5; pointer-events: none; }
     #screen-title .top-nav-strip > * { pointer-events: auto; }
-    #settingsPanel { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
-    #settingsPanel::-webkit-scrollbar { display: none; }
+    #settingsPanel { transform-origin: top right; }
     #coverArt .cv-smoke circle { animation: cvRise 7s linear infinite; }
     #coverArt .cv-smoke .s2 { animation-delay: -1.8s; } #coverArt .cv-smoke .s3 { animation-delay: -3.6s; } #coverArt .cv-smoke .s4 { animation-delay: -5.3s; }
     @keyframes cvRise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(60px, -380px); opacity: 0; } }
@@ -239,7 +238,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 20px max(20px, env(safe-area-inset-right, 0px)) 20px max(20px, env(safe-area-inset-left, 0px));
       gap: 18px;
       background: rgba(5, 8, 7, 0.92);
       overflow-y: auto;
@@ -303,7 +302,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 14px 16px 24px;
+      padding: 14px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
       gap: 12px;
       background: rgba(5, 8, 7, 0.95);
       overflow-y: auto;
@@ -1138,7 +1137,7 @@
     /* v122：手機橫屏（矮螢幕）選角頁：地圖在左、角色在右，一屏放完 */
     @media (orientation: portrait) { #btnLockHeroStart { position: sticky; bottom: 8px; z-index: 6; box-shadow: 0 -8px 16px rgba(0,0,0,0.45); } } /* 高視窗選角頁需要捲動時，開始鈕固定在畫面底部，一定點得到 */
     @media (orientation: landscape) {
-      #screen-hero { padding: 4px 10px; gap: 2px; justify-content: flex-start; }
+      #screen-hero { padding: 4px max(10px, env(safe-area-inset-right, 0px)) 4px max(10px, env(safe-area-inset-left, 0px)); gap: 2px; justify-content: flex-start; }
       #screen-hero .header-bar { max-width: none !important; margin: 0; padding: 0; }
       #screen-hero .header-bar h2 { font-size: 16px; } #uiHeroHallSub { display: none; }
       #screen-hero .header-bar { padding-top: max(8px, env(safe-area-inset-top)) !important; align-items: center; } /* 手機橫屏：切換模式按鈕離螢幕上緣遠一點、加高，才按得到 */
@@ -1329,7 +1328,7 @@
         font-size: 16px;
       }
       #screen-mode, #screen-lobby {
-        padding: 10px 16px;
+        padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
         gap: 10px;
       }
       .mode-banner-box {
@@ -1415,7 +1414,7 @@
   
     #screen-lobby { justify-content: flex-start; overflow-y: auto; }
     @media (max-height: 520px) {
-      #screen-lobby { padding: 8px 14px; gap: 8px; }
+      #screen-lobby { padding: 8px max(14px, env(safe-area-inset-right, 0px)) 8px max(14px, env(safe-area-inset-left, 0px)); gap: 8px; }
       #screen-lobby .mode-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       #screen-lobby .survival-panel { padding: 10px !important; gap: 6px !important; }
       #screen-lobby .survival-panel h3 { font-size: 14px !important; }
@@ -1611,7 +1610,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v279</div>
+      <div id="verTag" aria-hidden="true">v280</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -26201,13 +26200,24 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       applyUiScale(); window.addEventListener("resize", applyUiScale); window.addEventListener("orientationchange", () => setTimeout(applyUiScale, 200));
     })();
 
+
+    // 安全區域（動態島）左右寬度；沒有就是 0
+    window.__sideInsets = (function () { let pr = null; return function () { try { if (!pr) { pr = document.createElement("div"); pr.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;left:0;top:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);"; document.body.appendChild(pr); } const cs = getComputedStyle(pr); return (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); } catch (e) { return 0; } }; })();
+    // 封面設定面板：依畫面高度整個等比例縮小，內容放得下就是 1
+    (function () {
+      function fitSet() { const p = document.getElementById("settingsPanel"); if (!p || getComputedStyle(p).display === "none") return; p.style.transform = ""; const hh = p.offsetHeight, top = p.getBoundingClientRect().top; const room = window.innerHeight - top - 8; const s = hh > room ? Math.max(0.45, Math.round(room / hh * 100) / 100) : 1; p.style.transform = s < 1 ? "scale(" + s + ")" : ""; }
+      const g = document.getElementById("btnSettingsGear"), pn = document.getElementById("settingsPanel");
+      if (g) g.addEventListener("click", () => setTimeout(fitSet, 0));
+      if (pn) new MutationObserver(() => setTimeout(fitSet, 0)).observe(pn, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+      window.addEventListener("resize", fitSet); window.addEventListener("orientationchange", () => setTimeout(fitSet, 200));
+    })();
     // 選單頁（選模式／大廳／選角）整頁等比縮放：內容比視窗高或寬就整體縮小到一屏放完（不出現捲軸）；緊湊版內容太矮就放大填滿
     (function () {
       const ids = ["screen-mode", "screen-lobby", "screen-hero"], last = {};
       function fit(id) {
         const sc = document.getElementById(id); if (!sc) return;
         if (getComputedStyle(sc).display === "none") return;
-        const H = window.innerHeight, W = window.innerWidth;
+        const H = window.innerHeight, W = window.innerWidth - (window.__sideInsets ? window.__sideInsets() : 0);
         const compact = id === "screen-hero" && window.matchMedia("(orientation: landscape)").matches && H > 420;
         if (last[id] !== undefined && sc.dataset.fz === String(last[id]) && !sc._dirty) { /* fallthrough: re-measure below */ }
         sc.removeAttribute("data-fit"); sc.style.setProperty("--hz", "1");
