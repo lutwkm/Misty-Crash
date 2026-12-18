@@ -853,6 +853,7 @@
       align-items: center;
     }
 
+    #wheelSkillName, #uiWheelCrouchLabel { display: block; width: 100%; text-align: center !important; text-wrap: balance; } /* 技能鈕文字置中、換行平均 */
     .wheel-btn {
       position: relative;
       width: 60px;
@@ -1162,7 +1163,7 @@
       .hero-portrait-mini { width: 36px; height: 36px; } .compact-hero-top { gap: 8px; }
       #heroDisplayName { font-size: 15px !important; }
       #infoHeroBio { display: none !important; } #infoSkillUsage { font-size: 10.5px !important; line-height: 1.3 !important; padding: 3px 7px !important; } #infoSkillUsage .gr { margin-top: 2px; }
-      .compact-hero-summary .stat-line { display: none; } .compact-hero-summary > div[style*="grid-template-columns"] { display: none; }
+      .compact-hero-summary .hero-stats { gap: 8px !important; margin-top: 3px !important; } .compact-hero-summary .stat-line { gap: 4px; font-size: 10.5px; } .compact-hero-summary .stat-line span { white-space: nowrap; } .compact-hero-summary .stat-bar-bg { height: 5px; }
       .room-config-bar { grid-column: 1; grid-row: 4; padding: 3px 6px; gap: 4px 8px; font-size: 11px; }
       .room-config-bar input, .room-config-bar select { padding: 2px 4px; font-size: 11px; }
       #mpLobbyBox { grid-column: 1 / 3; grid-row: 6; }
@@ -1623,7 +1624,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v285</div>
+      <div id="verTag" aria-hidden="true">v290</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -1845,6 +1846,16 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
                 <h3 id="heroDisplayName" style="font-size:20px; font-weight:900; color:#f9fafb;">泰英俊</h3>
               </div>
               <div id="heroBioLine" style="font-size:12px; color:#cbd5e1; line-height:1.4; margin-top:3px;"></div>
+          <div class="hero-stats" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-top:5px;">
+            <div class="stat-line">
+              <span id="uiStatSpeedLabel" style="font-weight:700; color:#9ca3af;">移速</span>
+              <div class="stat-bar-bg"><div id="barSpeed" class="stat-bar-val" style="width:75%;"></div></div>
+            </div>
+            <div class="stat-line">
+              <span id="uiStatVisionLabel" style="font-weight:700; color:#9ca3af;">體力</span>
+              <div class="stat-bar-bg"><div id="barVision" class="stat-bar-val" style="width:75%;"></div></div>
+            </div>
+          </div>
               <div style="display:none; align-items:center; gap:8px; margin-top:6px;">
                 <div id="infoSkillSvgBox" style="width:28px; min-width:28px; height:28px; border-radius:6px; background:#141b18; border:1px solid #d97706; display:flex; align-items:center; justify-content:center; flex-shrink:0;"></div>
                 <div style="display:flex; flex-direction:column; gap:1px; min-width:0; flex:1;">
@@ -1858,16 +1869,6 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           <div id="infoHeroBio" style="font-size:12.5px; color:#cbd5e1; line-height:1.55; background:rgba(30,41,59,0.55); border-left:3px solid #fbbf24; border-radius:6px; padding:7px 11px; margin-bottom:8px;"></div>
           <div id="infoSkillUsage" style="white-space:pre-line; font-size:13px; color:#e5e7eb; line-height:1.6; background:rgba(17,24,21,0.85); border:1px solid #2d3733; border-radius:8px; padding:9px 12px;"></div>
 
-          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
-            <div class="stat-line">
-              <span id="uiStatSpeedLabel" style="font-weight:700; color:#9ca3af;">移速</span>
-              <div class="stat-bar-bg"><div id="barSpeed" class="stat-bar-val" style="width:75%;"></div></div>
-            </div>
-            <div class="stat-line">
-              <span id="uiStatVisionLabel" style="font-weight:700; color:#9ca3af;">體力</span>
-              <div class="stat-bar-bg"><div id="barVision" class="stat-bar-val" style="width:75%;"></div></div>
-            </div>
-          </div>
         </div>
 
         <div id="mpLobbyBox" class="mp-lobby-box">
@@ -1887,7 +1888,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           <div id="customKillerWrap" style="display:flex; align-items:center; gap:6px;">
             <span id="uiLabelSpawnKiller" style="color:#fca5a5; font-weight:800;">登場逃犯:</span>
             <select id="selectCustomKiller">
-              <option value="random" selected>🎲 隨機逃犯</option>
+              <option value="random" selected>隨機逃犯</option>
               <option value="butcher">快刀手</option>
               <option value="gunman">槍擊要犯</option>
               <option value="hunter">失控獵戶</option>
@@ -2085,7 +2086,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           <li><strong class="gt">目標</strong><span class="gd">撐到救援抵達（8 分鐘），最後 60 秒登上直升機繩梯脫逃；逃犯須在此之前擊倒所有倖存者。倒地 15 秒內無人扶起即淘汰，成為幽靈。</span></li>
           <li><strong class="gt">GPS</strong><span class="gd">靠近站點<span data-dev="pc">按 [F]</span><span data-dev="touch">點提示</span>約 9 秒。每座縮短救援 30 秒，並公開逃犯位置 10 秒；三座全開再公開 20 秒。</span></li>
           <li><strong class="gt">技能與道具</strong><span class="gd"><span data-dev="pc">[E] 施放技能；</span><span data-dev="touch">右側按鈕施放技能；</span>空投箱靠近<span data-dev="pc">按 [F]</span><span data-dev="touch">點提示</span>拾取（限1件），<span data-dev="pc">[1] 使用、[G] 丟棄。</span><span data-dev="touch">點道具格使用。</span></span></li>
-          <li><strong class="gt">躲藏</strong><span class="gd">草叢或藏身處<span data-dev="pc">按 [F]</span><span data-dev="touch">點提示</span>進出。躲太久，大致位置會被標示。</span></li>
+          <li><strong class="gt">躲藏</strong><span class="gd">草叢或藏身處<span data-dev="pc">按 [F]</span><span data-dev="touch">點提示</span>進出。躲太久，大致位置會被標示。躲起來時被逃犯碰到，只會現形，並有 1 秒保護。</span></li>
           <li><strong class="gt">救援與幽靈</strong><span class="gd">隊友倒地時<span data-dev="pc">按 [F]</span><span data-dev="touch">點提示</span>扶起，救援縮短 10 秒（每人一次）。幽靈可穿牆，靠近隊友<span data-dev="pc">按 [E]</span><span data-dev="touch">點「祝福」</span>，替其擋一次倒地（每位對象一次）。</span></li>
           <li><strong class="gt">逃犯</strong><span class="gd">碰到倖存者即擊倒；光束＝有人在啟動 GPS。<span data-dev="pc">[E] 技能、[R] 副技能、[Q] 瞬移（冷卻 60 秒）、[V] 隱身（5 秒，冷卻 45 秒）。</span><span data-dev="touch">右側按鈕：技能、副技能、瞬移、隱身（5 秒，冷卻 45 秒）。</span></span></li>
           <li><strong class="gt">操作</strong><span class="gd"><span data-dev="pc">WASD 移動、[Shift] 衝刺、[C] 蹲下、[Tab] 切換觀戰。</span><span data-dev="touch">橫向持握；左側搖桿移動（推到邊緣衝刺），右側按鈕蹲下、技能、道具。</span></span></li>
@@ -2313,7 +2314,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       },
       skater: {
         name: "Skater Kid", title: "High Mobility", skillName: "Pro Skateboard",
-        skillUsage: "[Skills] [E] Extreme Skateboard (9s CD): Glide fast for 2.5s leaving a trail, shaking off pursuers."
+        skillUsage: "[Skills] [E] Pro Skateboard (9s CD): Glide fast for 2.5s leaving a trail, shaking off pursuers."
       },
       guilt_master: {
         name: "Guilt-Trip Master", title: "Stamina Drain", skillName: "Guilt Trip", rSkillName: "Sob Story",
@@ -2427,7 +2428,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
           if (!window.__guideEn) window.__guideEn = `<li><strong class="gt">Goal</strong><span class="gd">Hold out until rescue arrives (8 min); in the last 60 s climb the helicopter ladder to escape. Fugitives must down every survivor first. Not lifted within 15 s of being downed = out, you become a ghost.</span></li>
 <li><strong class="gt">GPS</strong><span class="gd">Stay near a station and <span data-dev="pc">press [F]</span><span data-dev="touch">tap</span> for ~9 s. Each one cuts rescue by 30 s and reveals the fugitive on the minimap for 10 s; all three add 20 s more.</span></li>
 <li><strong class="gt">Skills &amp; items</strong><span class="gd"><span data-dev="pc">[E] casts your skill; </span><span data-dev="touch">right-side button casts your skill; </span>get close to an airdrop crate and <span data-dev="pc">press [F]</span><span data-dev="touch">tap</span> to take it (1 max); <span data-dev="pc">[1] use, [G] drop.</span><span data-dev="touch">tap the item slot to use.</span></span></li>
-<li><strong class="gt">Hiding</strong><span class="gd">Bushes or hiding spots — <span data-dev="pc">press [F]</span><span data-dev="touch">tap</span> to enter or leave. Hide too long and your rough area is marked.</span></li>
+<li><strong class="gt">Hiding</strong><span class="gd">Bushes or hiding spots — <span data-dev="pc">press [F]</span><span data-dev="touch">tap</span> to enter or leave. Hide too long and your rough area is marked. If a fugitive touches you while hidden, you're only revealed, with 1s protection.</span></li>
 <li><strong class="gt">Rescue &amp; ghosts</strong><span class="gd"><span data-dev="pc">Press [F]</span><span data-dev="touch">Tap</span> near a downed teammate to lift them: rescue −10 s (once each). Ghosts fly through walls; near a teammate <span data-dev="pc">press [E]</span><span data-dev="touch">tap Bless</span> to block one down (once per target).</span></li>
 <li><strong class="gt">Fugitive</strong><span class="gd">Touch a survivor to down them; a light beam = GPS being activated. <span data-dev="pc">[E] skill, [R] 2nd skill, [Q] Blink (60 s CD), [V] Vanish (5 s, 45 s CD).</span><span data-dev="touch">Right buttons: skill, 2nd skill, Blink, Vanish (5 s, 45 s CD).</span></span></li>
 <li><strong class="gt">Controls</strong><span class="gd"><span data-dev="pc">WASD move, [Shift] sprint, [C] crouch, [Tab] switch spectate.</span><span data-dev="touch">Landscape; left stick moves (push to edge to sprint), right buttons crouch, cast, use items.</span></span></li>`;
@@ -2550,7 +2551,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
 
       const killerSel = document.getElementById("selectCustomKiller");
       if (killerSel) {
-        killerSel.options[0].textContent = isEn ? "🎲 Random Fugitive" : "🎲 隨機逃犯";
+        killerSel.options[0].textContent = isEn ? "Random Fugitive" : "隨機逃犯";
         killerSel.options[1].textContent = isEn ? EN_HERO_DATA.butcher.name : "快刀手";
         killerSel.options[2].textContent = isEn ? EN_HERO_DATA.gunman.name : "槍擊要犯";
         killerSel.options[3].textContent = isEn ? EN_HERO_DATA.hunter.name : "失控獵戶";
@@ -4640,7 +4641,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       { const bl = document.getElementById("heroBioLine"); bl.style.display = bio ? "" : "none"; if (bio) fillWrapped(bl, isEn ? bio[1] : bio[0], !isEn, false); }
       document.getElementById("infoHeroBio").style.display = "none"; // 背景改放在技能說明同一張表的最後一列
 
-      document.getElementById("customKillerWrap").style.display = (selectedSide === "survivor" || gameMode === "multi") ? "flex" : "none";
+      { const ck = document.getElementById("customKillerWrap"); ck.style.display = "flex"; ck.style.visibility = (selectedSide === "survivor" || gameMode === "multi") ? "visible" : "hidden"; } // 逃犯分頁也保留這一列的位置（只是隱藏），兩個分頁的框一樣大
       document.getElementById("multiRoomWrap").style.display = gameMode === "multi" ? "flex" : "none";
       document.getElementById("mpLobbyBox").style.display = gameMode === "multi" ? "flex" : "none";
       document.getElementById("heroHallTitle").textContent = gameMode === "multi"
@@ -6837,7 +6838,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
 
       const skateMesh = new THREE.Mesh(
         new THREE.BoxGeometry(0.32, 0.05, 0.88),
-        regMat(new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1 }))
+        regMat(new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -10 })) /* 滑板：深度偏移往前拉，不被路面／地板蓋住 */
       );
       skateMesh.position.y = 0.09;
       skateMesh.visible = false;
@@ -11095,7 +11096,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         woodD: new THREE.MeshStandardMaterial({ color: 0x2e2118, roughness: 0.92 }),
         tile: new THREE.MeshStandardMaterial({ color: 0x9b4b2e, roughness: 0.9 }),
         dark: new THREE.MeshStandardMaterial({ color: 0x0b0a0a, roughness: 1 }),
-        vine: new THREE.MeshStandardMaterial({ color: 0x2f6a34, roughness: 0.9, side: THREE.DoubleSide }),
+        vine: new THREE.MeshStandardMaterial({ color: 0x2f6a34, roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
         moss: new THREE.MeshStandardMaterial({ color: 0x3d6b3a, roughness: 0.98 }),
         bronze: new THREE.MeshStandardMaterial({ color: 0xb08d57, metalness: 0.7, roughness: 0.4 }),
         bone: new THREE.MeshStandardMaterial({ color: 0xd9d2bd, roughness: 0.9 }),
@@ -11208,7 +11209,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           Bw(mat, alongX ? sw + 0.02 : th, h, alongX ? th : sw + 0.02, x, h / 2, z, 0);
           if (h > 0.9) { if (runS < 0) runS = i; } else flush(i);
           if (h < hMax * 0.8 && h > 0.5 && R() < 0.5) B(M.stoneD, 0.5, 0.25, 0.4, x + rr(-0.3, 0.3), h + 0.125, z + rr(-0.3, 0.3), R() * 3);
-          if (vines && R() < 0.2) hangVine(x + (alongX ? 0 : th / 2 + 0.05), h, z + (alongX ? th / 2 + 0.05 : 0), Math.min(h, 3.0), alongX ? 0 : Math.PI / 2);
+          if (vines && R() < 0.2) hangVine(x + (alongX ? 0 : th / 2 + 0.12), h, z + (alongX ? th / 2 + 0.12 : 0), Math.min(h, 3.0), alongX ? 0 : Math.PI / 2);
         }
         flush(n);
         if (gaps && hMax >= 3.4) {
@@ -15285,6 +15286,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const paint = new THREE.MeshStandardMaterial({ color: KM_BIKE_COLORS[ci % KM_BIKE_COLORS.length], roughness: 0.45, metalness: 0.35 });
       const blk = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.8 }), chrome = new THREE.MeshStandardMaterial({ color: 0xaeb4ba, roughness: 0.25, metalness: 0.85 });
       const lamp = new THREE.MeshBasicMaterial({ color: 0xfff2c2 }), tail = new THREE.MeshBasicMaterial({ color: 0xff2a1a });
+      for (const mt of [paint, blk, chrome, lamp, tail]) { mt.polygonOffset = true; mt.polygonOffsetFactor = -8; mt.polygonOffsetUnits = -8; } // 機車：不被馬路吃掉
       const MGb = kmMerger(); const bx = (m, sx, sy, sz, x, y, z, rx, ry, rz) => MGb.box(m, sx, sy, sz, x, y, z, ry || 0, 1, rx || 0, rz || 0, false);
       for (const z of [-0.62, 0.64]) { MGb.geo(blk, new THREE.TorusGeometry(0.27, 0.075, 8, 18), 0, 0.33, z, Math.PI / 2, 1); MGb.geo(chrome, new THREE.CylinderGeometry(0.08, 0.08, 0.2, 8), 0, 0.33, z, 0, 1, 0, Math.PI / 2); }
       bx(paint, 0.46, 0.1, 0.95, 0, 0.36, 0.0); bx(paint, 0.5, 0.36, 0.7, 0, 0.58, -0.42); bx(paint, 0.42, 0.62, 0.1, 0, 0.72, 0.52, -0.25);
@@ -18326,10 +18328,11 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if ((s.graceT || 0) > 0) return; // 被打傷後的 1 秒保護
       { // 隱藏狀態（墳墓／酒甕稈堆、雪人、灌木偽裝、動物擬態）被逃犯碰到：第一下不算傷害，只現出原形；解除後再碰到才會受傷
         const gMim = (s.treeMimicTimer || 0) > 0 && !s.lionOn && s.mimicAnimalKind !== "snowman" && s.mimicAnimalKind !== "lion";
-        const vMim = (s.animalMimicTimer || 0) > 0, snow = (s.treeMimicTimer || 0) > 0 && s.mimicAnimalKind === "snowman", grave = !!s.hidingInGrave;
-        if (gMim || vMim || snow || grave) {
+        const vMim = (s.animalMimicTimer || 0) > 0, snow = (s.treeMimicTimer || 0) > 0 && s.mimicAnimalKind === "snowman", grave = !!s.hidingInGrave, bush = !!s.isCrouching && !!getCoverStatus(s).inBush; // 蹲草叢也算隱藏狀態：第一下只現形
+        if (gMim || vMim || snow || grave || bush) {
           scSpot(k, s);
           if (grave) exitGraveHiding(s, false);
+          if (bush) s.isCrouching = false;
           if (snow) { s.treeMimicTimer = 0; s.mimicAnimalKind = null; }
           if (gMim || vMim) { s.treeMimicTimer = 0; s.animalMimicTimer = 0; s.mimicAnimalKind = null; s.hasteTimer = Math.max(s.hasteTimer || 0, 3.0); }
           s.graceT = Math.max(s.graceT || 0, 1.0);
