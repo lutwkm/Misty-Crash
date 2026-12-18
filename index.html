@@ -1623,7 +1623,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v284</div>
+      <div id="verTag" aria-hidden="true">v285</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -5007,7 +5007,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       else if (msg.k === "G") mpRunAs(a, () => dropCurrentInventoryItem());
       else if (msg.k === "U") mpRunAs(a, () => activateSurvivorItem(a, 0));
       else if (msg.k === "E") {
-        if (a.caught || a.isGhost || a.hidingInGrave || a.skillCd > 0) return;
+        if (a.caught || a.isGhost || a.hidingInGrave || a.skillCd > 0 || (a.hero.id === "skater" && a.bikeIdx >= 0)) return;
         if (a.hero.id !== "little_fu" && (a.trappedTimer > 0 || (a.webbedTimer || 0) > 0 || (a.chainedTimer || 0) > 0 || (a.skillSilenceTimer || 0) > 0)) return;
         mpRunAs(a, () => {
           a.skillCd = cdOf(a, a.hero.cd);
@@ -7176,9 +7176,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         const elev = getTerrainElevationAt(a.x, a.z, rootY);
         if (elev !== null) rootY = elev;
         if (rootY < 0.1) rootY = Math.max(rootY, getBridgeSurfaceHeight(a.x, a.z));
-        if (MAP.kinmen && window.kmSwAt) { a._swY = (a._swY || 0) + ((window.kmSwAt(a.x, a.z) ? 0.107 : 0) - (a._swY || 0)) * Math.min(1, dt * 14); if (a._swY > 0.001) rootY = Math.max(rootY, a._swY); } // 人行道磚面比地面高 8 公分（磚面有深度偏移會蓋住貼近的東西）：角色多抬 2.5 公分，腳／輪子／倒地身體不被磚面蓋住
+        if (false && MAP.kinmen && window.kmSwAt) { a._swY = (a._swY || 0) + ((window.kmSwAt(a.x, a.z) ? 0.107 : 0) - (a._swY || 0)) * Math.min(1, dt * 14); if (a._swY > 0.001) rootY = Math.max(rootY, a._swY); } // 人行道磚面比地面高 8 公分（磚面有深度偏移會蓋住貼近的東西）：角色多抬 2.5 公分，腳／輪子／倒地身體不被磚面蓋住
       }
       let zipLift = 0; if (MAP.islands && zipRiding(a)) { const zr = zipU(a.x, a.z); if (zr) zipLift = zipFeetY(zr.u); } // 滑翔繩：吊在繩上，高度跟著繩的弧度
+      if (MAP.kinmen || MAP.colony) { const vt = (a.bikeIdx >= 0) ? (MAP.kinmen ? 0.05 : 0) : (isSkating ? 0.08 : 0); a._vhY = (a._vhY || 0) + (vt - (a._vhY || 0)) * Math.min(1, dt * 10); if (a._vhY > 0.001) rootY += a._vhY; } // 偏鄉小鎮／失落古城：騎車（小鎮）／滑板時整體抬高幾公分，馬路標線與深度偏移不會把輪子、滑板吃掉
       const groundY = rootY; rootY += zipLift;
 
       if ((a.narcClap || 0) > 0 && !a.caught) {
@@ -7926,7 +7927,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     let graveSites = [];
 
     function getTerrainElevationAt(x, z, fallbackY = 0) {
-      if (MAP.colony) { const ce = colonyElevAt(x, z); if (ce > 0) return ce; }
+      if (MAP.colony) { const ce = colonyElevAt(x, z); if (ce > 0) return ce; { const ae = colonyAltarElevAt(x, z); if (ae > 0) return ae; } }
       if (MAP.polar) { const pe = polarElevAt(x, z); if (pe > 0.003) return pe; }
       for (const sz of stairWalkZones) {
         const dx = x - sz.x, dz = z - sz.z;
@@ -10862,6 +10863,16 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       return t;
     }
 
+    // 傳送祭壇可以走上去：外圈石座高 0.30（半徑 2.3～2.6 為斜邊）、內圈石盤高 0.44（半徑 1.65 內），角色踩在台面上，不再從底下穿過去
+    function colonyAltarElevAt(x, z) {
+      let best = 0, L; try { L = ALT.list; } catch (e) { return 0; }
+      for (const a of L) {
+        const d = Math.hypot(x - a.x, z - a.z); if (d >= 2.6) continue;
+        const e = d <= 1.65 ? 0.44 : (d <= 1.8 ? 0.30 + 0.14 * (1.8 - d) / 0.15 : (d <= 2.3 ? 0.30 : 0.30 * (2.6 - d) / 0.3));
+        if (e > best) best = e;
+      }
+      return best;
+    }
     function colonyElevAt(x, z) {
       const P = COLONY.pyr, ax = Math.abs(x - P.x), az = Math.abs(z - P.z), S = P.tiers[0], T = P.top, w = P.w + 0.25;
       if (ax <= T + 0.35 && az <= T + 0.35) return P.H;
@@ -14558,7 +14569,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         if (ki.length) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(kp, 3)); g.setIndex(ki); g.computeVertexNormals();
           const km = new THREE.Mesh(g, M.asphaltEdge.clone()); km.material.side = THREE.DoubleSide; km.receiveShadow = true; worldGroup.add(km); }
         // 人行道：延後到房屋、院子、石板巷都建好之後才鋪（避開建築與石板，改用步行磚材質）
-        if (r.sw) KM_SW_JOBS.push((fmat, obs) => {
+        if (false && r.sw) KM_SW_JOBS.push((fmat, obs) => { // v285：偏鄉小鎮不再鋪人行道
           const sp = [], si = [], su = []; const SW = r.sw, off0 = r.w / 2 + 0.3 + SW / 2;
           // 人行道只在別條路的車道上斷開（斑馬線處）；遇到更寬的路的人行道帶就併入，不重疊、不留縫
           const dTo = (o, x, z, noCap) => { let bd = 1e9; for (let k = 0; k < o.pts.length - 1; k++) { const a = o.pts[k], b = o.pts[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz; let t0 = L2 ? ((x - a[0]) * dx + (z - a[1]) * dz) / L2 : 0; if (noCap && ((k === 0 && t0 < 0) || (k === o.pts.length - 2 && t0 > 1))) continue; const t = Math.max(0, Math.min(1, t0)); bd = Math.min(bd, Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t)); } return bd; };
@@ -15537,7 +15548,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (b.grp.parent) b.grp.parent.remove(b.grp);
       const wg = worldGroup; wg.add(b.grp);
       b.x = a ? a.x : b.x; b.z = a ? a.z : b.z; b.rot = a ? a.rotY : b.rot;
-      b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0), b.z); b.grp.rotation.set(0, b.rot, 0);
+      b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0) + (MAP.kinmen ? 0.05 : 0), b.z); b.grp.rotation.set(0, b.rot, 0);
       if (dead) { if (b.kind !== "truck") { b.grp.rotation.z = 1.35; b.grp.position.y = 0.22 + getTerrainElevationAt(b.x, b.z, 0); } b.state = "dead"; } else b.state = "parked";
       b.rider = null; if (a) a.bikeIdx = -1;
     }
@@ -15598,7 +15609,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (a.bikeIdx >= 0) { kmBikeDismount(a, "manual"); return true; }
       if (!kmCanRide(a)) return false;
       const b = kmBikeAtMount(a); if (!b) return false;
-      if (MAP.colony && b.kind === "horse" && getTerrainElevationAt(a.x, a.z) > 0.3) { if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "Can't ride on the stairs — step onto flat ground first." : "階梯上不能騎，先下到平地再騎。"; } return true; }
+      if (MAP.colony && b.kind === "horse" && colonyElevAt(a.x, a.z) > 0.3) { if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "Can't ride on the stairs — step onto flat ground first." : "階梯上不能騎，先下到平地再騎。"; } return true; }
       return kmBikeMount(a, b);
     }
     const BIKE_RECOVER_SEC = 20;
@@ -15620,7 +15631,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       b.state = "parked"; b.rider = null; b._rec = 0;
       b.fuel = b.kind === "horse" ? HORSE.rideSec : (b.kind === "truck" ? ARCH_TRUCK.fuelSec : KM_BIKE.fuelSec);
       if (b.kind === "horse") b.rest = 0;
-      if (b.grp) { b.grp.rotation.set(0, b.rot || 0, 0); b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0), b.z); }
+      if (b.grp) { b.grp.rotation.set(0, b.rot || 0, 0); b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0) + (MAP.kinmen ? 0.05 : 0), b.z); }
     }
     function kmBikeRecoverTick(dt) {
       for (const b of kmBikes) {
@@ -15639,7 +15650,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (a.bikeIdx === undefined || a.bikeIdx < 0) continue;
           const b = kmBikes[a.bikeIdx]; if (!b) { a.bikeIdx = -1; continue; }
           if (!kmCanRide(a) || (a.staggerTimer || 0) > 0) { kmBikeDismount(a, "hit"); continue; }
-          if (b.kind === "horse" && (a.climbing || (MAP.colony && getTerrainElevationAt(a.x, a.z) > 0.3))) { if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "Can't ride on the stairs — you dismounted." : "階梯上不能騎，自動下來了。"; } kmBikeDismount(a, "stairs"); continue; }
+          if (b.kind === "horse" && (a.climbing || (MAP.colony && colonyElevAt(a.x, a.z) > 0.3))) { if (a.isPlayer) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "Can't ride on the stairs — you dismounted." : "階梯上不能騎，自動下來了。"; } kmBikeDismount(a, "stairs"); continue; }
           b.fuel -= dt; b.x = a.x; b.z = a.z;
           if (b.fuel <= 0) { b.fuel = 0; kmBikeDismount(a, "fuel"); }
         }
@@ -15733,7 +15744,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         ud.segs.forEach((s, i) => { s.position.x = Math.sin(w.slither - i * 0.7) * amp * (0.4 + i * 0.05); });
         ud.snakeHead.position.x = Math.sin(w.slither + 0.7) * amp * 0.3; ud.snakeHead.rotation.y = Math.cos(w.slither + 0.7) * 0.3;
         if (ud.tongue) ud.tongue.visible = Math.sin(w.slither * 1.7) > 0.2;
-        { const rd = kmRoadDist(w.x, w.z), onSw = rd.d < rd.w * 0.5 + 2.4; w._swLift = (w._swLift || 0) + ((onSw ? 0.075 : 0) - (w._swLift || 0)) * Math.min(1, dt * 8); w.y = (w.y || 0) + w._swLift; } // 蛇爬過人行道／馬路帶：抬高一點貼在路面上，不會鑽到磚面下
+        { const rd = kmRoadDist(w.x, w.z), onSw = false; w._swLift = (w._swLift || 0) + ((onSw ? 0.075 : 0) - (w._swLift || 0)) * Math.min(1, dt * 8); w.y = (w.y || 0) + w._swLift; } // 蛇爬過人行道／馬路帶：抬高一點貼在路面上，不會鑽到磚面下
       }
       if (ud.isOtter) {
         const inW = kmInLake(w.x, w.z, 0.3);
@@ -15761,7 +15772,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     function kmApplyBikeEvent(msg) {
       const a = actors.find((x) => x.netId === msg.n), b = kmBikes[msg.b]; if (!a || !b) return;
       if (msg.on) { if (a.bikeIdx !== msg.b) { if (a.bikeIdx >= 0) kmClientBikeSync(a, 0); kmAttachBikeVisual(a, b); if (b.kind !== "horse" && player && Math.hypot(a.x - player.x, a.z - player.z) < 30) sound.bikeStart(); } }
-      else if (a.bikeIdx === msg.b) { if (b.kind === "horse" && msg.rest) { b.rest = HORSE.restSec; b.fuel = HORSE.rideSec; } b.fuel = msg.dead ? 0 : b.fuel; a.x = msg.x !== undefined ? a.x : a.x; kmDetachBikeVisual(a, b, !!msg.dead); if (msg.bx !== undefined) { b.x = msg.bx; b.z = msg.bz; b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0), b.z); } if (msg.dead && player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); }
+      else if (a.bikeIdx === msg.b) { if (b.kind === "horse" && msg.rest) { b.rest = HORSE.restSec; b.fuel = HORSE.rideSec; } b.fuel = msg.dead ? 0 : b.fuel; a.x = msg.x !== undefined ? a.x : a.x; kmDetachBikeVisual(a, b, !!msg.dead); if (msg.bx !== undefined) { b.x = msg.bx; b.z = msg.bz; b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0) + (MAP.kinmen ? 0.05 : 0), b.z); } if (msg.dead && player && Math.hypot(a.x - player.x, a.z - player.z) < 34) sound.bikeStall(); }
     }
     function updateKinmenLife(dt, t) {
       for (const s of kmAnim.sea) { s.m.position.z = Math.sin(t * 0.45 + s.ph) * 0.9; s.m.material.opacity = 0.14 + 0.24 * (0.5 + 0.5 * Math.sin(t * 0.45 + s.ph + 1.3)); }
@@ -21111,7 +21122,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (e.code === "KeyE") {
         e.preventDefault();
         if (player && player.isGhost) { ghostBlessTry(player); return; }
-        if (player && !player.caught && !player.isGhost && !player.hidingInGrave && player.skillCd <= 0 &&
+        if (player && !player.caught && !player.isGhost && !player.hidingInGrave && player.skillCd <= 0 && !(player.hero.id === "skater" && player.bikeIdx >= 0) && /* 騎車時滑板技能不能用：用了會被擠下車、車被丟在原地 */
             ((player.hero.id === "little_fu") || (player.trappedTimer <= 0 && (player.webbedTimer || 0) <= 0 && (player.chainedTimer || 0) <= 0 && (player.skillSilenceTimer || 0) <= 0)) &&
             !(player.side === "killer" && !killerReleased)) {
           player.skillCd = cdOf(player, player.hero.cd);
@@ -22717,7 +22728,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           }
         }
 
-        if (a.skillCd <= 0) {
+        if (a.skillCd <= 0 && !(a.hero.id === "skater" && a.bikeIdx >= 0)) {
           let useSkill = false;
           if (a.hero.id === "betrayer") {
             const victim = actors.find((m) => m !== a && m.side === "survivor" && !m.caught && !m.isGhost && (m.dollWardTimer || 0) <= 0 && Math.hypot(m.x - a.x, m.z - a.z) <= 5.8);
