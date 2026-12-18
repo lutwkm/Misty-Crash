@@ -1500,7 +1500,7 @@
   }
   /* 手機：退出鍵放大並往下移，避開螢幕邊緣／瀏海，拇指好按 */
   @media (hover: none) and (pointer: coarse) {
-    .exit-pill { min-height: 42px; padding: 8px 16px; font-size: 13px; margin-top: max(14px, env(safe-area-inset-top)); margin-right: max(6px, env(safe-area-inset-right)); }
+    .exit-pill { min-height: 42px; padding: 8px 16px; font-size: 13px; margin-top: max(14px, env(safe-area-inset-top)); margin-right: 0; }
     .exit-pill svg { width: 16px; height: 16px; }
   }
   @media (prefers-reduced-motion: reduce) { .exit-pill.confirm { animation: none; } }
@@ -1623,7 +1623,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v282</div>
+      <div id="verTag" aria-hidden="true">v284</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -1979,7 +1979,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       </div>
 
       <!-- 逃犯專屬「瞬移」目標小地圖（使用 [Q] 時顯示 5 秒） -->
-      <div id="radarMinimapPanel" class="hud-box" style="display:none; position:absolute; top:68px; right:14px; z-index:24; padding:10px; border-color:#ef4444; background:rgba(10,14,13,0.95); pointer-events:none;">
+      <div id="radarMinimapPanel" class="hud-box" style="display:none; position:absolute; top:68px; right:max(12px, env(safe-area-inset-right)); z-index:24; padding:10px; border-color:#ef4444; background:rgba(10,14,13,0.95); pointer-events:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; font-size:11px; font-weight:900; color:#fca5a5;">
           <span id="uiRadarTitle">📍 瞬移目標區域</span>
           <span id="radarTimerBadge" style="color:#fbbf24;">5.0s</span>
@@ -4601,6 +4601,28 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       });
     }
 
+    // 選角資訊框固定成「最高那個角色」的高度：換角色時框不再變大變小（語言／視窗大小改變時重新量一次）
+    window.__lockHeroBox = function () {
+      const box = document.querySelector("#screen-hero .compact-hero-summary"); if (!box || !box.offsetWidth) return;
+      const key = currentLang + "|" + box.offsetWidth + "|" + innerWidth + "x" + innerHeight; const C = box._lockC || (box._lockC = {});
+      if (C[key] !== undefined) { const v = C[key] > 0 ? C[key] + "px" : ""; if (box.style.minHeight !== v) box.style.minHeight = v; return; }
+      box.style.minHeight = ""; const w = box.offsetWidth; if (!w) return;
+      const cl = box.cloneNode(true); cl.removeAttribute("id"); cl.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;min-height:0;height:auto;grid-column:auto;grid-row:auto;width:" + w + "px;";
+      box.parentNode.appendChild(cl);
+      const isEn = currentLang === "en", q = (s) => cl.querySelector(s); let mx = 0;
+      try {
+        HEROES.forEach((raw) => {
+          const hero = tHero(raw), bio = HERO_BIO[raw.id];
+          q("#heroRoleBadge").textContent = (hero.side === "killer" ? (isEn ? "Fugitive" : "逃犯") : (isEn ? "Survivor" : "倖存者")) + " · " + hero.title;
+          q("#heroDisplayName").textContent = hero.name;
+          fillSkillUsage(q("#infoSkillUsage"), hero.skillUsage + talentLine(hero.id), !isEn, "");
+          { const bl = q("#heroBioLine"); bl.style.display = bio ? "" : "none"; if (bio) fillWrapped(bl, isEn ? bio[1] : bio[0], !isEn, false); }
+          mx = Math.max(mx, cl.offsetHeight);
+        });
+      } catch (e) { mx = 0; }
+      cl.remove(); C[key] = mx; if (mx > 0) box.style.minHeight = mx + "px";
+    };
+
     function loadSelectedHeroShowcase() {
       const rawHero = HEROES.find((h) => h.id === selectedHeroId) || HEROES[5];
       const hero = tHero(rawHero);
@@ -7154,7 +7176,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         const elev = getTerrainElevationAt(a.x, a.z, rootY);
         if (elev !== null) rootY = elev;
         if (rootY < 0.1) rootY = Math.max(rootY, getBridgeSurfaceHeight(a.x, a.z));
-        if (MAP.kinmen && window.kmSwAt) { a._swY = (a._swY || 0) + ((window.kmSwAt(a.x, a.z) ? 0.082 : 0) - (a._swY || 0)) * Math.min(1, dt * 14); if (a._swY > 0.001) rootY = Math.max(rootY, a._swY); } // 人行道磚面比地面高 8 公分：角色跟著抬高（倒地爬行不陷進磚面）
+        if (MAP.kinmen && window.kmSwAt) { a._swY = (a._swY || 0) + ((window.kmSwAt(a.x, a.z) ? 0.107 : 0) - (a._swY || 0)) * Math.min(1, dt * 14); if (a._swY > 0.001) rootY = Math.max(rootY, a._swY); } // 人行道磚面比地面高 8 公分（磚面有深度偏移會蓋住貼近的東西）：角色多抬 2.5 公分，腳／輪子／倒地身體不被磚面蓋住
       }
       let zipLift = 0; if (MAP.islands && zipRiding(a)) { const zr = zipU(a.x, a.z); if (zr) zipLift = zipFeetY(zr.u); } // 滑翔繩：吊在繩上，高度跟著繩的弧度
       const groundY = rootY; rootY += zipLift;
@@ -26249,6 +26271,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         const minEff = H <= 420 ? 800 : 900; // iPhone 橫向：有效寬度不低於約 800，地圖名和角色名才不會被切掉或擠成多行
         if (last[id] !== undefined && sc.dataset.fz === String(last[id]) && !sc._dirty) { /* fallthrough: re-measure below */ }
         sc.removeAttribute("data-fit"); sc.style.setProperty("--hz", "1");
+        if (id === "screen-hero" && window.__lockHeroBox) window.__lockHeroBox();
         const kids = [...sc.children].filter((e) => getComputedStyle(e).display !== "none" && getComputedStyle(e).position !== "fixed" && getComputedStyle(e).position !== "absolute");
         let bottom = 0, right = 0; kids.forEach((e) => { const r = e.getBoundingClientRect(); bottom = Math.max(bottom, r.bottom, e.scrollHeight ? r.top + e.scrollHeight : 0); right = Math.max(right, r.right); });
         const sh = Math.max(sc.scrollHeight, bottom), sw = Math.max(sc.scrollWidth, right);
@@ -26257,6 +26280,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         else if (compact && bottom > 20) z = Math.max(1, Math.min(1.8, (H - 14) / bottom, W / minEff)); // 橫向視窗：整頁等比放大到剛好一頁放完（有效寬度不低於約 900，版面和預覽小窗一樣）
         z = Math.round(z * 100) / 100;
         if (z !== 1) { sc.setAttribute("data-fit", "1"); sc.style.setProperty("--hz", String(z)); }
+        if (id === "screen-hero" && window.__lockHeroBox) window.__lockHeroBox(); // 以最後的縮放寬度再量一次
         if (id === "screen-hero" && z !== 1) { // 縮放後重新量一次：開始鈕若仍超出視窗底部，就再縮（版面換行會讓高度和預估不同）
           for (let it = 0; it < 6; it++) { const bt = document.getElementById("btnLockHeroStart"); if (!bt) break; const br = bt.getBoundingClientRect(); if (!br.height || br.bottom <= H - 6) break; z = Math.max(0.4, Math.round(z * (H - 8) / br.bottom * 100) / 100); sc.style.setProperty("--hz", String(z)); }
         }
