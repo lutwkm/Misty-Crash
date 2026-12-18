@@ -208,6 +208,7 @@
     #screen-title .top-nav-strip > * { pointer-events: auto; }
     #settingsPanel { transform-origin: top right; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html.mc-auto #screen-title { visibility: hidden; } /* 換房間重新載入時不閃出封面 */
     @media (orientation: landscape) and (max-height: 440px) { html.ios-island #screen-hero { justify-content: center; } }
     #coverArt .cv-smoke circle { animation: cvRise 7s linear infinite; }
     #coverArt .cv-smoke .s2 { animation-delay: -1.8s; } #coverArt .cv-smoke .s3 { animation-delay: -3.6s; } #coverArt .cv-smoke .s4 { animation-delay: -5.3s; }
@@ -1193,6 +1194,11 @@
     }
     /* v282 生存指南：電腦與手機同一套兩欄排版；按鈕在下方正中；左右避開動態島 */
     #modalGuide.modal-mask { padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px)); }
+    /* 結算畫面：橫放時避開動態島／瀏海（左右各讓出安全區），卡片寬度跟著縮 */
+    #modalResult.modal-mask { padding-left: max(6px, env(safe-area-inset-left, 0px)); padding-right: max(6px, env(safe-area-inset-right, 0px)); }
+    @media (orientation: landscape) {
+      #modalResult .modal-card.result-card { width: calc(100vw - 2 * max(8px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))) !important; max-width: calc(100vw - 2 * max(8px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))) !important; }
+    }
     #modalGuide .modal-card { max-width: min(98%, 980px); width: 98%; padding: 12px 20px; max-height: 98%; overflow: visible !important; position: static; box-sizing: border-box; }
     #uiGuideTitle { font-size: 18px !important; margin-bottom: 6px !important; }
     #uiGuideList { column-count: 2; column-gap: 26px; font-size: 13.5px !important; line-height: 1.45 !important; margin-bottom: 8px !important; }
@@ -1529,7 +1535,7 @@
     #mobileMovePad.sprint-touch { border-color: rgba(255,255,255,0.8) !important; }
     #mobileMovePad.sprint-touch #mobileMoveKnob { background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.75), rgba(255,255,255,0.38)) !important; }
 </style>
-<script>try{if(/iPhone|iPod/.test(navigator.userAgent))document.documentElement.classList.add("ios-island");}catch(e){}</script>
+<script>try{if(/iPhone|iPod/.test(navigator.userAgent))document.documentElement.classList.add("ios-island");}catch(e){}try{if(sessionStorage.getItem("mcAuto")){document.documentElement.classList.add("mc-auto");setTimeout(function(){document.documentElement.classList.remove("mc-auto")},6000);}}catch(e){}</script>
 </head>
 <body><script type="text/plain" id="playroomSrc">!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).Playroom={})}(this,(function(e){"use strict";function t(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var n,r={exports:{}},i={};r.exports=function(){if(n)return i;n=1;var e=Symbol.for("react.element"),t=Symbol.for("react.portal"),r=Symbol.for("react.fragment"),o=Symbol.for("react.strict_mode"),a=Symbol.for("react.profiler"),s=Symbol.for("react.provider"),l=Symbol.for("react.context"),c=Symbol.for("react.forward_ref"),u=Symbol.for("react.suspense"),d=Symbol.for("react.memo"),h=Symbol.for("react.lazy"),f=Symbol.iterator,p={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},g=Object.assign,m={};function y(e,t,n){this.props=e,this.context=t,this.refs=m,this.updater=n||p}function b(){}function v(e,t,n){this.props=e,this.context=t,this.refs=m,this.updater=n||p}y.prototype.isReactComponent={},y.prototype.setState=function(e,t){if("object"!=typeof e&&"function"!=typeof e&&null!=e)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,e,t,"setState")},y.prototype.forceUpdate=function(e){this.updater.enqueueForceUpdate(this,e,"forceUpdate")},b.prototype=y.prototype;var A=v.prototype=new b;A.constructor=v,g(A,y.prototype),A.isPureReactComponent=!0;var w=Array.isArray,_=Object.prototype.hasOwnProperty,x={current:null},S={key:!0,ref:!0,__self:!0,__source:!0};function k(t,n,r){var i,o={},a=null,s=null;if(null!=n)for(i in void 0!==n.ref&&(s=n.ref),void 0!==n.key&&(a=""+n.key),n)_.call(n,i)&&!S.hasOwnProperty(i)&&(o[i]=n[i]);var l=arguments.length-2;if(1===l)o.children=r;else if(1<l){for(var c=Array(l),u=0;u<l;u++)c[u]=arguments[u+2];o.children=c}if(t&&t.defaultProps)for(i in l=t.defaultProps)void 0===o[i]&&(o[i]=l[i]);return{$$typeof:e,type:t,key:a,ref:s,props:o,_owner:x.current}}function E(t){return"object"==typeof t&&null!==t&&t.$$typeof===e}var C=/\/+/g;function I(e,t){return"object"==typeof e&&null!==e&&null!=e.key?function(e){var t={"=":"=0",":":"=2"};return"$"+e.replace(/[=:]/g,(function(e){return t[e]}))}(""+e.key):t.toString(36)}function T(n,r,i,o,a){var s=typeof n;"undefined"!==s&&"boolean"!==s||(n=null);var l=!1;if(null===n)l=!0;else switch(s){case"string":case"number":l=!0;break;case"object":switch(n.$$typeof){case e:case t:l=!0}}if(l)return a=a(l=n),n=""===o?"."+I(l,0):o,w(a)?(i="",null!=n&&(i=n.replace(C,"$&/")+"/"),T(a,r,i,"",(function(e){return e}))):null!=a&&(E(a)&&(a=function(t,n){return{$$typeof:e,type:t.type,key:n,ref:t.ref,props:t.props,_owner:t._owner}}(a,i+(!a.key||l&&l.key===a.key?"":(""+a.key).replace(C,"$&/")+"/")+n)),r.push(a)),1;if(l=0,o=""===o?".":o+":",w(n))for(var c=0;c<n.length;c++){var u=o+I(s=n[c],c);l+=T(s,r,i,u,a)}else if(u=function(e){return null===e||"object"!=typeof e?null:"function"==typeof(e=f&&e[f]||e["@@iterator"])?e:null}(n),"function"==typeof u)for(n=u.call(n),c=0;!(s=n.next()).done;)l+=T(s=s.value,r,i,u=o+I(s,c++),a);else if("object"===s)throw r=String(n),Error("Objects are not valid as a React child (found: "+("[object Object]"===r?"object with keys {"+Object.keys(n).join(", ")+"}":r)+"). If you meant to render a collection of children, use an array instead.");return l}function O(e,t,n){if(null==e)return e;var r=[],i=0;return T(e,r,"","",(function(e){return t.call(n,e,i++)})),r}function N(e){if(-1===e._status){var t=e._result;(t=t()).then((function(t){0!==e._status&&-1!==e._status||(e._status=1,e._result=t)}),(function(t){0!==e._status&&-1!==e._status||(e._status=2,e._result=t)})),-1===e._status&&(e._status=0,e._result=t)}if(1===e._status)return e._result.default;throw e._result}var P={current:null},D={transition:null},R={ReactCurrentDispatcher:P,ReactCurrentBatchConfig:D,ReactCurrentOwner:x};function M(){throw Error("act(...) is not supported in production builds of React.")}return i.Children={map:O,forEach:function(e,t,n){O(e,(function(){t.apply(this,arguments)}),n)},count:function(e){var t=0;return O(e,(function(){t++})),t},toArray:function(e){return O(e,(function(e){return e}))||[]},only:function(e){if(!E(e))throw Error("React.Children.only expected to receive a single React element child.");return e}},i.Component=y,i.Fragment=r,i.Profiler=a,i.PureComponent=v,i.StrictMode=o,i.Suspense=u,i.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=R,i.act=M,i.cloneElement=function(t,n,r){if(null==t)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+t+".");var i=g({},t.props),o=t.key,a=t.ref,s=t._owner;if(null!=n){if(void 0!==n.ref&&(a=n.ref,s=x.current),void 0!==n.key&&(o=""+n.key),t.type&&t.type.defaultProps)var l=t.type.defaultProps;for(c in n)_.call(n,c)&&!S.hasOwnProperty(c)&&(i[c]=void 0===n[c]&&void 0!==l?l[c]:n[c])}var c=arguments.length-2;if(1===c)i.children=r;else if(1<c){l=Array(c);for(var u=0;u<c;u++)l[u]=arguments[u+2];i.children=l}return{$$typeof:e,type:t.type,key:o,ref:a,props:i,_owner:s}},i.createContext=function(e){return(e={$$typeof:l,_currentValue:e,_currentValue2:e,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null}).Provider={$$typeof:s,_context:e},e.Consumer=e},i.createElement=k,i.createFactory=function(e){var t=k.bind(null,e);return t.type=e,t},i.createRef=function(){return{current:null}},i.forwardRef=function(e){return{$$typeof:c,render:e}},i.isValidElement=E,i.lazy=function(e){return{$$typeof:h,_payload:{_status:-1,_result:e},_init:N}},i.memo=function(e,t){return{$$typeof:d,type:e,compare:void 0===t?null:t}},i.startTransition=function(e){var t=D.transition;D.transition={};try{e()}finally{D.transition=t}},i.unstable_act=M,i.useCallback=function(e,t){return P.current.useCallback(e,t)},i.useContext=function(e){return P.current.useContext(e)},i.useDebugValue=function(){},i.useDeferredValue=function(e){return P.current.useDeferredValue(e)},i.useEffect=function(e,t){return P.current.useEffect(e,t)},i.useId=function(){return P.current.useId()},i.useImperativeHandle=function(e,t,n){return P.current.useImperativeHandle(e,t,n)},i.useInsertionEffect=function(e,t){return P.current.useInsertionEffect(e,t)},i.useLayoutEffect=function(e,t){return P.current.useLayoutEffect(e,t)},i.useMemo=function(e,t){return P.current.useMemo(e,t)},i.useReducer=function(e,t,n){return P.current.useReducer(e,t,n)},i.useRef=function(e){return P.current.useRef(e)},i.useState=function(e){return P.current.useState(e)},i.useSyncExternalStore=function(e,t,n){return P.current.useSyncExternalStore(e,t,n)},i.useTransition=function(){return P.current.useTransition()},i.version="18.3.1",i}();var o,a,s,l=r.exports,c=t(l),u={exports:{}},d={},h={exports:{}},f={};function p(){return a||(a=1,h.exports=(o||(o=1,function(e){function t(e,t){var n=e.length;e.push(t);e:for(;0<n;){var r=n-1>>>1,o=e[r];if(!(0<i(o,t)))break e;e[r]=t,e[n]=o,n=r}}function n(e){return 0===e.length?null:e[0]}function r(e){if(0===e.length)return null;var t=e[0],n=e.pop();if(n!==t){e[0]=n;e:for(var r=0,o=e.length,a=o>>>1;r<a;){var s=2*(r+1)-1,l=e[s],c=s+1,u=e[c];if(0>i(l,n))c<o&&0>i(u,l)?(e[r]=u,e[c]=n,r=c):(e[r]=l,e[s]=n,r=s);else{if(!(c<o&&0>i(u,n)))break e;e[r]=u,e[c]=n,r=c}}}return t}function i(e,t){var n=e.sortIndex-t.sortIndex;return 0!==n?n:e.id-t.id}if("object"==typeof performance&&"function"==typeof performance.now){var o=performance;e.unstable_now=function(){return o.now()}}else{var a=Date,s=a.now();e.unstable_now=function(){return a.now()-s}}var l=[],c=[],u=1,d=null,h=3,f=!1,p=!1,g=!1,m="function"==typeof setTimeout?setTimeout:null,y="function"==typeof clearTimeout?clearTimeout:null,b="undefined"!=typeof setImmediate?setImmediate:null;function v(e){for(var i=n(c);null!==i;){if(null===i.callback)r(c);else{if(!(i.startTime<=e))break;r(c),i.sortIndex=i.expirationTime,t(l,i)}i=n(c)}}function A(e){if(g=!1,v(e),!p)if(null!==n(l))p=!0,P(w);else{var t=n(c);null!==t&&D(A,t.startTime-e)}}function w(t,i){p=!1,g&&(g=!1,y(k),k=-1),f=!0;var o=h;try{for(v(i),d=n(l);null!==d&&(!(d.expirationTime>i)||t&&!I());){var a=d.callback;if("function"==typeof a){d.callback=null,h=d.priorityLevel;var s=a(d.expirationTime<=i);i=e.unstable_now(),"function"==typeof s?d.callback=s:d===n(l)&&r(l),v(i)}else r(l);d=n(l)}if(null!==d)var u=!0;else{var m=n(c);null!==m&&D(A,m.startTime-i),u=!1}return u}finally{d=null,h=o,f=!1}}"undefined"!=typeof navigator&&void 0!==navigator.scheduling&&void 0!==navigator.scheduling.isInputPending&&navigator.scheduling.isInputPending.bind(navigator.scheduling);var _,x=!1,S=null,k=-1,E=5,C=-1;function I(){return!(e.unstable_now()-C<E)}function T(){if(null!==S){var t=e.unstable_now();C=t;var n=!0;try{n=S(!0,t)}finally{n?_():(x=!1,S=null)}}else x=!1}if("function"==typeof b)_=function(){b(T)};else if("undefined"!=typeof MessageChannel){var O=new MessageChannel,N=O.port2;O.port1.onmessage=T,_=function(){N.postMessage(null)}}else _=function(){m(T,0)};function P(e){S=e,x||(x=!0,_())}function D(t,n){k=m((function(){t(e.unstable_now())}),n)}e.unstable_IdlePriority=5,e.unstable_ImmediatePriority=1,e.unstable_LowPriority=4,e.unstable_NormalPriority=3,e.unstable_Profiling=null,e.unstable_UserBlockingPriority=2,e.unstable_cancelCallback=function(e){e.callback=null},e.unstable_continueExecution=function(){p||f||(p=!0,P(w))},e.unstable_forceFrameRate=function(e){0>e||125<e?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):E=0<e?Math.floor(1e3/e):5},e.unstable_getCurrentPriorityLevel=function(){return h},e.unstable_getFirstCallbackNode=function(){return n(l)},e.unstable_next=function(e){switch(h){case 1:case 2:case 3:var t=3;break;default:t=h}var n=h;h=t;try{return e()}finally{h=n}},e.unstable_pauseExecution=function(){},e.unstable_requestPaint=function(){},e.unstable_runWithPriority=function(e,t){switch(e){case 1:case 2:case 3:case 4:case 5:break;default:e=3}var n=h;h=e;try{return t()}finally{h=n}},e.unstable_scheduleCallback=function(r,i,o){var a=e.unstable_now();switch(o="object"==typeof o&&null!==o&&"number"==typeof(o=o.delay)&&0<o?a+o:a,r){case 1:var s=-1;break;case 2:s=250;break;case 5:s=1073741823;break;case 4:s=1e4;break;default:s=5e3}return r={id:u++,callback:i,priorityLevel:r,startTime:o,expirationTime:s=o+s,sortIndex:-1},o>a?(r.sortIndex=o,t(c,r),null===n(l)&&r===n(c)&&(g?(y(k),k=-1):g=!0,D(A,o-a))):(r.sortIndex=s,t(l,r),p||f||(p=!0,P(w))),r},e.unstable_shouldYield=I,e.unstable_wrapCallback=function(e){var t=h;return function(){var n=h;h=t;try{return e.apply(this,arguments)}finally{h=n}}}}(f)),f)),h.exports}
 /**
@@ -1624,7 +1630,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v290</div>
+      <div id="verTag" aria-hidden="true">v298</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -3090,6 +3096,21 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         o.connect(og); og.connect(dest); o.start(t); o.stop(t + 0.34);                  // 低頻震波
         layer(0.14, 0.9, 1.4, "lowpass", 1100, 180, 0.6, 0.36, true);       // 戶外迴響尾音
         layer(0.31, 0.6, 1.6, "lowpass", 700, 160, 0.6, 0.18, true);        // 遠處回聲
+      }
+      // 大廳提示音：req = 有人申請加入（兩聲清脆鈴聲）；join = 有人加入房間（一聲輕鈴）
+      playLobbyChime(kind) {
+        try {
+          if (!this.started || this.muted || !this.ctx || !this.sfxGain) return;
+          const c = this.ctx, t0 = c.currentTime;
+          const bell = (f, delay, vol) => {
+            [[1, 1], [2.76, 0.32], [5.4, 0.12]].forEach(([m, a]) => {
+              const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f * m;
+              g.gain.setValueAtTime(0.0001, t0 + delay); g.gain.linearRampToValueAtTime(vol * a, t0 + delay + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + delay + 0.9);
+              o.connect(g); g.connect(this.sfxGain); o.start(t0 + delay); o.stop(t0 + delay + 0.95);
+            });
+          };
+          if (kind === "req") { bell(1568, 0, 0.22); bell(2093, 0.22, 0.22); } else bell(1319, 0, 0.14);
+        } catch (e) {}
       }
       // 16 位全角色專屬技能音效
       playHeroSkillSound(heroId, slotType = "E", sourceX = 0, sourceZ = 0, listenerX = 0, listenerZ = 0) {
@@ -4795,8 +4816,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (msg.type === "jreq") { mpOnJoinReq(msg); return; }
       if (msg.type === "jres") { mpOnJoinRes(msg); return; }
       if (msg.type === "presence") {
+        const _newPeer = !mpPeers[msg.id] && msg.id !== mpClientId;
         mpPeers[msg.id] = { ...msg, ts: Date.now() };
         if (running) return; // 對局中只記名單，不刷新大廳介面
+        if (_newPeer && mpInRoom) { try { sound.playLobbyChime("join"); } catch (e) {} }
         renderHeroRoster();
         updateMultiplayerLobbyUI();
         try { mpVerWarn(); } catch (e) {}
@@ -5210,7 +5233,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         type: "presence", id: mpClientId, code, name,
         side: selectedSide, heroId: selectedHeroId, ready: myReadyState, ts: Date.now(),
         t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value,
-        af: document.getElementById("chkAiFill").checked ? 1 : 0, v: gameVer(), lk: mpRoomLocked ? 1 : 0, map: selectedMapId
+        af: document.getElementById("chkAiFill").checked ? 1 : 0, v: gameVer(), lk: mpRoomLocked ? 1 : 0, map: selectedMapId, cdl: mpCdRemain == null ? -1 : mpCdRemain
       };
       mpPeers[mpClientId] = payload;
       mpSend(payload);
@@ -5225,6 +5248,46 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const label = side === "killer" ? (en ? "Fugitive" : "逃犯") : (en ? "Survivor" : "倖存者");
       return `${label}-${m[2]}`;
     }
+    // 選角倒數：房間有 2 人以上、已有人按準備、但還沒全員準備時，房主端開始 60 秒倒數；時間到，沒按的人按目前選的角色視為同意並開局
+    const MP_CD_SEC = 60; let mpCdStart = 0, mpCdRemain = null, mpForceAll = false;
+    function mpCdLeft(owner) {
+      if (!owner || owner.id === mpClientId) return mpCdRemain;
+      if (owner.cdl == null || owner.cdl < 0) return null;
+      return Math.max(0, Math.ceil(owner.cdl - (Date.now() - (owner.ts || Date.now())) / 1000));
+    }
+    function mpCdTick() {
+      try {
+        if (gameMode !== "multi" || !mpInRoom || running) { mpCdStart = 0; mpCdRemain = null; mpCdShow(null); return; }
+        const list = mpActiveList(), owner = mpPickOwner(list);
+        if (list.some((p) => p.ig)) { mpCdStart = 0; mpCdRemain = null; mpCdShow(null); return; }
+        if (owner && owner.id !== mpClientId) { updateMultiplayerLobbyUI(); return; } // 非房主只顯示房主傳來的剩餘秒數
+        const ready = list.filter((p) => p.ready && !p.ig).length;
+        const ownerReady = !!(mpPeers[mpClientId] && mpPeers[mpClientId].ready); // 只有房主按了準備才開始倒數；取消就歸零重算
+        if (list.length >= 2 && ownerReady && ready < list.length) {
+          if (!mpCdStart) mpCdStart = Date.now();
+          mpCdRemain = Math.max(0, Math.ceil(MP_CD_SEC - (Date.now() - mpCdStart) / 1000));
+          if (mpPeers[mpClientId]) mpPeers[mpClientId].cdl = mpCdRemain;
+          if (mpCdRemain <= 0) {
+            mpCdStart = 0; mpCdRemain = null; mpForceAll = true;
+            try { updateMultiplayerLobbyUI(); } finally { mpForceAll = false; }
+            return;
+          }
+        } else { mpCdStart = 0; mpCdRemain = null; if (mpPeers[mpClientId]) mpPeers[mpClientId].cdl = -1; }
+        updateMultiplayerLobbyUI();
+      } catch (e) { mpForceAll = false; }
+    }
+    function mpCdShow(cl) {
+      let el = document.getElementById("mpCdClock");
+      if (!el) {
+        el = document.createElement("div"); el.id = "mpCdClock"; el.setAttribute("aria-hidden", "true");
+        el.style.cssText = "position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 15px/1 system-ui;pointer-events:none;font-variant-numeric:tabular-nums";
+        el.innerHTML = '<span style="font-size:14px">⏱</span><span></span>'; document.body.appendChild(el);
+      }
+      const on = cl != null && gameMode === "multi" && !running && document.getElementById("screen-hero").classList.contains("active");
+      el.style.display = on ? "flex" : "none";
+      if (on) { el.lastChild.textContent = cl; const red = cl <= 10; el.style.color = red ? "#ff5a5a" : "#fff"; el.style.borderColor = red ? "#ff5a5a" : "rgba(255,255,255,.25)"; }
+    }
+    setInterval(mpCdTick, 1000);
     function mpPickOwner(list) {
       if (!list || !list.length) return null;
       return list.slice().sort((a, b) => ((a.t0 || 0) - (b.t0 || 0)) || (a.id < b.id ? -1 : 1))[0];
@@ -5276,7 +5339,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       mpPeers[mpClientId] = {
         id: mpClientId, code, name, side: selectedSide, heroId: selectedHeroId, ready: myReadyState, ts: Date.now(),
         t0: mpJoinT, diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value,
-        af: document.getElementById("chkAiFill").checked ? 1 : 0, v: gameVer(), lk: mpRoomLocked ? 1 : 0, map: selectedMapId
+        af: document.getElementById("chkAiFill").checked ? 1 : 0, v: gameVer(), lk: mpRoomLocked ? 1 : 0, map: selectedMapId, cdl: mpCdRemain == null ? -1 : mpCdRemain
       };
       const now = Date.now();
       const activeList = Object.values(mpPeers).filter((p) => p.code === code && now - (p.ts || 0) < 12000);
@@ -5325,6 +5388,8 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const aiNote = (n) => { const d = document.createElement("div"); d.className = "mp-ai-note"; d.textContent = n > 0 ? (isEn ? `+ ${n} AI filling in` : `＋ AI 補位 ${n} 位`) : (isEn ? "No AI fill" : "不補 AI"); return d; };
       colS.appendChild(aiNote(plan.aiS)); colK.appendChild(aiNote(plan.aiK));
       listEl.appendChild(colS); listEl.appendChild(colK);
+      mpCdShow(readyCount === activeList.length ? null : mpCdLeft(ownerP));
+      if (mpForceAll) readyCount = activeList.length; // 倒數到了：沒按準備的人按目前選的角色視為同意
       let netEl = document.getElementById("mpNetStatus");
       if (!netEl) {
         netEl = document.createElement("div");
@@ -5344,7 +5409,9 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       document.getElementById("roomSyncInfo").textContent =
         readyCount === activeList.length && activeList.length > 0
           ? (isEn ? "All players ready! Launching match..." : "全員已同意！正在同步啟動對局……")
-          : (isEn ? `Room ${code}: ${readyCount}/${activeList.length} ready. Auto-starts when all agree.` : `房間 ${code}：目前 ${readyCount}/${activeList.length} 人同意，全員同意後自動進入遊戲`);
+          : (() => { const cl = mpCdLeft(ownerP); return isEn
+              ? `Room ${code}: ${readyCount}/${activeList.length} ready. ` + (cl != null ? `Auto-starts in ${cl}s.` : "Auto-starts when all agree.")
+              : `房間 ${code}：目前 ${readyCount}/${activeList.length} 人同意，` + (cl != null ? `${cl} 秒後自動進入遊戲` : "全員同意後自動進入遊戲"); })();
 
       let ownEl = document.getElementById("mpOwnerInfo");
       if (!ownEl) {
@@ -7115,7 +7182,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         // 幽靈／隱身：連未登記的配件（髮飾葉子、花、道具）也一起半透明，避免只剩身體透明
         rig.root.traverse((m) => {
           if (!m.isMesh || !m.material || Array.isArray(m.material)) return;
-          if (rig.allMaterials.includes(m.material)) return;
+          if (m.userData.keepOpaque || rig.allMaterials.includes(m.material)) return; // 騎乘的機車／馬／卡車不跟著騎士半透明
           if (!m.userData.ghostMat) { m.material = m.material.clone(); m.userData.ghostMat = true; m.material.transparent = true; m.material.needsUpdate = true; }
           m.material.opacity += (targetOpacity - m.material.opacity) * Math.min(1, dt * 10);
         });
@@ -15286,7 +15353,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const paint = new THREE.MeshStandardMaterial({ color: KM_BIKE_COLORS[ci % KM_BIKE_COLORS.length], roughness: 0.45, metalness: 0.35 });
       const blk = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.8 }), chrome = new THREE.MeshStandardMaterial({ color: 0xaeb4ba, roughness: 0.25, metalness: 0.85 });
       const lamp = new THREE.MeshBasicMaterial({ color: 0xfff2c2 }), tail = new THREE.MeshBasicMaterial({ color: 0xff2a1a });
-      for (const mt of [paint, blk, chrome, lamp, tail]) { mt.polygonOffset = true; mt.polygonOffsetFactor = -8; mt.polygonOffsetUnits = -8; } // 機車：不被馬路吃掉
+      for (const mt of [paint, blk, chrome, lamp, tail]) { mt.userData.noOcc = true; mt.polygonOffset = true; mt.polygonOffsetFactor = -8; mt.polygonOffsetUnits = -8; } // 機車：不被馬路吃掉
       const MGb = kmMerger(); const bx = (m, sx, sy, sz, x, y, z, rx, ry, rz) => MGb.box(m, sx, sy, sz, x, y, z, ry || 0, 1, rx || 0, rz || 0, false);
       for (const z of [-0.62, 0.64]) { MGb.geo(blk, new THREE.TorusGeometry(0.27, 0.075, 8, 18), 0, 0.33, z, Math.PI / 2, 1); MGb.geo(chrome, new THREE.CylinderGeometry(0.08, 0.08, 0.2, 8), 0, 0.33, z, 0, 1, 0, Math.PI / 2); }
       bx(paint, 0.46, 0.1, 0.95, 0, 0.36, 0.0); bx(paint, 0.5, 0.36, 0.7, 0, 0.58, -0.42); bx(paint, 0.42, 0.62, 0.1, 0, 0.72, 0.52, -0.25);
@@ -15541,6 +15608,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       b.grp.rotation.set(0, 0, 0); b.grp.position.set(0, 0, 0); b.grp.visible = true;
       if (a.rig && a.rig.root) {
         a.rig.root.add(b.grp);
+        b.grp.traverse((m) => { if (m.isMesh) m.userData.keepOpaque = true; });
         if (b.kind !== "horse" && b.kind !== "truck") { if (!a.rig.kmHelmet) { a.rig.kmHelmet = kmMakeHelmet(); a.rig.head.add(a.rig.kmHelmet); a.rig.kmHelmet.position.set(0, 0.2, 0.01); }
           a.rig.kmHelmet.visible = true; }
       }
@@ -25550,7 +25618,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     const occU = { uOccA2C: { value: 0 }, uOccOn: { value: 0 }, uOccPx: { value: new THREE.Vector2(0, 0) }, uOccR: { value: 100 }, uOccDepth: { value: 12 }, uOccMinY: { value: 1.3 }, uOccCam: { value: new THREE.Matrix4() } };
     const occPatched = new WeakSet();
     function occPatchMaterial(m) {
-      if (!m || occPatched.has(m) || m.transparent || !(m.isMeshStandardMaterial || m.isMeshPhongMaterial)) return;
+      if (!m || occPatched.has(m) || m.userData.noOcc || m.transparent || !(m.isMeshStandardMaterial || m.isMeshPhongMaterial)) return;
       occPatched.add(m);
       const prev = m.onBeforeCompile;
       m.onBeforeCompile = function (sh, rd) {
@@ -26150,7 +26218,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const o = mpPickOwner(mpActiveList());
       if (!o || o.id !== mpClientId) return;
       let r = mpJoinReqs[msg.id];
-      if (!r) r = mpJoinReqs[msg.id] = { id: msg.id, name: String(msg.name || "").slice(0, 16), st: 0, ts: 0 };
+      if (!r) { r = mpJoinReqs[msg.id] = { id: msg.id, name: String(msg.name || "").slice(0, 16), st: 0, ts: 0 }; try { sound.playLobbyChime("req"); } catch (e) {} }
       r.ts = Date.now();
       if (r.st === 1) mpSend({ type: "jres", id: mpClientId, to: msg.id, ok: 1 });
       else if (r.st === 2) mpSend({ type: "jres", id: mpClientId, to: msg.id, ok: 0 });
@@ -26219,6 +26287,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
             else if (au.a === "join") lobbyJoin(au.c);
             else if (au.a === "match") lobbyMatch();
           }
+          document.documentElement.classList.remove("mc-auto");
         }
       } catch (e) {}
       if (!window.__battleLoopStarted) {
@@ -26303,7 +26372,16 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       function fitResult() { // 結算畫面：整張卡片等比縮到一屏放完，不出現捲軸
         const m = document.getElementById("modalResult"); if (!m || getComputedStyle(m).display === "none") return;
         const c = m.querySelector(".result-card"); if (!c) return;
-        c.style.zoom = "1"; const r = c.getBoundingClientRect(), H = window.innerHeight, W = window.innerWidth;
+        c.style.zoom = "1"; c.style.minHeight = "";
+        { // 點「細節」會展開一列：先量出最高的展開狀態，卡片高度與縮放都以它為準，點開／收起時框不再放大縮小
+          const dets = [...c.querySelectorAll(".sb-det")], saved = dets.map((d) => d.style.display);
+          dets.forEach((d) => { d.style.display = "none"; });
+          const base = c.getBoundingClientRect().height; let mx = 0;
+          dets.forEach((d) => { d.style.display = "flex"; mx = Math.max(mx, c.getBoundingClientRect().height - base); d.style.display = "none"; });
+          dets.forEach((d, i) => { d.style.display = saved[i]; });
+          if (dets.length) c.style.minHeight = Math.ceil(base + mx) + "px";
+        }
+        const r = c.getBoundingClientRect(), H = window.innerHeight, W = window.innerWidth;
         const z = Math.max(0.4, Math.min(1, (H - 12) / r.height, (W - 8) / r.width)); c.style.zoom = String(Math.round(z * 100) / 100);
       }
       function all() { ids.forEach(fit); fitResult(); }
