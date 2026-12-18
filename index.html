@@ -1630,7 +1630,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v298</div>
+      <div id="verTag" aria-hidden="true">v300</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -20252,6 +20252,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       propFxGroup.add(g);
       activeEffects.push({ kind: "absorb_stream", mesh: g, orbs, target, sx, sy, sz, color: colorHex, dur, life: dur + 0.7, maxLife: dur + 0.7, hit: false, dispose: () => mat.dispose() });
     }
+    const fxElev = (x, z) => ((MAP.colony || MAP.polar || isForestMap()) ? getTerrainElevationAt(x, z, 0) : 0); // 會移動的特效／召喚物：每幀依地面高度抬高（雪山、金字塔上不再穿進山裡）
     function spawnGlowRingPulse(x, z, colorHex, maxRadius = 3.5, life = 0.55) {
       const geo = new THREE.RingGeometry(0.3, 0.55, 28);
       geo.rotateX(-Math.PI / 2);
@@ -24399,7 +24400,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           else if (!isWorldPointBlocked(w.x, rz, 0.35)) w.z = rz;
           else { w.roam = null; w.roamT = 0; }
         }
-        w.mesh.position.set(w.x, Math.abs(Math.sin(w.gait)) * 0.14, w.z);
+        w.mesh.position.set(w.x, Math.abs(Math.sin(w.gait)) * 0.14 + fxElev(w.x, w.z), w.z);
         w.mesh.rotation.y = w.rotY;
         if (w.mesh.userData.legs) {
           const s = Math.sin(w.gait);
@@ -24566,7 +24567,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           }
           ef.mesh.position.x += ef.vx * dt;
           ef.mesh.position.z += ef.vz * dt;
-          ef.mesh.position.y = 1.15 + (Math.random() - 0.5) * 0.06;
+          ef.mesh.position.y = 1.15 + (Math.random() - 0.5) * 0.06 + fxElev(ef.mesh.position.x, ef.mesh.position.z);
           if (ef.bolt) updateElecBolt(ef.bolt, dt, ef.vx, ef.vz);
           for (const k of fugitives) {
             if (Math.hypot(k.x - ef.mesh.position.x, k.z - ef.mesh.position.z) < 1.05) {
@@ -24587,7 +24588,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (ef.a.caught || ef.b.caught || Math.hypot(ef.a.x - ef.b.x, ef.a.z - ef.b.z) > 12) ef.life = 0;
         } else if (ef.kind === "elec_shock") {
           const k = ef.target;
-          if (k) ef.mesh.position.set(k.x, 0, k.z);
+          if (k) ef.mesh.position.set(k.x, fxElev(k.x, k.z), k.z);
           ef.jt -= dt;
           if (ef.jt <= 0) {
             ef.jt = 0.045;
@@ -24782,7 +24783,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
             else if (!isWorldPointBlocked(g.position.x + stx, g.position.z, 0.4)) g.position.x += stx;
             else if (!isWorldPointBlocked(g.position.x, g.position.z + stz, 0.4)) g.position.z += stz;
             g.rotation.y = Math.atan2(dx, dz);
-            ef.step -= dt; const ph = (ef.maxLife - ef.life) * 11; g.position.y = Math.abs(Math.sin(ph)) * 0.06;
+            ef.step -= dt; const ph = (ef.maxLife - ef.life) * 11; g.position.y = Math.abs(Math.sin(ph)) * 0.06 + fxElev(g.position.x, g.position.z);
             const L = g.userData.limbs; if (L) { const sw = Math.sin(ph); L.legL.rotation.x = sw * 0.9; L.legR.rotation.x = -sw * 0.9; L.armL.rotation.x = -2.3 + sw * 0.25; L.armR.rotation.x = -2.3 - sw * 0.25; }
             if (ef.step <= 0) { ef.step = 0.22; sound.playHeroSkillSound("cult_leader", "R", g.position.x, g.position.z, player ? player.x : g.position.x, player ? player.z : g.position.z); }
             if (d < 1.1) {
@@ -25264,7 +25265,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           };
       const basicStates = ["idle","walk","run","panic_sprint","crouch","sneak"];
       let statusLine = basicStates.includes(player.rig.animState) ? "" : `${stateLabels[player.rig.animState] || ""}`;
-      if (player.isGhost) statusLine = isEn ? "👻 Ghost Spectator (WASD / Pad · [Tab] switch)" : "👻 幽靈觀戰中（WASD / 搖桿穿牆飛行 · [Tab] 切換）";
+      if (player.isGhost) statusLine = ""; // 幽靈：不再顯示操作說明文字（圖示已足夠）
       else if (player.caught && (player.downedTimer || 0) > 0) statusLine = isEn ? `🩸 Downed (${player.downedTimer.toFixed(1)}s left for rescue)` : `🩸 重傷倒地（剩餘 ${player.downedTimer.toFixed(1)} 秒等待隊友 [F] 救援）`;
       else if (isAnimalMimic) {
         const aName = getAnimalDisplayName(player.mimicAnimalKind);
