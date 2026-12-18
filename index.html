@@ -1630,7 +1630,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v300</div>
+      <div id="verTag" aria-hidden="true">v308</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -4021,6 +4021,25 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     function applySlow(s, k, sec) {
       s.slowK = Math.min(k, (s.slowT || 0) > 0 ? (s.slowK || 1) : 1); s.slowT = Math.max(s.slowT || 0, sec);
     }
+    function cultMakeFollower() { // 狂信徒模型（主機施放／連線端補畫共用）
+      const g = new THREE.Group();
+        const robeMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.95 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd2a78d, roughness: 0.8 });
+        const hoodMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.95 });
+        const mkLimb = (r, len, mat, x, y, z) => { const piv = new THREE.Group(); piv.position.set(x, y, z); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.85, len, 8), mat); m.position.y = -len / 2; piv.add(m); g.add(piv); return piv; };
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 0.7, 10), robeMat); torso.position.y = 1.05; g.add(torso);
+        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 0.45, 10), robeMat); skirt.position.y = 0.55; g.add(skirt);
+        const headM = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), skinMat); headM.position.y = 1.6; g.add(headM);
+        const hood = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), hoodMat); hood.position.y = 1.62; hood.rotation.x = -0.25; g.add(hood);
+        const armL = mkLimb(0.06, 0.62, robeMat, -0.28, 1.35, 0), armR = mkLimb(0.06, 0.62, robeMat, 0.28, 1.35, 0);
+        const legL = mkLimb(0.075, 0.42, skinMat, -0.11, 0.42, 0), legR = mkLimb(0.075, 0.42, skinMat, 0.11, 0.42, 0);
+        g.userData.limbs = { armL, armR, legL, legR };
+        const eyeM = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+        for (const ex of [-0.06, 0.06]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), eyeM); e.position.set(ex, 1.62, 0.15); g.add(e); }
+        const aura = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 16), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+        aura.rotation.x = Math.PI / 2; aura.position.y = 0.05; g.add(aura);
+      return g;
+    }
     function fxMsg(hid, slot, x, z, r) { if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "fx", h: hid, sl: slot, x: +x.toFixed(1), z: +z.toFixed(1), r: +(r || 0).toFixed(2) }); }
     // 體力：決定一次衝刺能撐多久（3.5～6.5 秒），真人與 AI 同一套
     const HERO_STAMINA = {
@@ -4707,7 +4726,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     // 位置歷史緩衝：渲染時間比最新封包晚一小段，在兩個封包之間做線性插值（比「往最新點追」順很多）；封包不足時才用速度外插
     function mpHistPush(hist, st) {
       hist.push(st);
-      while (hist.length > 8) hist.shift();
+      while (hist.length > 12) hist.shift();
     }
     function mpHistSample(hist, delayMs) {
       if (!hist || hist.length === 0) return null;
@@ -4769,7 +4788,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           else if (msg.k === "bless") { const gg = actors.find((q) => q.netId === msg.g), ss = actors.find((q) => q.netId === msg.s); if (gg && ss) { try { ghostBlessFx(gg, ss); } catch (e) {} } }
           else if (msg.k === "brk") smashSpotApply(msg.t, msg.x, msg.z);
           else if (msg.k === "bike") kmApplyBikeEvent(msg);
-          else if (msg.k === "bikeok") { const bb = kmBikes[msg.b]; if (bb && bb.state !== "ridden") kmBikeRecoverApply(bb); }
+          else if (msg.k === "bikeok") { const bb = kmBikes[msg.b]; if (bb) { if (bb.state === "ridden") { if (bb.rider && bb.rider.bikeIdx === bb.i) bb.rider.bikeIdx = -1; bb.rider = null; if (bb.grp && bb.grp.parent) bb.grp.parent.remove(bb.grp); if (bb.grp) worldGroup.add(bb.grp); } kmBikeRecoverApply(bb); } }
           else if (msg.k === "lamp") caveSetSwitch(msg.i, !!msg.on, true);
           else if (msg.k === "crawl") { const A = { dust: [] }; for (let q = 0; q < 4; q++) caveDust(A, msg.x + (Math.random() - 0.5), msg.z + (Math.random() - 0.5), 0.6, 0.6, 0.6, 0.8); CAVE.collAnim.push({ c: { x: msg.x, z: msg.z, R: 1 }, t: 99, rocks: [], dust: A.dust, a2: true, done: false, seed: 1 }); sound.fx(180, 90, 0.5, "sawtooth", 0.2 * dynVol(msg.x, msg.z)); }
           else if (msg.k === "col") caveCollapse(msg.i, true);
@@ -4833,6 +4852,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       }
     }
     function mpSend(msg) {
+      if (msg && msg.type === "act" && mpRole === "client" && player && msg.x === undefined) { msg.x = +player.x.toFixed(2); msg.z = +player.z.toFixed(2); } // 動作附上自己實際位置，房主用它判定距離（房主畫面上的你會慢一點點）
       if (mpPR && mpNetState === "ready") { // 已連上 Playroom 就只走它；同時再走 BroadcastChannel 只會多複製一份大封包（房主每秒 20 次）
         try { mpPR.RPC.call("mc", msg, mpPR.RPC.Mode.OTHERS); } catch (e) {}
       } else if (mpChannel) { try { mpChannel.postMessage(msg); } catch (e) {} }
@@ -5014,6 +5034,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (mpRole !== "host" || !running) return;
       const a = actors.find((x) => x.peerId === msg.id);
       if (!a || !a.remote) return;
+      if (msg.x !== undefined && Math.hypot(msg.x - a.x, msg.z - a.z) < 5) { a.x = msg.x; a.z = msg.z; } // 以對方按下按鈕當下的實際位置判定（上車、躲藏、撿東西不再因為畫面慢而失敗）
       if (a.side === "killer") {
         if (msg.k === "R") mpRunAs(a, () => activateKillerSecondarySkill(a));
         else if (msg.k === "Q") mpRunAs(a, () => activateKillerRadarSkill(a));
@@ -5072,7 +5093,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (performance.now() - t.ts > 10000) { a.remote = false; a._dropT = performance.now(); if (!a.isGhost) scOf(a).left = 1; a.aiStateLabel = "玩家斷線，由 AI 接手"; return; } // 10 秒沒收到位置才暫時交給 AI；對方的封包一恢復就會接回來（見 pos 處理）
       const smp = mpHistSample(a.netHist, MP_INTERP_HOST_MS) || { x: t.x, z: t.z, r: t.rot };
       const dx = smp.x - a.x, dz = smp.z - a.z, d = Math.hypot(dx, dz);
-      if (d > 8) { a.x = smp.x; a.z = smp.z; } else { const k = Math.min(1, dt * 30); a.x += dx * k; a.z += dz * k; }
+      if (d > 8) { a.x = smp.x; a.z = smp.z; } else { const k = Math.min(1, dt * 14); a.x += dx * k; a.z += dz * k; }
       let da = smp.r - a.rotY; da = Math.atan2(Math.sin(da), Math.cos(da)); a.rotY += da * Math.min(1, dt * 20);
       a.isMoving = !!t.mv; a.isRunning = !!t.run;
       if (t.mv && a.lionOn && (a.treeMimicTimer || 0) > 0) a.treeMimicTimer = 0; // 風獅爺：連線玩家一動就解除
@@ -5124,7 +5145,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (!e) return;
       const smp = mpHistSample(mpSnapHist[a.netId], MP_INTERP_CLIENT_MS) || { x: e.x, z: e.z, r: e.r };
       const dx = smp.x - a.x, dz = smp.z - a.z, d = Math.hypot(dx, dz);
-      if (d > 7) { a.x = smp.x; a.z = smp.z; } else { const k = Math.min(1, dt * 30); a.x += dx * k; a.z += dz * k; }
+      if (d > 7) { a.x = smp.x; a.z = smp.z; } else { const k = Math.min(1, dt * 14); a.x += dx * k; a.z += dz * k; }
       let da = smp.r - a.rotY; da = Math.atan2(Math.sin(da), Math.cos(da)); a.rotY += da * Math.min(1, dt * 20);
       a.isMoving = !!e.mv; a.isRunning = !!e.run; a.isCrouching = !!e.cr;
       const sp = Math.hypot(a.x - a.prevFrameX, a.z - a.prevFrameZ) / Math.max(0.001, dt);
@@ -5132,12 +5153,36 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (isRideMap() && e.bk !== undefined) kmClientBikeSync(a, e.bk);
       mpApplyStates(a, e);
     }
+    // 邪教教主：連線端補畫狂信徒與洗腦布道光圈（效果只在主機模擬，位置由快照傳來）
+    const mpCultFol = {}, mpCultRing = {};
+    function mpSyncCult() {
+      const now = performance.now(), m = mpSnapMeta, seen = {};
+      if (m && m.cf) for (const f of m.cf) {
+        const id = f[0]; seen[id] = 1; let o = mpCultFol[id];
+        if (!o) { const g = cultMakeFollower(); g.position.set(f[1], 0, f[2]); propFxGroup.add(g); o = mpCultFol[id] = { g, st: 0, t0: now }; }
+        const g = o.g, k = Math.min(1, 0.35);
+        g.position.x += (f[1] - g.position.x) * k; g.position.z += (f[2] - g.position.z) * k;
+        let da = f[3] - g.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); g.rotation.y += da * 0.4;
+        const ph = (now - o.t0) / 1000 * 11; g.position.y = Math.abs(Math.sin(ph)) * 0.06 + fxElev(g.position.x, g.position.z);
+        const L = g.userData.limbs; if (L) { const sw = Math.sin(ph); L.legL.rotation.x = sw * 0.9; L.legR.rotation.x = -sw * 0.9; L.armL.rotation.x = -2.3 + sw * 0.25; L.armR.rotation.x = -2.3 - sw * 0.25; }
+        g.scale.setScalar(f[4] <= 0.4 ? Math.max(0.05, f[4] / 0.4) : 1);
+        if (now - o.st > 220) { o.st = now; try { sound.playHeroSkillSound("cult_leader", "R", g.position.x, g.position.z, player ? player.x : g.position.x, player ? player.z : g.position.z); } catch (e) {} }
+      }
+      for (const id in mpCultFol) if (!seen[id]) { const o = mpCultFol[id]; if (o.g.parent) o.g.parent.remove(o.g); delete mpCultFol[id]; }
+      const cs = {};
+      if (m && m.cc) for (const id of m.cc) {
+        cs[id] = 1; const a = actors.find((q) => q.netId === id); if (!a) continue;
+        if (!mpCultRing[id] || now - mpCultRing[id] >= 700) { mpCultRing[id] = now; spawnGlowRingPulse(a.x, a.z, 0xfbbf24, BAL.cult.chantR, 0.9); spawnGlowRingPulse(a.x, a.z, 0x6b7280, BAL.cult.chantR * 0.55, 0.8); }
+      }
+      for (const id in mpCultRing) if (!cs[id]) delete mpCultRing[id];
+    }
     function mpClientSyncGlobal() {
       if (mpRole !== "client") return;
       if (running && mpLastSnapAt && performance.now() - mpLastSnapAt > 8000) { mpHostLost(); return; }
       if (!mpSnapMeta) return;
       if (mpSnapMeta.ph === "active_hunt") timeLeft = mpSnapMeta.tl;
       mpSyncSwapVisuals();
+      mpSyncCult();
       if (mpSnapMeta.at && !allTowersActivated) allTowersActivated = true;
       mpSyncPaint();
       if (mpSnapMeta.ev) { if (!evac) startEvac({ x: mpSnapMeta.ev[0], z: mpSnapMeta.ev[1] }, false); if (mpSnapMeta.ev[2] && !evac.liftT) evac.liftT = 0.01; }
@@ -5204,6 +5249,8 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (MAP.colony) snap.bl = [bellState.rings, +bellState.cd.toFixed(1), +bellState.boostT.toFixed(1)];
         { const ms = swapFx.filter((f) => !f.visualOnly).map((f) => [f.caster.netId, f.mate.virtual ? -1 : f.mate.netId, f.mate.x, f.mate.z]); if (ms.length) snap.ms = ms; }
         if (allTowersActivated) snap.at = 1;
+        { const cf = activeEffects.filter((ef) => ef.kind === "follower" && ef.owner && ef.owner.netId !== undefined && ef.life > 0).map((ef) => [ef.owner.netId, +ef.mesh.position.x.toFixed(2), +ef.mesh.position.z.toFixed(2), +ef.mesh.rotation.y.toFixed(2), +ef.life.toFixed(2), +ef.maxLife.toFixed(2)]); if (cf.length) snap.cf = cf; }
+        { const cc = activeEffects.filter((ef) => ef.kind === "cult_chant" && ef.actor && ef.actor.netId !== undefined && ef.life > 0).map((ef) => ef.actor.netId); if (cc.length) snap.cc = cc; }
         if (evac) snap.ev = [evac.x, evac.z, evac.liftT > 0 ? 1 : 0];
         paintSnapPack(snap);
         snap.bc = radioBeacons.map((b) => [+b.progress.toFixed(2), b.completed ? 1 : 0, (b.signalT || 0) > 0 ? 1 : 0]);
@@ -15403,7 +15450,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       M.build(g, true); g.userData.paint = paint; return g;
     }
     function archUpdateTrucks(dt) {
-      if (mpRole !== "client") kmUpdateBikes(dt);
+      if (mpRole !== "client") kmUpdateBikes(dt); else kmClientFuelTick(dt);
       for (const b of kmBikes) {
         if (b.state === "ridden") continue;
         const fl = archFlooded.has(b.isl); // 島嶼沉沒：停在那裡的車一起消失
@@ -15537,11 +15584,11 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       pts.forEach(([x, z], i) => {
         const ry = Math.random() * 6.28, grp = kmMakeLlamaGroup(i); grp.position.set(x, 0, z); grp.rotation.y = ry; worldGroup.add(grp);
         const lb = document.createElement("canvas"); lb.width = 128; lb.height = 64; const lt = new THREE.CanvasTexture(lb), ls = new THREE.Sprite(new THREE.SpriteMaterial({ map: lt, transparent: true, depthTest: false })); ls.scale.set(1.6, 0.8, 1); ls.position.set(0, 3.2, 0); ls.visible = false; ls.renderOrder = 20; grp.add(ls);
-        kmBikes.push({ i, x, z, rot: ry, state: "parked", fuel: HORSE.rideSec, rest: 0, rider: null, grp, ci: i, kind: "horse", species: "llama", speed: 12.5, hipY: 1.3, lbl: { cv: lb, tex: lt, sp: ls, n: -1 } });
+        kmBikes.push({ i, x, z, rot: ry, state: "parked", fuel: HORSE.rideSec, rest: 0, rider: null, grp, ci: i, kind: "horse", species: "llama", speed: 12.5, hipY: 1.55, lbl: { cv: lb, tex: lt, sp: ls, n: -1 } });
       });
     }
     function forestUpdateHorses(dt) {
-      if (mpRole !== "client") kmUpdateBikes(dt);
+      if (mpRole !== "client") kmUpdateBikes(dt); else kmClientFuelTick(dt);
       for (const b of kmBikes) {
         if (b.kind === "horse" && b.rest > 0) { b.rest = Math.max(0, b.rest - dt); }
         if (b.lbl) { const n = (b.state === "parked" && b.rest > 0) ? Math.ceil(b.rest) : 0; if (n !== b.lbl.n) { b.lbl.n = n; b.lbl.sp.visible = n > 0; if (n > 0) { const c = b.lbl.cv.getContext("2d"); c.clearRect(0, 0, 128, 64); c.fillStyle = "rgba(20,24,20,0.72)"; c.fillRect(8, 8, 112, 48); c.fillStyle = "#ffd36a"; c.font = "bold 34px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("😮‍💨 " + n, 64, 34); b.lbl.tex.needsUpdate = true; } } }
@@ -15705,12 +15752,19 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     }
     function kmBikeRecoverTick(dt) {
       for (const b of kmBikes) {
-        if (b.state === "ridden") { b._rec = 0; continue; }
+        if (b.state === "ridden") { // 保險：騎乘者已不存在或不在這輛車上（斷線、被抓、事件遺失）→ 放回原地，別讓車子永遠鎖死
+          const rd = b.rider; if (!rd || rd.bikeIdx !== b.i || !actors.includes(rd)) { b._orph = (b._orph || 0) + dt; if (b._orph > 1.5) { b._orph = 0; b.rider = null; b.state = "parked"; if (b.grp) { if (b.grp.parent) b.grp.parent.remove(b.grp); worldGroup.add(b.grp); b.grp.rotation.set(0, b.rot || 0, 0); b.grp.position.set(b.x, getTerrainElevationAt(b.x, b.z, 0) + (MAP.kinmen ? 0.05 : 0), b.z); } if (rd && rd.bikeIdx === b.i) rd.bikeIdx = -1; if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bikeok", b: b.i }); } } else b._orph = 0;
+          b._rec = 0; continue;
+        }
         const stuck = b.state === "dead" || (b.state === "parked" && b.fuel < 1 && !(b.kind === "horse" && b.rest > 0));
         if (!stuck) { b._rec = 0; continue; }
         b._rec = (b._rec || 0) + dt;
         if (b._rec >= BIKE_RECOVER_SEC) { kmBikeRecoverApply(b); if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "bikeok", b: b.i }); }
       }
+    }
+    function kmClientFuelTick(dt) { // 非主機端：騎乘剩餘時間由本機倒數（顯示用；實際下馬仍由主機通知）
+      if (mpRole !== "client") return;
+      for (const a of actors) { if (a.bikeIdx === undefined || a.bikeIdx < 0) continue; const b = kmBikes[a.bikeIdx]; if (b && b.state === "ridden" && b.fuel > 0) b.fuel = Math.max(0.01, b.fuel - dt); }
     }
     function kmUpdateBikes(dt) {
       if (!isRideMap()) return;
@@ -15848,6 +15902,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       for (const s of kmAnim.sea) { s.m.position.z = Math.sin(t * 0.45 + s.ph) * 0.9; s.m.material.opacity = 0.14 + 0.24 * (0.5 + 0.5 * Math.sin(t * 0.45 + s.ph + 1.3)); }
       if (kmAnim.flames) for (const f of kmAnim.flames) { f.scale.set(0.9 + 0.2 * Math.sin(t * 17), 0.8 + 0.35 * Math.sin(t * 13 + 1), 0.9 + 0.2 * Math.sin(t * 15)); }
       for (const a of actors) { if ((a.lionT || 0) > 0) a.lionT -= dt; }
+      kmClientFuelTick(dt);
       if (mpRole !== "client") {
         kmUpdateBikes(dt);
         for (const a of actors) { // AI 倖存者經過風獅爺時順手祈福
@@ -18264,7 +18319,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         }
         const gy = ((MAP.colony || MAP.polar) ? getTerrainElevationAt(a.x, a.z, 0) : 0);
         a._crys.visible = true; a._crys.position.set(a.x, gy + (a.isCrouching ? 1.75 : 2.35) + Math.sin(t * 2.2) * 0.07, a.z);
-        a._crys.rotation.y = t * 1.6; a._crys.material.opacity = 0.55 + 0.2 * Math.sin(t * 3);
+        a._crys.rotation.y = t * 1.6; a._crys.material.opacity = 0.65; // 只轉動，不閃爍
       }
     }
     // ===== 幽靈標記殺手（幽靈 [Q]）：殺手在 40 公尺內時，所有活著的隊友的小地圖顯示殺手紅點 3 秒；殺手看不到、也不會被提示 =====
@@ -21103,22 +21158,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         }
         killerActor.rig.actionType = "stagger"; killerActor.rig.actionTimer = 0.45;
         fxMsg("cult_leader", "R", killerActor.x, killerActor.z, killerActor.rotY);
-        const g = new THREE.Group();
-        const robeMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.95 });
-        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd2a78d, roughness: 0.8 });
-        const hoodMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.95 });
-        const mkLimb = (r, len, mat, x, y, z) => { const piv = new THREE.Group(); piv.position.set(x, y, z); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.85, len, 8), mat); m.position.y = -len / 2; piv.add(m); g.add(piv); return piv; };
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 0.7, 10), robeMat); torso.position.y = 1.05; g.add(torso);
-        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 0.45, 10), robeMat); skirt.position.y = 0.55; g.add(skirt);
-        const headM = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), skinMat); headM.position.y = 1.6; g.add(headM);
-        const hood = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), hoodMat); hood.position.y = 1.62; hood.rotation.x = -0.25; g.add(hood);
-        const armL = mkLimb(0.06, 0.62, robeMat, -0.28, 1.35, 0), armR = mkLimb(0.06, 0.62, robeMat, 0.28, 1.35, 0);
-        const legL = mkLimb(0.075, 0.42, skinMat, -0.11, 0.42, 0), legR = mkLimb(0.075, 0.42, skinMat, 0.11, 0.42, 0);
-        g.userData.limbs = { armL, armR, legL, legR };
-        const eyeM = new THREE.MeshBasicMaterial({ color: 0xfde047 });
-        for (const ex of [-0.06, 0.06]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), eyeM); e.position.set(ex, 1.62, 0.15); g.add(e); }
-        const aura = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 16), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
-        aura.rotation.x = Math.PI / 2; aura.position.y = 0.05; g.add(aura);
+        const g = cultMakeFollower();
         g.position.set(killerActor.x + Math.sin(killerActor.rotY) * 1.2, 0, killerActor.z + Math.cos(killerActor.rotY) * 1.2);
         propFxGroup.add(g);
         activeEffects.push({ kind: "follower", mesh: g, owner: killerActor, target: tgt, life: C.folLife, maxLife: C.folLife, step: 0 });
@@ -23784,7 +23824,8 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         a.isMoving = false;
         a.isRunning = false;
         if (a.side === "killer") a.isCrouching = false;
-        if (mpRole === "client" && !a.isPlayer) { mpClientStepActor(a, dt); continue; }
+        if ((a.staggerTimer || 0) > 0) { const nw = performance.now(); if (!a._stgOn) a._stgOn = nw; else if (nw - a._stgOn > 2500) { a.staggerTimer = 0; a.pushTimer = 0; a._stgOn = 0; } } else a._stgOn = 0; // 保險：踉蹌狀態最多持續 2.5 秒（實際時間），不會卡成一直僵住
+        if (mpRole === "client" && !a.isPlayer) { if ((a.staggerTimer || 0) > 0) a.staggerTimer = Math.max(0, a.staggerTimer - dt); a.pushTimer = 0; mpClientStepActor(a, dt); continue; } // 連線端：本機推人／震懾設在別人身上的踉蹌狀態要自己倒數，否則對方會一直僵住
         if (a.remote) mpHostStepRemote(a, dt);
         if (a.isGhost && !a.isPlayer && !a.remote && mpRole !== "client") ghostAiFollow(a, dt);
 
