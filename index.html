@@ -1630,7 +1630,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v308</div>
+      <div id="verTag" aria-hidden="true">v312</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -2316,7 +2316,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       },
       gardener: {
         name: "Forest Maiden", title: "Nature Mimic", skillName: "Bush Disguise",
-        skillUsage: "[Skills] [E] Bush Disguise (11s CD): Become a local tree or plant for 4s; fugitives can't see your nameplate or body. Moving cancels it early."
+        skillUsage: "[Skills] [E] Bush Disguise (11s CD): Become a local tree or plant for 6s; fugitives can't see your nameplate or body. Moving cancels it early; you speed up for 3s after."
       },
       skater: {
         name: "Skater Kid", title: "High Mobility", skillName: "Pro Skateboard",
@@ -4270,7 +4270,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
         side: "survivor", walkSpeed: 104, runSpeed: 178, vision: 15, cd: 11.0,
         outfit: { roleStyle: "gardener", skin: "#f0c8b0", torso: "#4d7c0f", apron: "#65a30d", pants: "#365314", hair: "#5b3a1e", prop: "trowel" },
         stats: { speed: 61, vision: 78, control: 90 },
-        skillUsage: "【技能】[E] 灌木偽裝（11s）：擬態成當地的樹木或植物 4 秒，逃犯看不到名牌與本體；移動會提前解除。"
+        skillUsage: "【技能】[E] 灌木偽裝（11s）：擬態成當地的樹木或植物 6 秒，逃犯看不到名牌與本體；移動會提前解除，結束後加速 3 秒。"
       },
       {
         id: "skater", name: "滑板少年", title: "極速機動型", iconKey: "skateboard", skillName: "極限滑板",
@@ -4785,6 +4785,15 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (msg.k === "air") mpSeededRandom(msg.sd, () => triggerAirdropSupplyCrate());
           else if (msg.k === "wx") setRandomWeather(msg.w, true);
           else if (msg.k === "fx") mpPlayHeroFx(msg);
+          else if (msg.k === "sk") mpPlaySkillCast(msg);
+          else if (msg.k === "eb") mpElecBoltFx(msg);
+          else if (msg.k === "sm") mpSmokeFx(msg);
+          else if (msg.k === "ch") mpChainFx(msg);
+          else if (msg.k === "wb") mpWebFx(msg);
+          else if (msg.k === "wt") mpWebTrig(msg);
+          else if (msg.k === "sp") mpSlipperFx(msg);
+          else if (msg.k === "wc") mpWantedFx(msg);
+          else if (msg.k === "fc") mpFalconFx(msg);
           else if (msg.k === "bless") { const gg = actors.find((q) => q.netId === msg.g), ss = actors.find((q) => q.netId === msg.s); if (gg && ss) { try { ghostBlessFx(gg, ss); } catch (e) {} } }
           else if (msg.k === "brk") smashSpotApply(msg.t, msg.x, msg.z);
           else if (msg.k === "bike") kmApplyBikeEvent(msg);
@@ -5024,8 +5033,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         }
         if (m.h === "wanted") {
           if (!(player && player.hero.id === "wanted" && m.sl === "E")) sound.playHeroSkillSound(m.h, m.sl, m.x, m.z, lx, lz);
+          if (m.sl === "R") spawnGlowRingPulse(m.x + Math.sin(m.r || 0) * 1.2, m.z + Math.cos(m.r || 0) * 1.2, 0xf97316, 2.2, 0.4);
           return;
         }
+        if (m.sl === "R" && (m.h === "auntie" || m.h === "cult_leader")) { const ka = actors.find((q) => q.side === "killer" && q.hero && q.hero.id === m.h); if (ka && ka !== player) { try { spawnSkillBurst(ka, 1.25); } catch (e) {} } }
         sound.playHeroSkillSound(m.h, m.sl, m.x, m.z, lx, lz);
         spawnGlowRingPulse(m.x, m.z, m.h === "auntie" ? 0xf472b6 : 0xfbbf24, m.h === "auntie" ? 5 : 8, 0.7);
       } catch (e) {}
@@ -5096,7 +5107,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (d > 8) { a.x = smp.x; a.z = smp.z; } else { const k = Math.min(1, dt * 14); a.x += dx * k; a.z += dz * k; }
       let da = smp.r - a.rotY; da = Math.atan2(Math.sin(da), Math.cos(da)); a.rotY += da * Math.min(1, dt * 20);
       a.isMoving = !!t.mv; a.isRunning = !!t.run;
-      if (t.mv && a.lionOn && (a.treeMimicTimer || 0) > 0) a.treeMimicTimer = 0; // 風獅爺：連線玩家一動就解除
+      if (t.mv && (a.treeMimicTimer || 0) > 0 && (a.lionOn || (a.hero && a.hero.id === "gardener" && a.mimicAnimalKind !== "snowman" && performance.now() - (a.mimicT0 || 0) > 450)) ) mimicBreak(a); // 風獅爺／灌木偽裝：連線玩家一動就解除（房主與其他人同步看到）
       if (a.side === "survivor") a.isCrouching = !!t.cr;
       a.netSpd = Math.hypot(a.x - a.prevFrameX, a.z - a.prevFrameZ) / Math.max(0.001, dt);
       if (a.hidingInGrave && t.mv) exitGraveHiding(a, false);
@@ -5127,7 +5138,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         }
       }
       if (a === player && e.inv && e.inv.join() !== a.inventory.join()) { a.inventory = e.inv.slice(); refreshInventoryHud(); }
-      a.slowT = e.sl || 0; a.slowK = e.slk || 1; if (e.pl) { a.pullX = e.pl[0]; a.pullZ = e.pl[1]; a.pullT = e.pl[2]; } else a.pullT = 0;
+      a.staggerTimer = e.sg || 0; a.slowT = e.sl || 0; a.slowK = e.slk || 1; if (e.pl) { a.pullX = e.pl[0]; a.pullZ = e.pl[1]; a.pullT = e.pl[2]; } else a.pullT = 0;
       a.injuredCount = e.inj; a.stunTimer = e.st; a.shield = e.sh; a.rescueCount = e.rc; a.trappedTimer = e.tr;
       if (e.bd) a.boarded = true;
       if (e.cm !== undefined) { if (!a.climbing) { a.climbX = a.x; a.climbZ = a.z; } a.climbing = true; a.climbT = e.cm; } else if (a.climbing) a.climbing = false;
@@ -5176,6 +5187,97 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       }
       for (const id in mpCultRing) if (!cs[id]) delete mpCultRing[id];
     }
+    const MP_SK_OWNSND = new Set(["tcm_doctor", "guilt_master", "toxic_boss", "narcissist", "wanted", "auntie", "cult_leader", "tai_handsome"]); // 這些角色的施放聲音已由各自的同步訊息播放，通用訊息只補光柱
+    function placeCementPool(wx, wz) { // 蜘蛛的灌漿陷阱（房主與客戶端共用同一份，最多同時 2 個）
+      const activeWebs = killerTraps.filter((t) => t.kind === "floor_web");
+      if (activeWebs.length >= 2) {
+        const oldest = activeWebs[0];
+        propFxGroup.remove(oldest.grp);
+        const idx = killerTraps.indexOf(oldest);
+        if (idx >= 0) killerTraps.splice(idx, 1);
+      }
+      const grp = new THREE.Group();
+      grp.position.set(wx, 0.04, wz);
+      const webDisc = new THREE.Mesh(new THREE.CircleGeometry(2.1, 20), new THREE.MeshBasicMaterial({ color: 0x78716c, transparent: true, opacity: 0.8 }));
+      webDisc.rotation.x = -Math.PI / 2;
+      grp.add(webDisc);
+      for (let k = 0; k < 6; k++) {
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(0.28 + (k % 3) * 0.1, 8, 6), new THREE.MeshBasicMaterial({ color: k % 2 ? 0x9ca3af : 0x6b7280 }));
+        const an = k * 1.05 + 0.3;
+        bl.scale.y = 0.18; bl.position.set(Math.cos(an) * (0.5 + (k % 3) * 0.45), 0.03, Math.sin(an) * (0.5 + (k % 3) * 0.45));
+        grp.add(bl);
+      }
+      propFxGroup.add(grp);
+      killerTraps.push({ kind: "floor_web", x: wx, z: wz, r: 2.1, life: 25.0, triggered: false, grp });
+    }
+    function mpWebTrig(m) { // 客戶端：房主判定有人踩進灌漿陷阱 → 同步移除（自己踩到的已在本機處理）
+      for (let i = killerTraps.length - 1; i >= 0; i--) {
+        const t = killerTraps[i];
+        if (t.kind === "floor_web" && Math.hypot(t.x - m.x, t.z - m.z) < 0.6) { propFxGroup.remove(t.grp); killerTraps.splice(i, 1); const v = actors.find((q) => q.netId === m.a); if (v && v !== player) { spawnGlowRingPulse(v.x, v.z, 0x9ca3af, 2.5, 0.55); sound.fx(240, 120, 0.22, "triangle", 0.65 * dynVol(v.x, v.z)); } }
+      }
+    }
+    function mpSlipperFx(m) { // 客戶端：賴皮大媽的飛天拖鞋（只畫與追蹤；命中減速由房主快照同步）
+      const own = actors.find((q) => q.netId === m.n); if (!own || own === player) return;
+      const tg = m.t >= 0 ? (actors.find((q) => q.netId === m.t) || null) : null;
+      const mm = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 6), new THREE.MeshBasicMaterial({ color: 0xf472b6 }));
+      mm.scale.set(1.5, 0.35, 0.8); mm.position.set(m.x, 1.2, m.z); propFxGroup.add(mm);
+      activeEffects.push({ kind: "slipper", vis: true, mesh: mm, owner: own, target: tg, ang: m.r, life: tg ? 2.2 : 0.8, maxLife: 2.2, trail: 0 });
+    }
+    function mpWantedFx(m) { // 客戶端：通緝犯衝撞的落點警示圈與衝刺煙塵（只畫，位置由快照同步）
+      const own = actors.find((q) => q.netId === m.n); if (!own || own === player) return;
+      activeEffects.push({ kind: "wanted_vis", actor: own, sx: m.x, sz: m.z, dx: m.dx, dz: m.dz, dist: m.d, wind: 0.45, warnT: 0, puffT: 0, life: m.ws, maxLife: m.ws });
+    }
+    function mpWebFx(m) { const own = actors.find((q) => q.netId === m.n); if (own && own === player) return; placeCementPool(m.x, m.z); }
+    function mpFalconFx(m) { // 客戶端：獵鷹偵察的高空鷹與光柱（只畫）
+      const own = actors.find((q) => q.netId === m.n), tg = actors.find((q) => q.netId === m.t); if (!own || own === player || !tg) return;
+      const falconGrp = new THREE.Group(); const bird = createFalconBird3D(); bird.scale.setScalar(1.5);
+      const beamMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.36, side: THREE.DoubleSide, depthWrite: false });
+      const trackBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.85, 6.2, 14, 1, true), beamMat); trackBeam.position.y = -3.1;
+      falconGrp.add(bird, trackBeam); falconGrp.position.set(own.x, 4.2, own.z); propFxGroup.add(falconGrp);
+      activeEffects.push({ kind: "falcon_recon", mesh: falconGrp, wingL: bird.userData.wingL, wingR: bird.userData.wingR, bird, beamMat, owner: own, target: tg, x: own.x, z: own.z, pulseCd: 0.2, life: 5.0, maxLife: 5.0 });
+    }
+    function mpPlaySkillCast(m) { // 客戶端：別人施放技能時的光柱與聲音（施放者自己的畫面本來就有）
+      const a = actors.find((q) => q.netId === m.n); if (!a || a === player || !a.hero) return;
+      if (m.sl === "R") {
+        const RR = { butcher: [0xdc2626, 8.0, 0.65], hunter: [0xf59e0b, 5.5, 0.6], yandere: [0xf43f5e, 3.8, 0.6], mamas_boy: [0x38bdf8, 5.2, 0.65] };
+        try { sound.playHeroSkillSound(m.h, "R", m.x, m.z, player ? player.x : m.x, player ? player.z : m.z); } catch (e) {}
+        try { spawnSkillBurst(a, 1.25); } catch (e) {}
+        try {
+          if (RR[m.h]) spawnGlowRingPulse(m.x, m.z, RR[m.h][0], RR[m.h][1], RR[m.h][2]);
+          if (m.h === "gunman") spawnGlowRingPulse(m.x + Math.sin(m.r || 0) * 6.5, m.z + Math.cos(m.r || 0) * 6.5, 0xfef08a, 5.8, 0.55);
+          if (m.h === "mamas_boy") sound.playKillerEerieLaugh("mamas_boy", m.x, m.z, player ? player.x : m.x, player ? player.z : m.z);
+        } catch (e) {}
+        return;
+      }
+      try { if (!MP_SK_OWNSND.has(m.h)) sound.playHeroSkillSound(m.h, "E", m.x, m.z, player ? player.x : m.x, player ? player.z : m.z); } catch (e) {}
+      try { if (m.h !== "tcm_doctor" && m.h !== "wanted") spawnSkillBurst(a, 1); } catch (e) {}
+    }
+    function mpElecBoltFx(m) { // 客戶端：電機工程師的電擊球（只畫，不判定；暈眩狀態由房主快照同步）
+      const own = actors.find((q) => q.netId === m.n); if (!own || own === player) return;
+      const bolt = createElecBolt(); bolt.g.position.set(m.x, 1.15, m.z); propFxGroup.add(bolt.g);
+      activeEffects.push({ kind: "homing_shock_ring", vis: true, mesh: bolt.g, bolt, targetKiller: m.t >= 0 ? (actors.find((q) => q.netId === m.t) || null) : null, vx: m.vx, vz: m.vz, life: 1.8, maxLife: 1.8, dispose: bolt.dispose });
+    }
+    function mpSmokeFx(m) { // 客戶端：登山高手的煙霧尾跡
+      const own = actors.find((q) => q.netId === m.n); if (own && own === player) return;
+      dropSmokePuff(m.x, m.z);
+    }
+    function mpChainFx(m) { // 客戶端：恐怖情人的鎖鏈
+      const src = actors.find((q) => q.netId === m.s), tg = actors.find((q) => q.netId === m.t); if (!src || !tg || src === player) return;
+      const chainGrp = makeMetalChain(); propFxGroup.add(chainGrp);
+      activeEffects.push({ kind: "yandere_chain", vis: true, mesh: chainGrp, source: src, target: tg, life: 0.5, maxLife: 0.5, rattleT: 0.25, t: 0 });
+      try { sound.playChainSfx("throw", src.x, src.z, player ? player.x : src.x, player ? player.z : src.z); sound.playChainSfx("lock", tg.x, tg.z, player ? player.x : tg.x, player ? player.z : tg.z); } catch (e) {}
+      spawnGlowRingPulse(tg.x, tg.z, 0xf43f5e, 2.8, 0.65);
+      if (tg === player) { const tb = document.getElementById("battleTipBanner"); if (tb) tb.textContent = currentLang === "en" ? "⚠️ Bound by Obsessive Lover's Chains for 0.5 seconds!" : "⚠️ 你被恐怖情人的「執念鎖鏈」鎖住了 0.5 秒！"; }
+    }
+    function mpSyncWolves() { // 客戶端：依房主快照顯示失控獵戶的野狼（自己放的野狼本機已有，不重複）
+      const m = mpSnapMeta, want = (m && m.wv) || [], now = performance.now();
+      for (const w of want) {
+        const own = actors.find((q) => q.netId === w[0]); if (!own || own === player) continue;
+        let e = activeWolves.find((q) => q.net && q.oid === w[0]);
+        if (!e) { const mesh = createWolfMesh3D(); mesh.position.set(w[1], 0, w[2]); propFxGroup.add(mesh); e = { net: true, oid: w[0], owner: own, mesh, x: w[1], z: w[2], rotY: w[3], life: w[4], gait: 0 }; activeWolves.push(e); }
+        e.nx = w[1]; e.nz = w[2]; e.nr = w[3]; e.life = w[4]; e.seen = now;
+      }
+    }
     function mpClientSyncGlobal() {
       if (mpRole !== "client") return;
       if (running && mpLastSnapAt && performance.now() - mpLastSnapAt > 8000) { mpHostLost(); return; }
@@ -5183,6 +5285,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (mpSnapMeta.ph === "active_hunt") timeLeft = mpSnapMeta.tl;
       mpSyncSwapVisuals();
       mpSyncCult();
+      mpSyncWolves();
       if (mpSnapMeta.at && !allTowersActivated) allTowersActivated = true;
       mpSyncPaint();
       if (mpSnapMeta.ev) { if (!evac) startEvac({ x: mpSnapMeta.ev[0], z: mpSnapMeta.ev[1] }, false); if (mpSnapMeta.ev[2] && !evac.liftT) evac.liftT = 0.01; }
@@ -5237,7 +5340,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           cg: a.caught ? 1 : 0, gh: a.isGhost ? 1 : 0, ...(a.boarded ? { bd: 1 } : {}), ...(a.climbing ? { cm: +a.climbT.toFixed(2) } : {}), dn: +(a.downedTimer || 0).toFixed(1),
           inj: a.injuredCount || 0, st: +(a.stunTimer || 0).toFixed(1), sh: a.shield || 0, rc: a.rescueCount || 0, tr: +(a.trappedTimer || 0).toFixed(1),
           ...(a.guardUsed ? { gu: 1 } : {}), ...(a.soulTaken ? { gx: 1 } : {}), ...(a.blessed ? { bl: 1 } : {}), ...(a.blessedEver ? { be: 1 } : {}), ...((a.vanishT || 0) > 0 ? { vn: 1 } : {}),
-          ...((a.slowT || 0) > 0 ? { sl: +a.slowT.toFixed(1), slk: a.slowK } : {}), ...((a.pullT || 0) > 0 ? { pl: [+a.pullX.toFixed(1), +a.pullZ.toFixed(1), +a.pullT.toFixed(1)] } : {}),
+          ...((a.staggerTimer || 0) > 0 ? { sg: +a.staggerTimer.toFixed(1) } : {}), ...((a.slowT || 0) > 0 ? { sl: +a.slowT.toFixed(1), slk: a.slowK } : {}), ...((a.pullT || 0) > 0 ? { pl: [+a.pullX.toFixed(1), +a.pullZ.toFixed(1), +a.pullT.toFixed(1)] } : {}),
           ...(slowTick ? {
             cl: +(a.cloakTimer || 0).toFixed(1), fl: +(a.flyTimer || 0).toFixed(1), sd: +(a.sodaTimer || 0).toFixed(1), sk: +(a.skateTimer || 0).toFixed(1), bm: a.boardMode ? 1 : 0, fr: ferryFlag(a),
             bw: +(a.dollWardTimer || 0).toFixed(1), tb: +(a.towerBoostTimer || 0).toFixed(1), ac: +(a.acuTimer || 0).toFixed(1), tm: +(a.treeMimicTimer || 0).toFixed(1), am: +(a.animalMimicTimer || 0).toFixed(1), ak: a.mimicAnimalKind || null,
@@ -5252,6 +5355,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         { const cf = activeEffects.filter((ef) => ef.kind === "follower" && ef.owner && ef.owner.netId !== undefined && ef.life > 0).map((ef) => [ef.owner.netId, +ef.mesh.position.x.toFixed(2), +ef.mesh.position.z.toFixed(2), +ef.mesh.rotation.y.toFixed(2), +ef.life.toFixed(2), +ef.maxLife.toFixed(2)]); if (cf.length) snap.cf = cf; }
         { const cc = activeEffects.filter((ef) => ef.kind === "cult_chant" && ef.actor && ef.actor.netId !== undefined && ef.life > 0).map((ef) => ef.actor.netId); if (cc.length) snap.cc = cc; }
         if (evac) snap.ev = [evac.x, evac.z, evac.liftT > 0 ? 1 : 0];
+        { const wv = activeWolves.filter((w) => !w.net && w.owner && w.owner.netId !== undefined && w.life > 0).map((w) => [w.owner.netId, +w.x.toFixed(1), +w.z.toFixed(1), +w.rotY.toFixed(2), +w.life.toFixed(1)]); if (wv.length) snap.wv = wv; }
         paintSnapPack(snap);
         snap.bc = radioBeacons.map((b) => [+b.progress.toFixed(2), b.completed ? 1 : 0, (b.signalT || 0) > 0 ? 1 : 0]);
         if (mpSnapN % 20 === 0) snap.gi = groundItems.filter((g) => !g.collected).map((g) => [g.id, +g.x.toFixed(2), +g.z.toFixed(2)]);
@@ -7133,9 +7237,13 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (rig.snowmanGroup) { rig.snowmanGroup.visible = isSnowman; if (isSnowman) rig.snowmanGroup.scale.y = 1 + (a.isMoving ? 0.05 * Math.sin(performance.now() * 0.012) : 0); }
       const isLion = isTreeMimic && a.mimicAnimalKind === "lion" && !!rig.lionGroup;
       if (rig.lionGroup) rig.lionGroup.visible = isLion;
+      if (isTreeMimic && !isSnowman && !isLion && rig.mimicPlantGroups && a.mimicAnimalKind && !(a.mimicAnimalKind in rig.mimicPlantGroups)) { // 依地圖的植物種類，第一次用到才建立
+        const mg = mimicPlantMake(a.mimicAnimalKind); rig.mimicPlantGroups[a.mimicAnimalKind] = mg || null;
+        if (mg) { mg.visible = false; rig.root.add(mg); const ks = rig._mimicKs || (rig._mimicKs = []); ks.push(a.mimicAnimalKind); if (ks.length > 3) { const k0 = ks.shift(), g0 = rig.mimicPlantGroups[k0]; if (g0) rig.root.remove(g0); delete rig.mimicPlantGroups[k0]; } }
+      }
       const plantG = (isTreeMimic && !isSnowman && !isLion && rig.mimicPlantGroups) ? (rig.mimicPlantGroups[a.mimicAnimalKind] || null) : null;
       rig.mimicTreeGroup.visible = isTreeMimic && !plantG && !isSnowman && !isLion;
-      if (rig.mimicPlantGroups) for (const g of Object.values(rig.mimicPlantGroups)) g.visible = (g === plantG);
+      if (rig.mimicPlantGroups) for (const g of Object.values(rig.mimicPlantGroups)) if (g) g.visible = (g === plantG);
       if (rig.mimicAnimalGroup) {
         rig.mimicAnimalGroup.visible = isAnimalMimic;
         if (isAnimalMimic) {
@@ -7182,8 +7290,9 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           const gh = (x, z) => { let m = 0; for (const h of POLAR.hills) m = Math.max(m, polarHillH(h, x, z)); return m; };
           const ry = rig.root.rotation.y, fx = Math.sin(ry) * 0.75 * (bm ? 1.7 : 1), fz = Math.cos(ry) * 0.75 * (bm ? 1.7 : 1), hc = gh(a.x, a.z), hf = gh(a.x + fx, a.z + fz), hb = gh(a.x - fx, a.z - fz);
           const lift = Math.max(0, Math.max(hf, hb) - hc) + 0.04, pit = -Math.atan2(hf - hb, 2 * Math.hypot(fx, fz));
-          rig.skateMesh.position.y += (0.09 + lift - rig.skateMesh.position.y) * 0.5; rig.skateMesh.rotation.x += (pit - rig.skateMesh.rotation.x) * 0.5;
-        } }
+          rig._skUpT = 0.125 + lift; rig.skateMesh.rotation.x += (pit - rig.skateMesh.rotation.x) * 0.5;
+        } else rig._skUpT = 0.125;
+        rig.skateMesh.position.y = -0.1; rig._skUp = (rig._skUp || 0) + (rig._skUpT - (rig._skUp || 0)) * 0.5; } else if (rig._skUp) rig._skUp = 0; // 腳踩在板面上：整個人抬到板面高度，板子貼地／貼坡
       if (rig.dollWardGroup) {
         const isWardActive = (a.dollWardTimer || 0) > 0;
         rig.dollWardGroup.visible = isWardActive;
@@ -7545,7 +7654,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const blend = Math.min(1, dt * 14);
       const lerp = (cur, tgt) => cur + (tgt - cur) * blend;
 
-      rig.root.position.y = lerp(rig.root.position.y, rootY);
+      rig.root.position.y = lerp(rig.root.position.y, rootY + (rig._skUp || 0));
       rig.hip.position.y = lerp(rig.hip.position.y, hipY);
       if (targetState === "zip_hang") rig.root.position.y = rootY; // 吊在繩上：高度直接貼繩，不做平滑（平滑會讓角色相對吊環上下抖）
       rig.root.rotation.x = lerp(rig.root.rotation.x, rootPitchX);
@@ -7706,6 +7815,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     }
     const archFlooded = new Set();
     let ARCH_PALMS = []; // 本局椰子樹位置（椰子掉落點用）
+    let MIMIC_ENV = null, MIMIC_SPOTS = []; // 森林少女灌木偽裝：各地圖的樹木／植物種類與位置（擬態成離自己最近的那一種）
     function archLandDepth(x, z) {
       let best = -99;
       for (let i = 0; i < ARCH_ISLANDS.length; i++) {
@@ -9967,6 +10077,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
             const tp = new THREE.Mesh(blobGeo, cm); tp.scale.setScalar(0.11 * sc); tp.position.set(sgn * 0.55 * sc, by + ah, 0); g.add(tp); }
           obstacles.push({ shape: "circle", x, z, r: 0.45 * sc, kind: "tree" });
         }
+        mimicRegister(x, z, () => g.clone(true));
         try { mergeStaticMeshes(g); } catch (e) { console.warn("cactus merge", e); }
         worldGroup.add(g);
       };
@@ -9975,7 +10086,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         pal.tree.position.set(x, 0, z);
         worldGroup.add(pal.tree);
         addSway(pal.swayGroup, x, z, 0.03 + Math.random() * 0.025);
-        obstacles.push({ shape: "circle", x, z, r: 0.5 * sc, kind: "tree" }); ARCH_PALMS.push([x, z]);
+        obstacles.push({ shape: "circle", x, z, r: 0.5 * sc, kind: "tree" }); ARCH_PALMS.push([x, z]); mimicRegister(x, z, () => pal.tree.clone(true));
       };
       const addRock = (x, z, sc, lava) => {
         const rk = lava ? createLavaRock(Math.floor(Math.random() * 99), sc, lavaMats) : createRockCluster(Math.floor(Math.random() * 99), sc, barkTex);
@@ -10063,7 +10174,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         }
         worldGroup.add(g);
         addSway(g, x, z, 0.014);
-        obstacles.push({ shape: "circle", x, z, r: 0.5 * sc, kind: "tree" });
+        obstacles.push({ shape: "circle", x, z, r: 0.5 * sc, kind: "tree" }); mimicRegister(x, z, () => g.clone(true));
       };
       // 木本蕨（hāpuʻu）：夏威夷雨林特有
       const treeFernMat = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 1 });
@@ -13580,7 +13691,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         for (let c = 0, tr = 0; c < 3 && tr < 400; tr++) { // 3 小叢，貼著岩壁角落
           const a = R() * 6.283, d = rr(4.5, 9), cx = s.x + Math.cos(a) * d, cz = s.z + Math.sin(a) * d, sd = caveSdf(cx, cz);
           if (sd < 1.4 || sd > 3.2 || caveRailNearest(cx, cz)[2] < 3.0) continue; c++;
-          for (let k = 0; k < 4; k++) { const x = cx + rr(-0.8, 0.8), z = cz + rr(-0.8, 0.8); if (!caveInside(x, z, 0.8)) continue; const h = rr(0.7, 1.1); o3.position.set(x, 0, z); o3.rotation.set(0, R() * 6, 0); o3.scale.set(h, h, h); o3.updateMatrix(); fernI.setMatrixAt(nfr++, o3.matrix); }
+          for (let k = 0; k < 4; k++) { const x = cx + rr(-0.8, 0.8), z = cz + rr(-0.8, 0.8); if (!caveInside(x, z, 0.8)) continue; const h = rr(0.7, 1.1); o3.position.set(x, 0, z); o3.rotation.set(0, R() * 6, 0); o3.scale.set(h, h, h); o3.updateMatrix(); fernI.setMatrixAt(nfr++, o3.matrix); mimicRegister(x, z, () => mimicFern(h)); }
         }
         fernI.count = nfr; fernI.instanceMatrix.needsUpdate = true; worldGroup.add(fernI);
       });
@@ -15185,7 +15296,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
             const y = h * (0.3 + k * 0.12), rad = (1.5 - k * 0.2) * (0.9 + R() * 0.2);
             for (let c = 0; c < CARDS; c++) { const a = (c / CARDS) * Math.PI * 2 + k * 0.55 + R() * 0.4; o.position.set(x + Math.sin(a) * 0.25, y, z + Math.cos(a) * 0.25); o.rotation.set(-0.5 - R() * 0.2, a, 0, "YXZ"); const s = (0.9 + R() * 0.3) * rad / 1.5 + 0.2; o.scale.set(s, s, s); o.updateMatrix(); cards.setMatrixAt(ci, o.matrix); cc.setHSL(0.27 + (R() - 0.5) * 0.04, 0.22 + R() * 0.1, 0.42 + R() * 0.16); cards.setColorAt(ci, cc); ci++; }
           }
-          if (Math.abs(x) < KM_X && z > KM_Z0) obstacles.push({ shape: "circle", x, z, r: 0.34, kind: "tree" });
+          if (Math.abs(x) < KM_X && z > KM_Z0) { obstacles.push({ shape: "circle", x, z, r: 0.34, kind: "tree" }); mimicRegister(x, z, () => mimicCasuarina(h)); }
         });
         trunks.count = nT; cards.count = nT * TIERS * CARDS; trunks.instanceMatrix.needsUpdate = true; cards.instanceMatrix.needsUpdate = true; if (cards.instanceColor) cards.instanceColor.needsUpdate = true;
       }
@@ -16202,8 +16313,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         dead: [mk(ftDeadProto(41), barkD, null), mk(ftDeadProto(42), barkD, null)]
       };
       const pick = (arr, w) => { if (!w) return arr[Math.floor(rnd() * arr.length)]; let t = rnd(), i = 0; for (; i < w.length - 1; i++) { if (t < w[i]) break; t -= w[i]; } return arr[i]; };
+      G.broad.forEach((q) => { q.mk = "broad"; }); G.birch.forEach((q) => { q.mk = "birch"; }); G.conifer.forEach((q) => { q.mk = "conifer"; }); G.edge.forEach((q) => { q.mk = "conifer"; });
       const trees = []; // 供碰撞與間距判斷
       const addTree = (grp, x, z, sc, collide) => {
+        if (grp.mk && collide) mimicRegister(x, z, () => mimicForestTree(grp, sc));
         grp.items.push([x, forestHillH(x, z), z, sc, rnd() * 6.28, (rnd() - 0.5) * 0.08, (rnd() - 0.5) * 0.08, 0.92 + rnd() * 0.2]);
         trees.push({ x, z, r: grp.proto.r * sc });
         if (collide) obstacles.push({ shape: "circle", x, z, r: grp.proto.r * sc * 0.85 + 0.12, kind: "tree" });
@@ -16334,6 +16447,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     let forestWindOn = false;
 
     function buildSurvivalForest3D() {
+      MIMIC_SPOTS = []; MIMIC_KEYS = {}; MIMIC_ENV = null;
       disposeGroupChildren(worldGroup);
       obstacles = [];
       bushes = [];
@@ -20525,6 +20639,44 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       }
     }
 
+    const GARD_MIMIC_SEC = 6.0, GARD_HASTE_SEC = 3.0; // 森林少女：偽裝 6 秒，結束後加速 3 秒（加速幅度同遊戲內其他加速）
+    let MIMIC_KEYS = {};
+    function mimicRegister(x, z, make) { const key = Math.round(x * 10) + "," + Math.round(z * 10), sp = { x, z, make, key }; MIMIC_SPOTS.push(sp); MIMIC_KEYS[key] = sp; } // make()：建立與該處真實植物同款、同大小的模型
+    function nearestMimicKind(x, z) { // 擬態成離自己最近的那一棵真實植物（種類與大小完全相同）
+      let best = null, bd = 1e9;
+      for (const p of MIMIC_SPOTS) { const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; best = p; } }
+      return best ? "@" + best.key : null;
+    }
+    function mimicBreak(a) { // 灌木偽裝結束（走動／時間到）：森林少女再加速 3 秒
+      const k = a.mimicAnimalKind, gard = !!(a.hero && a.hero.id === "gardener") && (a.treeMimicTimer || 0) > 0 && k !== "snowman" && k !== "lion" && !a.lionOn;
+      a.treeMimicTimer = 0;
+      if (!gard) return;
+      a.mimicAnimalKind = null; a.hasteTimer = Math.max(a.hasteTimer || 0, GARD_HASTE_SEC);
+      spawnGlowRingPulse(a.x, a.z, 0x86efac, 2.6, 0.5);
+      try { sound.fx(260, 640, 0.22, "triangle", 0.4 * dynVol(a.x, a.z)); } catch (e) {}
+    }
+    let _mimicNeedleMat = null;
+    function mimicForestTree(grp, sc) { // 森林：與地圖上同一款樹、同大小
+      const g = new THREE.Group(), t = new THREE.Mesh(grp.proto.trunk, grp.bark); t.scale.set(sc, sc, sc); t.castShadow = true; g.add(t);
+      if (grp.proto.foliage) { const f = new THREE.Mesh(grp.proto.foliage, grp.fol.clone()); f.scale.set(sc, sc, sc); f.castShadow = true; g.add(f); }
+      return g;
+    }
+    function mimicFern(h) { // 礦坑：蕨叢（同真實蕨叢的幾何與大小）
+      const m = new THREE.Mesh(caveFernGeo(), caveGetMats().fern); m.scale.set(h, h, h); const g = new THREE.Group(); g.add(m); return g;
+    }
+    function mimicCasuarina(h) { // 鄉鎮：木麻黃（同真實樹的高度與針葉排列）
+      const g = new THREE.Group();
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.34, h, 7), new THREE.MeshStandardMaterial({ color: 0x4a3b2c, roughness: 1 })); tr.position.y = h / 2; tr.castShadow = true; g.add(tr);
+      if (!_mimicNeedleMat) _mimicNeedleMat = new THREE.MeshStandardMaterial({ map: kmNeedleTexture(), alphaTest: 0.35, side: THREE.DoubleSide, roughness: 1, color: new THREE.Color(0.42, 0.52, 0.36) });
+      const cg = new THREE.PlaneGeometry(2.6, 3.0); cg.translate(0, -1.5, 0);
+      for (let k = 0; k < 6; k++) { const y = h * (0.3 + k * 0.12), rad = 1.5 - k * 0.2; for (let c = 0; c < 6; c++) { const a = (c / 6) * Math.PI * 2 + k * 0.55 + c * 0.07, m = new THREE.Mesh(cg, _mimicNeedleMat), sc = (0.95 + (c % 3) * 0.1) * rad / 1.5 + 0.2; m.position.set(Math.sin(a) * 0.25, y, Math.cos(a) * 0.25); m.rotation.set(-0.55, a, 0, "YXZ"); m.scale.setScalar(sc); g.add(m); } }
+      return g;
+    }
+    function mimicPlantMake(kind) { // "@x,z"：複製該位置那棵真實植物
+      if (!kind || kind[0] !== "@") return null;
+      const sp = MIMIC_KEYS[kind.slice(1)]; if (!sp) return null;
+      try { const g = sp.make(); if (!g) return null; g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(g.scale.x, g.scale.y, g.scale.z); return g; } catch (e) { console.warn("mimicPlantMake", e); return null; }
+    }
     function spawnPhysicalSkillEffect(actor) {
       if (mpRole === "client" && actor === player && !mpProxying) mpSend({ type: "act", id: mpClientId, k: "E" });
       const id = actor.hero.id;
@@ -20535,6 +20687,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const listenerZ = player ? player.z : actor.z;
       sound.playHeroSkillSound(id, "E", actor.x, actor.z, listenerX, listenerZ);
       if (id !== "tcm_doctor" && id !== "wanted") spawnSkillBurst(actor, 1);
+      if (mpRole === "host" && actor.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "sk", h: id, n: actor.netId, x: +actor.x.toFixed(1), z: +actor.z.toFixed(1) }); // 讓其他玩家也看到／聽到施放
       if (id === "toxic_boss") { toxGas(actor); return; }
       if (id === "narcissist") { actor.narcT = BAL.narc.sec; actor.narcSay = 0.35; narcPulse(actor, true); fxMsg("narcissist", "E", actor.x, actor.z, BAL.narc.sec); if (actor.isPlayer) { FX.vib([20, 20, 40]); document.getElementById("battleTipBanner").textContent = currentLang === "en" ? "Self-Admiration: speed +10% for 4s (everyone can hear you)" : "自我陶醉：移速 +10%，持續 4 秒（附近聽得到你）"; } return; }
 
@@ -20617,6 +20770,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           const chainGrp = makeMetalChain();
           propFxGroup.add(chainGrp);
           activeEffects.push({ kind: "yandere_chain", mesh: chainGrp, source: actor, target: lockedTarget, life: 0.5, maxLife: 0.5, rattleT: 0.25, t: 0 });
+          if (mpRole === "host" && actor.netId !== undefined && lockedTarget.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "ch", s: actor.netId, t: lockedTarget.netId });
           sound.playChainSfx("throw", actor.x, actor.z, player ? player.x : actor.x, player ? player.z : actor.z);
           sound.playChainSfx("lock", lockedTarget.x, lockedTarget.z, player ? player.x : lockedTarget.x, player ? player.z : lockedTarget.z);
           spawnGlowRingPulse(lockedTarget.x, lockedTarget.z, 0xf43f5e, 2.8, 0.65);
@@ -20865,7 +21019,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         spawnGlowRingPulse(victim.x, victim.z, 0xa855f7, 3.4, 0.55);
         
       } else if (id === "gardener") {
-        actor.treeMimicTimer = 4.0;
+        actor.treeMimicTimer = GARD_MIMIC_SEC; actor.mimicT0 = performance.now();
         if (MAP.colony) {
           const pk = nearestColonyPlantKind(actor.x, actor.z);
           actor.mimicAnimalKind = pk;
@@ -20873,7 +21027,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         } else if (MAP.polar) {
           actor.mimicAnimalKind = "snowpine";
           
-        } else actor.mimicAnimalKind = null;
+        } else actor.mimicAnimalKind = nearestMimicKind(actor.x, actor.z);
         actor.isCrouching = false;
         spawnGlowRingPulse(actor.x, actor.z, 0x22c55e, 3.2, 0.65);
       } else if (id === "guilt_master") {
@@ -20903,6 +21057,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           vx: Math.sin(aimAng) * 16.5, vz: Math.cos(aimAng) * 16.5,
           life: 1.8, maxLife: 1.8, dispose: bolt.dispose
         });
+        if (mpRole === "host" && actor.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "eb", n: actor.netId, x: +bolt.g.position.x.toFixed(2), z: +bolt.g.position.z.toFixed(2), vx: +(Math.sin(aimAng) * 16.5).toFixed(2), vz: +(Math.cos(aimAng) * 16.5).toFixed(2), t: targetK && targetK.netId !== undefined ? targetK.netId : -1 });
         
       } else if (id === "tcm_doctor") {
         actor.rig.actionType = "use_item"; actor.rig.actionTimer = 0.5;
@@ -20917,18 +21072,19 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         const hitWall = dist < W.chargeDist - 0.7;
         actor.rig.actionType = "slash_lunge"; actor.rig.actionTimer = W.chargeSec + 0.45; actor.leapT = W.chargeSec + 0.45; // v125：衝撞前有 0.45 秒蓄力預警，不再瞬間暴衝
         fxMsg("wanted", "E", actor.x, actor.z, actor.rotY);
+        if (mpRole === "host" && actor.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "wc", n: actor.netId, x: +actor.x.toFixed(2), z: +actor.z.toFixed(2), dx: +dirX.toFixed(3), dz: +dirZ.toFixed(3), d: +dist.toFixed(1), ws: W.chargeSec });
         activeEffects.push({ kind: "wanted_charge", actor, sx: actor.x, sz: actor.z, dx: dirX, dz: dirZ, dist, hitWall, hit: new Set(), life: W.chargeSec, maxLife: W.chargeSec, wind: 0.45 });
         
       } else if (id === "camper") {
         actor.rig.actionType = "use_item";
         actor.rig.actionTimer = 0.45;
         actor.smokeTrailT = BAL.smokeTrail.sec; actor.smokeDropT = 0;
-        dropSmokePuff(actor.x, actor.z);
+        dropSmokePuff(actor.x, actor.z, actor.netId);
       }
     }
 
     // 登山高手：一團煙（trail 煙團較小、壽命 BAL.smokeTrail.life 秒）
-    function dropSmokePuff(x, z) {
+    function dropSmokePuff(x, z, ownerNetId) {
       const T = BAL.smokeTrail, g = new THREE.Group();
       g.position.set(x, 0.2, z);
       const puffs = [];
@@ -20941,6 +21097,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       propFxGroup.add(g);
       spawnGlowRingPulse(x, z, 0x9ca3af, T.r * 0.9, 0.4);
       smokeZones.push({ x, z, r: T.r, life: T.life, maxLife: T.life, group: g, puffs, trail: true });
+      if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "sm", n: ownerNetId === undefined ? -1 : ownerNetId, x: +x.toFixed(1), z: +z.toFixed(1) });
     }
     function activateKillerSecondarySkill(killerActor) {
       if (killerActor && killerActor.hero && killerActor.hero.id === "wanted") { wantedSmashEntry(killerActor); return; }
@@ -20960,6 +21117,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const listenerX = player ? player.x : killerActor.x;
       const listenerZ = player ? player.z : killerActor.z;
       sound.playHeroSkillSound(id, "R", killerActor.x, killerActor.z, listenerX, listenerZ);
+      if (mpRole === "host" && killerActor.netId !== undefined && id !== "auntie" && id !== "cult_leader") mpSend({ type: "evt", id: mpClientId, k: "sk", h: id, sl: "R", n: killerActor.netId, x: +killerActor.x.toFixed(1), z: +killerActor.z.toFixed(1), r: +killerActor.rotY.toFixed(2) }); // 第二技能：讓其他玩家也看到
 
       if (id === "butcher") {
         killerActor.rig.actionType = "slash_lunge";
@@ -21056,6 +21214,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           falconGrp.add(bird, trackBeam);
           falconGrp.position.set(killerActor.x, 4.2, killerActor.z);
           propFxGroup.add(falconGrp);
+          if (mpRole === "host" && killerActor.netId !== undefined && nearestS.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "fc", n: killerActor.netId, t: nearestS.netId });
 
           activeEffects.push({
             kind: "falcon_recon",
@@ -21091,31 +21250,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       } else if (id === "web_stalker") {
         killerActor.rig.actionType = "use_item";
         killerActor.rig.actionTimer = 0.35;
-        const activeWebs = killerTraps.filter((t) => t.kind === "floor_web");
-        if (activeWebs.length >= 2) {
-          const oldest = activeWebs[0];
-          propFxGroup.remove(oldest.grp);
-          const idx = killerTraps.indexOf(oldest);
-          if (idx >= 0) killerTraps.splice(idx, 1);
-        }
         const wx = killerActor.x + dirX * 1.1;
         const wz = killerActor.z + dirZ * 1.1;
-        const grp = new THREE.Group();
-        grp.position.set(wx, 0.04, wz);
-        const webDisc = new THREE.Mesh(
-          new THREE.CircleGeometry(2.1, 20),
-          new THREE.MeshBasicMaterial({ color: 0x78716c, transparent: true, opacity: 0.8 })
-        );
-        webDisc.rotation.x = -Math.PI / 2;
-        grp.add(webDisc);
-        for (let k = 0; k < 6; k++) {
-          const bl = new THREE.Mesh(new THREE.SphereGeometry(0.28 + (k % 3) * 0.1, 8, 6), new THREE.MeshBasicMaterial({ color: k % 2 ? 0x9ca3af : 0x6b7280 }));
-          const an = k * 1.05 + 0.3;
-          bl.scale.y = 0.18; bl.position.set(Math.cos(an) * (0.5 + (k % 3) * 0.45), 0.03, Math.sin(an) * (0.5 + (k % 3) * 0.45));
-          grp.add(bl);
-        }
-        propFxGroup.add(grp);
-        killerTraps.push({ kind: "floor_web", x: wx, z: wz, r: 2.1, life: 25.0, triggered: false, grp });
+        placeCementPool(wx, wz);
+        if (mpRole === "host" && killerActor.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "wb", n: killerActor.netId, x: +wx.toFixed(2), z: +wz.toFixed(2) });
         if (killerActor.isPlayer) {
           document.getElementById("battleTipBanner").textContent = isEn
             ? "🧱 Poured a Cement Pool (2.1m radius, 25s)! Survivors stepping in get their feet stuck for 0.5s."
@@ -21144,6 +21282,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         m.position.set(killerActor.x + Math.sin(killerActor.rotY) * 0.8, 1.2, killerActor.z + Math.cos(killerActor.rotY) * 0.8);
         propFxGroup.add(m);
         activeEffects.push({ kind: "slipper", mesh: m, owner: killerActor, target: tgt, ang: killerActor.rotY, life: tgt ? 2.2 : 0.8, maxLife: 2.2, trail: 0 });
+        if (mpRole === "host" && killerActor.netId !== undefined) mpSend({ type: "evt", id: mpClientId, k: "sp", n: killerActor.netId, t: tgt && tgt.netId !== undefined ? tgt.netId : -1, x: +m.position.x.toFixed(2), z: +m.position.z.toFixed(2), r: +killerActor.rotY.toFixed(2) });
         if (!tgt) killerActor.skillCdR = 0;
         if (killerActor.isPlayer) document.getElementById("battleTipBanner").textContent = tgt
           ? (isEn ? "🩴 Deadly Slipper away!" : "🩴「奪命拖鞋」飛出去了！")
@@ -22239,6 +22378,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (!radarSees && s.cloakTimer > 0) continue;
           // 獸醫在「動物擬態」期間不被逃犯 AI 察覺（視為普通野生動物忽略），除非雷達掃描啟動
           if (!radarSees && (s.animalMimicTimer || 0) > 0) continue;
+          if (!radarSees && s.hero && s.hero.id === "gardener" && (s.treeMimicTimer || 0) > 0 && s.mimicAnimalKind !== "snowman" && Math.hypot(k.x - s.x, k.z - s.z) > 3.0) continue; // 灌木偽裝中：逃犯 AI 不會鎖定她（走到 3 公尺內才發現）
           const cov = getCoverStatus(s);
           const d = Math.hypot(k.x - s.x, k.z - s.z);
 
@@ -22862,7 +23002,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
 
           if (useSkill) {
             a.skillCd = cdOf(a, a.hero.cd);
-            a.skillTimer = a.hero.id === "veterinarian" ? 6.0 : (a.hero.id === "gardener" ? 5.0 : 3.0);
+            a.skillTimer = a.hero.id === "veterinarian" ? 6.0 : (a.hero.id === "gardener" ? 6.5 : 3.0);
             a.aiSkillReason = `危急施放【${a.hero.skillName}】`;
             spawnPhysicalSkillEffect(a);
           }
@@ -23845,7 +23985,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (a.skillTimer > 0) a.skillTimer = Math.max(0, a.skillTimer - dt);
           if ((a.smokeTrailT || 0) > 0 && !a.caught) {
             a.smokeTrailT = Math.max(0, a.smokeTrailT - dt); a.smokeDropT = (a.smokeDropT || 0) - dt;
-            if (a.smokeDropT <= 0) { a.smokeDropT = BAL.smokeTrail.every; dropSmokePuff(a.x, a.z); }
+            if (a.smokeDropT <= 0) { a.smokeDropT = BAL.smokeTrail.every; dropSmokePuff(a.x, a.z, a.netId); }
           }
           if (a.skillCd > 0) a.skillCd = Math.max(0, a.skillCd - dt / ((a.tal || TAL0).cd || 1));
           if ((a.hasteTimer || 0) > 0) a.hasteTimer = Math.max(0, a.hasteTimer - dt);
@@ -23871,7 +24011,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (a.trappedTimer > 0) a.trappedTimer = Math.max(0, a.trappedTimer - dt);
           if ((a.webbedTimer || 0) > 0) a.webbedTimer = Math.max(0, a.webbedTimer - dt);
           if ((a.chainedTimer || 0) > 0) a.chainedTimer = Math.max(0, a.chainedTimer - dt);
-          if ((a.treeMimicTimer || 0) > 0) a.treeMimicTimer = Math.max(0, a.treeMimicTimer - dt);
+          if ((a.treeMimicTimer || 0) > 0) { a.treeMimicTimer = Math.max(0, a.treeMimicTimer - dt); if (a.treeMimicTimer <= 0 && !a.lionOn) { a.treeMimicTimer = 1e-6; mimicBreak(a); } }
           if (a.lionOn && (a.treeMimicTimer || 0) <= 0) { a.lionOn = false; a.lionCd = 20; if (a.mimicAnimalKind === "lion") a.mimicAnimalKind = null; spawnGlowRingPulse(a.x, a.z, 0xffd36a, 2.2, 0.4); }
           if ((a.lionCd || 0) > 0) a.lionCd = Math.max(0, a.lionCd - dt);
           if ((a.animalMimicTimer || 0) > 0) {
@@ -24159,7 +24299,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           vx /= len; vz /= len;
           a.isMoving = true;
           if (a.isRunning) a.isCrouching = false;
-          if ((a.treeMimicTimer || 0) > 0 && a.mimicAnimalKind !== "snowman") a.treeMimicTimer = 0;
+          if ((a.treeMimicTimer || 0) > 0 && a.mimicAnimalKind !== "snowman") mimicBreak(a);
 
           const targetRot = Math.atan2(vx, vz);
           let diffAng = targetRot - a.rotY;
@@ -24260,6 +24400,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
               a.webbedTimer = 0.5;
               propFxGroup.remove(tr.grp);
               killerTraps.splice(tIdx, 1);
+              if (mpRole === "host") mpSend({ type: "evt", id: mpClientId, k: "wt", x: +tr.x.toFixed(2), z: +tr.z.toFixed(2), a: a.netId });
               spawnGlowRingPulse(a.x, a.z, 0x9ca3af, 2.5, 0.55);
               sound.fx(240, 120, 0.22, "triangle", 0.65);
               sound.playSurvivorRoleScream(a.hero.id, a.x, a.z, player ? player.x : a.x, player ? player.z : a.z, false);
@@ -24323,6 +24464,14 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
 
       for (let i = activeWolves.length - 1; i >= 0; i--) {
         const w = activeWolves[i];
+        if (w.net) { // 客戶端：野狼位置由房主快照決定，只做平滑與跑步動作
+          w.gait += dt * 18; const kk = Math.min(1, dt * 14); w.x += (w.nx - w.x) * kk; w.z += (w.nz - w.z) * kk;
+          let dr = w.nr - w.rotY; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); w.rotY += dr * Math.min(1, dt * 14);
+          w.mesh.position.set(w.x, Math.abs(Math.sin(w.gait)) * 0.14 + fxElev(w.x, w.z), w.z); w.mesh.rotation.y = w.rotY;
+          if (w.mesh.userData.legs) { const sg = Math.sin(w.gait); w.mesh.userData.legs[0].rotation.x = sg * 0.7; w.mesh.userData.legs[1].rotation.x = -sg * 0.7; w.mesh.userData.legs[2].rotation.x = -sg * 0.7; w.mesh.userData.legs[3].rotation.x = sg * 0.7; }
+          if (performance.now() - (w.seen || 0) > 450) { propFxGroup.remove(w.mesh); activeWolves.splice(i, 1); }
+          continue;
+        }
         w.life -= dt;
         w.gait += dt * 18;
         if (!w.target || w.target.caught || w.target.isGhost || w.target.cloakTimer > 0 || w.target.hidingInGrave || (w.target.animalMimicTimer || 0) > 0 || (w.target.isCrouching && getCoverStatus(w.target).inBush)) {
@@ -24565,7 +24714,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (ef.coneMat) ef.coneMat.opacity = ratio * 0.52;
           if (ef.coreMat) ef.coreMat.opacity = ratio * 0.82;
         } else if (ef.kind === "yandere_chain") {
-          if (!ef.target || ef.target.caught || (ef.target.chainedTimer || 0) <= 0) {
+          if (!ef.target || ef.target.caught || (!ef.vis && (ef.target.chainedTimer || 0) <= 0)) {
             ef.life = 0;
           } else {
             updateMetalChain(ef, dt);
@@ -24612,7 +24761,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           if (ef.bolt) updateElecBolt(ef.bolt, dt, ef.vx, ef.vz);
           for (const k of fugitives) {
             if (Math.hypot(k.x - ef.mesh.position.x, k.z - ef.mesh.position.z) < 1.05) {
-              k.stunTimer = Math.max(k.stunTimer, 1.2);
+              if (!ef.vis) k.stunTimer = Math.max(k.stunTimer, 1.2);
               ef.life = 0;
               spawnGlowRingPulse(k.x, k.z, 0xcfe8ff, 1.8, 0.25);
               spawnElecShockOn(k, 1.2);
@@ -24682,6 +24831,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           const pu = 1 - ef.life / ef.maxLife;
           ef.puffs.forEach((sp) => { sp.scale.set(0.8 + pu * 1.8, 0.8 + pu * 1.8, 1); sp.position.y += dt * 0.5; });
           ef.puffMat.opacity = 0.5 * (1 - pu);
+        } else if (ef.kind === "wanted_vis") {
+          const a0 = ef.actor;
+          if (ef.wind > 0) { ef.wind -= dt; ef.life += dt; ef.warnT -= dt; if (ef.warnT <= 0) { ef.warnT = 0.15; spawnGlowRingPulse(ef.sx + ef.dx * ef.dist, ef.sz + ef.dz * ef.dist, 0xf97316, 2.4, 0.3); if (a0) spawnGlowRingPulse(a0.x, a0.z, 0xf97316, 1.6, 0.25); } }
+          else { ef.puffT -= dt; if (ef.puffT <= 0) { ef.puffT = 0.07; if (a0) spawnGlowRingPulse(a0.x, a0.z, 0x9ca3af, 1.2, 0.3); } }
         } else if (ef.kind === "wanted_charge") {
           const W = BAL.wanted, a0 = ef.actor;
           if ((ef.wind || 0) > 0) { // 蓄力預警：原地停 0.45 秒，落點亮起警示圈，倖存者有時間反應
