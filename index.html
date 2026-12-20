@@ -1630,7 +1630,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v315</div>
+      <div id="verTag" aria-hidden="true">v316</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -5001,6 +5001,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           else if (msg.k === "wt") mpWebTrig(msg);
           else if (msg.k === "sp") mpSlipperFx(msg);
           else if (msg.k === "wc") mpWantedFx(msg);
+          else if (msg.k === "push") { const ac = actors.find((q) => q.netId === msg.n); if (ac) { ac.x = msg.x; ac.z = msg.z; if (ac === player) pointerTarget = null; } }
           else if (msg.k === "am") { try { sound.playMapEvent(msg.a, msg.p); } catch (err) {} }
           else if (msg.k === "fc") mpFalconFx(msg);
           else if (msg.k === "bless") { const gg = actors.find((q) => q.netId === msg.g), ss = actors.find((q) => q.netId === msg.s); if (gg && ss) { try { ghostBlessFx(gg, ss); } catch (e) {} } }
@@ -5254,7 +5255,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (mpRole !== "host" || !running) return;
       const a = actors.find((x) => x.peerId === msg.id);
       if (!a || !a.remote) return;
-      if (msg.x !== undefined && Math.hypot(msg.x - a.x, msg.z - a.z) < 5) { a.x = msg.x; a.z = msg.z; } // 以對方按下按鈕當下的實際位置判定（上車、躲藏、撿東西不再因為畫面慢而失敗）
+      if (msg.x !== undefined && Math.hypot(msg.x - a.x, msg.z - a.z) < 12) { a.x = msg.x; a.z = msg.z; if (a.netT) { a.netT.x = msg.x; a.netT.z = msg.z; } } // 以對方按下按鈕當下的實際位置判定（上車、躲藏、撿東西不再因為畫面慢而失敗）
       if (a.side === "killer") {
         if (msg.k === "R") mpRunAs(a, () => activateKillerSecondarySkill(a));
         else if (msg.k === "Q") mpRunAs(a, () => activateKillerRadarSkill(a));
@@ -5306,6 +5307,8 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     }
     window.addEventListener("pagehide", () => { try { mpLeaveNow(); } catch (e) {} });
 
+    // 房主端判定接觸用的位置：連線玩家 = 最新收到的位置（不經插值延遲），其餘 = 畫面位置
+    function netHitPos(a) { const t = a.netT; if (mpRole === "host" && a.remote && t && performance.now() - t.ts < 500 && Math.hypot(t.x - a.x, t.z - a.z) < 6) return t; return a; }
     // 房主端：把遠端玩家的位置套到對應角色
     function mpHostStepRemote(a, dt) {
       const t = a.netT;
@@ -5545,7 +5548,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         mpSnapN++;
         const arr = actors.filter((a) => a.netId !== undefined).map((a) => ({
           i: a.netId, x: +a.x.toFixed(2), z: +a.z.toFixed(2), r: +a.rotY.toFixed(2),
-          mv: a.isMoving ? 1 : 0, run: a.isRunning ? 1 : 0, cr: a.isCrouching ? 1 : 0, ...((a.tpHold || 0) > performance.now() ? { tp: 1 } : {}),
+          mv: a.isMoving ? 1 : 0, run: a.isRunning ? 1 : 0, cr: a.isCrouching ? 1 : 0, ...(((a.tpHold || 0) > performance.now() && !a.ferry) ? { tp: 1 } : {}), // 滑索途中不強制拉回：對方裝置自己跑滑索，房主的位置因網路延遲會慢一點，每個封包都拉回會一頓一頓往回彈
           cg: a.caught ? 1 : 0, gh: a.isGhost ? 1 : 0, ...(a.boarded ? { bd: 1 } : {}), ...(a.climbing ? { cm: +a.climbT.toFixed(2) } : {}), dn: +(a.downedTimer || 0).toFixed(1),
           inj: a.injuredCount || 0, st: +(a.stunTimer || 0).toFixed(1), sh: a.shield || 0, rc: a.rescueCount || 0, tr: +(a.trappedTimer || 0).toFixed(1),
           ...(a.guardUsed ? { gu: 1 } : {}), ...(a.soulTaken ? { gx: 1 } : {}), ...(a.blessed ? { bl: 1 } : {}), ...(a.blessedEver ? { be: 1 } : {}), ...((a.vanishT || 0) > 0 ? { vn: 1 } : {}),
@@ -18076,7 +18079,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if ((a.vanishCd || 0) > 0) { tip(en ? `Vanish on cooldown (${Math.ceil(a.vanishCd)}s)` : `隱身冷卻中（${Math.ceil(a.vanishCd)} 秒）`); return; }
       if (mpRole === "client" && a === player && !mpProxying) { mpSend({ type: "act", id: mpClientId, k: "V" }); a.vanishCd = VANISH.cd; return; }
       a.vanishT = VANISH.sec; a.vanishCd = VANISH.cd;
-      a.skillSilenceTimer = Math.max(a.skillSilenceTimer || 0, VANISH.sec); // 隱身期間不能用技能
+      // 隱身只有自己的 45 秒冷卻，不再連動封住其他技能（每個技能獨立冷卻）；隱身中本來就碰不了人（見 handleKillerStrikeSurvivor）
       sound.fx(260, 90, 0.4, "sine", 0.35);
       
     }
@@ -18766,6 +18769,13 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       }
     }
 
+    // 房主把連線玩家「推開」時（被打中的擊退、護盾／水晶推開），要通知對方的裝置一起移動；否則房主畫面上的人被推開後馬上又被對方傳來的位置拉回去（彈回），對方自己也完全沒被推到
+    function mpPushSync(s) {
+      if (mpRole !== "host" || !s || !s.peerId || !s.remote) return;
+      const now = performance.now();
+      s.tpHold = now + 350; s.netHist = []; s.netT = { x: s.x, z: s.z, rot: s.rotY || 0, mv: 0, run: 0, cr: 0, ts: now };
+      mpSend({ type: "evt", id: mpClientId, k: "push", n: s.netId, x: +s.x.toFixed(2), z: +s.z.toFixed(2) });
+    }
     function handleKillerStrikeSurvivor(k, s) {
       if (s && s.crawling) return; // 鑽小通道時無法被抓
       if (s && s.ferry) return; // 搭船中不會被打
@@ -18817,7 +18827,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         const pushAng = Math.atan2(s.x - k.x, s.z - k.z);
         s.x += Math.sin(pushAng) * 2.2;
         s.z += Math.cos(pushAng) * 2.2;
-        resolveWorldCollision(s, s.x, s.z);
+        resolveWorldCollision(s, s.x, s.z); mpPushSync(s);
         k.attackRecoveryTimer = 1.2;
         sound.fx(280, 140, 0.22, "triangle", 0.55);
         return;
@@ -18826,7 +18836,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (s.blessed) { // 最後的祝福：水晶替你擋下這一次倒地，碎裂並讓你加速 3 秒逃開
         s.blessed = false; s.hasteTimer = Math.max(s.hasteTimer || 0, 3.0);
         const en = currentLang === "en", pushAng = Math.atan2(s.x - k.x, s.z - k.z);
-        s.x += Math.sin(pushAng) * 2.2; s.z += Math.cos(pushAng) * 2.2; resolveWorldCollision(s, s.x, s.z);
+        s.x += Math.sin(pushAng) * 2.2; s.z += Math.cos(pushAng) * 2.2; resolveWorldCollision(s, s.x, s.z); mpPushSync(s);
         k.attackRecoveryTimer = 1.2;
         spawnGlowRingPulse(s.x, s.z, 0x7dd3fc, 3.4, 1.0); sound.fx(980, 420, 0.3, "triangle", 0.5);
         if (s.isPlayer) { FX.vib([40, 30, 70]); FX.shakeAdd(0.3); FX.float(s.x, 2.6, s.z, en ? "Crystal saved you!" : "水晶救了你！", "#7dd3fc"); document.getElementById("battleTipBanner").textContent = en ? "💎 The crystal shattered and saved you! Run — 3s speed boost." : "💎 水晶碎裂，替你擋下這一擊！快跑，加速 3 秒。"; }
@@ -18840,7 +18850,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         if (s.hidingInGrave) exitGraveHiding(s, false);
         s.isCrouching = false; s.treeMimicTimer = 0; s.animalMimicTimer = 0;
         const en = currentLang === "en", pa = Math.atan2(s.x - k.x, s.z - k.z), px0 = s.x, pz0 = s.z;
-        s.x += Math.sin(pa) * 1.6; s.z += Math.cos(pa) * 1.6; resolveWorldCollision(s, px0, pz0);
+        s.x += Math.sin(pa) * 1.6; s.z += Math.cos(pa) * 1.6; resolveWorldCollision(s, px0, pz0); mpPushSync(s);
         k.attackRecoveryTimer = 1.2;
         k.rig.actionType = "slash_lunge"; k.rig.actionTimer = 0.5;
         { const ks = scOf(k); ks.dn++; }
@@ -22012,7 +22022,22 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     }
 
     let keyHintT0 = 0;
+    const NETLOG = [];
+    function netLog(t) { try { NETLOG.push(new Date().toLocaleTimeString() + " " + t); if (NETLOG.length > 30) NETLOG.shift(); } catch (e) {} }
+    // 進入戰場：失敗時（初始化丟出錯誤）自動重試一次，等同玩家「再點一次」；還是失敗就通知其他玩家，不讓大家卡在沒有房主的對局裡
     function launchSurvivalBattle(fromPeer = false, customSeed = null, peerMapId = null, launchInfo = null) {
+      _launchOnce(fromPeer, customSeed, peerMapId, launchInfo);
+      if (!running) {
+        netLog("launch failed once, retrying: " + (window.__launchErr || "?"));
+        try { running = false; } catch (e) {}
+        _launchOnce(fromPeer, customSeed, peerMapId, launchInfo);
+        if (!running) {
+          netLog("launch failed twice: " + (window.__launchErr || "?"));
+          if (gameMode === "multi" && !fromPeer) { try { mpSend({ type: "leave", id: mpClientId }); } catch (e) {} }
+        } else netLog("launch ok on retry");
+      }
+    }
+    function _launchOnce(fromPeer = false, customSeed = null, peerMapId = null, launchInfo = null) {
       keyHintT0 = 0;
       try {
         const mpActive = !!(launchInfo && launchInfo.roster && launchInfo.roster.length >= 2);
@@ -22290,6 +22315,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         timerAcc = 0;
       } catch (err) {
         console.error("Launch error:", err);
+        window.__launchErr = String(err && err.stack ? err.stack : err).slice(0, 300);
         document.getElementById("roomSyncInfo").textContent = currentLang === "en"
           ? "Initialization issue occurred. Please click Confirm again."
           : "進入戰場時發生初始化問題，請再點擊一次確認按鈕。";
@@ -24668,7 +24694,8 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           for (const s of actors) {
             if (s.side !== "survivor" || s.isGhost || s.flyTimer > 0 || s.hidingInGrave || s.climbing) continue;
             if (s.caught) continue; // 倒地中的倖存者不會被碰到攻擊
-            const d = Math.hypot(k.x - s.x, k.z - s.z);
+            const _kp = netHitPos(k), _sp = netHitPos(s); // 連線玩家用「最新收到的位置」判定接觸（房主畫面上的人比本人慢 0.2–0.4 秒，會讓人明明沒被碰到卻被打中）
+            const d = Math.hypot(_kp.x - _sp.x, _kp.z - _sp.z);
             if (d <= k.r + s.r + 0.25 && hasLineOfSight(k.x, k.z, s.x, s.z, 0.25)) {
               handleKillerStrikeSurvivor(k, s);
               break;
@@ -26123,6 +26150,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         if (d.hitches && d.hitches.length) { L.push("卡頓事件（最近 " + Math.min(20, d.hitches.length) + " 筆；時間=剩餘秒數）："); for (const h of d.hitches.slice(-20)) L.push(`  ${h.map} 剩${h.at}s ${h.ms}ms｜繪製${h.calls} 面${Math.round(h.tris / 1000)}K 幾何${h.geo} 貼圖${h.tex} 著色器${h.prog} 角色${h.act} JS記憶體${h.heap}MB 解析度${h.pr}`); }
         L.push("");
       };
+      if (NETLOG.length) { L.push("連線／進場紀錄："); for (const x of NETLOG) L.push("  " + x); L.push(""); }
       sec("— 本次開啟 —", PERF);
       if (PERF.prev) { L.push("上次最後狀態：" + (PERF.prev.last ? `${PERF.prev.last.map} 剩${PERF.prev.last.left}s JS記憶體${PERF.prev.last.heap}MB ${new Date(PERF.prev.last.ts).toLocaleString()}` : "?")); sec("— 上次紀錄（若上次閃退，看這裡）—", PERF.prev); }
       return L.join("\n");
