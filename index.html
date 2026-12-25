@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta http-equiv="Content-Language" content="en" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1630,7 +1632,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v316</div>
+      <div id="verTag" aria-hidden="true">v319</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -2491,6 +2493,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
       }
 
       try { localStorage.setItem("mc_lang", currentLang); } catch (e) {}
+      try { document.documentElement.lang = isEn ? "en" : "zh-Hant"; } catch (e) {}
       document.title = isEn ? "Misty Crash" : "迷霧墜機：險境求生";
       document.getElementById("uiRotateToastText").textContent = isEn
         ? "📱 Rotate phone to landscape for wide fullscreen view"
@@ -12461,7 +12464,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
 
     // 古城：靜態小物件依材質＋區塊合併（減少繪製呼叫）。開局 0.3 秒記錄位置、3.5 秒時只合併「完全沒動、祖先也沒有動畫標記」的物件
     const COLMERGE = { t: -1, snap: null, done: false, cands: null };
-    function colonyMergeStart() { try { _colVc.forEach((m) => m.dispose()); _colVc.clear(); } catch (e) {} COLMERGE.t = 0; COLMERGE.snap = null; COLMERGE.ctx = null; COLMERGE.done = false; COLMERGE.cands = null; }
+    function colonyMergeStart() { try { _colVc.forEach((m) => m.dispose()); _colVc.clear(); } catch (e) {} COLMERGE.t = 0; COLMERGE.snap = null; COLMERGE.ctx = null; COLMERGE.done = false; COLMERGE.cands = null; COLMERGE.gen = null; }
     // 靜態合併：同一類（型號／粗糙度／金屬度等相同、只有顏色不同）的材質，把顏色寫進頂點色後合成同一次繪製
     function colonyMatClass(mt) {
       try {
@@ -12507,13 +12510,18 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (COLMERGE.t < 0 || COLMERGE.done || !worldGroup) return;
       COLMERGE.t += dt;
       if (!COLMERGE.snap && COLMERGE.t > 0.3) {
-        worldGroup.updateMatrixWorld(true);
-        const dyn = new Set(); const walk = (v, d) => { if (!v || d > 3) return; if (v.isObject3D) { dyn.add(v); return; } if (Array.isArray(v)) { v.forEach((q) => walk(q, d + 1)); return; } if (typeof v === "object") for (const k in v) walk(v[k], d + 1); };
-        walk(colonyAnim, 0); walk(colonyBellObj, 0); walk(ALT.list, 0); walk(forestFoliageSwayList, 0); walk(kmBikes, 0); walk(FELL.list, 0); walk(FELL.anim, 0); walk(obstacles, 0); try { walk(GRAVES, 0); } catch (e) {}
+        if (!COLMERGE.gen) COLMERGE.gen = (function* () { // 分幀做快照：以前一次做完會在開局 0.3 秒卡 30～100 毫秒
+        const dyn = new Set(); const walk = (v, d) => { if (!v || d > 3) return; if (v.isObject3D) { dyn.add(v); return; } if (typeof v !== "object" || ArrayBuffer.isView(v)) return; if (Array.isArray(v)) { v.forEach((q) => walk(q, d + 1)); return; } if (typeof v === "object") for (const k in v) walk(v[k], d + 1); };
+          yield;
+        walk(colonyAnim, 0); yield; walk(colonyBellObj, 0); yield; walk(ALT.list, 0); yield; walk(forestFoliageSwayList, 0); yield; walk(kmBikes, 0); yield; walk(FELL.list, 0); yield; walk(FELL.anim, 0); yield; walk(obstacles, 0); try { walk(GRAVES, 0); } catch (e) {}
+          yield;
         try { walk(kmAnim, 0); walk(kmLions, 0); walk(BUNK, 0); } catch (e) {} try { walk(CAVE, 0); } catch (e) {} try { walk(POLAR, 0); } catch (e) {} try { walk(PYR, 0); } catch (e) {}
+          yield;
         worldGroup.traverse((q) => { if (q.userData && q.userData.beaconLight) { dyn.delete(q); walk(q.userData, 0); } });
-        const cands = [];
-        const rec = (o, bad) => {
+          yield;
+          const cands = []; const stack = [[worldGroup, false]]; let cnt = 0;
+          while (stack.length) { const it = stack.pop(), o = it[0], bad = it[1];
+          if (o.matrixAutoUpdate) o.updateMatrix(); if (o.parent) o.matrixWorld.multiplyMatrices(o.parent.matrixWorld, o.matrix); else o.matrixWorld.copy(o.matrix); o.matrixWorldNeedsUpdate = false; // 逐個節點更新世界矩陣（等同 updateMatrixWorld(true)，但可分幀）
           const keys = o.userData ? Object.keys(o.userData).length : 0;
           const b = bad || (keys > 0 && !(o.userData && o.userData.beaconLight)) || dyn.has(o);
           if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !b && o.visible && !o.userData.noMerge) {
@@ -12524,9 +12532,11 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
               if (g.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) < 10) cands.push({ o, e: o.matrixWorld.elements.slice() });
             }
           }
-          for (const c of o.children) rec(c, b);
-        };
-        rec(worldGroup, false); COLMERGE.cands = cands; COLMERGE.snap = true;
+            for (const c of o.children) stack.push([c, b]);
+            if (++cnt % 120 === 0) yield; }
+          COLMERGE.cands = cands;
+        })();
+        { const tS = performance.now(); while (performance.now() - tS < 3) { if (COLMERGE.gen.next().done) { COLMERGE.snap = true; break; } } }
       }
       if (COLMERGE.snap && COLMERGE.t > 3.5) {
         if (!COLMERGE.ctx) { worldGroup.updateMatrixWorld(true);
@@ -14126,7 +14136,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       }
     }
     // ===== 失落古城：傳送祭壇（四個角落：西北↔東北、西南↔東南；冷卻算在每個人身上，只有倖存者能用；沒有文字，靠圖示、符文光與顏色）=====
-    const ALT = { list: [], fx: [], cd: 10, chan: 1.0, reach: 2.6, ring: null, mats: null };
+    const ALT = { list: [], fx: [], cd: 10, chan: 1.0, reach: 1.5, ring: null, mats: null };
     function altarTex(kind) { // 符文環／傳送圖示（畫在畫布上，沒有任何文字）
       const cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d"); c.translate(128, 128); c.strokeStyle = "#fff"; c.fillStyle = "#fff"; c.lineCap = "round";
       if (kind === "rune") {
@@ -14243,8 +14253,9 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     }
     function altarArrive(a, al, fromNet) {
       const dst = ALT.list[al.pair]; if (!dst) return;
-      let dx = -dst.x, dz = -dst.z; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl; // 落在祭壇朝地圖中心的那一側，不踩在祭壇上
-      let nx = dst.x + dx * 3.2, nz = dst.z + dz * 3.2; if (isWorldPointBlocked(nx, nz, 0.5)) { nx = dst.x + dx * 2.2; nz = dst.z + dz * 2.2; }
+      let dx = -dst.x, dz = -dst.z; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+      let nx = dst.x, nz = dst.z; // 傳送抵達：站在祭壇正中央（出發也要站在中央才能啟動）；若中央被擋才退到朝地圖中心的一側
+      if (isWorldPointBlocked(nx, nz, 0.5)) { nx = dst.x + dx * 2.2; nz = dst.z + dz * 2.2; }
       a.x = nx; a.z = nz; a.tpCd = ALT.cd; a.tpT = 0; a.tpFrom = null; if (a.peerId) { a.tpHold = performance.now() + 600; a.netHist = []; a.netT = { x: nx, z: nz, rot: a.rotY || 0, mv: 0, run: 0, cr: 0, ts: performance.now() }; } a.navPath = []; a.stuckCheckTimer = 0;
       altarBeam(dst.x, dst.z, 0.9, false); spawnGlowRingPulse(nx, nz, 0x8ff3e4, 3.0, 0.6);
       const v = dynVol(nx, nz); sound.fx(900, 260, 0.35, "triangle", 0.4 * v); sound.fx(1600, 700, 0.2, "sine", 0.22 * v);
@@ -14255,7 +14266,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         if ((a.tpCd || 0) > 0) { a.tpCd = Math.max(0, a.tpCd - dt); if (a === player && a.tpCd === 0) { ALT.flash = 0.7; sound.fx(880, 1320, 0.2, "sine", 0.25); } }
         if (a.tpT > 0) {
           a.tpT -= dt; const al = a.tpFrom;
-          if (a.caught || a.isGhost || !al || Math.hypot(al.x - a.x, al.z - a.z) > 3.4) { a.tpT = 0; a.tpFrom = null; }
+          if (a.caught || a.isGhost || !al || Math.hypot(al.x - a.x, al.z - a.z) > 2.0) { a.tpT = 0; a.tpFrom = null; }
           else if (a.tpT <= 0 && mpRole !== "client") altarArrive(a, al, false);
         }
       }
@@ -24132,14 +24143,18 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
           promptEl.style.setProperty("border-color", TONE[tag], "important");
         }
         promptEl.dataset.ph = tag ? "1" : "";
-        const below = tag === "dismount" || tag === "exit"; // 下車／出來的圖示放在角色腳邊，不遮住頭上的名字
-        const pv = new THREE.Vector3(ox, (below ? 0.1 : (tag ? 1.5 : 1.9)) + (o.py || 0), oz).project(camera);
+        const below = tag === "exit"; const _dmH = (tag === "dismount") ? ((kmBikes[player.bikeIdx] && kmBikes[player.bikeIdx].kind === "truck") ? 2.7 : 2.2) : 0; // 下車圖示改到載具／騎乘者正上方（自己的名字本來就不顯示，不會遮到） // 下車／出來的圖示放在角色腳邊，不遮住頭上的名字
+        const pv = new THREE.Vector3(ox, (below ? 0.1 : (_dmH || (tag ? 1.5 : 1.9))) + (o.py || 0), oz).project(camera);
         const W = window.innerWidth, H = window.innerHeight;
         if (pv.z < 1 && Math.abs(pv.x) < 1.2) {
           const px = Math.max(90, Math.min(W - 90, (pv.x * 0.5 + 0.5) * W));
           const py = Math.max(44, Math.min(H - 130, (-pv.y * 0.5 + 0.5) * H + (below ? 14 : -8)));
           const st = promptEl.style, sp = (k, v) => st.setProperty(k, v, "important");
-          sp("position", "fixed"); sp("left", px.toFixed(0) + "px"); sp("top", py.toFixed(0) + "px"); sp("bottom", "auto"); sp("transform", below ? "translate(-50%,0)" : "translate(-50%,-100%)");
+          const _uz = window.UI_Z || 1; /* 提示框有 CSS zoom（跟著 UI 縮放），座標要除回 zoom，否則手機上圖示會偏離物件 */ sp("position", "fixed"); sp("left", (px / _uz).toFixed(1) + "px"); sp("top", (py / _uz).toFixed(1) + "px"); sp("bottom", "auto"); sp("transform", below ? "translate(-50%,0)" : "translate(-50%,-100%)");
+          if (tag) { // 量實際位置再校正一次：不同螢幕尺寸／縮放下，圖示都正對物件上方（誤差 <0.5 像素）
+            const rc = promptEl.getBoundingClientRect(), ex = (px - (rc.left + rc.width / 2)), ey = ((below ? py - rc.top : py - rc.bottom));
+            if (Math.abs(ex) > 0.3 || Math.abs(ey) > 0.3) { sp("left", ((px + ex) / _uz).toFixed(2) + "px"); sp("top", ((py + ey) / _uz).toFixed(2) + "px"); }
+          }
           if (tag) { sp("width", "52px"); sp("height", "52px"); sp("line-height", "48px"); sp("padding", "0"); sp("border-radius", "50%"); sp("font-size", "26px"); sp("text-align", "center"); sp("max-width", "52px"); sp("background", "rgba(20,24,28,0.55)"); sp("white-space", "nowrap"); }
           else { ["width", "height", "line-height", "border-radius", "background", "white-space"].forEach((k) => st.removeProperty(k)); st.removeProperty("border-color"); sp("max-width", "min(46vw,260px)"); sp("font-size", "12px"); sp("padding", "6px 10px"); sp("text-align", "center"); }
         } else {
@@ -26102,17 +26117,20 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
 
     // ===== 自動降載：幀時間太長就逐步降低解析度（最低 0.8），穩定後再慢慢回升；仍很卡才關陰影。只影響畫質，不影響玩法 =====
     let _hudLast = 0, _hudPhase = "", _dynEma = 16.7, _dynT = 0, _dynCool = 0, _dynPr = null, _dynBad = 0, _shThrottle = false, _shN = 0;
+    let _dynSlow = 0;
     function dynRes(dtMs) {
-      if (!running || !renderer || dtMs > 250 || dtMs <= 0) return;
+      if (!running || !renderer || dtMs <= 0) return;
+      if (dtMs > 250) { if (++_dynSlow < 5) return; dtMs = 250; } else _dynSlow = 0; // 單次卡頓（>250ms）不算；連續 5 幀都這麼慢才算「機器真的很慢」，以前這種情況完全不會降畫質
       // v122：仍很卡時改成「陰影每 4 幀更新一次」，不再直接關陰影（關陰影會讓全場景材質重新編譯，造成約 0.4 秒的卡頓）
       if (_shThrottle) { _shN = (_shN + 1) & 3; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = (_shN === 0); }
       _dynEma += (dtMs - _dynEma) * 0.06; _dynT += dtMs; if (_dynCool > 0) _dynCool -= dtMs;
-      if (_dynT < 1500) return; _dynT = 0;
+      if (_dynT < 900) return; _dynT = 0; // 0.9 秒就評估一次（以前 1.5 秒），卡的手機更快自動降載
       const P = QUALITY_PRESETS[QUALITY], cap = Math.min(window.devicePixelRatio || 1, P.pr);
       if (_dynPr === null) _dynPr = cap;
       let np = _dynPr;
-      if (_dynEma > 25 && _dynCool <= 0 && _dynPr > 0.8) { np = Math.max(0.8, _dynPr * 0.88); _dynCool = 3000; _dynBad = 0; }
-      else if (_dynEma > 28 && _dynPr <= 0.82 && dirLight && dirLight.castShadow && !_shThrottle) { if (++_dynBad >= 3) { _shThrottle = true; _dynBad = 0; } }
+      const _fl = _dynEma > 40 ? 0.62 : 0.8; // 很慢的手機（低於 25 fps）：解析度可再降到 0.62，只有真的卡才會觸發，順的裝置畫質不變
+      if (_dynEma > 23 && _dynCool <= 0 && _dynPr > _fl + 0.005) { np = Math.max(_fl, _dynPr * (_dynEma > 40 ? 0.84 : 0.9)); _dynCool = _dynEma > 40 ? 1500 : 2200; _dynBad = 0; }
+      else if (_dynEma > 26 && _dynPr <= 0.92 && dirLight && dirLight.castShadow && !_shThrottle) { if (++_dynBad >= 3) { _shThrottle = true; _dynBad = 0; } }
       else if (_dynEma < 18.5 && _dynCool <= 0 && _dynPr < cap) { np = Math.min(cap, _dynPr * 1.08); _dynCool = 6000; }
       if (Math.abs(np - _dynPr) > 0.005) { _dynPr = np; renderer.setPixelRatio(np); try { syncViewportAndCanvas(); } catch (e) {} }
     }
