@@ -1632,7 +1632,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v319</div>
+      <div id="verTag" aria-hidden="true">v322</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -26145,7 +26145,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (!running || dtMs <= 0 || dtMs > 10000 || nowMs < (PERF.skip || 0)) return; // 載入／預熱期間不計入（那是載入畫面，不是遊戲中的卡頓）
       const id = currentMapId || "forest";
       const m = PERF.maps[id] || (PERF.maps[id] = { fr: 0, ms: 0, worst: 0, s50: 0, s100: 0, calls: 0, tris: 0, n: 0, pr: 0 });
-      m.fr++; m.ms += dtMs; if (dtMs > m.worst) m.worst = dtMs; if (dtMs > 50) m.s50++;
+      m.fr++; m.ms += dtMs; if (dtMs > m.worst) m.worst = dtMs; if (dtMs > 50) { m.s50++; // v321：慢幀依「開局後每 30 秒」分組，並分辨是更新邏輯、畫面繪製還是其他（等 GPU／瀏覽器）
+        const el = Math.max(0, Math.floor(((480 - (typeof timeLeft === "number" ? timeLeft : 480))) / 30)), bk = Math.min(el, 20);
+        const sl = m.slow || (m.slow = []); const c = sl[bk] || (sl[bk] = [0, 0, 0, 0]); c[0]++;
+        if ((PERF.cu || 0) > dtMs * 0.4) c[1]++; else if ((PERF.cr || 0) > dtMs * 0.4) c[2]++; else c[3]++; }
       const inf = renderer && renderer.info;
       if (dtMs > 100) {
         m.s100++;
@@ -26165,6 +26168,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const sec = (title, d) => {
         L.push(title);
         for (const [id, m] of Object.entries(d.maps || {})) { const fps = m.ms > 0 ? (m.fr / (m.ms / 1000)) : 0; L.push(`${id}: 平均 ${fps.toFixed(0)}fps｜最慢單幀 ${Math.round(m.worst)}ms｜>50ms ${m.s50} 次｜>100ms ${m.s100} 次｜繪製 ${m.n ? Math.round(m.calls / m.n) : 0} 次/幀｜面數 ${m.n ? Math.round(m.tris / m.n / 1000) : 0}K｜解析度 ${m.pr}`); }
+        for (const [id, m] of Object.entries(d.maps || {})) { if (!m.slow) continue; const parts = []; m.slow.forEach((c, i) => { if (c && c[0]) parts.push(`${i * 30}s:${c[0]}(更新${c[1]}/繪製${c[2]}/其他${c[3]})`); }); if (parts.length) L.push(`  ${id} 慢幀(>50ms)分佈 開局後每30秒：` + parts.join(" ")); }
         if (d.hitches && d.hitches.length) { L.push("卡頓事件（最近 " + Math.min(20, d.hitches.length) + " 筆；時間=剩餘秒數）："); for (const h of d.hitches.slice(-20)) L.push(`  ${h.map} 剩${h.at}s ${h.ms}ms｜繪製${h.calls} 面${Math.round(h.tris / 1000)}K 幾何${h.geo} 貼圖${h.tex} 著色器${h.prog} 角色${h.act} JS記憶體${h.heap}MB 解析度${h.pr}`); }
         L.push("");
       };
@@ -26173,6 +26177,35 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (PERF.prev) { L.push("上次最後狀態：" + (PERF.prev.last ? `${PERF.prev.last.map} 剩${PERF.prev.last.left}s JS記憶體${PERF.prev.last.heap}MB ${new Date(PERF.prev.last.ts).toLocaleString()}` : "?")); sec("— 上次紀錄（若上次閃退，看這裡）—", PERF.prev); }
       return L.join("\n");
     }
+    // v322：匿名性能回報（Firebase Realtime Database，REST 單次寫入）。只送裝置型號與慢幀統計，不含名稱、帳號、房間號或任何識別碼。
+    const PERF_URL = "https://misty-clash-default-rtdb.asia-southeast1.firebasedatabase.app/perf.json";
+    const PERF_SENT = {}; let _perfOff = false, _perfLastSend = 0, _perfDev = null;
+    function perfDevice() {
+      if (_perfDev) return _perfDev;
+      let gpu = "?"; try { const gl = renderer.getContext(), x = gl.getExtension("WEBGL_debug_renderer_info"); gpu = x ? String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)) : "?"; } catch (e) {}
+      _perfDev = { gpu: gpu.slice(0, 120), ua: String(navigator.userAgent).slice(0, 160), sw: screen.width, sh: screen.height, dpr: +(window.devicePixelRatio || 1).toFixed(2), cores: navigator.hardwareConcurrency || 0, mem: navigator.deviceMemory || 0, touch: navigator.maxTouchPoints || 0 };
+      return _perfDev;
+    }
+    function perfSend(reason) {
+      if (_perfOff || !renderer) return;
+      try {
+        const now = Date.now(); if (now - _perfLastSend < 4000) return;
+        const ver = ((document.getElementById("verTag") || {}).textContent || "").replace(/^v/, "");
+        const mp = (typeof mpRole !== "undefined" && mpRole) ? 1 : 0; let sent = 0;
+        for (const [id, m] of Object.entries(PERF.maps)) {
+          const o = PERF_SENT[id] || { fr: 0, ms: 0, s50: 0, s100: 0, worst: 0, slow: [] };
+          const fr = m.fr - o.fr; if (fr < 300) continue; // 少於約 5 秒的不送
+          const ms = m.ms - o.ms; const slow = [];
+          (m.slow || []).forEach((c, i) => { if (!c) return; const p = (o.slow[i] || [0, 0, 0, 0]); const d = c.map((v, k) => v - p[k]); if (d[0] > 0) slow.push(i * 30 + ":" + d.join("/")); });
+          const body = Object.assign({ ts: { ".sv": "timestamp" }, v: ver, map: id, mp, fr, fps: +(fr / (ms / 1000)).toFixed(1), worst: Math.round(m.worst), s50: m.s50 - o.s50, s100: m.s100 - o.s100, pr: +(_dynPr || 0).toFixed(2), q: typeof QUALITY !== "undefined" ? String(QUALITY) : "?", slow: slow.join(";").slice(0, 400), why: reason }, perfDevice());
+          PERF_SENT[id] = { fr: m.fr, ms: m.ms, s50: m.s50, s100: m.s100, worst: m.worst, slow: (m.slow || []).map((c) => (c ? c.slice() : null)) };
+          _perfLastSend = now; sent++;
+          fetch(PERF_URL, { method: "POST", body: JSON.stringify(body), keepalive: true, mode: "cors", headers: { "Content-Type": "text/plain" } }).catch(() => { _perfOff = true; });
+        }
+      } catch (e) { _perfOff = true; }
+    }
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") perfSend("hide"); });
+    window.addEventListener("pagehide", () => perfSend("hide"));
     (function perfPanelSetup() {
       const tag = document.getElementById("verTag"); if (!tag) return;
       tag.style.pointerEvents = "auto"; tag.style.padding = "8px 10px 8px 0";
@@ -26200,16 +26233,21 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       try {
         if (running && renderer && scene && camera) {
           if (MAP.islands) updateFerry(dt); // 先移動滑翔繩上的人與吊環，再畫角色與鏡頭：之前順序相反，角色／鏡頭永遠慢吊環一幀，幀間隔不均時就會一直抖
+          const _pt0 = performance.now();
           updateBattle(dt, nowMs);
           updateTpCd(dt);
           updateArchSky(performance.now() * 0.001);
           if (shakeAmp > 0) { camera.position.x += (Math.random() - 0.5) * shakeAmp; camera.position.y += (Math.random() - 0.5) * shakeAmp * 0.6; }
           occUpdate();
           chunkCull();
+          const _pt1 = performance.now();
           renderer.render(scene, camera);
+          const _pt2 = performance.now();
+          PERF.cu = _pt1 - _pt0; PERF.cr = _pt2 - _pt1;
           renderActorLabels();
         } else {
           // 大廳與主畫面期間持續驅動背景音樂排程，一進入介面即自動播放音樂
+          if (!PERF.chk || nowMs - PERF.chk > 3000) { PERF.chk = nowMs; perfSend("end"); }
           sound.updateAmbience(dt, null, 999); sound.muteNature(); { const kf = document.getElementById("killerFlash"); if (kf) kf.remove(); }
         }
       } catch (err) {
@@ -26455,10 +26493,20 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     function prewarmScene() {
       if (!renderer || !scene || !camera) return;
       try { chunkInstancedMeshes(); } catch (e) { console.error("chunk", e); }
+      const _mm = []; // v320：開局幾秒後的靜態合併會用到「頂點色材質」，原本到那時才第一次編譯（Intel 內顯單次卡 100～200 毫秒）；改在載入畫面先編譯好
+      try {
+        if (typeof worldGroup !== "undefined" && worldGroup && COLMERGE.t >= 0) {
+          const seen = new Set(), gg = new THREE.BufferGeometry();
+          gg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3)); gg.setAttribute("normal", new THREE.BufferAttribute(new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]), 3)); gg.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(6), 2)); gg.setAttribute("color", new THREE.BufferAttribute(new Float32Array(9).fill(1), 3));
+          worldGroup.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.material || Array.isArray(o.material)) return; const k = colonyMatClass(o.material); if (typeof k !== "string" || k.indexOf("cls:") !== 0 || seen.has(k)) return; seen.add(k); const d = new THREE.Mesh(gg, colonyVcMat(o.material)); d.castShadow = true; d.receiveShadow = true; d.frustumCulled = false; d.userData.noMerge = true; _mm.push(d); });
+          _mm.forEach((d) => scene.add(d));
+        }
+      } catch (e) { console.error("mergeMats", e); }
       renderer.compile(scene, camera);
       scene.traverse((o) => { const m = o.material; if (!m) return; for (const mt of (Array.isArray(m) ? m : [m])) for (const k of ["map", "bumpMap", "emissiveMap", "alphaMap", "normalMap"]) { const t = mt[k]; if (t && t.isTexture && renderer.initTexture) renderer.initTexture(t); } });
       _warmN = 0; let n = 0; scene.traverse(() => n++); _warmN = n;
       try { warmRenderAll(); } catch (e) { console.error("warm", e); }
+      _mm.forEach((d) => { if (d.parent) d.parent.remove(d); });
     }
     // 趁「載入中」畫面還在，把整張地圖（含影子）真的畫一次：幾何資料與陰影用的著色器一次上傳完，進遊戲第一幀與跑到新區域時不會再頓一下
     function warmRenderAll() {
