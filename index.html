@@ -1632,7 +1632,7 @@ function yo(e){return e+.5|0}!function(e){var t=function(e,t,n){return typeof e>
     <!-- 主畫面 -->
     <div id="joinReqBox" style="position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; max-width:92vw;"></div>
     <section id="screen-title" class="screen active">
-      <div id="verTag" aria-hidden="true">v322</div>
+      <div id="verTag" aria-hidden="true">v323</div>
       <div id="coverArt" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060b"/><stop offset=".55" stop-color="#0b1a1c"/><stop offset="1" stop-color="#1b2d27"/></linearGradient>
@@ -5822,6 +5822,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       const payload = { type: "presence", id: mpClientId, code, name, side: selectedSide, heroId: selectedHeroId, ready: false, ig: 1, ts: Date.now(), t0: mpJoinT || Date.now(), diff: document.getElementById("selectDifficulty").value, kc: document.getElementById("selectCustomKiller").value, af: document.getElementById("chkAiFill").checked ? 1 : 0, v: gameVer(), lk: mpRoomLocked ? 1 : 0, map: selectedMapId };
       mpPeers[mpClientId] = payload; mpSend(payload);
     }
+    setInterval(() => { try { if (gameMode === "multi" && running && window.__startMsg && Date.now() - window.__startMsgT < 20000) mpSend(window.__startMsg); } catch (e) {} }, 2000);
     setInterval(() => { if (gameMode === "multi" && !running) broadcastPresence(); else if (gameMode === "multi" && running && mpRole) mpSendInGamePresence(); }, 2500);
 
     // =========================================================================
@@ -8864,12 +8865,13 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
 
     // 換局時釋放舊場景的幾何／材質／貼圖，避免手機 GPU 記憶體越用越多而當掉
     // v121：預先編譯場景裡所有材質，避免遊戲中第一次看到某物件時卡 1～2 秒
-    let _warmT = 0, _warmN = 0;
+    let _warmT = 0, _warmN = 0, _warmSeen = new WeakSet();
     function warmCompile() {
       if (!renderer || !scene || !camera) return;
-      let n = 0; scene.traverse(() => n++);
-      if (n === _warmN) return;
-      _warmN = n;
+      // v323：原本「物件數一變就整個場景重編一次」，對局中特效不斷增減，約每 1.5 秒就重算全場景的材質鍵（耗時又製造大量垃圾）；改成只有出現「沒見過的材質」才編譯
+      let fresh = false;
+      scene.traverse((o) => { const m = o.material; if (!m) return; if (Array.isArray(m)) { for (const q of m) if (!_warmSeen.has(q)) { _warmSeen.add(q); fresh = true; } } else if (!_warmSeen.has(m)) { _warmSeen.add(m); fresh = true; } });
+      if (!fresh) return;
       try { renderer.compile(scene, camera); } catch (e) {}
     }
     setInterval(() => { try { warmCompile(); } catch (e) {} }, 1500);
@@ -22070,8 +22072,10 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
         const seed = customSeed !== null ? customSeed : Math.floor(Math.random() * 100000);
 
         if (gameMode === "multi" && !fromPeer) {
-          mpSend({ type: "start_match", id: mpClientId, code, diff, killerChoice, seed, mapId: selectedMapId, info: launchInfo });
+          const _sm = { type: "start_match", id: mpClientId, code, diff, killerChoice, seed, mapId: selectedMapId, info: launchInfo };
+          mpSend(_sm); window.__startMsg = _sm; window.__startMsgT = Date.now(); // v323：只送一次的話，沒收到的人會留在大廳（房主已開打、他進不來）；開局後 20 秒內每 2 秒再送一次（已在對局中的人會忽略）
         }
+        try { (PERF.mpFlag || (PERF.mpFlag = {}))[peerMapId || selectedMapId] = (gameMode === "multi" && mpInRoom) ? 1 : 0; } catch (e) {}
 
         setActiveMap(peerMapId || selectedMapId);
         switchScreen("screen-game");
@@ -23465,6 +23469,9 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
     }
 
     function pushOutOfObstacle(a, ob) {
+      // v323：離得遠的障礙直接跳過（每幀每個角色要對上百個障礙各算一次，絕大多數根本碰不到；結果與原本完全相同，只是少算）
+      let br = ob._br; if (br === undefined) br = ob._br = ob.shape === "box" ? Math.hypot(ob.hx, ob.hz) : ob.r;
+      const lim = br + a.r, qx = a.x - ob.x; if (qx > lim || qx < -lim) return; const qz = a.z - ob.z; if (qz > lim || qz < -lim) return;
       if (ob.shape === "box") {
         const dx = a.x - ob.x, dz = a.z - ob.z;
         const cosR = Math.cos(-ob.rotY), sinR = Math.sin(-ob.rotY);
@@ -26129,7 +26136,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       if (_dynPr === null) _dynPr = cap;
       let np = _dynPr;
       const _fl = _dynEma > 40 ? 0.62 : 0.8; // 很慢的手機（低於 25 fps）：解析度可再降到 0.62，只有真的卡才會觸發，順的裝置畫質不變
-      if (_dynEma > 23 && _dynCool <= 0 && _dynPr > _fl + 0.005) { np = Math.max(_fl, _dynPr * (_dynEma > 40 ? 0.84 : 0.9)); _dynCool = _dynEma > 40 ? 1500 : 2200; _dynBad = 0; }
+      if (_dynEma > 23 && _dynCool <= 0 && _dynPr > _fl + 0.005) { np = Math.max(_fl, _dynPr * Math.max(_dynEma > 40 ? 0.7 : 0.78, Math.min(0.9, Math.sqrt(23 / _dynEma)))); _dynCool = _dynEma > 40 ? 1500 : 2200; _dynBad = 0; }
       else if (_dynEma > 26 && _dynPr <= 0.92 && dirLight && dirLight.castShadow && !_shThrottle) { if (++_dynBad >= 3) { _shThrottle = true; _dynBad = 0; } }
       else if (_dynEma < 18.5 && _dynCool <= 0 && _dynPr < cap) { np = Math.min(cap, _dynPr * 1.08); _dynCool = 6000; }
       if (Math.abs(np - _dynPr) > 0.005) { _dynPr = np; renderer.setPixelRatio(np); try { syncViewportAndCanvas(); } catch (e) {} }
@@ -26191,13 +26198,13 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       try {
         const now = Date.now(); if (now - _perfLastSend < 4000) return;
         const ver = ((document.getElementById("verTag") || {}).textContent || "").replace(/^v/, "");
-        const mp = (typeof mpRole !== "undefined" && mpRole) ? 1 : 0; let sent = 0;
+        let sent = 0;
         for (const [id, m] of Object.entries(PERF.maps)) {
           const o = PERF_SENT[id] || { fr: 0, ms: 0, s50: 0, s100: 0, worst: 0, slow: [] };
           const fr = m.fr - o.fr; if (fr < 300) continue; // 少於約 5 秒的不送
           const ms = m.ms - o.ms; const slow = [];
           (m.slow || []).forEach((c, i) => { if (!c) return; const p = (o.slow[i] || [0, 0, 0, 0]); const d = c.map((v, k) => v - p[k]); if (d[0] > 0) slow.push(i * 30 + ":" + d.join("/")); });
-          const body = Object.assign({ ts: { ".sv": "timestamp" }, v: ver, map: id, mp, fr, fps: +(fr / (ms / 1000)).toFixed(1), worst: Math.round(m.worst), s50: m.s50 - o.s50, s100: m.s100 - o.s100, pr: +(_dynPr || 0).toFixed(2), q: typeof QUALITY !== "undefined" ? String(QUALITY) : "?", slow: slow.join(";").slice(0, 400), why: reason }, perfDevice());
+          const body = Object.assign({ ts: { ".sv": "timestamp" }, v: ver, map: id, mp: (PERF.mpFlag && PERF.mpFlag[id]) ? 1 : 0, fr, fps: +(fr / (ms / 1000)).toFixed(1), worst: Math.round(m.worst), s50: m.s50 - o.s50, s100: m.s100 - o.s100, pr: +(_dynPr || 0).toFixed(2), q: typeof QUALITY !== "undefined" ? String(QUALITY) : "?", slow: slow.join(";").slice(0, 400), why: reason }, perfDevice());
           PERF_SENT[id] = { fr: m.fr, ms: m.ms, s50: m.s50, s100: m.s100, worst: m.worst, slow: (m.slow || []).map((c) => (c ? c.slice() : null)) };
           _perfLastSend = now; sent++;
           fetch(PERF_URL, { method: "POST", body: JSON.stringify(body), keepalive: true, mode: "cors", headers: { "Content-Type": "text/plain" } }).catch(() => { _perfOff = true; });
@@ -26504,7 +26511,7 @@ var __zhGlue = function (out) { const P = /^[對向把被讓使將在從每各�
       } catch (e) { console.error("mergeMats", e); }
       renderer.compile(scene, camera);
       scene.traverse((o) => { const m = o.material; if (!m) return; for (const mt of (Array.isArray(m) ? m : [m])) for (const k of ["map", "bumpMap", "emissiveMap", "alphaMap", "normalMap"]) { const t = mt[k]; if (t && t.isTexture && renderer.initTexture) renderer.initTexture(t); } });
-      _warmN = 0; let n = 0; scene.traverse(() => n++); _warmN = n;
+      _warmN = 0; let n = 0; scene.traverse((o) => { n++; const m = o.material; if (m) { if (Array.isArray(m)) m.forEach((q) => _warmSeen.add(q)); else _warmSeen.add(m); } }); _warmN = n;
       try { warmRenderAll(); } catch (e) { console.error("warm", e); }
       _mm.forEach((d) => { if (d.parent) d.parent.remove(d); });
     }
